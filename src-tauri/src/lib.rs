@@ -120,6 +120,61 @@ fn get_recommendations_cmd(
 }
 
 // ---------------------------------------------------------------------------
+// Tauri commands — daily schedule + checkins
+// ---------------------------------------------------------------------------
+
+#[derive(serde::Serialize, serde::Deserialize)]
+pub struct TodayStatus {
+    pub schedule: Option<db::schedule::DailySchedule>,
+    pub checkin_count: i64,
+    pub streak: i64,
+}
+
+#[tauri::command]
+fn get_today_status(
+    state: tauri::State<Arc<Mutex<Connection>>>,
+) -> Result<TodayStatus, String> {
+    let conn = state.lock().map_err(|e| e.to_string())?;
+    let schedule = db::schedule::get_today(&conn).map_err(|e| e.to_string())?;
+    let checkin_count = match &schedule {
+        Some(s) => db::schedule::today_checkin_count(&conn, &s.shortcut_id)
+            .map_err(|e| e.to_string())?,
+        None => 0,
+    };
+    let streak = db::schedule::streak(&conn).map_err(|e| e.to_string())?;
+    Ok(TodayStatus { schedule, checkin_count, streak })
+}
+
+#[tauri::command]
+fn ensure_today_schedule(
+    state: tauri::State<Arc<Mutex<Connection>>>,
+) -> Result<Option<db::schedule::DailySchedule>, String> {
+    let conn = state.lock().map_err(|e| e.to_string())?;
+    if let Some(existing) = db::schedule::get_today(&conn).map_err(|e| e.to_string())? {
+        return Ok(Some(existing));
+    }
+    let targets = db::targets::get_active_targets(&conn).map_err(|e| e.to_string())?;
+    let ids: Vec<String> = targets.into_iter().map(|t| t.shortcut_id).collect();
+    db::schedule::assign_sequential(&conn, &ids).map_err(|e| e.to_string())
+}
+
+#[tauri::command]
+fn record_checkin_cmd(
+    state: tauri::State<Arc<Mutex<Connection>>>,
+    app_handle: tauri::AppHandle,
+    shortcut_id: String,
+) -> Result<TodayStatus, String> {
+    let conn = state.lock().map_err(|e| e.to_string())?;
+    db::schedule::record_checkin(&conn, &shortcut_id).map_err(|e| e.to_string())?;
+    let checkin_count = db::schedule::today_checkin_count(&conn, &shortcut_id)
+        .map_err(|e| e.to_string())?;
+    let streak = db::schedule::streak(&conn).map_err(|e| e.to_string())?;
+    let schedule = db::schedule::get_today(&conn).map_err(|e| e.to_string())?;
+    let _ = app_handle.emit("checkin:recorded", ());
+    Ok(TodayStatus { schedule, checkin_count, streak })
+}
+
+// ---------------------------------------------------------------------------
 // Entry point
 // ---------------------------------------------------------------------------
 
@@ -237,6 +292,9 @@ pub fn run() {
             get_usage_cmd,
             list_shortcuts_cmd,
             get_recommendations_cmd,
+            get_today_status,
+            ensure_today_schedule,
+            record_checkin_cmd,
         ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");

@@ -32,3 +32,21 @@ export interface Recommendation {
   difficulty: number;
   reason: "new_user" | "low_usage";
 }
+
+export interface DailySchedule {
+  date: string;
+  shortcut_id: string;
+  strategy: string;
+}
+
+export interface CheckinRecord {
+  id: number;
+  shortcut_id: string;
+  checked_at: string;
+}
+
+export interface TodayStatus {
+  schedule: DailySchedule | null;
+  checkin_count: number;
+  streak: number;
+}
