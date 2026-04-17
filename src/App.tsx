@@ -7,11 +7,11 @@ import { Settings } from "./pages/Settings";
 import "./styles.css";
 
 function App() {
-  const [tab, setTab] = useState("dashboard");
+  const [tab, setTab] = useState("today");
 
   const renderPage = () => {
     switch (tab) {
-      case "dashboard": return <Today onNavigate={setTab} />;
+      case "today": return <Today onNavigate={setTab} />;
       case "library": return <Library />;
       case "history": return <History />;
       case "settings": return <Settings />;

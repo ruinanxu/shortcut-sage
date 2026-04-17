@@ -202,7 +202,7 @@ fn change_today_schedule(
     let next_pos = (pos + 1) % ids.len();
     let new_id = &ids[next_pos];
 
-    let schedule = db::schedule::update_today_schedule(&conn, new_id).map_err(|e| e.to_string())?;
+    let schedule = db::schedule::update_today_schedule(&conn, new_id, "sequential").map_err(|e| e.to_string())?;
     let _ = app_handle.emit("schedule:updated", ());
     Ok(schedule)
 }

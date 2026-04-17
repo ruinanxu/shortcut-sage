@@ -135,15 +135,15 @@ pub fn streak(conn: &Connection) -> Result<i64> {
     Ok(count)
 }
 
-/// Updates (or inserts) today's schedule with the given shortcut_id, using 'manual' strategy.
-pub fn update_today_schedule(conn: &Connection, shortcut_id: &str) -> Result<DailySchedule> {
+/// Updates (or inserts) today's schedule with the given shortcut_id and strategy.
+pub fn update_today_schedule(conn: &Connection, shortcut_id: &str, strategy: &str) -> Result<DailySchedule> {
     let today = Local::now().format("%Y-%m-%d").to_string();
     conn.execute(
-        "INSERT INTO daily_schedule (date, shortcut_id, strategy) VALUES (?1, ?2, 'manual')
-         ON CONFLICT(date) DO UPDATE SET shortcut_id = ?2, strategy = 'manual'",
-        rusqlite::params![today, shortcut_id],
+        "INSERT INTO daily_schedule (date, shortcut_id, strategy) VALUES (?1, ?2, ?3)
+         ON CONFLICT(date) DO UPDATE SET shortcut_id = ?2, strategy = ?3",
+        rusqlite::params![today, shortcut_id, strategy],
     )?;
-    Ok(DailySchedule { date: today, shortcut_id: shortcut_id.to_string(), strategy: "manual".into() })
+    Ok(DailySchedule { date: today, shortcut_id: shortcut_id.to_string(), strategy: strategy.into() })
 }
 
 #[cfg(test)]

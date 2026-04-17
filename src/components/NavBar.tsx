@@ -4,7 +4,7 @@ interface NavBarProps {
 }
 
 const TABS = [
-  { id: "dashboard", label: "本周目标" },
+  { id: "today", label: "本周目标" },
   { id: "library", label: "快捷键库" },
   { id: "history", label: "历史" },
   { id: "settings", label: "设置" },

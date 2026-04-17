@@ -27,6 +27,7 @@ export function Today({ onNavigate }: TodayProps) {
   const [loading, setLoading] = useState(true);
   const [changing, setChanging] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [justCheckedIn, setJustCheckedIn] = useState(false);
 
   const loadStatus = async () => {
     setError(null);
@@ -67,7 +68,11 @@ export function Today({ onNavigate }: TodayProps) {
     loadAll();
 
     listen("checkin:recorded", () => {
-      if (!cancelled) loadStatus();
+      if (!cancelled) {
+        loadStatus();
+        setJustCheckedIn(true);
+        setTimeout(() => setJustCheckedIn(false), 1200);
+      }
     }).then((fn) => {
       unlistenFn = fn;
       if (cancelled) fn();
@@ -80,11 +85,13 @@ export function Today({ onNavigate }: TodayProps) {
   }, []);
 
   const handleChangeTarget = async () => {
+    if (!window.confirm("确定要更换今日目标吗？")) return;
     setChanging(true);
     try {
       await invoke("change_today_schedule");
       await loadAll();
     } catch (e) {
+      setError("更换失败，请重试");
       console.error(e);
     } finally {
       setChanging(false);
@@ -99,6 +106,7 @@ export function Today({ onNavigate }: TodayProps) {
     return (
       <div className="today-error">
         <p>加载失败</p>
+        <p className="today-error-detail">{error}</p>
         <button className="btn" onClick={loadAll}>重试</button>
       </div>
     );
@@ -126,7 +134,7 @@ export function Today({ onNavigate }: TodayProps) {
     <div className="today-page">
       <h2>今日练习</h2>
 
-      <div className="shortcut-card">
+      <div className={`shortcut-card${justCheckedIn ? ' shortcut-card--pulse' : ''}`}>
         {todayShortcut ? (
           <>
             <KeyCombo keys={todayShortcut.keys} />
@@ -140,15 +148,18 @@ export function Today({ onNavigate }: TodayProps) {
         )}
       </div>
 
+      <p className="today-hint">在顶部气泡点击 ✓ 用了 即可打卡</p>
+
       <div className="streak-row">
-        <span className="streak-fire">🔥</span>
-        <span>连续</span>
-        <span className="streak-count">{status?.streak ?? 0}</span>
-        <span>天</span>
-        <span className="streak-sep">·</span>
-        <span>今日已打卡</span>
-        <span className="streak-count">{status?.checkin_count ?? 0}</span>
-        <span>次</span>
+        <div className="stat-item">
+          <span className="stat-value">🔥 {status?.streak ?? 0}</span>
+          <span className="stat-label">连续天</span>
+        </div>
+        <div className="streak-sep" />
+        <div className="stat-item">
+          <span className="stat-value">{status?.checkin_count ?? 0}</span>
+          <span className="stat-label">今日打卡</span>
+        </div>
       </div>
 
       <div className="action-buttons">
@@ -158,9 +169,9 @@ export function Today({ onNavigate }: TodayProps) {
           disabled={changing}
           style={{ opacity: changing ? 0.6 : 1 }}
         >
-          更换今日目标
+          {changing ? "更换中…" : "更换今日目标"}
         </button>
-        <button className="btn secondary" onClick={() => onNavigate("history")}>
+        <button className="btn ghost" onClick={() => onNavigate("history")}>
           查看历史
         </button>
       </div>

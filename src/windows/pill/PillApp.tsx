@@ -20,6 +20,7 @@ export default function PillApp() {
   const [status, setStatus] = useState<TodayStatus | null>(null);
   const [shortcuts, setShortcuts] = useState<ShortcutInfo[]>([]);
   const [checkedIn, setCheckedIn] = useState(false);
+  const [checking, setChecking] = useState(false);
 
   const loadStatus = async () => {
     try {
@@ -43,22 +44,45 @@ export default function PillApp() {
   useEffect(() => {
     loadStatus();
     loadShortcuts();
-    const unlistenCheckin = listen('checkin:recorded', loadStatus);
-    const unlistenSchedule = listen('schedule:updated', () => { loadStatus(); loadShortcuts(); });
+
+    let cancelledCheckin = false;
+    let unlistenCheckinFn: (() => void) | null = null;
+    listen('checkin:recorded', () => {
+      if (!cancelledCheckin) loadStatus();
+    }).then((fn) => {
+      unlistenCheckinFn = fn;
+      if (cancelledCheckin) fn();
+    });
+
+    let cancelledSchedule = false;
+    let unlistenScheduleFn: (() => void) | null = null;
+    listen('schedule:updated', () => {
+      if (!cancelledSchedule) loadStatus();
+    }).then((fn) => {
+      unlistenScheduleFn = fn;
+      if (cancelledSchedule) fn();
+    });
+
     return () => {
-      unlistenCheckin.then(fn => fn());
-      unlistenSchedule.then(fn => fn());
+      cancelledCheckin = true;
+      unlistenCheckinFn?.();
+      cancelledSchedule = true;
+      unlistenScheduleFn?.();
     };
   }, []);
 
   const handleCheckin = async () => {
     if (!status?.schedule) return;
+    if (checking) return;
+    setChecking(true);
     try {
       await invoke('record_checkin_cmd', { shortcutId: status.schedule.shortcut_id });
       setCheckedIn(true);
       setTimeout(() => setCheckedIn(false), 2000);
     } catch (e) {
       console.error(e);
+    } finally {
+      setChecking(false);
     }
   };
 
@@ -95,6 +119,7 @@ export default function PillApp() {
       <button
         className={`checkin-btn${checkedIn ? ' checked' : ''}`}
         onClick={handleCheckin}
+        disabled={checking}
       >
         {checkedIn ? '✓ 已打卡！' : '✓ 用了'}
       </button>
