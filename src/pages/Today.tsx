@@ -25,18 +25,24 @@ export function Today({ onNavigate }: TodayProps) {
   const [status, setStatus] = useState<TodayStatus | null>(null);
   const [shortcuts, setShortcuts] = useState<ShortcutInfo[]>([]);
   const [loading, setLoading] = useState(true);
+  const [changing, setChanging] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
   const loadStatus = async () => {
+    setError(null);
     try {
       const s = await invoke<TodayStatus>("get_today_status");
       setStatus(s);
-    } catch (e) {
+    } catch (e: unknown) {
+      const msg = e instanceof Error ? e.message : String(e);
+      setError(msg || "Failed to load");
       console.error(e);
     }
   };
 
   const loadAll = async () => {
     setLoading(true);
+    setError(null);
     try {
       await invoke("ensure_today_schedule");
       const [s, list] = await Promise.all([
@@ -45,7 +51,9 @@ export function Today({ onNavigate }: TodayProps) {
       ]);
       setStatus(s);
       setShortcuts(list);
-    } catch (e) {
+    } catch (e: unknown) {
+      const msg = e instanceof Error ? e.message : String(e);
+      setError(msg || "Failed to load");
       console.error(e);
     } finally {
       setLoading(false);
@@ -53,24 +61,47 @@ export function Today({ onNavigate }: TodayProps) {
   };
 
   useEffect(() => {
+    let cancelled = false;
+    let unlistenFn: (() => void) | null = null;
+
     loadAll();
-    const unlisten = listen("checkin:recorded", loadStatus);
+
+    listen("checkin:recorded", () => {
+      if (!cancelled) loadStatus();
+    }).then((fn) => {
+      unlistenFn = fn;
+      if (cancelled) fn();
+    });
+
     return () => {
-      unlisten.then((fn) => fn());
+      cancelled = true;
+      unlistenFn?.();
     };
   }, []);
 
   const handleChangeTarget = async () => {
+    setChanging(true);
     try {
       await invoke("change_today_schedule");
       await loadAll();
     } catch (e) {
       console.error(e);
+    } finally {
+      setChanging(false);
     }
   };
 
   if (loading) {
     return <div className="page dim">加载中…</div>;
+  }
+
+  if (error) {
+    return (
+      <div className="today-error">
+        <p>加载失败</p>
+        <button className="btn" onClick={loadAll}>重试</button>
+      </div>
+    );
   }
 
   if (shortcuts.length === 0) {
@@ -88,7 +119,7 @@ export function Today({ onNavigate }: TodayProps) {
   }
 
   const todayShortcut = status?.schedule
-    ? shortcuts.find((s) => String(s.id) === String(status.schedule!.shortcut_id))
+    ? shortcuts.find((s) => s.id === status.schedule!.shortcut_id)
     : null;
 
   return (
@@ -121,7 +152,12 @@ export function Today({ onNavigate }: TodayProps) {
       </div>
 
       <div className="action-buttons">
-        <button className="btn secondary" onClick={handleChangeTarget}>
+        <button
+          className="btn secondary"
+          onClick={handleChangeTarget}
+          disabled={changing}
+          style={{ opacity: changing ? 0.6 : 1 }}
+        >
           更换今日目标
         </button>
         <button className="btn secondary" onClick={() => onNavigate("history")}>

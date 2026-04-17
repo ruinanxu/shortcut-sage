@@ -86,7 +86,7 @@
 }
 
 .streak-sep {
-  color: var(--surface2);
+  color: var(--text-dim);
 }
 
 .action-buttons {
@@ -104,4 +104,20 @@
   padding: 48px 20px;
   color: var(--text-dim);
   font-size: 15px;
+}
+
+.today-error {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  color: var(--error, #ef4444);
+  font-size: 15px;
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
