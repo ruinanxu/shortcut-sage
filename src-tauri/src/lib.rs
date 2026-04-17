@@ -2,10 +2,12 @@ pub mod db;
 pub mod hook;
 pub mod shortcuts;
 pub mod recommendation;
+pub mod notification;
 
 use std::sync::{Arc, Mutex};
 use rusqlite::Connection;
 use tauri::{Emitter, Manager};
+use chrono::Timelike;
 
 use db::targets::ShortcutTarget;
 use db::usage::UsageRecord;
@@ -112,6 +114,7 @@ fn get_recommendations_cmd(
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     tauri::Builder::default()
+        .plugin(tauri_plugin_notification::init())
         .setup(|app| {
             // Open DB and wrap in Arc<Mutex<>> so it can be shared with threads.
             let conn = db::open().map_err(|e| e.to_string())?;
@@ -174,6 +177,44 @@ pub fn run() {
                     }
                 }
             });
+
+            // System tray
+            use tauri::tray::{TrayIconBuilder, TrayIconEvent};
+            let _tray = TrayIconBuilder::new()
+                .tooltip("ShortcutSage")
+                .on_tray_icon_event(|tray, event| {
+                    if let TrayIconEvent::Click { .. } = event {
+                        let app = tray.app_handle();
+                        if let Some(win) = app.get_webview_window("main") {
+                            let _ = win.show();
+                            let _ = win.set_focus();
+                        }
+                    }
+                })
+                .build(app)?;
+
+            // Daily summary notification scheduler
+            {
+                let app_handle = app.handle().clone();
+                let conn_for_notif = conn.clone();
+                std::thread::spawn(move || {
+                    let mut last_sent_date = String::new();
+                    loop {
+                        std::thread::sleep(std::time::Duration::from_secs(60));
+                        let now = chrono::Utc::now();
+                        let today = now.format("%Y-%m-%d").to_string();
+                        // Send at UTC 12:00 (Beijing 20:00), once per day
+                        if now.time().hour() >= 12 && last_sent_date != today {
+                            if let Ok(c) = conn_for_notif.lock() {
+                                if let Ok(summary) = crate::db::usage::get_today_summary(&c) {
+                                    crate::notification::send_daily_summary(&app_handle, &summary);
+                                    last_sent_date = today;
+                                }
+                            }
+                        }
+                    }
+                });
+            }
 
             Ok(())
         })
