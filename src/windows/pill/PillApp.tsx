@@ -29,7 +29,7 @@ export default function PillApp() {
       await invoke('record_checkin_cmd', { shortcutId: status.schedule.shortcut_id });
       setCheckedIn(true);
       setTimeout(() => setCheckedIn(false), 2000);
-      loadStatus();
+      await loadStatus();
     } catch (e) {
       console.error(e);
     }
