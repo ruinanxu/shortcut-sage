@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react';
 import { invoke } from '@tauri-apps/api/core';
 import { listen } from '@tauri-apps/api/event';
-import type { TodayStatus } from '../../types';
+import type { TodayStatus, ShortcutInfo } from '../../types';
 
 export default function PillApp() {
   const [status, setStatus] = useState<TodayStatus | null>(null);
+  const [shortcuts, setShortcuts] = useState<ShortcutInfo[]>([]);
   const [checkedIn, setCheckedIn] = useState(false);
 
   const loadStatus = async () => {
@@ -17,8 +18,18 @@ export default function PillApp() {
     }
   };
 
+  const loadShortcuts = async () => {
+    try {
+      const list = await invoke<ShortcutInfo[]>('list_shortcuts_cmd');
+      setShortcuts(list);
+    } catch (e) {
+      console.error(e);
+    }
+  };
+
   useEffect(() => {
     loadStatus();
+    loadShortcuts();
     const unlisten = listen('schedule:updated', loadStatus);
     return () => { unlisten.then(fn => fn()); };
   }, []);
@@ -51,10 +62,15 @@ export default function PillApp() {
     );
   }
 
+  const shortcut = shortcuts.find(s => s.id === status.schedule!.shortcut_id);
+  const keyCombo = shortcut ? shortcut.keys.join('+') : status.schedule.shortcut_id;
+  const shortcutName = shortcut ? (shortcut.action_zh ?? shortcut.action) : '';
+
   return (
     <div className="pill" data-tauri-drag-region>
       <span className="pill-shortcut" onClick={handleOpenApp}>
-        <span className="key-badge">{status.schedule.shortcut_id}</span>
+        <span className="key-badge">{keyCombo}</span>
+        {shortcutName && <span className="pill-name">{shortcutName}</span>}
       </span>
       <span className="pill-divider" />
       <button

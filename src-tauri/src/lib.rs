@@ -275,6 +275,18 @@ pub fn run() {
                 })
                 .build(app)?;
 
+            // Position pill window top-right of primary monitor
+            if let Some(pill) = app.get_webview_window("pill") {
+                if let Ok(Some(monitor)) = pill.current_monitor() {
+                    let size = monitor.size();
+                    let scale = monitor.scale_factor();
+                    let pill_w = (280.0 * scale) as i32;
+                    let x = size.width as i32 - pill_w - 20;
+                    let y = 40;
+                    let _ = pill.set_position(tauri::PhysicalPosition::new(x, y));
+                }
+            }
+
             // Daily summary notification scheduler
             {
                 let app_handle = app.handle().clone();

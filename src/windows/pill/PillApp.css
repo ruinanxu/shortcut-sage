@@ -68,6 +68,12 @@ body {
   background: #22c55e;
 }
 
+.pill-name {
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 13px;
+  font-weight: 500;
+}
+
 .pill-empty {
   color: rgba(255, 255, 255, 0.8);
   font-size: 13px;
