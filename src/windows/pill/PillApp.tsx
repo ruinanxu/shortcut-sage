@@ -3,6 +3,19 @@ import { invoke } from '@tauri-apps/api/core';
 import { listen } from '@tauri-apps/api/event';
 import type { TodayStatus, ShortcutInfo } from '../../types';
 
+function renderKeyCombo(keys: string[]) {
+  return (
+    <>
+      {keys.map((k, i) => (
+        <span key={i}>
+          {i > 0 && <span className="key-sep">+</span>}
+          <span className="key-token">{k}</span>
+        </span>
+      ))}
+    </>
+  );
+}
+
 export default function PillApp() {
   const [status, setStatus] = useState<TodayStatus | null>(null);
   const [shortcuts, setShortcuts] = useState<ShortcutInfo[]>([]);
@@ -30,7 +43,7 @@ export default function PillApp() {
   useEffect(() => {
     loadStatus();
     loadShortcuts();
-    const unlisten = listen('schedule:updated', loadStatus);
+    const unlisten = listen('checkin:recorded', loadStatus);
     return () => { unlisten.then(fn => fn()); };
   }, []);
 
@@ -56,20 +69,23 @@ export default function PillApp() {
 
   if (!status?.schedule) {
     return (
-      <div className="pill" data-tauri-drag-region>
+      <div className="pill">
+        <div className="pill-drag-bg" data-tauri-drag-region />
         <span className="pill-empty" onClick={handleOpenApp}>设置今日目标 →</span>
       </div>
     );
   }
 
   const shortcut = shortcuts.find(s => s.id === status.schedule!.shortcut_id);
-  const keyCombo = shortcut ? shortcut.keys.join('+') : status.schedule.shortcut_id;
   const shortcutName = shortcut ? (shortcut.action_zh ?? shortcut.action) : '';
 
   return (
-    <div className="pill" data-tauri-drag-region>
+    <div className="pill">
+      <div className="pill-drag-bg" data-tauri-drag-region />
       <span className="pill-shortcut" onClick={handleOpenApp}>
-        <span className="key-badge">{keyCombo}</span>
+        <span className="key-badge">
+          {shortcut ? renderKeyCombo(shortcut.keys) : status.schedule.shortcut_id}
+        </span>
         {shortcutName && <span className="pill-name">{shortcutName}</span>}
       </span>
       <span className="pill-divider" />

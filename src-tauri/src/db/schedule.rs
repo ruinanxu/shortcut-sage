@@ -58,7 +58,7 @@ pub fn assign_sequential(
             let pos = active_shortcut_ids
                 .iter()
                 .position(|id| id == &last_id)
-                .unwrap_or(0);
+                .unwrap_or(active_shortcut_ids.len() - 1);
             let next_pos = (pos + 1) % active_shortcut_ids.len();
             active_shortcut_ids[next_pos].clone()
         }
@@ -108,17 +108,26 @@ pub fn streak(conn: &Connection) -> Result<i64> {
         return Ok(0);
     }
 
-    let today = Local::now().format("%Y-%m-%d").to_string();
+    let today = Local::now().date_naive();
+    let yesterday = today.pred_opt().unwrap_or(today);
+
+    let first_date = chrono::NaiveDate::parse_from_str(&dates[0], "%Y-%m-%d")
+        .map_err(|e| rusqlite::Error::InvalidParameterName(e.to_string()))?;
+
+    let valid_start = if first_date == today || first_date == yesterday {
+        first_date
+    } else {
+        return Ok(0);
+    };
+
     let mut count = 0i64;
-    let mut expected = today.clone();
+    let mut expected = valid_start;
     for date in &dates {
-        if *date == expected {
+        let d = chrono::NaiveDate::parse_from_str(date, "%Y-%m-%d")
+            .map_err(|e| rusqlite::Error::InvalidParameterName(e.to_string()))?;
+        if d == expected {
             count += 1;
-            let d = chrono::NaiveDate::parse_from_str(&expected, "%Y-%m-%d")
-                .map_err(|e| rusqlite::Error::InvalidParameterName(e.to_string()))?;
-            expected = (d - chrono::Duration::days(1))
-                .format("%Y-%m-%d")
-                .to_string();
+            expected = expected - chrono::Duration::days(1);
         } else {
             break;
         }

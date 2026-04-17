@@ -67,6 +67,8 @@ pub fn migrate(conn: &Connection) -> Result<()> {
             checked_at  TEXT NOT NULL
         );
 
+        CREATE INDEX IF NOT EXISTS idx_checkins_date ON checkins (checked_at);
+
         COMMIT;
     ")
 }
