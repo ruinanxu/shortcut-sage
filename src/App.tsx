@@ -1,11 +1,10 @@
 import { useState } from "react";
 import { NavBar } from "./components/NavBar";
 import { Dashboard } from "./pages/Dashboard";
+import { Library } from "./pages/Library";
+import { History } from "./pages/History";
+import { Settings } from "./pages/Settings";
 import "./styles.css";
-
-const Placeholder = ({ name }: { name: string }) => (
-  <div className="page dim">{name} — 即将推出</div>
-);
 
 function App() {
   const [tab, setTab] = useState("dashboard");
@@ -13,9 +12,9 @@ function App() {
   const renderPage = () => {
     switch (tab) {
       case "dashboard": return <Dashboard />;
-      case "library": return <Placeholder name="快捷键库" />;
-      case "history": return <Placeholder name="历史图表" />;
-      case "settings": return <Placeholder name="设置" />;
+      case "library": return <Library />;
+      case "history": return <History />;
+      case "settings": return <Settings />;
       default: return null;
     }
   };
