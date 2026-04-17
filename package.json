@@ -9,9 +9,9 @@
     "preview": "vite preview",
     "tauri": "tauri"
   },
+  "packageManager": "pnpm@latest",
   "dependencies": {
     "@tauri-apps/api": "^2",
-    "@tauri-apps/plugin-opener": "^2",
     "react": "^18.3.1",
     "react-dom": "^18.3.1"
   },
