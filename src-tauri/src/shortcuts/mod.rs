@@ -29,6 +29,11 @@ pub fn load_library(path: &Path) -> Result<ShortcutLibrary, LoadError> {
     Ok(lib)
 }
 
+pub fn list_all(path: &Path) -> Result<Vec<self::schema::Shortcut>, LoadError> {
+    let lib = load_library(path)?;
+    Ok(lib.shortcuts)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

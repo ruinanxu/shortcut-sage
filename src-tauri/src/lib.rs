@@ -1,6 +1,7 @@
 pub mod db;
 pub mod hook;
 pub mod shortcuts;
+pub mod recommendation;
 
 use std::sync::{Arc, Mutex};
 use rusqlite::Connection;
@@ -50,6 +51,58 @@ fn get_usage_cmd(
 ) -> Result<Vec<UsageRecord>, String> {
     let conn = state.lock().map_err(|e| e.to_string())?;
     db::usage::get_usage(&conn, &shortcut_id, days).map_err(|e| e.to_string())
+}
+
+// ---------------------------------------------------------------------------
+// Tauri commands — list shortcuts
+// ---------------------------------------------------------------------------
+
+#[derive(serde::Serialize, serde::Deserialize)]
+pub struct ShortcutInfo {
+    pub id: String,
+    pub action: String,
+    pub action_zh: Option<String>,
+    pub keys: Vec<String>,
+    pub category: String,
+    pub difficulty: u8,
+}
+
+#[tauri::command]
+fn list_shortcuts_cmd(app: tauri::AppHandle) -> Result<Vec<ShortcutInfo>, String> {
+    let path = app
+        .path()
+        .resource_dir()
+        .map_err(|e| e.to_string())?
+        .join("shortcut-data/vscode-windows.json");
+    let shortcuts = shortcuts::list_all(&path).map_err(|e| e.to_string())?;
+    Ok(shortcuts
+        .into_iter()
+        .map(|s| ShortcutInfo {
+            id: s.id,
+            action: s.action,
+            action_zh: s.action_zh,
+            keys: s.keys,
+            category: s.category,
+            difficulty: s.difficulty,
+        })
+        .collect())
+}
+
+#[tauri::command]
+fn get_recommendations_cmd(
+    state: tauri::State<Arc<Mutex<Connection>>>,
+    app: tauri::AppHandle,
+) -> Result<Vec<recommendation::Recommendation>, String> {
+    let conn = state.lock().map_err(|e| e.to_string())?;
+    let active = db::targets::get_active_targets(&conn).map_err(|e| e.to_string())?;
+    let all_usage = db::usage::get_all_usage(&conn, 7).map_err(|e| e.to_string())?;
+    let path = app
+        .path()
+        .resource_dir()
+        .map_err(|e| e.to_string())?
+        .join("shortcut-data/vscode-windows.json");
+    let shortcuts_list = shortcuts::list_all(&path).map_err(|e| e.to_string())?;
+    Ok(recommendation::recommend(&shortcuts_list, &active, &all_usage))
 }
 
 // ---------------------------------------------------------------------------
@@ -129,6 +182,8 @@ pub fn run() {
             add_target_cmd,
             archive_target_cmd,
             get_usage_cmd,
+            list_shortcuts_cmd,
+            get_recommendations_cmd,
         ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");

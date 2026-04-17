@@ -1,0 +1,143 @@
+use crate::db::targets::ShortcutTarget;
+use crate::db::usage::UsageRecord;
+use crate::shortcuts::schema::Shortcut;
+
+#[derive(Debug, serde::Serialize)]
+pub struct Recommendation {
+    pub shortcut_id: String,
+    pub action: String,
+    pub action_zh: Option<String>,
+    pub keys: Vec<String>,
+    pub category: String,
+    pub difficulty: u8,
+    pub reason: String, // "new_user" | "low_usage"
+}
+
+/// 返回推荐列表（最多 3 条）。
+/// 算法：
+///   - 已有 active targets 的 shortcut_id 排除在外。
+///   - 若用户没有任何 usage 记录（新用户），按 difficulty 升序。
+///   - 否则，按过去 7 天 hits 升序（hits 越少代表越少用到）。
+pub fn recommend(
+    shortcuts: &[Shortcut],
+    active_targets: &[ShortcutTarget],
+    usage: &[UsageRecord],
+) -> Vec<Recommendation> {
+    let active_ids: std::collections::HashSet<_> =
+        active_targets.iter().map(|t| t.shortcut_id.as_str()).collect();
+
+    let is_new_user = usage.is_empty();
+
+    let mut candidates: Vec<&Shortcut> = shortcuts
+        .iter()
+        .filter(|s| !active_ids.contains(s.id.as_str()))
+        .collect();
+
+    if is_new_user {
+        candidates.sort_by_key(|s| s.difficulty);
+    } else {
+        let hit_map: std::collections::HashMap<&str, i64> = usage
+            .iter()
+            .fold(std::collections::HashMap::new(), |mut m, r| {
+                *m.entry(r.shortcut_id.as_str()).or_default() += r.hits;
+                m
+            });
+        candidates.sort_by_key(|s| hit_map.get(s.id.as_str()).copied().unwrap_or(0));
+    }
+
+    candidates
+        .into_iter()
+        .take(3)
+        .map(|s| Recommendation {
+            shortcut_id: s.id.clone(),
+            action: s.action.clone(),
+            action_zh: s.action_zh.clone(),
+            keys: s.keys.clone(),
+            category: s.category.clone(),
+            difficulty: s.difficulty,
+            reason: if is_new_user {
+                "new_user".to_string()
+            } else {
+                "low_usage".to_string()
+            },
+        })
+        .collect()
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::db::targets::ShortcutTarget;
+    use crate::db::usage::UsageRecord;
+    use crate::shortcuts::schema::Shortcut;
+
+    fn make_shortcut(id: &str, difficulty: u8) -> Shortcut {
+        Shortcut {
+            id: id.to_string(),
+            action: id.to_string(),
+            action_zh: None,
+            keys: vec!["ctrl".to_string(), "a".to_string()],
+            category: "test".to_string(),
+            difficulty,
+            mouse_equivalent: None,
+        }
+    }
+
+    fn make_target(shortcut_id: &str) -> ShortcutTarget {
+        ShortcutTarget {
+            id: "uuid".to_string(),
+            shortcut_id: shortcut_id.to_string(),
+            app: "vscode".to_string(),
+            platform: "windows".to_string(),
+            added_at: "2026-01-01".to_string(),
+            status: "active".to_string(),
+        }
+    }
+
+    fn make_usage(shortcut_id: &str, hits: i64) -> UsageRecord {
+        UsageRecord {
+            shortcut_id: shortcut_id.to_string(),
+            date: "2026-04-17".to_string(),
+            hits,
+            misses: 0,
+        }
+    }
+
+    #[test]
+    fn new_user_sorts_by_difficulty() {
+        let shortcuts = vec![
+            make_shortcut("hard", 5),
+            make_shortcut("easy", 1),
+            make_shortcut("medium", 3),
+        ];
+        let recs = recommend(&shortcuts, &[], &[]);
+        assert_eq!(recs[0].shortcut_id, "easy");
+        assert_eq!(recs[1].shortcut_id, "medium");
+        assert_eq!(recs[2].shortcut_id, "hard");
+        assert!(recs.iter().all(|r| r.reason == "new_user"));
+    }
+
+    #[test]
+    fn active_targets_excluded() {
+        let shortcuts = vec![make_shortcut("a", 1), make_shortcut("b", 1)];
+        let targets = vec![make_target("a")];
+        let recs = recommend(&shortcuts, &targets, &[]);
+        assert_eq!(recs.len(), 1);
+        assert_eq!(recs[0].shortcut_id, "b");
+    }
+
+    #[test]
+    fn active_user_sorts_by_hits_ascending() {
+        let shortcuts = vec![
+            make_shortcut("often", 1),
+            make_shortcut("rarely", 1),
+        ];
+        let usage = vec![
+            make_usage("often", 20),
+            make_usage("rarely", 2),
+        ];
+        let recs = recommend(&shortcuts, &[], &usage);
+        assert_eq!(recs[0].shortcut_id, "rarely");
+        assert_eq!(recs[0].reason, "low_usage");
+    }
+}

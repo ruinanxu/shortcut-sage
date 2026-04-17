@@ -38,6 +38,35 @@ pub fn get_usage(conn: &Connection, shortcut_id: &str, days: u32) -> Result<Vec<
     Ok(records)
 }
 
+pub fn get_all_usage(conn: &Connection, days: u32) -> Result<Vec<UsageRecord>> {
+    let since = (Utc::now() - chrono::Duration::days(days.saturating_sub(1) as i64))
+        .format("%Y-%m-%d").to_string();
+    let mut stmt = conn.prepare(
+        "SELECT shortcut_id, date, hits, misses FROM usage_records
+         WHERE date >= ?1 ORDER BY date DESC"
+    )?;
+    let records = stmt.query_map(rusqlite::params![since], |row| {
+        Ok(UsageRecord {
+            shortcut_id: row.get(0)?,
+            date: row.get(1)?,
+            hits: row.get(2)?,
+            misses: row.get(3)?,
+        })
+    })?.collect::<Result<Vec<_>>>()?;
+    Ok(records)
+}
+
+pub fn get_today_summary(conn: &Connection) -> Result<Vec<(String, i64)>> {
+    let date = Utc::now().format("%Y-%m-%d").to_string();
+    let mut stmt = conn.prepare(
+        "SELECT shortcut_id, hits FROM usage_records WHERE date = ?1"
+    )?;
+    let rows = stmt.query_map(rusqlite::params![date], |row| {
+        Ok((row.get::<_, String>(0)?, row.get::<_, i64>(1)?))
+    })?.collect::<Result<Vec<_>>>()?;
+    Ok(rows)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -57,5 +86,16 @@ mod tests {
         record_hit(&conn, "vscode-command-palette").unwrap();
         let records = get_usage(&conn, "vscode-command-palette", 7).unwrap();
         assert_eq!(records[0].hits, 2);
+    }
+
+    #[test]
+    fn test_get_today_summary() {
+        let conn = test_conn();
+        record_hit(&conn, "vscode-command-palette").unwrap();
+        record_hit(&conn, "vscode-command-palette").unwrap();
+        let summary = get_today_summary(&conn).unwrap();
+        assert_eq!(summary.len(), 1);
+        assert_eq!(summary[0].0, "vscode-command-palette");
+        assert_eq!(summary[0].1, 2);
     }
 }
