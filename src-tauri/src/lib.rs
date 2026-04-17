@@ -175,6 +175,19 @@ fn record_checkin_cmd(
 }
 
 // ---------------------------------------------------------------------------
+// Tauri commands — window management
+// ---------------------------------------------------------------------------
+
+#[tauri::command]
+fn show_main_window(app: tauri::AppHandle) -> Result<(), String> {
+    if let Some(window) = app.get_webview_window("main") {
+        window.show().map_err(|e| e.to_string())?;
+        window.set_focus().map_err(|e| e.to_string())?;
+    }
+    Ok(())
+}
+
+// ---------------------------------------------------------------------------
 // Entry point
 // ---------------------------------------------------------------------------
 
@@ -295,6 +308,7 @@ pub fn run() {
             get_today_status,
             ensure_today_schedule,
             record_checkin_cmd,
+            show_main_window,
         ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");

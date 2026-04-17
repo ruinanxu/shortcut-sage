@@ -16,6 +16,18 @@
         "title": "ShortcutSage",
         "width": 800,
         "height": 600
+      },
+      {
+        "label": "pill",
+        "title": "ShortcutSage Pill",
+        "decorations": false,
+        "transparent": true,
+        "alwaysOnTop": true,
+        "skipTaskbar": true,
+        "width": 280,
+        "height": 48,
+        "resizable": false,
+        "url": "pill.html"
       }
     ],
     "security": {
