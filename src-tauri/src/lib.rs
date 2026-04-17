@@ -34,6 +34,15 @@ fn add_target_cmd(
 }
 
 #[tauri::command]
+fn archive_target_cmd(
+    state: tauri::State<Arc<Mutex<Connection>>>,
+    target_id: String,
+) -> Result<(), String> {
+    let conn = state.lock().map_err(|e| e.to_string())?;
+    db::targets::archive_target(&conn, &target_id).map_err(|e| e.to_string())
+}
+
+#[tauri::command]
 fn get_usage_cmd(
     state: tauri::State<Arc<Mutex<Connection>>>,
     shortcut_id: String,
@@ -118,6 +127,7 @@ pub fn run() {
         .invoke_handler(tauri::generate_handler![
             get_active_targets,
             add_target_cmd,
+            archive_target_cmd,
             get_usage_cmd,
         ])
         .run(tauri::generate_context!())

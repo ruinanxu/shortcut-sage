@@ -22,7 +22,11 @@ impl std::error::Error for LoadError {}
 
 pub fn load_library(path: &Path) -> Result<ShortcutLibrary, LoadError> {
     let content = std::fs::read_to_string(path).map_err(LoadError::Io)?;
-    serde_json::from_str(&content).map_err(LoadError::Parse)
+    let mut lib: ShortcutLibrary = serde_json::from_str(&content).map_err(LoadError::Parse)?;
+    for shortcut in &mut lib.shortcuts {
+        shortcut.keys = shortcut.keys.iter().map(|k| k.to_lowercase()).collect();
+    }
+    Ok(lib)
 }
 
 #[cfg(test)]

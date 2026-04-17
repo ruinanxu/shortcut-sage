@@ -16,8 +16,9 @@ pub fn add_target(conn: &Connection, shortcut_id: &str, app: &str, platform: &st
     let id = Uuid::new_v4().to_string();
     let now = Utc::now();
     conn.execute(
-        "INSERT OR IGNORE INTO shortcut_targets (id, shortcut_id, app, platform, added_at, status)
-         VALUES (?1, ?2, ?3, ?4, ?5, 'active')",
+        "INSERT INTO shortcut_targets (id, shortcut_id, app, platform, added_at, status)
+         VALUES (?1, ?2, ?3, ?4, ?5, 'active')
+         ON CONFLICT(shortcut_id, app, platform) DO NOTHING",
         rusqlite::params![id, shortcut_id, app, platform, now.to_rfc3339()],
     )?;
     Ok(())

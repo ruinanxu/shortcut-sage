@@ -34,7 +34,8 @@ pub fn migrate(conn: &Connection) -> Result<()> {
             app TEXT NOT NULL,
             platform TEXT NOT NULL,
             added_at TEXT NOT NULL,
-            status TEXT NOT NULL DEFAULT 'active'
+            status TEXT NOT NULL DEFAULT 'active',
+            UNIQUE(shortcut_id, app, platform)
         );
 
         CREATE TABLE IF NOT EXISTS usage_records (
