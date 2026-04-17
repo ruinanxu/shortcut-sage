@@ -27,7 +27,7 @@ pub fn add_target(conn: &Connection, shortcut_id: &str, app: &str, platform: &st
 pub fn get_active_targets(conn: &Connection) -> Result<Vec<ShortcutTarget>> {
     let mut stmt = conn.prepare(
         "SELECT id, shortcut_id, app, platform, added_at, status
-         FROM shortcut_targets WHERE status = 'active'"
+         FROM shortcut_targets WHERE status = 'active' ORDER BY added_at ASC"
     )?;
     let targets = stmt.query_map([], |row| {
         Ok(ShortcutTarget {

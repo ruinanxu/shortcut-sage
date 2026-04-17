@@ -114,7 +114,8 @@ pub fn streak(conn: &Connection) -> Result<i64> {
     for date in &dates {
         if *date == expected {
             count += 1;
-            let d = chrono::NaiveDate::parse_from_str(&expected, "%Y-%m-%d").unwrap();
+            let d = chrono::NaiveDate::parse_from_str(&expected, "%Y-%m-%d")
+                .map_err(|e| rusqlite::Error::InvalidParameterName(e.to_string()))?;
             expected = (d - chrono::Duration::days(1))
                 .format("%Y-%m-%d")
                 .to_string();
