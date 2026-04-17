@@ -1,0 +1,127 @@
+use std::collections::HashSet;
+
+pub fn key_to_str(key: &rdev::Key) -> Option<String> {
+    use rdev::Key::*;
+    let s = match key {
+        ControlLeft | ControlRight => "ctrl",
+        ShiftLeft | ShiftRight => "shift",
+        Alt | AltGr => "alt",
+        MetaLeft | MetaRight => "meta",
+        Tab => "tab",
+        Return => "enter",
+        Escape => "escape",
+        Space => "space",
+        Backspace => "backspace",
+        Delete => "delete",
+        F1 => "f1",
+        F2 => "f2",
+        F3 => "f3",
+        F4 => "f4",
+        F5 => "f5",
+        F6 => "f6",
+        F7 => "f7",
+        F8 => "f8",
+        F9 => "f9",
+        F10 => "f10",
+        F11 => "f11",
+        F12 => "f12",
+        KeyA => "a",
+        KeyB => "b",
+        KeyC => "c",
+        KeyD => "d",
+        KeyE => "e",
+        KeyF => "f",
+        KeyG => "g",
+        KeyH => "h",
+        KeyI => "i",
+        KeyJ => "j",
+        KeyK => "k",
+        KeyL => "l",
+        KeyM => "m",
+        KeyN => "n",
+        KeyO => "o",
+        KeyP => "p",
+        KeyQ => "q",
+        KeyR => "r",
+        KeyS => "s",
+        KeyT => "t",
+        KeyU => "u",
+        KeyV => "v",
+        KeyW => "w",
+        KeyX => "x",
+        KeyY => "y",
+        KeyZ => "z",
+        Num0 => "0",
+        Num1 => "1",
+        Num2 => "2",
+        Num3 => "3",
+        Num4 => "4",
+        Num5 => "5",
+        Num6 => "6",
+        Num7 => "7",
+        Num8 => "8",
+        Num9 => "9",
+        _ => return None,
+    };
+    Some(s.to_string())
+}
+
+pub fn match_shortcut(
+    pressed: &HashSet<String>,
+    shortcuts: &[crate::shortcuts::schema::Shortcut],
+) -> Option<String> {
+    for shortcut in shortcuts {
+        let keys_set: HashSet<String> = shortcut.keys.iter().cloned().collect();
+        if &keys_set == pressed {
+            return Some(shortcut.id.clone());
+        }
+    }
+    None
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn test_key_to_str_ctrl() {
+        assert_eq!(key_to_str(&rdev::Key::ControlLeft), Some("ctrl".to_string()));
+    }
+
+    #[test]
+    fn test_key_to_str_unknown() {
+        assert_eq!(key_to_str(&rdev::Key::Unknown(999)), None);
+    }
+
+    #[test]
+    fn test_match_shortcut_exact() {
+        use crate::shortcuts::schema::Shortcut;
+        let shortcuts = vec![Shortcut {
+            id: "copy".to_string(),
+            action: "Copy".to_string(),
+            action_zh: None,
+            keys: vec!["ctrl".to_string(), "shift".to_string(), "p".to_string()],
+            category: "test".to_string(),
+            difficulty: 1,
+            mouse_equivalent: None,
+        }];
+        let pressed: HashSet<String> = ["ctrl", "shift", "p"].iter().map(|s| s.to_string()).collect();
+        assert_eq!(match_shortcut(&pressed, &shortcuts), Some("copy".to_string()));
+    }
+
+    #[test]
+    fn test_match_shortcut_no_match() {
+        use crate::shortcuts::schema::Shortcut;
+        let shortcuts = vec![Shortcut {
+            id: "copy".to_string(),
+            action: "Copy".to_string(),
+            action_zh: None,
+            keys: vec!["ctrl".to_string(), "shift".to_string(), "p".to_string()],
+            category: "test".to_string(),
+            difficulty: 1,
+            mouse_equivalent: None,
+        }];
+        let pressed: HashSet<String> = ["ctrl", "a"].iter().map(|s| s.to_string()).collect();
+        assert_eq!(match_shortcut(&pressed, &shortcuts), None);
+    }
+}

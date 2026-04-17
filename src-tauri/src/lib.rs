@@ -1,4 +1,5 @@
 pub mod db;
+pub mod hook;
 pub mod shortcuts;
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
