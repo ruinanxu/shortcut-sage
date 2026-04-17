@@ -42,10 +42,10 @@ pub fn get_active_targets(conn: &Connection) -> Result<Vec<ShortcutTarget>> {
     Ok(targets)
 }
 
-pub fn archive_target(conn: &Connection, shortcut_id: &str) -> Result<()> {
+pub fn archive_target(conn: &Connection, id: &str) -> Result<()> {
     conn.execute(
-        "UPDATE shortcut_targets SET status = 'archived' WHERE shortcut_id = ?1",
-        rusqlite::params![shortcut_id],
+        "UPDATE shortcut_targets SET status = 'archived' WHERE id = ?1",
+        rusqlite::params![id],
     )?;
     Ok(())
 }
@@ -75,7 +75,9 @@ mod tests {
     fn test_archive_target() {
         let conn = test_conn();
         add_target(&conn, "vscode-quick-open", "vscode", "windows").unwrap();
-        archive_target(&conn, "vscode-quick-open").unwrap();
+        let targets = get_active_targets(&conn).unwrap();
+        assert_eq!(targets.len(), 1);
+        archive_target(&conn, &targets[0].id).unwrap();
         let targets = get_active_targets(&conn).unwrap();
         assert_eq!(targets.len(), 0);
     }

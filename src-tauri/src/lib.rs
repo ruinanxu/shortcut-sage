@@ -69,13 +69,29 @@ pub struct ShortcutInfo {
     pub difficulty: u8,
 }
 
-#[tauri::command]
-fn list_shortcuts_cmd(app: tauri::AppHandle) -> Result<Vec<ShortcutInfo>, String> {
-    let path = app
+fn resolve_shortcut_data(app: &tauri::AppHandle) -> Result<std::path::PathBuf, String> {
+    let resource_path = app
         .path()
         .resource_dir()
         .map_err(|e| e.to_string())?
         .join("shortcut-data/vscode-windows.json");
+    if resource_path.exists() {
+        return Ok(resource_path);
+    }
+    // Dev mode fallback: CARGO_MANIFEST_DIR is src-tauri/, go up one level
+    let dev_path = std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR"))
+        .parent()
+        .unwrap_or(std::path::Path::new("."))
+        .join("shortcut-data/vscode-windows.json");
+    if dev_path.exists() {
+        return Ok(dev_path);
+    }
+    Err(format!("shortcut data not found at {resource_path:?} or {dev_path:?}"))
+}
+
+#[tauri::command]
+fn list_shortcuts_cmd(app: tauri::AppHandle) -> Result<Vec<ShortcutInfo>, String> {
+    let path = resolve_shortcut_data(&app)?;
     let shortcuts = shortcuts::list_all(&path).map_err(|e| e.to_string())?;
     Ok(shortcuts
         .into_iter()
@@ -98,11 +114,7 @@ fn get_recommendations_cmd(
     let conn = state.lock().map_err(|e| e.to_string())?;
     let active = db::targets::get_active_targets(&conn).map_err(|e| e.to_string())?;
     let all_usage = db::usage::get_all_usage(&conn, 7).map_err(|e| e.to_string())?;
-    let path = app
-        .path()
-        .resource_dir()
-        .map_err(|e| e.to_string())?
-        .join("shortcut-data/vscode-windows.json");
+    let path = resolve_shortcut_data(&app)?;
     let shortcuts_list = shortcuts::list_all(&path).map_err(|e| e.to_string())?;
     Ok(recommendation::recommend(&shortcuts_list, &active, &all_usage))
 }
