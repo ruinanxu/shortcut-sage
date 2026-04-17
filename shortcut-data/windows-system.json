@@ -1,0 +1,28 @@
+{
+  "app": "windows-system",
+  "platform": "windows",
+  "version": "1.0.0",
+  "shortcuts": [
+    {
+      "id": "win-virtual-desktop-new",
+      "action": "New Virtual Desktop",
+      "action_zh": "新建虚拟桌面",
+      "keys": ["Ctrl", "Win", "D"],
+      "category": "desktop",
+      "difficulty": 2,
+      "mouse_equivalent": null
+    },
+    {
+      "id": "win-switch-window",
+      "action": "Switch Window",
+      "action_zh": "切换窗口",
+      "keys": ["Alt", "Tab"],
+      "category": "desktop",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Click taskbar icon",
+        "detectable": false
+      }
+    }
+  ]
+}

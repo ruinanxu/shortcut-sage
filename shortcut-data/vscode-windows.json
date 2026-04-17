@@ -1,0 +1,43 @@
+{
+  "app": "vscode",
+  "platform": "windows",
+  "version": "1.0.0",
+  "shortcuts": [
+    {
+      "id": "vscode-command-palette",
+      "action": "Open Command Palette",
+      "action_zh": "打开命令面板",
+      "keys": ["Ctrl", "Shift", "P"],
+      "category": "navigation",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "View > Command Palette",
+        "detectable": false
+      }
+    },
+    {
+      "id": "vscode-quick-open",
+      "action": "Quick Open File",
+      "action_zh": "快速打开文件",
+      "keys": ["Ctrl", "P"],
+      "category": "navigation",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "File > Open Recent",
+        "detectable": false
+      }
+    },
+    {
+      "id": "vscode-toggle-terminal",
+      "action": "Toggle Terminal",
+      "action_zh": "切换终端",
+      "keys": ["Ctrl", "`"],
+      "category": "navigation",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "View > Terminal",
+        "detectable": false
+      }
+    }
+  ]
+}

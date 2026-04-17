@@ -1,0 +1,61 @@
+pub mod schema;
+
+use std::path::Path;
+use self::schema::ShortcutLibrary;
+
+#[derive(Debug)]
+pub enum LoadError {
+    Io(std::io::Error),
+    Parse(serde_json::Error),
+}
+
+impl std::fmt::Display for LoadError {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        match self {
+            LoadError::Io(e) => write!(f, "IO error: {}", e),
+            LoadError::Parse(e) => write!(f, "Parse error: {}", e),
+        }
+    }
+}
+
+impl std::error::Error for LoadError {}
+
+pub fn load_library(path: &Path) -> Result<ShortcutLibrary, LoadError> {
+    let content = std::fs::read_to_string(path).map_err(LoadError::Io)?;
+    serde_json::from_str(&content).map_err(LoadError::Parse)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use std::path::PathBuf;
+
+    #[test]
+    fn test_load_vscode_library() {
+        let path = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
+            .parent().unwrap()
+            .join("shortcut-data/vscode-windows.json");
+        let lib = load_library(&path).expect("Should load vscode library");
+        assert_eq!(lib.app, "vscode");
+        assert_eq!(lib.platform, "windows");
+        assert!(!lib.shortcuts.is_empty());
+    }
+
+    #[test]
+    fn test_load_missing_file_returns_err() {
+        let path = PathBuf::from("/nonexistent/path/that/cannot/exist.json");
+        let result = load_library(&path);
+        assert!(result.is_err());
+        assert!(matches!(result.unwrap_err(), LoadError::Io(_)));
+    }
+
+    #[test]
+    fn test_load_invalid_json_returns_err() {
+        let tmp_path = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("test_invalid.json");
+        std::fs::write(&tmp_path, "not valid json {{{{").unwrap();
+        let result = load_library(&tmp_path);
+        std::fs::remove_file(&tmp_path).ok();
+        assert!(result.is_err());
+        assert!(matches!(result.unwrap_err(), LoadError::Parse(_)));
+    }
+}
