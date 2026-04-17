@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { NavBar } from "./components/NavBar";
-import { Dashboard } from "./pages/Dashboard";
+import { Today } from "./pages/Today";
 import { Library } from "./pages/Library";
 import { History } from "./pages/History";
 import { Settings } from "./pages/Settings";
@@ -11,7 +11,7 @@ function App() {
 
   const renderPage = () => {
     switch (tab) {
-      case "dashboard": return <Dashboard />;
+      case "dashboard": return <Today onNavigate={setTab} />;
       case "library": return <Library />;
       case "history": return <History />;
       case "settings": return <Settings />;
