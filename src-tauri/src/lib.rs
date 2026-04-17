@@ -174,6 +174,36 @@ fn record_checkin_cmd(
     Ok(TodayStatus { schedule, checkin_count, streak })
 }
 
+#[tauri::command]
+fn change_today_schedule(
+    state: tauri::State<Arc<Mutex<Connection>>>,
+    app_handle: tauri::AppHandle,
+) -> Result<db::schedule::DailySchedule, String> {
+    let conn = state.lock().map_err(|e| e.to_string())?;
+    // Ensure today has a schedule row; create one if absent.
+    if db::schedule::get_today(&conn).map_err(|e| e.to_string())?.is_none() {
+        let targets = db::targets::get_active_targets(&conn).map_err(|e| e.to_string())?;
+        let ids: Vec<String> = targets.into_iter().map(|t| t.shortcut_id).collect();
+        db::schedule::assign_sequential(&conn, &ids).map_err(|e| e.to_string())?;
+    }
+    let current = db::schedule::get_today(&conn)
+        .map_err(|e| e.to_string())?
+        .ok_or_else(|| "no active targets to schedule".to_string())?;
+
+    let targets = db::targets::get_active_targets(&conn).map_err(|e| e.to_string())?;
+    let ids: Vec<String> = targets.into_iter().map(|t| t.shortcut_id).collect();
+    if ids.is_empty() {
+        return Err("no active targets".into());
+    }
+    let pos = ids.iter().position(|id| id == &current.shortcut_id).unwrap_or(0);
+    let next_pos = (pos + 1) % ids.len();
+    let new_id = &ids[next_pos];
+
+    let schedule = db::schedule::update_today_schedule(&conn, new_id).map_err(|e| e.to_string())?;
+    let _ = app_handle.emit("schedule:updated", ());
+    Ok(schedule)
+}
+
 // ---------------------------------------------------------------------------
 // Tauri commands — window management
 // ---------------------------------------------------------------------------
@@ -322,6 +352,7 @@ pub fn run() {
             get_today_status,
             ensure_today_schedule,
             record_checkin_cmd,
+            change_today_schedule,
             show_main_window,
         ])
         .run(tauri::generate_context!())

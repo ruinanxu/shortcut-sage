@@ -43,8 +43,12 @@ export default function PillApp() {
   useEffect(() => {
     loadStatus();
     loadShortcuts();
-    const unlisten = listen('checkin:recorded', loadStatus);
-    return () => { unlisten.then(fn => fn()); };
+    const unlistenCheckin = listen('checkin:recorded', loadStatus);
+    const unlistenSchedule = listen('schedule:updated', () => { loadStatus(); loadShortcuts(); });
+    return () => {
+      unlistenCheckin.then(fn => fn());
+      unlistenSchedule.then(fn => fn());
+    };
   }, []);
 
   const handleCheckin = async () => {
