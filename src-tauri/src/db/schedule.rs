@@ -1,0 +1,179 @@
+use rusqlite::{Connection, Result};
+use chrono::Local;
+
+#[derive(Debug, serde::Serialize, serde::Deserialize, Clone)]
+pub struct DailySchedule {
+    pub date: String,
+    pub shortcut_id: String,
+    pub strategy: String,
+}
+
+#[derive(Debug, serde::Serialize, serde::Deserialize)]
+pub struct CheckinRecord {
+    pub id: i64,
+    pub shortcut_id: String,
+    pub checked_at: String,
+}
+
+/// Returns today's schedule row, or None if not yet assigned.
+pub fn get_today(conn: &Connection) -> Result<Option<DailySchedule>> {
+    let today = Local::now().format("%Y-%m-%d").to_string();
+    let mut stmt = conn.prepare(
+        "SELECT date, shortcut_id, strategy FROM daily_schedule WHERE date = ?1",
+    )?;
+    let mut rows = stmt.query_map(rusqlite::params![today], |row| {
+        Ok(DailySchedule {
+            date: row.get(0)?,
+            shortcut_id: row.get(1)?,
+            strategy: row.get(2)?,
+        })
+    })?;
+    Ok(rows.next().transpose()?)
+}
+
+/// Assigns today's shortcut using the sequential strategy.
+/// Picks the active target that comes after the most-recently-scheduled one.
+/// `active_shortcut_ids` must be ordered by `added_at ASC`.
+pub fn assign_sequential(
+    conn: &Connection,
+    active_shortcut_ids: &[String],
+) -> Result<Option<DailySchedule>> {
+    if active_shortcut_ids.is_empty() {
+        return Ok(None);
+    }
+    let today = Local::now().format("%Y-%m-%d").to_string();
+
+    // Find the last scheduled shortcut_id (from any past date).
+    let last: Option<String> = conn
+        .query_row(
+            "SELECT shortcut_id FROM daily_schedule ORDER BY date DESC LIMIT 1",
+            [],
+            |row| row.get(0),
+        )
+        .ok();
+
+    let next_id = match last {
+        None => active_shortcut_ids[0].clone(),
+        Some(last_id) => {
+            let pos = active_shortcut_ids
+                .iter()
+                .position(|id| id == &last_id)
+                .unwrap_or(0);
+            let next_pos = (pos + 1) % active_shortcut_ids.len();
+            active_shortcut_ids[next_pos].clone()
+        }
+    };
+
+    conn.execute(
+        "INSERT INTO daily_schedule (date, shortcut_id, strategy)
+         VALUES (?1, ?2, 'sequential')
+         ON CONFLICT(date) DO NOTHING",
+        rusqlite::params![today, next_id],
+    )?;
+
+    get_today(conn)
+}
+
+/// Records a check-in for the given shortcut.
+pub fn record_checkin(conn: &Connection, shortcut_id: &str) -> Result<i64> {
+    // Store as local time without timezone offset so SQLite date() can parse it.
+    let now = Local::now().format("%Y-%m-%dT%H:%M:%S").to_string();
+    conn.execute(
+        "INSERT INTO checkins (shortcut_id, checked_at) VALUES (?1, ?2)",
+        rusqlite::params![shortcut_id, now],
+    )?;
+    Ok(conn.last_insert_rowid())
+}
+
+/// Count of checkins today for the given shortcut.
+pub fn today_checkin_count(conn: &Connection, shortcut_id: &str) -> Result<i64> {
+    let today = Local::now().format("%Y-%m-%d").to_string();
+    conn.query_row(
+        "SELECT COUNT(*) FROM checkins WHERE shortcut_id = ?1 AND date(checked_at) = ?2",
+        rusqlite::params![shortcut_id, today],
+        |row| row.get(0),
+    )
+}
+
+/// Streak: consecutive calendar days (including today) that have at least one checkin.
+pub fn streak(conn: &Connection) -> Result<i64> {
+    // Pull all distinct dates with checkins, ordered DESC.
+    let mut stmt =
+        conn.prepare("SELECT DISTINCT date(checked_at) as d FROM checkins ORDER BY d DESC")?;
+    let dates: Vec<String> = stmt
+        .query_map([], |row| row.get(0))?
+        .collect::<Result<Vec<_>>>()?;
+
+    if dates.is_empty() {
+        return Ok(0);
+    }
+
+    let today = Local::now().format("%Y-%m-%d").to_string();
+    let mut count = 0i64;
+    let mut expected = today.clone();
+    for date in &dates {
+        if *date == expected {
+            count += 1;
+            let d = chrono::NaiveDate::parse_from_str(&expected, "%Y-%m-%d").unwrap();
+            expected = (d - chrono::Duration::days(1))
+                .format("%Y-%m-%d")
+                .to_string();
+        } else {
+            break;
+        }
+    }
+    Ok(count)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::db::migrate;
+
+    fn conn() -> Connection {
+        let c = Connection::open_in_memory().unwrap();
+        migrate(&c).unwrap();
+        c
+    }
+
+    #[test]
+    fn test_assign_sequential_empty() {
+        let c = conn();
+        let result = assign_sequential(&c, &[]).unwrap();
+        assert!(result.is_none());
+    }
+
+    #[test]
+    fn test_assign_sequential_picks_first_when_no_history() {
+        let c = conn();
+        let ids = vec!["a".to_string(), "b".to_string(), "c".to_string()];
+        let sched = assign_sequential(&c, &ids).unwrap().unwrap();
+        assert_eq!(sched.shortcut_id, "a");
+    }
+
+    #[test]
+    fn test_checkin_and_count() {
+        let c = conn();
+        record_checkin(&c, "vscode-delete-line").unwrap();
+        record_checkin(&c, "vscode-delete-line").unwrap();
+        let count = today_checkin_count(&c, "vscode-delete-line").unwrap();
+        assert_eq!(count, 2);
+    }
+
+    #[test]
+    fn test_streak_zero_with_no_checkins() {
+        let c = conn();
+        assert_eq!(streak(&c).unwrap(), 0);
+    }
+
+    #[test]
+    fn test_streak_one_today() {
+        let c = conn();
+        let today = chrono::Local::now().format("%Y-%m-%dT%H:%M:%S").to_string();
+        c.execute(
+            "INSERT INTO checkins (shortcut_id, checked_at) VALUES ('x', ?1)",
+            rusqlite::params![today],
+        ).unwrap();
+        assert_eq!(streak(&c).unwrap(), 1);
+    }
+}

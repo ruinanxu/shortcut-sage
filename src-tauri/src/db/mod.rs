@@ -4,6 +4,7 @@ use std::path::PathBuf;
 
 pub mod targets;
 pub mod usage;
+pub mod schedule;
 
 pub fn db_path() -> PathBuf {
     data_dir()
@@ -28,6 +29,8 @@ pub fn open() -> Result<Connection> {
 
 pub fn migrate(conn: &Connection) -> Result<()> {
     conn.execute_batch("
+        BEGIN;
+
         CREATE TABLE IF NOT EXISTS shortcut_targets (
             id TEXT PRIMARY KEY,
             shortcut_id TEXT NOT NULL,
@@ -51,6 +54,20 @@ pub fn migrate(conn: &Connection) -> Result<()> {
             key TEXT PRIMARY KEY,
             value TEXT NOT NULL
         );
+
+        CREATE TABLE IF NOT EXISTS daily_schedule (
+            date        TEXT PRIMARY KEY,
+            shortcut_id TEXT NOT NULL,
+            strategy    TEXT NOT NULL DEFAULT 'sequential'
+        );
+
+        CREATE TABLE IF NOT EXISTS checkins (
+            id          INTEGER PRIMARY KEY AUTOINCREMENT,
+            shortcut_id TEXT NOT NULL,
+            checked_at  TEXT NOT NULL
+        );
+
+        COMMIT;
     ")
 }
 
@@ -73,5 +90,16 @@ mod tests {
             |row| row.get(0),
         ).unwrap();
         assert_eq!(count, 3);
+    }
+
+    #[test]
+    fn test_migrate_creates_schedule_tables() {
+        let conn = test_conn();
+        let count: i64 = conn.query_row(
+            "SELECT COUNT(*) FROM sqlite_master WHERE type='table' AND name IN ('daily_schedule','checkins')",
+            [],
+            |row| row.get(0),
+        ).unwrap();
+        assert_eq!(count, 2);
     }
 }
