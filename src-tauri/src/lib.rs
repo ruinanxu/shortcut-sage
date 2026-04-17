@@ -195,7 +195,10 @@ fn change_today_schedule(
     if ids.is_empty() {
         return Err("no active targets".into());
     }
-    let pos = ids.iter().position(|id| id == &current.shortcut_id).unwrap_or(0);
+    let pos = ids.iter().position(|id| id == &current.shortcut_id).unwrap_or_else(|| {
+        eprintln!("[change_today_schedule] shortcut_id {} not in active list, resetting to start", current.shortcut_id);
+        0
+    });
     let next_pos = (pos + 1) % ids.len();
     let new_id = &ids[next_pos];
 
