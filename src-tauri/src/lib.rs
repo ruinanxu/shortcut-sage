@@ -348,8 +348,11 @@ fn set_today_manual(
 #[tauri::command]
 fn show_main_window(app: tauri::AppHandle) -> Result<(), String> {
     if let Some(window) = app.get_webview_window("main") {
+        let _ = window.unminimize();
         window.show().map_err(|e| e.to_string())?;
+        let _ = window.set_always_on_top(true);
         window.set_focus().map_err(|e| e.to_string())?;
+        let _ = window.set_always_on_top(false);
     } else {
         return Err("main window not found".into());
     }
