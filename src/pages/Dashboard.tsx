@@ -4,10 +4,9 @@ import { useShortcuts } from "../hooks/useShortcuts";
 import { useDefaultTarget } from "../hooks/useDefaultTarget";
 import { TargetCard } from "../components/TargetCard";
 import type { ShortcutInfo } from "../types";
-import type { Tab } from "../App";
 
 interface Props {
-  onChange: (tab: Tab) => void;
+  onChange: (tab: string) => void;
 }
 
 export function Dashboard({ onChange }: Props) {
