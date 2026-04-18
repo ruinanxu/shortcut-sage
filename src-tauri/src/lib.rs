@@ -351,8 +351,9 @@ fn show_main_window(app: tauri::AppHandle) -> Result<(), String> {
         let _ = window.unminimize();
         window.show().map_err(|e| e.to_string())?;
         let _ = window.set_always_on_top(true);
-        window.set_focus().map_err(|e| e.to_string())?;
+        let focus_result = window.set_focus();
         let _ = window.set_always_on_top(false);
+        focus_result.map_err(|e| e.to_string())?;
     } else {
         return Err("main window not found".into());
     }
