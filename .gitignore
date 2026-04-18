@@ -17,3 +17,11 @@ src-tauri/gen/
 .vscode/
 .idea/
 *.swp
+.worktrees
+
+# Tooling artifacts
+.claude/
+.playwright-cli/
+.superpowers/
+docs/superpowers/code-review/
+docs/superpowers/ui-ux-review/

@@ -23,15 +23,7 @@ export function NavBar({ active, onChange }: NavBarProps) {
         <button
           key={tab.id}
           onClick={() => onChange(tab.id)}
-          style={{
-            padding: "6px 16px",
-            borderRadius: "var(--radius)",
-            border: "none",
-            background: active === tab.id ? "var(--accent)" : "transparent",
-            color: active === tab.id ? "var(--bg)" : "var(--text)",
-            cursor: "pointer",
-            fontWeight: active === tab.id ? 600 : 400,
-          }}
+          className={`nav-item${active === tab.id ? " active" : ""}`}
         >
           {tab.label}
         </button>

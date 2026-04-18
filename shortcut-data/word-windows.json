@@ -1,0 +1,895 @@
+{
+  "app": "word",
+  "platform": "windows",
+  "version": "1.0.0",
+  "shortcuts": [
+    {
+      "id": "word-new",
+      "action": "New Document",
+      "action_zh": "新建文档",
+      "keys": ["Ctrl", "N"],
+      "category": "file",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Click File > New",
+        "detectable": false
+      }
+    },
+    {
+      "id": "word-open",
+      "action": "Open Document",
+      "action_zh": "打开文档",
+      "keys": ["Ctrl", "O"],
+      "category": "file",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Click File > Open",
+        "detectable": false
+      }
+    },
+    {
+      "id": "word-save",
+      "action": "Save",
+      "action_zh": "保存",
+      "keys": ["Ctrl", "S"],
+      "category": "file",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Click the Save button in the Quick Access Toolbar",
+        "detectable": false
+      }
+    },
+    {
+      "id": "word-save-as",
+      "action": "Save As",
+      "action_zh": "另存为",
+      "keys": ["F12"],
+      "category": "file",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Click File > Save As",
+        "detectable": false
+      }
+    },
+    {
+      "id": "word-close",
+      "action": "Close Document",
+      "action_zh": "关闭文档",
+      "keys": ["Ctrl", "W"],
+      "category": "file",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Click File > Close",
+        "detectable": false
+      }
+    },
+    {
+      "id": "word-print",
+      "action": "Print",
+      "action_zh": "打印",
+      "keys": ["Ctrl", "P"],
+      "category": "file",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Click File > Print",
+        "detectable": false
+      }
+    },
+    {
+      "id": "word-bold",
+      "action": "Bold",
+      "action_zh": "加粗",
+      "keys": ["Ctrl", "B"],
+      "category": "formatting",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Click Bold button in ribbon",
+        "detectable": false
+      }
+    },
+    {
+      "id": "word-italic",
+      "action": "Italic",
+      "action_zh": "斜体",
+      "keys": ["Ctrl", "I"],
+      "category": "formatting",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Click Italic button in ribbon",
+        "detectable": false
+      }
+    },
+    {
+      "id": "word-underline",
+      "action": "Underline",
+      "action_zh": "下划线",
+      "keys": ["Ctrl", "U"],
+      "category": "formatting",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Click Underline button in ribbon",
+        "detectable": false
+      }
+    },
+    {
+      "id": "word-strikethrough",
+      "action": "Strikethrough",
+      "action_zh": "删除线",
+      "keys": ["Alt", "H", "4"],
+      "category": "formatting",
+      "difficulty": 3,
+      "mouse_equivalent": {
+        "description": "Click Strikethrough button in Home ribbon",
+        "detectable": false
+      }
+    },
+    {
+      "id": "word-align-center",
+      "action": "Center Align",
+      "action_zh": "居中对齐",
+      "keys": ["Ctrl", "E"],
+      "category": "formatting",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Click Center button in ribbon",
+        "detectable": false
+      }
+    },
+    {
+      "id": "word-align-left",
+      "action": "Left Align",
+      "action_zh": "左对齐",
+      "keys": ["Ctrl", "L"],
+      "category": "formatting",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Click Align Left button in ribbon",
+        "detectable": false
+      }
+    },
+    {
+      "id": "word-align-right",
+      "action": "Right Align",
+      "action_zh": "右对齐",
+      "keys": ["Ctrl", "R"],
+      "category": "formatting",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Click Align Right button in ribbon",
+        "detectable": false
+      }
+    },
+    {
+      "id": "word-align-justify",
+      "action": "Justify",
+      "action_zh": "两端对齐",
+      "keys": ["Ctrl", "J"],
+      "category": "formatting",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Click Justify button in ribbon",
+        "detectable": false
+      }
+    },
+    {
+      "id": "word-font-size-increase",
+      "action": "Increase Font Size by 1pt",
+      "action_zh": "增大字号1磅",
+      "keys": ["Ctrl", "]"],
+      "category": "formatting",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Change font size in ribbon",
+        "detectable": false
+      }
+    },
+    {
+      "id": "word-font-size-decrease",
+      "action": "Decrease Font Size by 1pt",
+      "action_zh": "减小字号1磅",
+      "keys": ["Ctrl", "["],
+      "category": "formatting",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Change font size in ribbon",
+        "detectable": false
+      }
+    },
+    {
+      "id": "word-font-size-grow",
+      "action": "Increase Font Size",
+      "action_zh": "增大字号",
+      "keys": ["Ctrl", "Shift", ">"],
+      "category": "formatting",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Click Grow Font button in ribbon",
+        "detectable": false
+      }
+    },
+    {
+      "id": "word-font-size-shrink",
+      "action": "Decrease Font Size",
+      "action_zh": "减小字号",
+      "keys": ["Ctrl", "Shift", "<"],
+      "category": "formatting",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Click Shrink Font button in ribbon",
+        "detectable": false
+      }
+    },
+    {
+      "id": "word-clear-formatting",
+      "action": "Clear Formatting",
+      "action_zh": "清除格式",
+      "keys": ["Ctrl", "Space"],
+      "category": "formatting",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Click Clear All Formatting in ribbon",
+        "detectable": false
+      }
+    },
+    {
+      "id": "word-subscript",
+      "action": "Subscript",
+      "action_zh": "下标",
+      "keys": ["Ctrl", "="],
+      "category": "formatting",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Click Subscript button in ribbon",
+        "detectable": false
+      }
+    },
+    {
+      "id": "word-superscript",
+      "action": "Superscript",
+      "action_zh": "上标",
+      "keys": ["Ctrl", "Shift", "+"],
+      "category": "formatting",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Click Superscript button in ribbon",
+        "detectable": false
+      }
+    },
+    {
+      "id": "word-heading1",
+      "action": "Apply Heading 1 Style",
+      "action_zh": "应用标题1样式",
+      "keys": ["Ctrl", "Alt", "1"],
+      "category": "styles",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Click Heading 1 in Styles gallery",
+        "detectable": false
+      }
+    },
+    {
+      "id": "word-heading2",
+      "action": "Apply Heading 2 Style",
+      "action_zh": "应用标题2样式",
+      "keys": ["Ctrl", "Alt", "2"],
+      "category": "styles",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Click Heading 2 in Styles gallery",
+        "detectable": false
+      }
+    },
+    {
+      "id": "word-heading3",
+      "action": "Apply Heading 3 Style",
+      "action_zh": "应用标题3样式",
+      "keys": ["Ctrl", "Alt", "3"],
+      "category": "styles",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Click Heading 3 in Styles gallery",
+        "detectable": false
+      }
+    },
+    {
+      "id": "word-normal-style",
+      "action": "Apply Normal Style",
+      "action_zh": "应用正文样式",
+      "keys": ["Ctrl", "Shift", "N"],
+      "category": "styles",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Click Normal in Styles gallery",
+        "detectable": false
+      }
+    },
+    {
+      "id": "word-cut",
+      "action": "Cut",
+      "action_zh": "剪切",
+      "keys": ["Ctrl", "X"],
+      "category": "editing",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Right-click > Cut",
+        "detectable": false
+      }
+    },
+    {
+      "id": "word-copy",
+      "action": "Copy",
+      "action_zh": "复制",
+      "keys": ["Ctrl", "C"],
+      "category": "editing",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Right-click > Copy",
+        "detectable": false
+      }
+    },
+    {
+      "id": "word-paste",
+      "action": "Paste",
+      "action_zh": "粘贴",
+      "keys": ["Ctrl", "V"],
+      "category": "editing",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Right-click > Paste",
+        "detectable": false
+      }
+    },
+    {
+      "id": "word-paste-text-only",
+      "action": "Paste Text Only",
+      "action_zh": "只粘贴文字",
+      "keys": ["Ctrl", "Shift", "V"],
+      "category": "editing",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Right-click > Paste Special > Unformatted Text",
+        "detectable": false
+      }
+    },
+    {
+      "id": "word-undo",
+      "action": "Undo",
+      "action_zh": "撤销",
+      "keys": ["Ctrl", "Z"],
+      "category": "editing",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Click Undo in Quick Access Toolbar",
+        "detectable": false
+      }
+    },
+    {
+      "id": "word-redo",
+      "action": "Redo",
+      "action_zh": "重做",
+      "keys": ["Ctrl", "Y"],
+      "category": "editing",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Click Redo in Quick Access Toolbar",
+        "detectable": false
+      }
+    },
+    {
+      "id": "word-select-all",
+      "action": "Select All",
+      "action_zh": "全选",
+      "keys": ["Ctrl", "A"],
+      "category": "editing",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Triple-click and drag to select all",
+        "detectable": false
+      }
+    },
+    {
+      "id": "word-find",
+      "action": "Find",
+      "action_zh": "查找",
+      "keys": ["Ctrl", "F"],
+      "category": "editing",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Click Find in Home ribbon",
+        "detectable": false
+      }
+    },
+    {
+      "id": "word-replace",
+      "action": "Replace",
+      "action_zh": "替换",
+      "keys": ["Ctrl", "H"],
+      "category": "editing",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Click Replace in Home ribbon",
+        "detectable": false
+      }
+    },
+    {
+      "id": "word-insert-hyperlink",
+      "action": "Insert Hyperlink",
+      "action_zh": "插入超链接",
+      "keys": ["Ctrl", "K"],
+      "category": "editing",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Click Insert > Link",
+        "detectable": false
+      }
+    },
+    {
+      "id": "word-delete-word-left",
+      "action": "Delete Word to the Left",
+      "action_zh": "向左删除一个单词",
+      "keys": ["Ctrl", "Backspace"],
+      "category": "editing",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Select word and press Delete",
+        "detectable": false
+      }
+    },
+    {
+      "id": "word-delete-word-right",
+      "action": "Delete Word to the Right",
+      "action_zh": "向右删除一个单词",
+      "keys": ["Ctrl", "Delete"],
+      "category": "editing",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Select word and press Delete",
+        "detectable": false
+      }
+    },
+    {
+      "id": "word-nav-doc-start",
+      "action": "Go to Beginning of Document",
+      "action_zh": "跳转到文档开头",
+      "keys": ["Ctrl", "Home"],
+      "category": "navigation",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Click at start of document",
+        "detectable": false
+      }
+    },
+    {
+      "id": "word-nav-doc-end",
+      "action": "Go to End of Document",
+      "action_zh": "跳转到文档末尾",
+      "keys": ["Ctrl", "End"],
+      "category": "navigation",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Click at end of document",
+        "detectable": false
+      }
+    },
+    {
+      "id": "word-nav-word-left",
+      "action": "Move Cursor One Word Left",
+      "action_zh": "向左移动一个单词",
+      "keys": ["Ctrl", "Left"],
+      "category": "navigation",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Click at desired position",
+        "detectable": false
+      }
+    },
+    {
+      "id": "word-nav-word-right",
+      "action": "Move Cursor One Word Right",
+      "action_zh": "向右移动一个单词",
+      "keys": ["Ctrl", "Right"],
+      "category": "navigation",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Click at desired position",
+        "detectable": false
+      }
+    },
+    {
+      "id": "word-nav-line-start",
+      "action": "Go to Beginning of Line",
+      "action_zh": "跳转到行首",
+      "keys": ["Home"],
+      "category": "navigation",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Click at start of line",
+        "detectable": false
+      }
+    },
+    {
+      "id": "word-nav-line-end",
+      "action": "Go to End of Line",
+      "action_zh": "跳转到行尾",
+      "keys": ["End"],
+      "category": "navigation",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Click at end of line",
+        "detectable": false
+      }
+    },
+    {
+      "id": "word-nav-page-up",
+      "action": "Move Up One Screen",
+      "action_zh": "向上滚动一屏",
+      "keys": ["Page Up"],
+      "category": "navigation",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Use scroll wheel or scrollbar",
+        "detectable": false
+      }
+    },
+    {
+      "id": "word-nav-page-down",
+      "action": "Move Down One Screen",
+      "action_zh": "向下滚动一屏",
+      "keys": ["Page Down"],
+      "category": "navigation",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Use scroll wheel or scrollbar",
+        "detectable": false
+      }
+    },
+    {
+      "id": "word-goto",
+      "action": "Go To (page, line, etc.)",
+      "action_zh": "定位（页码、行号等）",
+      "keys": ["Ctrl", "G"],
+      "category": "navigation",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Click Find > Go To in Home ribbon",
+        "detectable": false
+      }
+    },
+    {
+      "id": "word-select-word-left",
+      "action": "Select One Word to the Left",
+      "action_zh": "向左选择一个单词",
+      "keys": ["Ctrl", "Shift", "Left"],
+      "category": "navigation",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Double-click word and drag left",
+        "detectable": false
+      }
+    },
+    {
+      "id": "word-select-word-right",
+      "action": "Select One Word to the Right",
+      "action_zh": "向右选择一个单词",
+      "keys": ["Ctrl", "Shift", "Right"],
+      "category": "navigation",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Double-click word and drag right",
+        "detectable": false
+      }
+    },
+    {
+      "id": "word-select-to-doc-start",
+      "action": "Select to Beginning of Document",
+      "action_zh": "选择到文档开头",
+      "keys": ["Ctrl", "Shift", "Home"],
+      "category": "navigation",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Shift-click at start of document",
+        "detectable": false
+      }
+    },
+    {
+      "id": "word-select-to-doc-end",
+      "action": "Select to End of Document",
+      "action_zh": "选择到文档末尾",
+      "keys": ["Ctrl", "Shift", "End"],
+      "category": "navigation",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Shift-click at end of document",
+        "detectable": false
+      }
+    },
+    {
+      "id": "word-insert-comment",
+      "action": "Insert Comment",
+      "action_zh": "插入批注",
+      "keys": ["Ctrl", "Alt", "M"],
+      "category": "review",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Click New Comment in Review ribbon",
+        "detectable": false
+      }
+    },
+    {
+      "id": "word-track-changes",
+      "action": "Toggle Track Changes",
+      "action_zh": "切换修订追踪",
+      "keys": ["Ctrl", "Shift", "E"],
+      "category": "review",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Click Track Changes in Review ribbon",
+        "detectable": false
+      }
+    },
+    {
+      "id": "word-spelling-grammar",
+      "action": "Spelling and Grammar Check",
+      "action_zh": "拼写和语法检查",
+      "keys": ["F7"],
+      "category": "review",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Click Spelling & Grammar in Review ribbon",
+        "detectable": false
+      }
+    },
+    {
+      "id": "word-thesaurus",
+      "action": "Open Thesaurus",
+      "action_zh": "打开同义词库",
+      "keys": ["Shift", "F7"],
+      "category": "review",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Click Thesaurus in Review ribbon",
+        "detectable": false
+      }
+    },
+    {
+      "id": "word-word-count",
+      "action": "Word Count",
+      "action_zh": "字数统计",
+      "keys": ["Ctrl", "Shift", "G"],
+      "category": "review",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Click Word Count in Review ribbon",
+        "detectable": false
+      }
+    },
+    {
+      "id": "word-view-print-layout",
+      "action": "Switch to Print Layout View",
+      "action_zh": "切换到页面视图",
+      "keys": ["Ctrl", "Alt", "P"],
+      "category": "view",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Click Print Layout in View ribbon",
+        "detectable": false
+      }
+    },
+    {
+      "id": "word-view-outline",
+      "action": "Switch to Outline View",
+      "action_zh": "切换到大纲视图",
+      "keys": ["Ctrl", "Alt", "O"],
+      "category": "view",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Click Outline in View ribbon",
+        "detectable": false
+      }
+    },
+    {
+      "id": "word-view-draft",
+      "action": "Switch to Draft View",
+      "action_zh": "切换到草稿视图",
+      "keys": ["Ctrl", "Alt", "N"],
+      "category": "view",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Click Draft in View ribbon",
+        "detectable": false
+      }
+    },
+    {
+      "id": "word-show-formatting",
+      "action": "Show/Hide Formatting Marks",
+      "action_zh": "显示/隐藏格式标记",
+      "keys": ["Ctrl", "Shift", "8"],
+      "category": "view",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Click Show/Hide paragraph marks in Home ribbon",
+        "detectable": false
+      }
+    },
+    {
+      "id": "word-full-screen",
+      "action": "Full Screen Reading View",
+      "action_zh": "全屏阅读视图",
+      "keys": ["Alt", "W", "F"],
+      "category": "view",
+      "difficulty": 3,
+      "mouse_equivalent": {
+        "description": "Click Read Mode in View ribbon",
+        "detectable": false
+      }
+    },
+    {
+      "id": "word-zoom-in",
+      "action": "Zoom In",
+      "action_zh": "放大",
+      "keys": ["Ctrl", "+"],
+      "category": "view",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Drag zoom slider in status bar right",
+        "detectable": false
+      }
+    },
+    {
+      "id": "word-zoom-out",
+      "action": "Zoom Out",
+      "action_zh": "缩小",
+      "keys": ["Ctrl", "-"],
+      "category": "view",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Drag zoom slider in status bar left",
+        "detectable": false
+      }
+    },
+    {
+      "id": "word-zoom-reset",
+      "action": "Reset Zoom to 100%",
+      "action_zh": "重置缩放为100%",
+      "keys": ["Ctrl", "0"],
+      "category": "view",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Click zoom percentage in status bar and set to 100",
+        "detectable": false
+      }
+    },
+    {
+      "id": "word-page-break",
+      "action": "Insert Page Break",
+      "action_zh": "插入分页符",
+      "keys": ["Ctrl", "Enter"],
+      "category": "editing",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Click Insert > Page Break",
+        "detectable": false
+      }
+    },
+    {
+      "id": "word-line-break",
+      "action": "Insert Line Break",
+      "action_zh": "插入换行符",
+      "keys": ["Shift", "Enter"],
+      "category": "editing",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "No direct mouse equivalent",
+        "detectable": false
+      }
+    },
+    {
+      "id": "word-indent-increase",
+      "action": "Increase Indent",
+      "action_zh": "增加缩进",
+      "keys": ["Tab"],
+      "category": "formatting",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Click Increase Indent in ribbon",
+        "detectable": false
+      }
+    },
+    {
+      "id": "word-indent-decrease",
+      "action": "Decrease Indent",
+      "action_zh": "减少缩进",
+      "keys": ["Shift", "Tab"],
+      "category": "formatting",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Click Decrease Indent in ribbon",
+        "detectable": false
+      }
+    },
+    {
+      "id": "word-line-spacing-single",
+      "action": "Single Line Spacing",
+      "action_zh": "单倍行距",
+      "keys": ["Ctrl", "1"],
+      "category": "formatting",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Click Line Spacing > 1.0 in ribbon",
+        "detectable": false
+      }
+    },
+    {
+      "id": "word-line-spacing-double",
+      "action": "Double Line Spacing",
+      "action_zh": "双倍行距",
+      "keys": ["Ctrl", "2"],
+      "category": "formatting",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Click Line Spacing > 2.0 in ribbon",
+        "detectable": false
+      }
+    },
+    {
+      "id": "word-line-spacing-15",
+      "action": "1.5 Line Spacing",
+      "action_zh": "1.5倍行距",
+      "keys": ["Ctrl", "5"],
+      "category": "formatting",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Click Line Spacing > 1.5 in ribbon",
+        "detectable": false
+      }
+    },
+    {
+      "id": "word-format-font",
+      "action": "Open Font Dialog",
+      "action_zh": "打开字体对话框",
+      "keys": ["Ctrl", "D"],
+      "category": "formatting",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Click font dialog launcher in ribbon",
+        "detectable": false
+      }
+    },
+    {
+      "id": "word-format-paragraph",
+      "action": "Open Paragraph Dialog",
+      "action_zh": "打开段落对话框",
+      "keys": ["Alt", "O", "P"],
+      "category": "formatting",
+      "difficulty": 3,
+      "mouse_equivalent": {
+        "description": "Click paragraph dialog launcher in ribbon",
+        "detectable": false
+      }
+    },
+    {
+      "id": "word-repeat-last-action",
+      "action": "Repeat Last Action",
+      "action_zh": "重复上一操作",
+      "keys": ["F4"],
+      "category": "editing",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "No direct mouse equivalent",
+        "detectable": false
+      }
+    },
+    {
+      "id": "word-next-misspelling",
+      "action": "Move to Next Misspelling",
+      "action_zh": "跳转到下一处拼写错误",
+      "keys": ["Alt", "F7"],
+      "category": "review",
+      "difficulty": 3,
+      "mouse_equivalent": {
+        "description": "Right-click red underline",
+        "detectable": false
+      }
+    }
+  ]
+}

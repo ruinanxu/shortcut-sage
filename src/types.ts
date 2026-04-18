@@ -2,9 +2,9 @@ export interface ShortcutTarget {
   id: string;
   shortcut_id: string;
   app: string;
-  platform: string;
+  platform: "windows" | "macos" | "linux";
   added_at: string;
-  status: string;
+  status: "active" | "archived";
 }
 
 export interface UsageRecord {

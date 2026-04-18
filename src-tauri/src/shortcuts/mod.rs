@@ -60,10 +60,20 @@ mod tests {
 
     #[test]
     fn test_load_invalid_json_returns_err() {
-        let tmp_path = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("test_invalid.json");
+        // Write to a temp directory so cleanup is automatic and we don't
+        // pollute the source tree (avoids CARGO_MANIFEST_DIR writes).
+        let tmp_dir = std::env::temp_dir();
+        let tmp_path = tmp_dir.join(format!(
+            "shortcut_sage_test_{}.json",
+            std::time::SystemTime::now()
+                .duration_since(std::time::UNIX_EPOCH)
+                .unwrap_or_default()
+                .subsec_nanos()
+        ));
         std::fs::write(&tmp_path, "not valid json {{{{").unwrap();
         let result = load_library(&tmp_path);
-        std::fs::remove_file(&tmp_path).ok();
+        // Cleanup — ignore errors (OS temp cleanup will handle it regardless)
+        let _ = std::fs::remove_file(&tmp_path);
         assert!(result.is_err());
         assert!(matches!(result.unwrap_err(), LoadError::Parse(_)));
     }

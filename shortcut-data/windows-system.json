@@ -4,23 +4,554 @@
   "version": "1.0.0",
   "shortcuts": [
     {
-      "id": "win-virtual-desktop-new",
-      "action": "New Virtual Desktop",
-      "action_zh": "新建虚拟桌面",
-      "keys": ["Ctrl", "Win", "D"],
-      "category": "desktop",
-      "difficulty": 2,
-      "mouse_equivalent": null
+      "id": "windows-copy",
+      "action": "Copy",
+      "action_zh": "复制",
+      "keys": ["Ctrl", "C"],
+      "category": "editing",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Right-click > Copy",
+        "detectable": false
+      }
     },
     {
-      "id": "win-switch-window",
-      "action": "Switch Window",
-      "action_zh": "切换窗口",
-      "keys": ["Alt", "Tab"],
+      "id": "windows-paste",
+      "action": "Paste",
+      "action_zh": "粘贴",
+      "keys": ["Ctrl", "V"],
+      "category": "editing",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Right-click > Paste",
+        "detectable": false
+      }
+    },
+    {
+      "id": "windows-cut",
+      "action": "Cut",
+      "action_zh": "剪切",
+      "keys": ["Ctrl", "X"],
+      "category": "editing",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Right-click > Cut",
+        "detectable": false
+      }
+    },
+    {
+      "id": "windows-undo",
+      "action": "Undo",
+      "action_zh": "撤销",
+      "keys": ["Ctrl", "Z"],
+      "category": "editing",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Edit menu > Undo",
+        "detectable": false
+      }
+    },
+    {
+      "id": "windows-redo",
+      "action": "Redo",
+      "action_zh": "重做",
+      "keys": ["Ctrl", "Y"],
+      "category": "editing",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Edit menu > Redo",
+        "detectable": false
+      }
+    },
+    {
+      "id": "windows-select-all",
+      "action": "Select All",
+      "action_zh": "全选",
+      "keys": ["Ctrl", "A"],
+      "category": "editing",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Click and drag to select all content",
+        "detectable": false
+      }
+    },
+    {
+      "id": "windows-save",
+      "action": "Save",
+      "action_zh": "保存",
+      "keys": ["Ctrl", "S"],
+      "category": "editing",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "File menu > Save",
+        "detectable": false
+      }
+    },
+    {
+      "id": "windows-find",
+      "action": "Find",
+      "action_zh": "查找",
+      "keys": ["Ctrl", "F"],
+      "category": "editing",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Edit menu > Find",
+        "detectable": false
+      }
+    },
+    {
+      "id": "windows-print",
+      "action": "Print",
+      "action_zh": "打印",
+      "keys": ["Ctrl", "P"],
+      "category": "editing",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "File menu > Print",
+        "detectable": false
+      }
+    },
+    {
+      "id": "windows-bold",
+      "action": "Bold",
+      "action_zh": "加粗",
+      "keys": ["Ctrl", "B"],
+      "category": "editing",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Format menu > Bold",
+        "detectable": false
+      }
+    },
+    {
+      "id": "windows-emoji-picker",
+      "action": "Open Emoji Picker",
+      "action_zh": "打开表情符号选择器",
+      "keys": ["Win", "Period"],
+      "category": "editing",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Right-click in text field > Emoji",
+        "detectable": false
+      }
+    },
+    {
+      "id": "windows-clipboard-history",
+      "action": "Open Clipboard History",
+      "action_zh": "打开剪贴板历史",
+      "keys": ["Win", "V"],
+      "category": "editing",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "No direct mouse equivalent",
+        "detectable": false
+      }
+    },
+    {
+      "id": "windows-show-desktop",
+      "action": "Show Desktop",
+      "action_zh": "显示桌面",
+      "keys": ["Win", "D"],
       "category": "desktop",
       "difficulty": 1,
       "mouse_equivalent": {
-        "description": "Click taskbar icon",
+        "description": "Click Show Desktop button at far right of taskbar",
+        "detectable": false
+      }
+    },
+    {
+      "id": "windows-taskbar-app-1",
+      "action": "Open Taskbar App 1",
+      "action_zh": "打开任务栏第1个应用",
+      "keys": ["Win", "1"],
+      "category": "desktop",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Click first pinned app on taskbar",
+        "detectable": false
+      }
+    },
+    {
+      "id": "windows-taskbar-app-2",
+      "action": "Open Taskbar App 2",
+      "action_zh": "打开任务栏第2个应用",
+      "keys": ["Win", "2"],
+      "category": "desktop",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Click second pinned app on taskbar",
+        "detectable": false
+      }
+    },
+    {
+      "id": "windows-taskbar-app-3",
+      "action": "Open Taskbar App 3",
+      "action_zh": "打开任务栏第3个应用",
+      "keys": ["Win", "3"],
+      "category": "desktop",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Click third pinned app on taskbar",
+        "detectable": false
+      }
+    },
+    {
+      "id": "windows-virtual-desktop-new",
+      "action": "New Virtual Desktop",
+      "action_zh": "新建虚拟桌面",
+      "keys": ["Win", "Ctrl", "D"],
+      "category": "desktop",
+      "difficulty": 3,
+      "mouse_equivalent": {
+        "description": "Task View > New desktop",
+        "detectable": false
+      }
+    },
+    {
+      "id": "windows-virtual-desktop-close",
+      "action": "Close Virtual Desktop",
+      "action_zh": "关闭虚拟桌面",
+      "keys": ["Win", "Ctrl", "F4"],
+      "category": "desktop",
+      "difficulty": 3,
+      "mouse_equivalent": {
+        "description": "Task View > Close desktop",
+        "detectable": false
+      }
+    },
+    {
+      "id": "windows-virtual-desktop-right",
+      "action": "Switch to Next Virtual Desktop",
+      "action_zh": "切换到下一个虚拟桌面",
+      "keys": ["Win", "Ctrl", "Right"],
+      "category": "desktop",
+      "difficulty": 3,
+      "mouse_equivalent": {
+        "description": "Task View > Click next desktop",
+        "detectable": false
+      }
+    },
+    {
+      "id": "windows-virtual-desktop-left",
+      "action": "Switch to Previous Virtual Desktop",
+      "action_zh": "切换到上一个虚拟桌面",
+      "keys": ["Win", "Ctrl", "Left"],
+      "category": "desktop",
+      "difficulty": 3,
+      "mouse_equivalent": {
+        "description": "Task View > Click previous desktop",
+        "detectable": false
+      }
+    },
+    {
+      "id": "windows-close-window",
+      "action": "Close Window",
+      "action_zh": "关闭窗口",
+      "keys": ["Alt", "F4"],
+      "category": "window",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Click X button on window title bar",
+        "detectable": false
+      }
+    },
+    {
+      "id": "windows-snap-left",
+      "action": "Snap Window Left",
+      "action_zh": "窗口贴靠左侧",
+      "keys": ["Win", "Left"],
+      "category": "window",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Drag window to left edge of screen",
+        "detectable": false
+      }
+    },
+    {
+      "id": "windows-snap-right",
+      "action": "Snap Window Right",
+      "action_zh": "窗口贴靠右侧",
+      "keys": ["Win", "Right"],
+      "category": "window",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Drag window to right edge of screen",
+        "detectable": false
+      }
+    },
+    {
+      "id": "windows-maximize-window",
+      "action": "Maximize Window",
+      "action_zh": "最大化窗口",
+      "keys": ["Win", "Up"],
+      "category": "window",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Click Maximize button on title bar",
+        "detectable": false
+      }
+    },
+    {
+      "id": "windows-minimize-window",
+      "action": "Minimize Window",
+      "action_zh": "最小化窗口",
+      "keys": ["Win", "Down"],
+      "category": "window",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Click Minimize button on title bar",
+        "detectable": false
+      }
+    },
+    {
+      "id": "windows-task-view",
+      "action": "Task View",
+      "action_zh": "任务视图",
+      "keys": ["Win", "Tab"],
+      "category": "window",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Click Task View button on taskbar",
+        "detectable": false
+      }
+    },
+    {
+      "id": "windows-switch-app",
+      "action": "Switch Application",
+      "action_zh": "切换应用",
+      "keys": ["Alt", "Tab"],
+      "category": "window",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Click on app in taskbar",
+        "detectable": false
+      }
+    },
+    {
+      "id": "windows-minimize-all",
+      "action": "Minimize All Windows",
+      "action_zh": "最小化所有窗口",
+      "keys": ["Win", "M"],
+      "category": "window",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Click Show Desktop button at far right of taskbar",
+        "detectable": false
+      }
+    },
+    {
+      "id": "windows-restore-all",
+      "action": "Restore All Minimized Windows",
+      "action_zh": "恢复所有最小化窗口",
+      "keys": ["Win", "Shift", "M"],
+      "category": "window",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "No direct mouse equivalent",
+        "detectable": false
+      }
+    },
+    {
+      "id": "windows-screenshot-region",
+      "action": "Screenshot Region",
+      "action_zh": "截取区域截图",
+      "keys": ["Win", "Shift", "S"],
+      "category": "screenshot",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Open Snipping Tool and select area",
+        "detectable": false
+      }
+    },
+    {
+      "id": "windows-screenshot-full",
+      "action": "Screenshot Full Screen",
+      "action_zh": "截取全屏截图",
+      "keys": ["PrtSc"],
+      "category": "screenshot",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "No direct mouse equivalent",
+        "detectable": false
+      }
+    },
+    {
+      "id": "windows-screenshot-save",
+      "action": "Screenshot and Save",
+      "action_zh": "截图并保存文件",
+      "keys": ["Win", "PrtSc"],
+      "category": "screenshot",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "No direct mouse equivalent",
+        "detectable": false
+      }
+    },
+    {
+      "id": "windows-screenshot-active-window",
+      "action": "Screenshot Active Window",
+      "action_zh": "截取活动窗口",
+      "keys": ["Alt", "PrtSc"],
+      "category": "screenshot",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "No direct mouse equivalent",
+        "detectable": false
+      }
+    },
+    {
+      "id": "windows-task-manager",
+      "action": "Open Task Manager",
+      "action_zh": "打开任务管理器",
+      "keys": ["Ctrl", "Shift", "Esc"],
+      "category": "system",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Right-click taskbar > Task Manager",
+        "detectable": false
+      }
+    },
+    {
+      "id": "windows-settings",
+      "action": "Open Settings",
+      "action_zh": "打开设置",
+      "keys": ["Win", "I"],
+      "category": "system",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Start > Settings",
+        "detectable": false
+      }
+    },
+    {
+      "id": "windows-file-explorer",
+      "action": "Open File Explorer",
+      "action_zh": "打开文件资源管理器",
+      "keys": ["Win", "E"],
+      "category": "system",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Click File Explorer icon on taskbar",
+        "detectable": false
+      }
+    },
+    {
+      "id": "windows-run-dialog",
+      "action": "Open Run Dialog",
+      "action_zh": "打开运行对话框",
+      "keys": ["Win", "R"],
+      "category": "system",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Right-click Start > Run",
+        "detectable": false
+      }
+    },
+    {
+      "id": "windows-lock-screen",
+      "action": "Lock Screen",
+      "action_zh": "锁定屏幕",
+      "keys": ["Win", "L"],
+      "category": "system",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Start > User icon > Lock",
+        "detectable": false
+      }
+    },
+    {
+      "id": "windows-start-menu",
+      "action": "Open Start Menu",
+      "action_zh": "打开开始菜单",
+      "keys": ["Win"],
+      "category": "system",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Click Start button",
+        "detectable": false
+      }
+    },
+    {
+      "id": "windows-action-center",
+      "action": "Open Action Center",
+      "action_zh": "打开操作中心",
+      "keys": ["Win", "A"],
+      "category": "system",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Click notification icon in system tray",
+        "detectable": false
+      }
+    },
+    {
+      "id": "windows-search",
+      "action": "Open Search",
+      "action_zh": "打开搜索",
+      "keys": ["Win", "S"],
+      "category": "system",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Click Search icon on taskbar",
+        "detectable": false
+      }
+    },
+    {
+      "id": "windows-system-properties",
+      "action": "Open System Properties",
+      "action_zh": "打开系统属性",
+      "keys": ["Win", "Pause"],
+      "category": "system",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Right-click This PC > Properties",
+        "detectable": false
+      }
+    },
+    {
+      "id": "windows-narrator",
+      "action": "Toggle Narrator",
+      "action_zh": "切换讲述人",
+      "keys": ["Win", "Ctrl", "Enter"],
+      "category": "accessibility",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Settings > Accessibility > Narrator",
+        "detectable": false
+      }
+    },
+    {
+      "id": "windows-magnifier-open",
+      "action": "Open Magnifier",
+      "action_zh": "打开放大镜",
+      "keys": ["Win", "Plus"],
+      "category": "accessibility",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Settings > Accessibility > Magnifier",
+        "detectable": false
+      }
+    },
+    {
+      "id": "windows-magnifier-close",
+      "action": "Close Magnifier",
+      "action_zh": "关闭放大镜",
+      "keys": ["Win", "Esc"],
+      "category": "accessibility",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Click X in Magnifier toolbar",
+        "detectable": false
+      }
+    },
+    {
+      "id": "windows-high-contrast",
+      "action": "Toggle High Contrast",
+      "action_zh": "切换高对比度",
+      "keys": ["Alt", "Shift", "PrtSc"],
+      "category": "accessibility",
+      "difficulty": 3,
+      "mouse_equivalent": {
+        "description": "Settings > Accessibility > Contrast themes",
         "detectable": false
       }
     }

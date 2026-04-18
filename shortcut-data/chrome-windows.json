@@ -1,0 +1,523 @@
+{
+  "app": "chrome",
+  "platform": "windows",
+  "version": "1.0.0",
+  "shortcuts": [
+    {
+      "id": "chrome-new-tab",
+      "action": "Open New Tab",
+      "action_zh": "打开新标签页",
+      "keys": ["Ctrl", "T"],
+      "category": "tabs",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Click + button on tab bar",
+        "detectable": false
+      }
+    },
+    {
+      "id": "chrome-close-tab",
+      "action": "Close Current Tab",
+      "action_zh": "关闭当前标签页",
+      "keys": ["Ctrl", "W"],
+      "category": "tabs",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Click X on the tab",
+        "detectable": false
+      }
+    },
+    {
+      "id": "chrome-reopen-tab",
+      "action": "Reopen Last Closed Tab",
+      "action_zh": "重新打开最近关闭的标签页",
+      "keys": ["Ctrl", "Shift", "T"],
+      "category": "tabs",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Right-click on tab bar and select Reopen closed tab",
+        "detectable": false
+      }
+    },
+    {
+      "id": "chrome-next-tab",
+      "action": "Switch to Next Tab",
+      "action_zh": "切换到下一个标签页",
+      "keys": ["Ctrl", "Tab"],
+      "category": "tabs",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Click on the next tab",
+        "detectable": false
+      }
+    },
+    {
+      "id": "chrome-prev-tab",
+      "action": "Switch to Previous Tab",
+      "action_zh": "切换到上一个标签页",
+      "keys": ["Ctrl", "Shift", "Tab"],
+      "category": "tabs",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Click on the previous tab",
+        "detectable": false
+      }
+    },
+    {
+      "id": "chrome-tab-by-number",
+      "action": "Switch to Specific Tab (1-8)",
+      "action_zh": "切换到指定标签页（1-8）",
+      "keys": ["Ctrl", "1"],
+      "category": "tabs",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Click on the desired tab",
+        "detectable": false
+      }
+    },
+    {
+      "id": "chrome-last-tab",
+      "action": "Switch to Last Tab",
+      "action_zh": "切换到最后一个标签页",
+      "keys": ["Ctrl", "9"],
+      "category": "tabs",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Click on the last tab",
+        "detectable": false
+      }
+    },
+    {
+      "id": "chrome-new-window",
+      "action": "Open New Window",
+      "action_zh": "打开新窗口",
+      "keys": ["Ctrl", "N"],
+      "category": "navigation",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Right-click on taskbar icon and select New window",
+        "detectable": false
+      }
+    },
+    {
+      "id": "chrome-new-incognito",
+      "action": "Open New Incognito Window",
+      "action_zh": "打开新隐身窗口",
+      "keys": ["Ctrl", "Shift", "N"],
+      "category": "navigation",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Click menu > New Incognito window",
+        "detectable": false
+      }
+    },
+    {
+      "id": "chrome-back",
+      "action": "Go Back",
+      "action_zh": "后退",
+      "keys": ["Alt", "Left"],
+      "category": "navigation",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Click the back arrow button",
+        "detectable": false
+      }
+    },
+    {
+      "id": "chrome-forward",
+      "action": "Go Forward",
+      "action_zh": "前进",
+      "keys": ["Alt", "Right"],
+      "category": "navigation",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Click the forward arrow button",
+        "detectable": false
+      }
+    },
+    {
+      "id": "chrome-reload",
+      "action": "Reload Page",
+      "action_zh": "刷新页面",
+      "keys": ["Ctrl", "R"],
+      "category": "navigation",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Click the reload button",
+        "detectable": false
+      }
+    },
+    {
+      "id": "chrome-hard-reload",
+      "action": "Hard Reload (Skip Cache)",
+      "action_zh": "强制刷新（跳过缓存）",
+      "keys": ["Ctrl", "Shift", "R"],
+      "category": "navigation",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Right-click reload button and select Hard reload",
+        "detectable": false
+      }
+    },
+    {
+      "id": "chrome-stop",
+      "action": "Stop Page Loading",
+      "action_zh": "停止加载页面",
+      "keys": ["Escape"],
+      "category": "navigation",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Click the X stop button during loading",
+        "detectable": false
+      }
+    },
+    {
+      "id": "chrome-home",
+      "action": "Go to Homepage",
+      "action_zh": "返回主页",
+      "keys": ["Alt", "Home"],
+      "category": "navigation",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Click the home button (if shown)",
+        "detectable": false
+      }
+    },
+    {
+      "id": "chrome-focus-address-bar",
+      "action": "Focus Address Bar",
+      "action_zh": "聚焦地址栏",
+      "keys": ["Ctrl", "L"],
+      "category": "address-bar",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Click on the address bar",
+        "detectable": false
+      }
+    },
+    {
+      "id": "chrome-search-from-address-bar",
+      "action": "Search with Default Search Engine",
+      "action_zh": "使用默认搜索引擎搜索",
+      "keys": ["Ctrl", "K"],
+      "category": "address-bar",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Click the address bar and type your query",
+        "detectable": false
+      }
+    },
+    {
+      "id": "chrome-open-url-new-tab",
+      "action": "Open URL in New Tab from Address Bar",
+      "action_zh": "在新标签页中打开地址栏中的URL",
+      "keys": ["Alt", "Enter"],
+      "category": "address-bar",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Middle-click a link",
+        "detectable": false
+      }
+    },
+    {
+      "id": "chrome-bookmark-page",
+      "action": "Bookmark Current Page",
+      "action_zh": "收藏当前页面",
+      "keys": ["Ctrl", "D"],
+      "category": "bookmarks",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Click the star icon in the address bar",
+        "detectable": false
+      }
+    },
+    {
+      "id": "chrome-bookmark-all-tabs",
+      "action": "Bookmark All Open Tabs",
+      "action_zh": "收藏所有已打开标签页",
+      "keys": ["Ctrl", "Shift", "D"],
+      "category": "bookmarks",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "No direct mouse equivalent",
+        "detectable": false
+      }
+    },
+    {
+      "id": "chrome-toggle-bookmarks-bar",
+      "action": "Show/Hide Bookmarks Bar",
+      "action_zh": "显示/隐藏书签栏",
+      "keys": ["Ctrl", "Shift", "B"],
+      "category": "bookmarks",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Right-click on toolbar and toggle Show bookmarks bar",
+        "detectable": false
+      }
+    },
+    {
+      "id": "chrome-bookmarks-manager",
+      "action": "Open Bookmarks Manager",
+      "action_zh": "打开书签管理器",
+      "keys": ["Ctrl", "Shift", "O"],
+      "category": "bookmarks",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Click menu > Bookmarks > Bookmark manager",
+        "detectable": false
+      }
+    },
+    {
+      "id": "chrome-find",
+      "action": "Find in Page",
+      "action_zh": "在页面中查找",
+      "keys": ["Ctrl", "F"],
+      "category": "page",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Click menu > Find and Replace",
+        "detectable": false
+      }
+    },
+    {
+      "id": "chrome-find-next",
+      "action": "Find Next Match",
+      "action_zh": "查找下一个匹配项",
+      "keys": ["Ctrl", "G"],
+      "category": "page",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Click the down arrow in the Find bar",
+        "detectable": false
+      }
+    },
+    {
+      "id": "chrome-find-prev",
+      "action": "Find Previous Match",
+      "action_zh": "查找上一个匹配项",
+      "keys": ["Ctrl", "Shift", "G"],
+      "category": "page",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Click the up arrow in the Find bar",
+        "detectable": false
+      }
+    },
+    {
+      "id": "chrome-print",
+      "action": "Print Page",
+      "action_zh": "打印页面",
+      "keys": ["Ctrl", "P"],
+      "category": "page",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Click menu > Print",
+        "detectable": false
+      }
+    },
+    {
+      "id": "chrome-save-page",
+      "action": "Save Page",
+      "action_zh": "保存页面",
+      "keys": ["Ctrl", "S"],
+      "category": "page",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Click menu > Save as",
+        "detectable": false
+      }
+    },
+    {
+      "id": "chrome-view-source",
+      "action": "View Page Source",
+      "action_zh": "查看页面源代码",
+      "keys": ["Ctrl", "U"],
+      "category": "page",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Right-click on page and select View page source",
+        "detectable": false
+      }
+    },
+    {
+      "id": "chrome-select-all",
+      "action": "Select All Content",
+      "action_zh": "全选内容",
+      "keys": ["Ctrl", "A"],
+      "category": "page",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Triple-click or drag to select all",
+        "detectable": false
+      }
+    },
+    {
+      "id": "chrome-scroll-to-top",
+      "action": "Scroll to Top of Page",
+      "action_zh": "滚动到页面顶部",
+      "keys": ["Ctrl", "Home"],
+      "category": "page",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Click the scrollbar to the very top",
+        "detectable": false
+      }
+    },
+    {
+      "id": "chrome-scroll-to-bottom",
+      "action": "Scroll to Bottom of Page",
+      "action_zh": "滚动到页面底部",
+      "keys": ["Ctrl", "End"],
+      "category": "page",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Click the scrollbar to the very bottom",
+        "detectable": false
+      }
+    },
+    {
+      "id": "chrome-zoom-in",
+      "action": "Zoom In",
+      "action_zh": "放大",
+      "keys": ["Ctrl", "+"],
+      "category": "zoom",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Ctrl + scroll up with mouse wheel",
+        "detectable": false
+      }
+    },
+    {
+      "id": "chrome-zoom-out",
+      "action": "Zoom Out",
+      "action_zh": "缩小",
+      "keys": ["Ctrl", "-"],
+      "category": "zoom",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Ctrl + scroll down with mouse wheel",
+        "detectable": false
+      }
+    },
+    {
+      "id": "chrome-zoom-reset",
+      "action": "Reset Zoom to 100%",
+      "action_zh": "重置缩放到100%",
+      "keys": ["Ctrl", "0"],
+      "category": "zoom",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Click zoom indicator in address bar and select Reset",
+        "detectable": false
+      }
+    },
+    {
+      "id": "chrome-fullscreen",
+      "action": "Toggle Fullscreen",
+      "action_zh": "切换全屏模式",
+      "keys": ["F11"],
+      "category": "zoom",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Click menu > Zoom > Fullscreen",
+        "detectable": false
+      }
+    },
+    {
+      "id": "chrome-devtools",
+      "action": "Open Developer Tools",
+      "action_zh": "打开开发者工具",
+      "keys": ["F12"],
+      "category": "developer",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Right-click on page and select Inspect",
+        "detectable": false
+      }
+    },
+    {
+      "id": "chrome-devtools-console",
+      "action": "Open Developer Tools Console",
+      "action_zh": "打开开发者工具控制台",
+      "keys": ["Ctrl", "Shift", "J"],
+      "category": "developer",
+      "difficulty": 3,
+      "mouse_equivalent": {
+        "description": "Open DevTools and click Console tab",
+        "detectable": false
+      }
+    },
+    {
+      "id": "chrome-devtools-inspect",
+      "action": "Inspect Element",
+      "action_zh": "检查元素",
+      "keys": ["Ctrl", "Shift", "I"],
+      "category": "developer",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Right-click on element and select Inspect",
+        "detectable": false
+      }
+    },
+    {
+      "id": "chrome-clear-browsing-data",
+      "action": "Clear Browsing Data",
+      "action_zh": "清除浏览数据",
+      "keys": ["Ctrl", "Shift", "Delete"],
+      "category": "navigation",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Click menu > Settings > Privacy > Clear browsing data",
+        "detectable": false
+      }
+    },
+    {
+      "id": "chrome-history",
+      "action": "Open History",
+      "action_zh": "打开历史记录",
+      "keys": ["Ctrl", "H"],
+      "category": "navigation",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Click menu > History",
+        "detectable": false
+      }
+    },
+    {
+      "id": "chrome-downloads",
+      "action": "Open Downloads",
+      "action_zh": "打开下载内容",
+      "keys": ["Ctrl", "J"],
+      "category": "navigation",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Click menu > Downloads",
+        "detectable": false
+      }
+    },
+    {
+      "id": "chrome-settings",
+      "action": "Open Settings",
+      "action_zh": "打开设置",
+      "keys": ["Alt", "E"],
+      "category": "navigation",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Click the three-dot menu > Settings",
+        "detectable": false
+      }
+    },
+    {
+      "id": "chrome-task-manager",
+      "action": "Open Task Manager",
+      "action_zh": "打开任务管理器",
+      "keys": ["Shift", "Escape"],
+      "category": "developer",
+      "difficulty": 3,
+      "mouse_equivalent": {
+        "description": "Click menu > More tools > Task manager",
+        "detectable": false
+      }
+    }
+  ]
+}

@@ -79,10 +79,15 @@ fn resolve_shortcut_data(app: &tauri::AppHandle) -> Result<std::path::PathBuf, S
         return Ok(resource_path);
     }
     // Dev mode fallback: CARGO_MANIFEST_DIR is src-tauri/, go up one level
-    let dev_path = std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR"))
-        .parent()
-        .unwrap_or(std::path::Path::new("."))
-        .join("shortcut-data/vscode-windows.json");
+    let manifest = std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR"));
+    let workspace_root = match manifest.parent() {
+        Some(p) => p.to_path_buf(),
+        None => {
+            eprintln!("[resolve_shortcut_data] CARGO_MANIFEST_DIR has no parent; falling back to '.'");
+            std::path::PathBuf::from(".")
+        }
+    };
+    let dev_path = workspace_root.join("shortcut-data/vscode-windows.json");
     if dev_path.exists() {
         return Ok(dev_path);
     }
@@ -114,9 +119,11 @@ fn get_recommendations_cmd(
     let conn = state.lock().map_err(|e| e.to_string())?;
     let active = db::targets::get_active_targets(&conn).map_err(|e| e.to_string())?;
     let all_usage = db::usage::get_all_usage(&conn, 7).map_err(|e| e.to_string())?;
+    // Issue #15: determine new-user status from total historical count, not the 7-day window.
+    let total_records = db::usage::total_usage_count(&conn).map_err(|e| e.to_string())?;
     let path = resolve_shortcut_data(&app)?;
     let shortcuts_list = shortcuts::list_all(&path).map_err(|e| e.to_string())?;
-    Ok(recommendation::recommend(&shortcuts_list, &active, &all_usage))
+    Ok(recommendation::recommend(&shortcuts_list, &active, &all_usage, total_records))
 }
 
 // ---------------------------------------------------------------------------
@@ -325,17 +332,28 @@ pub fn run() {
                 let app_handle = app.handle().clone();
                 let conn_for_notif = conn.clone();
                 std::thread::spawn(move || {
-                    let mut last_sent_date = String::new();
                     loop {
                         std::thread::sleep(std::time::Duration::from_secs(60));
                         let now = chrono::Utc::now();
                         let today = now.format("%Y-%m-%d").to_string();
-                        // Send at UTC 12:00 (Beijing 20:00), once per day
-                        if now.time().hour() >= 12 && last_sent_date != today {
+                        // Send at UTC 12:00 (Beijing 20:00), once per day.
+                        // Issue #12: compare against DB-persisted date so restarts don't re-fire.
+                        if now.time().hour() >= 12 {
                             if let Ok(c) = conn_for_notif.lock() {
-                                if let Ok(summary) = crate::db::usage::get_today_summary(&c) {
-                                    crate::notification::send_daily_summary(&app_handle, &summary);
-                                    last_sent_date = today;
+                                let last_sent: Option<String> = c.query_row(
+                                    "SELECT value FROM settings WHERE key = 'last_notification_date'",
+                                    [],
+                                    |row| row.get(0),
+                                ).ok();
+                                if last_sent.as_deref() != Some(today.as_str()) {
+                                    if let Ok(summary) = crate::db::usage::get_today_summary(&c) {
+                                        crate::notification::send_daily_summary(&app_handle, &summary);
+                                        let _ = c.execute(
+                                            "INSERT INTO settings (key, value) VALUES ('last_notification_date', ?1)
+                                             ON CONFLICT(key) DO UPDATE SET value = ?1",
+                                            rusqlite::params![today],
+                                        );
+                                    }
                                 }
                             }
                         }

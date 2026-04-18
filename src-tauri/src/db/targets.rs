@@ -43,10 +43,14 @@ pub fn get_active_targets(conn: &Connection) -> Result<Vec<ShortcutTarget>> {
 }
 
 pub fn archive_target(conn: &Connection, id: &str) -> Result<()> {
-    conn.execute(
+    // Issue #14: check that exactly one row was affected; error if none.
+    let changed = conn.execute(
         "UPDATE shortcut_targets SET status = 'archived' WHERE id = ?1",
         rusqlite::params![id],
     )?;
+    if changed == 0 {
+        return Err(rusqlite::Error::QueryReturnedNoRows);
+    }
     Ok(())
 }
 

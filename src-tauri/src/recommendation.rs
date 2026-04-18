@@ -16,17 +16,22 @@ pub struct Recommendation {
 /// 返回推荐列表（最多 3 条）。
 /// 算法：
 ///   - 已有 active targets 的 shortcut_id 排除在外。
-///   - 若用户没有任何 usage 记录（新用户），按 difficulty 升序。
+///   - 若用户没有任何历史 usage 记录（新用户），按 difficulty 升序。
 ///   - 否则，按过去 7 天 hits 升序（hits 越少代表越少用到）。
+///
+/// `total_records`: total rows in usage_records across all time.
+/// Issue #15: new-user detection is based on total historical records, not a 7-day window.
 pub fn recommend(
     shortcuts: &[Shortcut],
     active_targets: &[ShortcutTarget],
     usage: &[UsageRecord],
+    total_records: i64,
 ) -> Vec<Recommendation> {
     let active_ids: std::collections::HashSet<_> =
         active_targets.iter().map(|t| t.shortcut_id.as_str()).collect();
 
-    let is_new_user = usage.is_empty();
+    // Issue #15: new-user = zero records across all time, not just the 7-day window.
+    let is_new_user = total_records == 0;
 
     let mut candidates: Vec<&Shortcut> = shortcuts
         .iter()
@@ -110,7 +115,7 @@ mod tests {
             make_shortcut("easy", 1),
             make_shortcut("medium", 3),
         ];
-        let recs = recommend(&shortcuts, &[], &[]);
+        let recs = recommend(&shortcuts, &[], &[], 0);
         assert_eq!(recs[0].shortcut_id, "easy");
         assert_eq!(recs[1].shortcut_id, "medium");
         assert_eq!(recs[2].shortcut_id, "hard");
@@ -121,7 +126,7 @@ mod tests {
     fn active_targets_excluded() {
         let shortcuts = vec![make_shortcut("a", 1), make_shortcut("b", 1)];
         let targets = vec![make_target("a")];
-        let recs = recommend(&shortcuts, &targets, &[]);
+        let recs = recommend(&shortcuts, &targets, &[], 0);
         assert_eq!(recs.len(), 1);
         assert_eq!(recs[0].shortcut_id, "b");
     }
@@ -136,7 +141,7 @@ mod tests {
             make_usage("often", 20),
             make_usage("rarely", 2),
         ];
-        let recs = recommend(&shortcuts, &[], &usage);
+        let recs = recommend(&shortcuts, &[], &usage, 2);
         assert_eq!(recs[0].shortcut_id, "rarely");
         assert_eq!(recs[0].reason, "low_usage");
     }

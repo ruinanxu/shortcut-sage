@@ -1,13 +1,14 @@
 import { useState, useEffect } from "react";
 import { invoke } from "@tauri-apps/api/core";
-import type { ShortcutTarget, UsageRecord } from "../types";
+import type { ShortcutTarget, UsageRecord, ShortcutInfo } from "../types";
 
 interface Props {
   target: ShortcutTarget;
+  shortcutInfo?: ShortcutInfo;
   onArchive: (id: string) => void;
 }
 
-export function TargetCard({ target, onArchive }: Props) {
+export function TargetCard({ target, shortcutInfo, onArchive }: Props) {
   const [usage, setUsage] = useState<UsageRecord[]>([]);
 
   useEffect(() => {
@@ -24,7 +25,9 @@ export function TargetCard({ target, onArchive }: Props) {
   return (
     <div className="card">
       <div className="row">
-        <span style={{ fontWeight: 600 }}>{target.shortcut_id}</span>
+        <span style={{ fontWeight: 600 }}>
+          {shortcutInfo?.action ?? target.shortcut_id}
+        </span>
         {isMastered && (
           <span style={{ color: "var(--accent2)", fontSize: 12 }}>✓ 已掌握</span>
         )}
@@ -37,6 +40,11 @@ export function TargetCard({ target, onArchive }: Props) {
           归档
         </button>
       </div>
+      {shortcutInfo && shortcutInfo.keys.length > 0 && (
+        <div style={{ marginTop: 4 }}>
+          {shortcutInfo.keys.map((k) => <kbd key={k} className="kbd">{k}</kbd>)}
+        </div>
+      )}
       <div className="dim" style={{ marginTop: 4, fontSize: 12 }}>
         <span>App: {target.app}</span>
         <span style={{ marginLeft: 12 }}>过去 7 天：{totalHits} 次</span>

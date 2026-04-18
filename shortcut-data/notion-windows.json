@@ -1,0 +1,679 @@
+{
+  "app": "notion",
+  "platform": "windows",
+  "version": "1.0.0",
+  "shortcuts": [
+    {
+      "id": "notion-search-inside-page",
+      "action": "Search Inside Page",
+      "action_zh": "在页面内搜索",
+      "keys": ["Ctrl", "F"],
+      "category": "navigation",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Not available via mouse",
+        "detectable": false
+      }
+    },
+    {
+      "id": "notion-open-search",
+      "action": "Open Search / Jump to Page",
+      "action_zh": "打开搜索/跳转页面",
+      "keys": ["Ctrl", "P"],
+      "category": "navigation",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Click Search in sidebar",
+        "detectable": false
+      }
+    },
+    {
+      "id": "notion-copy-page-url",
+      "action": "Copy Page URL",
+      "action_zh": "复制页面链接",
+      "keys": ["Ctrl", "L"],
+      "category": "navigation",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Click Share > Copy link",
+        "detectable": false
+      }
+    },
+    {
+      "id": "notion-navigate-back",
+      "action": "Navigate Back",
+      "action_zh": "后退",
+      "keys": ["Ctrl", "["],
+      "category": "navigation",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Click back arrow in top bar",
+        "detectable": false
+      }
+    },
+    {
+      "id": "notion-navigate-forward",
+      "action": "Navigate Forward",
+      "action_zh": "前进",
+      "keys": ["Ctrl", "]"],
+      "category": "navigation",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Click forward arrow in top bar",
+        "detectable": false
+      }
+    },
+    {
+      "id": "notion-previous-database-page",
+      "action": "Previous Database Page (Peek View)",
+      "action_zh": "上一个数据库页面（预览模式）",
+      "keys": ["Ctrl", "K"],
+      "category": "navigation",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Click previous arrow in peek view",
+        "detectable": false
+      }
+    },
+    {
+      "id": "notion-next-database-page",
+      "action": "Next Database Page (Peek View)",
+      "action_zh": "下一个数据库页面（预览模式）",
+      "keys": ["Ctrl", "J"],
+      "category": "navigation",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Click next arrow in peek view",
+        "detectable": false
+      }
+    },
+    {
+      "id": "notion-toggle-dark-mode",
+      "action": "Toggle Dark / Light Mode",
+      "action_zh": "切换深色/浅色模式",
+      "keys": ["Ctrl", "Shift", "L"],
+      "category": "navigation",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Click Settings > Appearance",
+        "detectable": false
+      }
+    },
+    {
+      "id": "notion-new-page",
+      "action": "Create New Page",
+      "action_zh": "新建页面",
+      "keys": ["Ctrl", "N"],
+      "category": "navigation",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Click + New page in sidebar",
+        "detectable": false
+      }
+    },
+    {
+      "id": "notion-new-window",
+      "action": "Open New Notion Window",
+      "action_zh": "打开新的Notion窗口",
+      "keys": ["Ctrl", "Shift", "N"],
+      "category": "navigation",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Not available via mouse",
+        "detectable": false
+      }
+    },
+    {
+      "id": "notion-new-tab",
+      "action": "Create New Tab",
+      "action_zh": "新建标签页",
+      "keys": ["Ctrl", "T"],
+      "category": "navigation",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Click + button in tab bar",
+        "detectable": false
+      }
+    },
+    {
+      "id": "notion-go-up-hierarchy",
+      "action": "Go Up One Hierarchy Level",
+      "action_zh": "返回上一层级",
+      "keys": ["Ctrl", "Shift", "U"],
+      "category": "navigation",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Click parent page in breadcrumb",
+        "detectable": false
+      }
+    },
+    {
+      "id": "notion-bold",
+      "action": "Bold Selected Text",
+      "action_zh": "加粗选中文本",
+      "keys": ["Ctrl", "B"],
+      "category": "formatting",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Select text > click Bold in toolbar",
+        "detectable": false
+      }
+    },
+    {
+      "id": "notion-italic",
+      "action": "Italicize Selected Text",
+      "action_zh": "斜体选中文本",
+      "keys": ["Ctrl", "I"],
+      "category": "formatting",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Select text > click Italic in toolbar",
+        "detectable": false
+      }
+    },
+    {
+      "id": "notion-underline",
+      "action": "Underline Selected Text",
+      "action_zh": "给选中文本加下划线",
+      "keys": ["Ctrl", "U"],
+      "category": "formatting",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Select text > click Underline in toolbar",
+        "detectable": false
+      }
+    },
+    {
+      "id": "notion-strikethrough",
+      "action": "Strikethrough Selected Text",
+      "action_zh": "给选中文本加删除线",
+      "keys": ["Ctrl", "Shift", "S"],
+      "category": "formatting",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Select text > click Strikethrough in toolbar",
+        "detectable": false
+      }
+    },
+    {
+      "id": "notion-add-link",
+      "action": "Add Link to Selected Text",
+      "action_zh": "给选中文本添加链接",
+      "keys": ["Ctrl", "K"],
+      "category": "formatting",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Select text > click Link in toolbar",
+        "detectable": false
+      }
+    },
+    {
+      "id": "notion-inline-code",
+      "action": "Inline Code for Selected Text",
+      "action_zh": "将选中文本设为行内代码",
+      "keys": ["Ctrl", "E"],
+      "category": "formatting",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Select text > click Code in toolbar",
+        "detectable": false
+      }
+    },
+    {
+      "id": "notion-create-comment",
+      "action": "Create Comment",
+      "action_zh": "创建评论",
+      "keys": ["Ctrl", "Shift", "M"],
+      "category": "editing",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Select text > click Comment in toolbar",
+        "detectable": false
+      }
+    },
+    {
+      "id": "notion-line-break",
+      "action": "Create Line Break",
+      "action_zh": "创建换行",
+      "keys": ["Shift", "Enter"],
+      "category": "editing",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Not available via mouse",
+        "detectable": false
+      }
+    },
+    {
+      "id": "notion-indent",
+      "action": "Indent / Nest Content",
+      "action_zh": "缩进/嵌套内容",
+      "keys": ["Tab"],
+      "category": "editing",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Drag block to nest under another",
+        "detectable": false
+      }
+    },
+    {
+      "id": "notion-unindent",
+      "action": "Un-nest Content",
+      "action_zh": "取消缩进/嵌套",
+      "keys": ["Shift", "Tab"],
+      "category": "editing",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Drag block out of nested position",
+        "detectable": false
+      }
+    },
+    {
+      "id": "notion-block-text",
+      "action": "Create Text Block",
+      "action_zh": "创建文本块",
+      "keys": ["Ctrl", "Shift", "0"],
+      "category": "blocks",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Click + > Text",
+        "detectable": false
+      }
+    },
+    {
+      "id": "notion-heading-1",
+      "action": "Create H1 Heading",
+      "action_zh": "创建一级标题",
+      "keys": ["Ctrl", "Shift", "1"],
+      "category": "blocks",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Click + > Heading 1",
+        "detectable": false
+      }
+    },
+    {
+      "id": "notion-heading-2",
+      "action": "Create H2 Heading",
+      "action_zh": "创建二级标题",
+      "keys": ["Ctrl", "Shift", "2"],
+      "category": "blocks",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Click + > Heading 2",
+        "detectable": false
+      }
+    },
+    {
+      "id": "notion-heading-3",
+      "action": "Create H3 Heading",
+      "action_zh": "创建三级标题",
+      "keys": ["Ctrl", "Shift", "3"],
+      "category": "blocks",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Click + > Heading 3",
+        "detectable": false
+      }
+    },
+    {
+      "id": "notion-todo-checkbox",
+      "action": "Create To-Do Checkbox",
+      "action_zh": "创建待办事项",
+      "keys": ["Ctrl", "Shift", "4"],
+      "category": "blocks",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Click + > To-do list",
+        "detectable": false
+      }
+    },
+    {
+      "id": "notion-bulleted-list",
+      "action": "Create Bulleted List",
+      "action_zh": "创建无序列表",
+      "keys": ["Ctrl", "Shift", "5"],
+      "category": "blocks",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Click + > Bulleted list",
+        "detectable": false
+      }
+    },
+    {
+      "id": "notion-numbered-list",
+      "action": "Create Numbered List",
+      "action_zh": "创建有序列表",
+      "keys": ["Ctrl", "Shift", "6"],
+      "category": "blocks",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Click + > Numbered list",
+        "detectable": false
+      }
+    },
+    {
+      "id": "notion-toggle-list",
+      "action": "Create Toggle List",
+      "action_zh": "创建折叠列表",
+      "keys": ["Ctrl", "Shift", "7"],
+      "category": "blocks",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Click + > Toggle list",
+        "detectable": false
+      }
+    },
+    {
+      "id": "notion-code-block",
+      "action": "Create Code Block",
+      "action_zh": "创建代码块",
+      "keys": ["Ctrl", "Shift", "8"],
+      "category": "blocks",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Click + > Code",
+        "detectable": false
+      }
+    },
+    {
+      "id": "notion-new-subpage",
+      "action": "Create New Page / Turn Line into Page",
+      "action_zh": "创建新页面/将当前行转为页面",
+      "keys": ["Ctrl", "Shift", "9"],
+      "category": "blocks",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Click + > Page",
+        "detectable": false
+      }
+    },
+    {
+      "id": "notion-zoom-in",
+      "action": "Zoom In",
+      "action_zh": "放大",
+      "keys": ["Ctrl", "+"],
+      "category": "navigation",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Not available via mouse",
+        "detectable": false
+      }
+    },
+    {
+      "id": "notion-zoom-out",
+      "action": "Zoom Out",
+      "action_zh": "缩小",
+      "keys": ["Ctrl", "-"],
+      "category": "navigation",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Not available via mouse",
+        "detectable": false
+      }
+    },
+    {
+      "id": "notion-fill-cells-right",
+      "action": "Fill Cells Right (Table)",
+      "action_zh": "向右填充单元格（表格）",
+      "keys": ["Ctrl", "R"],
+      "category": "editing",
+      "difficulty": 3,
+      "mouse_equivalent": {
+        "description": "Not available via mouse",
+        "detectable": false
+      }
+    },
+    {
+      "id": "notion-fill-cells-down",
+      "action": "Fill Cells Down (Table)",
+      "action_zh": "向下填充单元格（表格）",
+      "keys": ["Ctrl", "D"],
+      "category": "editing",
+      "difficulty": 3,
+      "mouse_equivalent": {
+        "description": "Not available via mouse",
+        "detectable": false
+      }
+    },
+    {
+      "id": "notion-select-block",
+      "action": "Select Current Block",
+      "action_zh": "选中当前块",
+      "keys": ["Escape"],
+      "category": "blocks",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Click block handle",
+        "detectable": false
+      }
+    },
+    {
+      "id": "notion-select-all-blocks",
+      "action": "Select Block Cursor Is In",
+      "action_zh": "选中光标所在的块",
+      "keys": ["Ctrl", "A"],
+      "category": "blocks",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Click block handle",
+        "detectable": false
+      }
+    },
+    {
+      "id": "notion-expand-selection-up",
+      "action": "Expand Selection Up",
+      "action_zh": "向上扩展选区",
+      "keys": ["Shift", "Up"],
+      "category": "blocks",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Click and drag to select blocks",
+        "detectable": false
+      }
+    },
+    {
+      "id": "notion-expand-selection-down",
+      "action": "Expand Selection Down",
+      "action_zh": "向下扩展选区",
+      "keys": ["Shift", "Down"],
+      "category": "blocks",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Click and drag to select blocks",
+        "detectable": false
+      }
+    },
+    {
+      "id": "notion-duplicate-blocks",
+      "action": "Duplicate Selected Blocks",
+      "action_zh": "复制选中的块",
+      "keys": ["Ctrl", "D"],
+      "category": "blocks",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Click block menu > Duplicate",
+        "detectable": false
+      }
+    },
+    {
+      "id": "notion-edit-selected-blocks",
+      "action": "Edit / Change Selected Blocks",
+      "action_zh": "编辑/更改选中的块",
+      "keys": ["Ctrl", "/"],
+      "category": "blocks",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Click block menu > Turn into",
+        "detectable": false
+      }
+    },
+    {
+      "id": "notion-expand-all-toggles",
+      "action": "Expand / Close All Toggles",
+      "action_zh": "展开/折叠所有折叠块",
+      "keys": ["Ctrl", "Alt", "T"],
+      "category": "blocks",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Click each toggle individually",
+        "detectable": false
+      }
+    },
+    {
+      "id": "notion-apply-last-color",
+      "action": "Apply Last Text / Highlight Color",
+      "action_zh": "应用最近使用的文字/高亮颜色",
+      "keys": ["Ctrl", "Shift", "H"],
+      "category": "formatting",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Select text > click color in toolbar",
+        "detectable": false
+      }
+    },
+    {
+      "id": "notion-modify-block",
+      "action": "Modify Current Block",
+      "action_zh": "修改当前块",
+      "keys": ["Ctrl", "Enter"],
+      "category": "blocks",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Click block options menu",
+        "detectable": false
+      }
+    },
+    {
+      "id": "notion-move-block-up",
+      "action": "Move Selected Block Up",
+      "action_zh": "向上移动选中的块",
+      "keys": ["Ctrl", "Shift", "Up"],
+      "category": "blocks",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Drag block handle up",
+        "detectable": false
+      }
+    },
+    {
+      "id": "notion-move-block-down",
+      "action": "Move Selected Block Down",
+      "action_zh": "向下移动选中的块",
+      "keys": ["Ctrl", "Shift", "Down"],
+      "category": "blocks",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Drag block handle down",
+        "detectable": false
+      }
+    },
+    {
+      "id": "notion-markdown-bold",
+      "action": "Bold Text (Markdown)",
+      "action_zh": "加粗文本（Markdown）",
+      "keys": ["*", "*", "text", "*", "*"],
+      "category": "markdown",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Select text > click Bold in toolbar",
+        "detectable": false
+      }
+    },
+    {
+      "id": "notion-markdown-italic",
+      "action": "Italicize Text (Markdown)",
+      "action_zh": "斜体文本（Markdown）",
+      "keys": ["*", "text", "*"],
+      "category": "markdown",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Select text > click Italic in toolbar",
+        "detectable": false
+      }
+    },
+    {
+      "id": "notion-markdown-h1",
+      "action": "H1 Heading (Markdown)",
+      "action_zh": "一级标题（Markdown）",
+      "keys": ["#", "Space"],
+      "category": "markdown",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Click + > Heading 1",
+        "detectable": false
+      }
+    },
+    {
+      "id": "notion-markdown-h2",
+      "action": "H2 Heading (Markdown)",
+      "action_zh": "二级标题（Markdown）",
+      "keys": ["#", "#", "Space"],
+      "category": "markdown",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Click + > Heading 2",
+        "detectable": false
+      }
+    },
+    {
+      "id": "notion-markdown-h3",
+      "action": "H3 Heading (Markdown)",
+      "action_zh": "三级标题（Markdown）",
+      "keys": ["#", "#", "#", "Space"],
+      "category": "markdown",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Click + > Heading 3",
+        "detectable": false
+      }
+    },
+    {
+      "id": "notion-markdown-bullet",
+      "action": "Bulleted List (Markdown)",
+      "action_zh": "无序列表（Markdown）",
+      "keys": ["-", "Space"],
+      "category": "markdown",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Click + > Bulleted list",
+        "detectable": false
+      }
+    },
+    {
+      "id": "notion-markdown-todo",
+      "action": "To-Do Checkbox (Markdown)",
+      "action_zh": "待办事项（Markdown）",
+      "keys": ["[", "]", "Space"],
+      "category": "markdown",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Click + > To-do list",
+        "detectable": false
+      }
+    },
+    {
+      "id": "notion-markdown-toggle",
+      "action": "Toggle List (Markdown)",
+      "action_zh": "折叠列表（Markdown）",
+      "keys": [">", "Space"],
+      "category": "markdown",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Click + > Toggle list",
+        "detectable": false
+      }
+    },
+    {
+      "id": "notion-markdown-quote",
+      "action": "Quote Block (Markdown)",
+      "action_zh": "引用块（Markdown）",
+      "keys": ["\"", "Space"],
+      "category": "markdown",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Click + > Quote",
+        "detectable": false
+      }
+    }
+  ]
+}

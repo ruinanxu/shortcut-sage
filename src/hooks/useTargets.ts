@@ -19,30 +19,48 @@ export function useTargets() {
   }, []);
 
   useEffect(() => {
-    refresh();
+    let cancelled = false;
     let unlisten: (() => void) | undefined;
-    listen<string>("shortcut-matched", () => {
-      refresh();
-    }).then((fn) => {
-      unlisten = fn;
-    });
+
+    (async () => {
+      await refresh();
+      if (cancelled) return;
+      unlisten = await listen<string>("shortcut-matched", () => {
+        refresh();
+      });
+      if (cancelled) {
+        unlisten();
+      }
+    })();
+
     return () => {
+      cancelled = true;
       unlisten?.();
     };
   }, [refresh]);
 
   const addTarget = useCallback(
     async (shortcut_id: string, app: string, platform: string) => {
-      await invoke("add_target_cmd", { shortcut_id, app, platform });
-      await refresh();
+      try {
+        await invoke("add_target_cmd", { shortcut_id, app, platform });
+        await refresh();
+      } catch (e) {
+        console.error("add_target_cmd failed:", e);
+        throw new Error(`Failed to add target: ${e}`);
+      }
     },
     [refresh]
   );
 
   const archiveTarget = useCallback(
     async (target_id: string) => {
-      await invoke("archive_target_cmd", { target_id });
-      await refresh();
+      try {
+        await invoke("archive_target_cmd", { target_id });
+        await refresh();
+      } catch (e) {
+        console.error("archive_target_cmd failed:", e);
+        throw new Error(`Failed to archive target: ${e}`);
+      }
     },
     [refresh]
   );

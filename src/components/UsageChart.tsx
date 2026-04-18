@@ -22,7 +22,10 @@ export function UsageChart({ shortcutId }: Props) {
     return <div className="dim" style={{ fontSize: 12, padding: "8px 0" }}>暂无使用数据</div>;
   }
 
-  const chartData = [...data].reverse().map((r) => ({
+  const chartData = [...data]
+    .sort((a, b) => a.date.localeCompare(b.date))
+    .reverse()
+    .map((r) => ({
     date: r.date.slice(5),
     hits: r.hits,
   }));

@@ -1,0 +1,595 @@
+{
+  "app": "slack",
+  "platform": "windows",
+  "version": "1.0.0",
+  "shortcuts": [
+    {
+      "id": "slack-quick-switcher",
+      "action": "Open Quick Switcher",
+      "action_zh": "打开快速切换器",
+      "keys": ["Ctrl", "K"],
+      "category": "navigation",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Click the search bar at the top",
+        "detectable": false
+      }
+    },
+    {
+      "id": "slack-search",
+      "action": "Open Search",
+      "action_zh": "打开搜索",
+      "keys": ["Ctrl", "F"],
+      "category": "navigation",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Click the search bar",
+        "detectable": false
+      }
+    },
+    {
+      "id": "slack-next-unread",
+      "action": "Move to Next Unread Channel or DM",
+      "action_zh": "跳转到下一个未读频道或私信",
+      "keys": ["Alt", "Shift", "↓"],
+      "category": "navigation",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Click unread channel in sidebar",
+        "detectable": false
+      }
+    },
+    {
+      "id": "slack-prev-unread",
+      "action": "Move to Previous Unread Channel or DM",
+      "action_zh": "跳转到上一个未读频道或私信",
+      "keys": ["Alt", "Shift", "↑"],
+      "category": "navigation",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Click unread channel in sidebar",
+        "detectable": false
+      }
+    },
+    {
+      "id": "slack-next-channel",
+      "action": "Go to Next Channel or DM",
+      "action_zh": "跳转到下一个频道或私信",
+      "keys": ["Alt", "↓"],
+      "category": "navigation",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Click next channel in sidebar",
+        "detectable": false
+      }
+    },
+    {
+      "id": "slack-prev-channel",
+      "action": "Go to Previous Channel or DM",
+      "action_zh": "跳转到上一个频道或私信",
+      "keys": ["Alt", "↑"],
+      "category": "navigation",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Click previous channel in sidebar",
+        "detectable": false
+      }
+    },
+    {
+      "id": "slack-go-back",
+      "action": "Go Back in Navigation History",
+      "action_zh": "后退导航历史",
+      "keys": ["Alt", "←"],
+      "category": "navigation",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Click the back button",
+        "detectable": false
+      }
+    },
+    {
+      "id": "slack-go-forward",
+      "action": "Go Forward in Navigation History",
+      "action_zh": "前进导航历史",
+      "keys": ["Alt", "→"],
+      "category": "navigation",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Click the forward button",
+        "detectable": false
+      }
+    },
+    {
+      "id": "slack-open-unreads",
+      "action": "Open All Unreads View",
+      "action_zh": "打开所有未读视图",
+      "keys": ["Ctrl", "Shift", "A"],
+      "category": "navigation",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Click All unreads in sidebar",
+        "detectable": false
+      }
+    },
+    {
+      "id": "slack-open-dms",
+      "action": "Open Direct Messages",
+      "action_zh": "打开私信列表",
+      "keys": ["Ctrl", "Shift", "K"],
+      "category": "navigation",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Click Direct messages in sidebar",
+        "detectable": false
+      }
+    },
+    {
+      "id": "slack-open-activity",
+      "action": "Open Activity View",
+      "action_zh": "打开活动视图",
+      "keys": ["Ctrl", "Shift", "3"],
+      "category": "navigation",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Click the Activity icon",
+        "detectable": false
+      }
+    },
+    {
+      "id": "slack-open-threads",
+      "action": "Open Threads View",
+      "action_zh": "打开线程视图",
+      "keys": ["Ctrl", "Shift", "T"],
+      "category": "navigation",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Click Threads in sidebar",
+        "detectable": false
+      }
+    },
+    {
+      "id": "slack-jump-to-unread",
+      "action": "Jump to Oldest Unread Message",
+      "action_zh": "跳转到最早的未读消息",
+      "keys": ["Ctrl", "J"],
+      "category": "navigation",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Scroll up to find unread messages",
+        "detectable": false
+      }
+    },
+    {
+      "id": "slack-keyboard-shortcuts",
+      "action": "Open Keyboard Shortcuts",
+      "action_zh": "打开键盘快捷键列表",
+      "keys": ["Ctrl", "/"],
+      "category": "navigation",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "No mouse equivalent",
+        "detectable": false
+      }
+    },
+    {
+      "id": "slack-open-preferences",
+      "action": "Open Preferences",
+      "action_zh": "打开首选项",
+      "keys": ["Ctrl", ","],
+      "category": "navigation",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Click your avatar then Preferences",
+        "detectable": false
+      }
+    },
+    {
+      "id": "slack-mark-all-read",
+      "action": "Mark All Messages as Read",
+      "action_zh": "将所有消息标记为已读",
+      "keys": ["Shift", "Esc"],
+      "category": "navigation",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "No direct mouse equivalent",
+        "detectable": false
+      }
+    },
+    {
+      "id": "slack-mark-channel-read",
+      "action": "Mark Channel as Read",
+      "action_zh": "将频道标记为已读",
+      "keys": ["Esc"],
+      "category": "navigation",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Click channel to read messages",
+        "detectable": false
+      }
+    },
+    {
+      "id": "slack-focus-next-section",
+      "action": "Move Focus to Next Section",
+      "action_zh": "将焦点移动到下一个区域",
+      "keys": ["Ctrl", "F6"],
+      "category": "navigation",
+      "difficulty": 3,
+      "mouse_equivalent": {
+        "description": "Click the desired section",
+        "detectable": false
+      }
+    },
+    {
+      "id": "slack-focus-prev-section",
+      "action": "Move Focus to Previous Section",
+      "action_zh": "将焦点移动到上一个区域",
+      "keys": ["Ctrl", "Shift", "F6"],
+      "category": "navigation",
+      "difficulty": 3,
+      "mouse_equivalent": {
+        "description": "Click the desired section",
+        "detectable": false
+      }
+    },
+    {
+      "id": "slack-send-message",
+      "action": "Send Message",
+      "action_zh": "发送消息",
+      "keys": ["Enter"],
+      "category": "messaging",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Click the Send button",
+        "detectable": true
+      }
+    },
+    {
+      "id": "slack-new-line",
+      "action": "Create New Line in Message",
+      "action_zh": "在消息中换行",
+      "keys": ["Shift", "Enter"],
+      "category": "messaging",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "No mouse equivalent",
+        "detectable": false
+      }
+    },
+    {
+      "id": "slack-edit-last-message",
+      "action": "Edit Your Last Message",
+      "action_zh": "编辑上一条消息",
+      "keys": ["↑"],
+      "category": "messaging",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Hover over message and click the edit icon",
+        "detectable": false
+      }
+    },
+    {
+      "id": "slack-open-emoji-picker",
+      "action": "Open Emoji Picker",
+      "action_zh": "打开表情符号选择器",
+      "keys": ["Ctrl", "Shift", "\\"],
+      "category": "messaging",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Click the emoji icon in message composer",
+        "detectable": true
+      }
+    },
+    {
+      "id": "slack-add-reaction",
+      "action": "Add Emoji Reaction to Last Message",
+      "action_zh": "给最后一条消息添加表情回应",
+      "keys": ["Ctrl", "Shift", "\\"],
+      "category": "messaging",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Hover over message and click the reaction icon",
+        "detectable": false
+      }
+    },
+    {
+      "id": "slack-upload-file",
+      "action": "Upload a File",
+      "action_zh": "上传文件",
+      "keys": ["Ctrl", "U"],
+      "category": "messaging",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Click the attachment icon in message composer",
+        "detectable": true
+      }
+    },
+    {
+      "id": "slack-new-message",
+      "action": "Start a New Message",
+      "action_zh": "开始新消息",
+      "keys": ["Ctrl", "N"],
+      "category": "messaging",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Click the Compose button",
+        "detectable": true
+      }
+    },
+    {
+      "id": "slack-bold",
+      "action": "Bold Text",
+      "action_zh": "加粗文本",
+      "keys": ["Ctrl", "B"],
+      "category": "formatting",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Select text and click Bold in formatting toolbar",
+        "detectable": true
+      }
+    },
+    {
+      "id": "slack-italic",
+      "action": "Italic Text",
+      "action_zh": "斜体文本",
+      "keys": ["Ctrl", "I"],
+      "category": "formatting",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Select text and click Italic in formatting toolbar",
+        "detectable": true
+      }
+    },
+    {
+      "id": "slack-strikethrough",
+      "action": "Strikethrough Text",
+      "action_zh": "删除线文本",
+      "keys": ["Ctrl", "Shift", "X"],
+      "category": "formatting",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Select text and click Strikethrough in formatting toolbar",
+        "detectable": true
+      }
+    },
+    {
+      "id": "slack-code",
+      "action": "Inline Code",
+      "action_zh": "行内代码",
+      "keys": ["Ctrl", "Shift", "C"],
+      "category": "formatting",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Select text and click Code in formatting toolbar",
+        "detectable": true
+      }
+    },
+    {
+      "id": "slack-code-block",
+      "action": "Code Block",
+      "action_zh": "代码块",
+      "keys": ["Ctrl", "Alt", "Shift", "C"],
+      "category": "formatting",
+      "difficulty": 3,
+      "mouse_equivalent": {
+        "description": "Click Code block in formatting toolbar",
+        "detectable": true
+      }
+    },
+    {
+      "id": "slack-blockquote",
+      "action": "Blockquote",
+      "action_zh": "块引用",
+      "keys": ["Ctrl", "Shift", "9"],
+      "category": "formatting",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Click Blockquote in formatting toolbar",
+        "detectable": true
+      }
+    },
+    {
+      "id": "slack-ordered-list",
+      "action": "Ordered List",
+      "action_zh": "有序列表",
+      "keys": ["Ctrl", "Shift", "7"],
+      "category": "formatting",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Click Ordered list in formatting toolbar",
+        "detectable": true
+      }
+    },
+    {
+      "id": "slack-bullet-list",
+      "action": "Bullet List",
+      "action_zh": "无序列表",
+      "keys": ["Ctrl", "Shift", "8"],
+      "category": "formatting",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Click Bullet list in formatting toolbar",
+        "detectable": true
+      }
+    },
+    {
+      "id": "slack-start-call",
+      "action": "Start a Huddle",
+      "action_zh": "开始临时通话",
+      "keys": ["Ctrl", "Shift", "H"],
+      "category": "calls",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Click the headphones icon in the bottom left",
+        "detectable": true
+      }
+    },
+    {
+      "id": "slack-mute-call",
+      "action": "Toggle Mute in Huddle/Call",
+      "action_zh": "切换通话静音",
+      "keys": ["M"],
+      "category": "calls",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Click the microphone button in the call bar",
+        "detectable": true
+      }
+    },
+    {
+      "id": "slack-toggle-video",
+      "action": "Toggle Video in Call",
+      "action_zh": "切换通话视频",
+      "keys": ["V"],
+      "category": "calls",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Click the camera button in the call bar",
+        "detectable": true
+      }
+    },
+    {
+      "id": "slack-accept-call",
+      "action": "Accept Incoming Call",
+      "action_zh": "接受来电",
+      "keys": ["Y"],
+      "category": "calls",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Click Accept in the call notification",
+        "detectable": true
+      }
+    },
+    {
+      "id": "slack-decline-call",
+      "action": "Decline Incoming Call",
+      "action_zh": "拒绝来电",
+      "keys": ["N"],
+      "category": "calls",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Click Decline in the call notification",
+        "detectable": true
+      }
+    },
+    {
+      "id": "slack-search-channel",
+      "action": "Search in Current Channel",
+      "action_zh": "在当前频道中搜索",
+      "keys": ["Ctrl", "F"],
+      "category": "navigation",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Click the search bar",
+        "detectable": false
+      }
+    },
+    {
+      "id": "slack-open-channel-details",
+      "action": "Open Channel Details",
+      "action_zh": "打开频道详情",
+      "keys": ["Ctrl", "Shift", "I"],
+      "category": "navigation",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Click the channel name at the top",
+        "detectable": true
+      }
+    },
+    {
+      "id": "slack-set-status",
+      "action": "Set Your Status",
+      "action_zh": "设置您的状态",
+      "keys": ["Ctrl", "Shift", "Y"],
+      "category": "navigation",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Click your avatar and select Update your status",
+        "detectable": false
+      }
+    },
+    {
+      "id": "slack-do-not-disturb",
+      "action": "Toggle Do Not Disturb",
+      "action_zh": "切换免打扰模式",
+      "keys": ["Ctrl", "Shift", "D"],
+      "category": "accessibility",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Click your avatar and toggle Do Not Disturb",
+        "detectable": false
+      }
+    },
+    {
+      "id": "slack-zoom-in",
+      "action": "Zoom In",
+      "action_zh": "放大",
+      "keys": ["Ctrl", "+"],
+      "category": "accessibility",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "No mouse equivalent",
+        "detectable": false
+      }
+    },
+    {
+      "id": "slack-zoom-out",
+      "action": "Zoom Out",
+      "action_zh": "缩小",
+      "keys": ["Ctrl", "-"],
+      "category": "accessibility",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "No mouse equivalent",
+        "detectable": false
+      }
+    },
+    {
+      "id": "slack-reset-zoom",
+      "action": "Reset Zoom",
+      "action_zh": "重置缩放",
+      "keys": ["Ctrl", "0"],
+      "category": "accessibility",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "No mouse equivalent",
+        "detectable": false
+      }
+    },
+    {
+      "id": "slack-toggle-sidebar",
+      "action": "Toggle Sidebar",
+      "action_zh": "切换侧边栏",
+      "keys": ["Ctrl", "Shift", "D"],
+      "category": "navigation",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Click the sidebar toggle icon",
+        "detectable": true
+      }
+    },
+    {
+      "id": "slack-open-channel-browser",
+      "action": "Open Channel Browser",
+      "action_zh": "打开频道浏览器",
+      "keys": ["Ctrl", "Shift", "L"],
+      "category": "navigation",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Click Add channels in sidebar",
+        "detectable": true
+      }
+    },
+    {
+      "id": "slack-create-snippet",
+      "action": "Create a Text Snippet",
+      "action_zh": "创建文本片段",
+      "keys": ["Ctrl", "Shift", "Enter"],
+      "category": "messaging",
+      "difficulty": 3,
+      "mouse_equivalent": {
+        "description": "Click the + icon in message composer and select Create a text snippet",
+        "detectable": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,871 @@
+{
+  "app": "excel",
+  "platform": "windows",
+  "version": "1.0.0",
+  "shortcuts": [
+    {
+      "id": "excel-close-workbook",
+      "action": "Close Workbook",
+      "action_zh": "关闭工作簿",
+      "keys": ["Ctrl", "W"],
+      "category": "file",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "File > Close",
+        "detectable": false
+      }
+    },
+    {
+      "id": "excel-open-workbook",
+      "action": "Open Workbook",
+      "action_zh": "打开工作簿",
+      "keys": ["Ctrl", "O"],
+      "category": "file",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "File > Open",
+        "detectable": false
+      }
+    },
+    {
+      "id": "excel-save-workbook",
+      "action": "Save Workbook",
+      "action_zh": "保存工作簿",
+      "keys": ["Ctrl", "S"],
+      "category": "file",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "File > Save",
+        "detectable": false
+      }
+    },
+    {
+      "id": "excel-save-as",
+      "action": "Open Save As Dialog",
+      "action_zh": "另存为",
+      "keys": ["F12"],
+      "category": "file",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "File > Save As",
+        "detectable": false
+      }
+    },
+    {
+      "id": "excel-new-workbook",
+      "action": "Create New Workbook",
+      "action_zh": "新建工作簿",
+      "keys": ["Ctrl", "N"],
+      "category": "file",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "File > New",
+        "detectable": false
+      }
+    },
+    {
+      "id": "excel-print",
+      "action": "Print",
+      "action_zh": "打印",
+      "keys": ["Ctrl", "P"],
+      "category": "file",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "File > Print",
+        "detectable": false
+      }
+    },
+    {
+      "id": "excel-move-to-beginning",
+      "action": "Move to Beginning of Worksheet",
+      "action_zh": "移到工作表开头",
+      "keys": ["Ctrl", "Home"],
+      "category": "navigation",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Click cell A1",
+        "detectable": false
+      }
+    },
+    {
+      "id": "excel-move-to-last-cell",
+      "action": "Move to Last Used Cell",
+      "action_zh": "移到最后使用的单元格",
+      "keys": ["Ctrl", "End"],
+      "category": "navigation",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Scroll and click last used cell",
+        "detectable": false
+      }
+    },
+    {
+      "id": "excel-move-to-edge",
+      "action": "Move to Edge of Data Region",
+      "action_zh": "移到数据区域边缘",
+      "keys": ["Ctrl", "Arrow"],
+      "category": "navigation",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Double-click cell border",
+        "detectable": false
+      }
+    },
+    {
+      "id": "excel-move-down-screen",
+      "action": "Move Down One Screen",
+      "action_zh": "向下翻页",
+      "keys": ["Page Down"],
+      "category": "navigation",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Scroll down one screen",
+        "detectable": false
+      }
+    },
+    {
+      "id": "excel-move-up-screen",
+      "action": "Move Up One Screen",
+      "action_zh": "向上翻页",
+      "keys": ["Page Up"],
+      "category": "navigation",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Scroll up one screen",
+        "detectable": false
+      }
+    },
+    {
+      "id": "excel-next-sheet",
+      "action": "Move to Next Sheet",
+      "action_zh": "移到下一个工作表",
+      "keys": ["Ctrl", "Page Down"],
+      "category": "navigation",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Click next sheet tab",
+        "detectable": false
+      }
+    },
+    {
+      "id": "excel-previous-sheet",
+      "action": "Move to Previous Sheet",
+      "action_zh": "移到上一个工作表",
+      "keys": ["Ctrl", "Page Up"],
+      "category": "navigation",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Click previous sheet tab",
+        "detectable": false
+      }
+    },
+    {
+      "id": "excel-go-to",
+      "action": "Open Go To Dialog",
+      "action_zh": "打开定位对话框",
+      "keys": ["Ctrl", "G"],
+      "category": "navigation",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Home > Find & Select > Go To",
+        "detectable": false
+      }
+    },
+    {
+      "id": "excel-find",
+      "action": "Find",
+      "action_zh": "查找",
+      "keys": ["Ctrl", "F"],
+      "category": "navigation",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Home > Find & Select > Find",
+        "detectable": false
+      }
+    },
+    {
+      "id": "excel-edit-cell",
+      "action": "Edit Active Cell",
+      "action_zh": "编辑当前单元格",
+      "keys": ["F2"],
+      "category": "editing",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Double-click the cell",
+        "detectable": true
+      }
+    },
+    {
+      "id": "excel-delete-contents",
+      "action": "Delete Cell Contents",
+      "action_zh": "删除单元格内容",
+      "keys": ["Delete"],
+      "category": "editing",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Right-click > Clear Contents",
+        "detectable": false
+      }
+    },
+    {
+      "id": "excel-new-line-in-cell",
+      "action": "Start New Line in Cell",
+      "action_zh": "在单元格内换行",
+      "keys": ["Alt", "Enter"],
+      "category": "editing",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": null,
+        "detectable": false
+      }
+    },
+    {
+      "id": "excel-fill-down",
+      "action": "Fill Down",
+      "action_zh": "向下填充",
+      "keys": ["Ctrl", "D"],
+      "category": "editing",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Home > Fill > Down",
+        "detectable": false
+      }
+    },
+    {
+      "id": "excel-fill-right",
+      "action": "Fill Right",
+      "action_zh": "向右填充",
+      "keys": ["Ctrl", "R"],
+      "category": "editing",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Home > Fill > Right",
+        "detectable": false
+      }
+    },
+    {
+      "id": "excel-undo",
+      "action": "Undo",
+      "action_zh": "撤销",
+      "keys": ["Ctrl", "Z"],
+      "category": "editing",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Click Undo button in Quick Access Toolbar",
+        "detectable": false
+      }
+    },
+    {
+      "id": "excel-redo",
+      "action": "Redo",
+      "action_zh": "重做",
+      "keys": ["Ctrl", "Y"],
+      "category": "editing",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Click Redo button in Quick Access Toolbar",
+        "detectable": false
+      }
+    },
+    {
+      "id": "excel-copy",
+      "action": "Copy",
+      "action_zh": "复制",
+      "keys": ["Ctrl", "C"],
+      "category": "editing",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Right-click > Copy",
+        "detectable": false
+      }
+    },
+    {
+      "id": "excel-cut",
+      "action": "Cut",
+      "action_zh": "剪切",
+      "keys": ["Ctrl", "X"],
+      "category": "editing",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Right-click > Cut",
+        "detectable": false
+      }
+    },
+    {
+      "id": "excel-paste",
+      "action": "Paste",
+      "action_zh": "粘贴",
+      "keys": ["Ctrl", "V"],
+      "category": "editing",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Right-click > Paste",
+        "detectable": false
+      }
+    },
+    {
+      "id": "excel-paste-special",
+      "action": "Paste Special",
+      "action_zh": "选择性粘贴",
+      "keys": ["Ctrl", "Alt", "V"],
+      "category": "editing",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Right-click > Paste Special",
+        "detectable": false
+      }
+    },
+    {
+      "id": "excel-insert-cells",
+      "action": "Insert Cells Dialog",
+      "action_zh": "插入单元格对话框",
+      "keys": ["Ctrl", "Shift", "+"],
+      "category": "editing",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Right-click > Insert",
+        "detectable": false
+      }
+    },
+    {
+      "id": "excel-delete-cells",
+      "action": "Delete Cells Dialog",
+      "action_zh": "删除单元格对话框",
+      "keys": ["Ctrl", "-"],
+      "category": "editing",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Right-click > Delete",
+        "detectable": false
+      }
+    },
+    {
+      "id": "excel-flash-fill",
+      "action": "Flash Fill",
+      "action_zh": "快速填充",
+      "keys": ["Ctrl", "E"],
+      "category": "editing",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Data > Flash Fill",
+        "detectable": false
+      }
+    },
+    {
+      "id": "excel-find-replace",
+      "action": "Find and Replace",
+      "action_zh": "查找和替换",
+      "keys": ["Ctrl", "H"],
+      "category": "editing",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Home > Find & Select > Replace",
+        "detectable": false
+      }
+    },
+    {
+      "id": "excel-bold",
+      "action": "Apply Bold",
+      "action_zh": "加粗",
+      "keys": ["Ctrl", "B"],
+      "category": "formatting",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Home > Bold button",
+        "detectable": false
+      }
+    },
+    {
+      "id": "excel-italic",
+      "action": "Apply Italic",
+      "action_zh": "斜体",
+      "keys": ["Ctrl", "I"],
+      "category": "formatting",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Home > Italic button",
+        "detectable": false
+      }
+    },
+    {
+      "id": "excel-underline",
+      "action": "Apply Underline",
+      "action_zh": "下划线",
+      "keys": ["Ctrl", "U"],
+      "category": "formatting",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Home > Underline button",
+        "detectable": false
+      }
+    },
+    {
+      "id": "excel-strikethrough",
+      "action": "Apply Strikethrough",
+      "action_zh": "删除线",
+      "keys": ["Ctrl", "5"],
+      "category": "formatting",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Format Cells > Font > Strikethrough",
+        "detectable": false
+      }
+    },
+    {
+      "id": "excel-format-cells",
+      "action": "Open Format Cells Dialog",
+      "action_zh": "打开设置单元格格式对话框",
+      "keys": ["Ctrl", "1"],
+      "category": "formatting",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Right-click > Format Cells",
+        "detectable": false
+      }
+    },
+    {
+      "id": "excel-format-currency",
+      "action": "Apply Currency Format",
+      "action_zh": "应用货币格式",
+      "keys": ["Ctrl", "Shift", "$"],
+      "category": "formatting",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Home > Number Format > Currency",
+        "detectable": false
+      }
+    },
+    {
+      "id": "excel-format-percentage",
+      "action": "Apply Percentage Format",
+      "action_zh": "应用百分比格式",
+      "keys": ["Ctrl", "Shift", "%"],
+      "category": "formatting",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Home > Number Format > Percentage",
+        "detectable": false
+      }
+    },
+    {
+      "id": "excel-format-date",
+      "action": "Apply Date Format",
+      "action_zh": "应用日期格式",
+      "keys": ["Ctrl", "Shift", "#"],
+      "category": "formatting",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Home > Number Format > Short Date",
+        "detectable": false
+      }
+    },
+    {
+      "id": "excel-format-time",
+      "action": "Apply Time Format",
+      "action_zh": "应用时间格式",
+      "keys": ["Ctrl", "Shift", "@"],
+      "category": "formatting",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Home > Number Format > Time",
+        "detectable": false
+      }
+    },
+    {
+      "id": "excel-format-general",
+      "action": "Apply General Number Format",
+      "action_zh": "应用常规数字格式",
+      "keys": ["Ctrl", "Shift", "~"],
+      "category": "formatting",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Home > Number Format > General",
+        "detectable": false
+      }
+    },
+    {
+      "id": "excel-format-scientific",
+      "action": "Apply Scientific Format",
+      "action_zh": "应用科学计数格式",
+      "keys": ["Ctrl", "Shift", "^"],
+      "category": "formatting",
+      "difficulty": 3,
+      "mouse_equivalent": {
+        "description": "Home > Number Format > Scientific",
+        "detectable": false
+      }
+    },
+    {
+      "id": "excel-add-outline-border",
+      "action": "Add Outline Border",
+      "action_zh": "添加外框线",
+      "keys": ["Ctrl", "Shift", "&"],
+      "category": "formatting",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Home > Borders > Outside Borders",
+        "detectable": false
+      }
+    },
+    {
+      "id": "excel-remove-border",
+      "action": "Remove Outline Border",
+      "action_zh": "删除外框线",
+      "keys": ["Ctrl", "Shift", "_"],
+      "category": "formatting",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Home > Borders > No Border",
+        "detectable": false
+      }
+    },
+    {
+      "id": "excel-hide-rows",
+      "action": "Hide Selected Rows",
+      "action_zh": "隐藏选定行",
+      "keys": ["Ctrl", "9"],
+      "category": "formatting",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Right-click row header > Hide",
+        "detectable": false
+      }
+    },
+    {
+      "id": "excel-hide-columns",
+      "action": "Hide Selected Columns",
+      "action_zh": "隐藏选定列",
+      "keys": ["Ctrl", "0"],
+      "category": "formatting",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Right-click column header > Hide",
+        "detectable": false
+      }
+    },
+    {
+      "id": "excel-autosum",
+      "action": "Insert AutoSum Formula",
+      "action_zh": "插入自动求和公式",
+      "keys": ["Alt", "="],
+      "category": "formula",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Home > AutoSum",
+        "detectable": false
+      }
+    },
+    {
+      "id": "excel-insert-function",
+      "action": "Insert Function",
+      "action_zh": "插入函数",
+      "keys": ["Shift", "F3"],
+      "category": "formula",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Formulas > Insert Function",
+        "detectable": false
+      }
+    },
+    {
+      "id": "excel-toggle-reference",
+      "action": "Toggle Absolute/Relative Reference",
+      "action_zh": "切换绝对/相对引用",
+      "keys": ["F4"],
+      "category": "formula",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": null,
+        "detectable": false
+      }
+    },
+    {
+      "id": "excel-array-formula",
+      "action": "Enter Array Formula",
+      "action_zh": "输入数组公式",
+      "keys": ["Ctrl", "Shift", "Enter"],
+      "category": "formula",
+      "difficulty": 3,
+      "mouse_equivalent": {
+        "description": null,
+        "detectable": false
+      }
+    },
+    {
+      "id": "excel-show-formulas",
+      "action": "Toggle Show Formulas",
+      "action_zh": "显示/隐藏公式",
+      "keys": ["Ctrl", "`"],
+      "category": "formula",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Formulas > Show Formulas",
+        "detectable": false
+      }
+    },
+    {
+      "id": "excel-calculate-all",
+      "action": "Calculate All Worksheets",
+      "action_zh": "计算所有工作表",
+      "keys": ["F9"],
+      "category": "formula",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Formulas > Calculate Now",
+        "detectable": false
+      }
+    },
+    {
+      "id": "excel-calculate-active-sheet",
+      "action": "Calculate Active Worksheet",
+      "action_zh": "计算当前工作表",
+      "keys": ["Shift", "F9"],
+      "category": "formula",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Formulas > Calculate Sheet",
+        "detectable": false
+      }
+    },
+    {
+      "id": "excel-expand-formula-bar",
+      "action": "Expand/Collapse Formula Bar",
+      "action_zh": "展开/折叠编辑栏",
+      "keys": ["Ctrl", "Shift", "U"],
+      "category": "formula",
+      "difficulty": 3,
+      "mouse_equivalent": {
+        "description": "Click expand arrow on formula bar",
+        "detectable": false
+      }
+    },
+    {
+      "id": "excel-select-all",
+      "action": "Select Entire Worksheet",
+      "action_zh": "选择整个工作表",
+      "keys": ["Ctrl", "A"],
+      "category": "selection",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Click the Select All button (top-left corner)",
+        "detectable": false
+      }
+    },
+    {
+      "id": "excel-select-column",
+      "action": "Select Entire Column",
+      "action_zh": "选择整列",
+      "keys": ["Ctrl", "Space"],
+      "category": "selection",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Click column header",
+        "detectable": false
+      }
+    },
+    {
+      "id": "excel-select-row",
+      "action": "Select Entire Row",
+      "action_zh": "选择整行",
+      "keys": ["Shift", "Space"],
+      "category": "selection",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Click row header",
+        "detectable": false
+      }
+    },
+    {
+      "id": "excel-extend-selection",
+      "action": "Extend Selection by One Cell",
+      "action_zh": "将选区扩展一个单元格",
+      "keys": ["Shift", "Arrow"],
+      "category": "selection",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Click and drag to extend selection",
+        "detectable": false
+      }
+    },
+    {
+      "id": "excel-extend-to-last-nonblank",
+      "action": "Extend Selection to Last Nonblank Cell",
+      "action_zh": "将选区扩展到最后一个非空白单元格",
+      "keys": ["Ctrl", "Shift", "Arrow"],
+      "category": "selection",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Click and drag to extend selection",
+        "detectable": false
+      }
+    },
+    {
+      "id": "excel-extend-to-beginning",
+      "action": "Extend Selection to Beginning of Worksheet",
+      "action_zh": "将选区扩展到工作表开头",
+      "keys": ["Ctrl", "Shift", "Home"],
+      "category": "selection",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": null,
+        "detectable": false
+      }
+    },
+    {
+      "id": "excel-extend-to-end",
+      "action": "Extend Selection to Last Used Cell",
+      "action_zh": "将选区扩展到最后使用的单元格",
+      "keys": ["Ctrl", "Shift", "End"],
+      "category": "selection",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": null,
+        "detectable": false
+      }
+    },
+    {
+      "id": "excel-toggle-ribbon",
+      "action": "Toggle Ribbon Display",
+      "action_zh": "显示/隐藏功能区",
+      "keys": ["Ctrl", "F1"],
+      "category": "view",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Double-click ribbon tab",
+        "detectable": false
+      }
+    },
+    {
+      "id": "excel-zoom-in",
+      "action": "Zoom In",
+      "action_zh": "放大",
+      "keys": ["Ctrl", "Alt", "+"],
+      "category": "view",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Drag zoom slider right",
+        "detectable": false
+      }
+    },
+    {
+      "id": "excel-full-screen",
+      "action": "Toggle Full Screen View",
+      "action_zh": "切换全屏视图",
+      "keys": ["Ctrl", "Shift", "F1"],
+      "category": "view",
+      "difficulty": 3,
+      "mouse_equivalent": {
+        "description": "View > Full Screen",
+        "detectable": false
+      }
+    },
+    {
+      "id": "excel-freeze-panes",
+      "action": "Freeze/Unfreeze Panes",
+      "action_zh": "冻结/取消冻结窗格",
+      "keys": ["Alt", "W", "F", "F"],
+      "category": "view",
+      "difficulty": 3,
+      "mouse_equivalent": {
+        "description": "View > Freeze Panes",
+        "detectable": false
+      }
+    },
+    {
+      "id": "excel-split-window",
+      "action": "Split Window",
+      "action_zh": "拆分窗口",
+      "keys": ["Alt", "W", "S"],
+      "category": "view",
+      "difficulty": 3,
+      "mouse_equivalent": {
+        "description": "View > Split",
+        "detectable": false
+      }
+    },
+    {
+      "id": "excel-insert-hyperlink",
+      "action": "Insert Hyperlink",
+      "action_zh": "插入超链接",
+      "keys": ["Ctrl", "K"],
+      "category": "editing",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Insert > Hyperlink",
+        "detectable": false
+      }
+    },
+    {
+      "id": "excel-create-table",
+      "action": "Create Table",
+      "action_zh": "创建表格",
+      "keys": ["Ctrl", "T"],
+      "category": "editing",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Insert > Table",
+        "detectable": false
+      }
+    },
+    {
+      "id": "excel-spelling",
+      "action": "Check Spelling",
+      "action_zh": "拼写检查",
+      "keys": ["F7"],
+      "category": "editing",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Review > Spelling",
+        "detectable": false
+      }
+    },
+    {
+      "id": "excel-context-menu",
+      "action": "Open Context Menu",
+      "action_zh": "打开上下文菜单",
+      "keys": ["Shift", "F10"],
+      "category": "editing",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Right-click",
+        "detectable": true
+      }
+    },
+    {
+      "id": "excel-quick-analysis",
+      "action": "Display Quick Analysis",
+      "action_zh": "显示快速分析",
+      "keys": ["Ctrl", "Q"],
+      "category": "view",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Click Quick Analysis button after selecting range",
+        "detectable": true
+      }
+    },
+    {
+      "id": "excel-enter-move-down",
+      "action": "Complete Entry and Move Down",
+      "action_zh": "确认输入并向下移动",
+      "keys": ["Enter"],
+      "category": "editing",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": null,
+        "detectable": false
+      }
+    },
+    {
+      "id": "excel-cancel-entry",
+      "action": "Cancel Entry",
+      "action_zh": "取消输入",
+      "keys": ["Escape"],
+      "category": "editing",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Click X in formula bar",
+        "detectable": false
+      }
+    }
+  ]
+}

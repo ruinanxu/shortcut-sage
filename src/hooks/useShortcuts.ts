@@ -6,6 +6,7 @@ export function useShortcuts() {
   const [shortcuts, setShortcuts] = useState<ShortcutInfo[]>([]);
   const [recommendations, setRecommendations] = useState<Recommendation[]>([]);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<Error | null>(null);
 
   useEffect(() => {
     Promise.all([
@@ -16,9 +17,12 @@ export function useShortcuts() {
         setShortcuts(s);
         setRecommendations(r);
       })
-      .catch((e) => console.error("shortcuts load failed:", e))
+      .catch((e) => {
+        console.error("shortcuts load failed:", e);
+        setError(e instanceof Error ? e : new Error(String(e)));
+      })
       .finally(() => setLoading(false));
   }, []);
 
-  return { shortcuts, recommendations, loading };
+  return { shortcuts, recommendations, loading, error };
 }

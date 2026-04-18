@@ -1,4 +1,5 @@
 import type { ShortcutInfo } from "../types";
+import { KeyBadge } from "./KeyBadge";
 
 interface Props {
   shortcut: ShortcutInfo;
@@ -19,9 +20,7 @@ export function ShortcutRow({ shortcut, onAdd, added }: Props) {
           )}
         </div>
         <div style={{ marginTop: 4 }}>
-          {shortcut.keys.map((k) => (
-            <kbd key={k} className="kbd">{k}</kbd>
-          ))}
+          <KeyBadge keys={shortcut.keys} />
           <span className="dim" style={{ marginLeft: 8, fontSize: 11 }}>
             难度 {shortcut.difficulty} · {shortcut.category}
           </span>

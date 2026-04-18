@@ -21,7 +21,9 @@ pub fn record_hit(conn: &Connection, shortcut_id: &str) -> Result<()> {
 }
 
 pub fn get_usage(conn: &Connection, shortcut_id: &str, days: u32) -> Result<Vec<UsageRecord>> {
-    let since = (Utc::now() - chrono::Duration::days(days.saturating_sub(1) as i64))
+    // Issue #23: days=N means the last N calendar days (today inclusive).
+    // No saturating_sub(1): days=1 returns only today, days=7 returns 7 days, etc.
+    let since = (Utc::now() - chrono::Duration::days(days as i64))
         .format("%Y-%m-%d").to_string();
     let mut stmt = conn.prepare(
         "SELECT shortcut_id, date, hits, misses FROM usage_records
@@ -39,7 +41,8 @@ pub fn get_usage(conn: &Connection, shortcut_id: &str, days: u32) -> Result<Vec<
 }
 
 pub fn get_all_usage(conn: &Connection, days: u32) -> Result<Vec<UsageRecord>> {
-    let since = (Utc::now() - chrono::Duration::days(days.saturating_sub(1) as i64))
+    // Issue #23: same fix as get_usage — days=N means last N calendar days.
+    let since = (Utc::now() - chrono::Duration::days(days as i64))
         .format("%Y-%m-%d").to_string();
     let mut stmt = conn.prepare(
         "SELECT shortcut_id, date, hits, misses FROM usage_records
@@ -54,6 +57,12 @@ pub fn get_all_usage(conn: &Connection, days: u32) -> Result<Vec<UsageRecord>> {
         })
     })?.collect::<Result<Vec<_>>>()?;
     Ok(records)
+}
+
+/// Returns the total number of usage records across all time.
+/// Used to determine whether a user is brand-new (count == 0).
+pub fn total_usage_count(conn: &Connection) -> Result<i64> {
+    conn.query_row("SELECT COUNT(*) FROM usage_records", [], |row| row.get(0))
 }
 
 pub fn get_today_summary(conn: &Connection) -> Result<Vec<(String, i64)>> {
