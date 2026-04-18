@@ -1,4 +1,6 @@
 import { useState, useEffect } from "react";
+import { invoke } from "@tauri-apps/api/core";
+import { ScheduleStrategy } from "../types";
 
 const APPS = ["vscode", "chrome", "figma", "system"] as const;
 const PLATFORMS = ["windows", "macos", "linux"] as const;
@@ -47,6 +49,11 @@ export function Settings() {
   const [notifyEnabled, setNotifyEnabled] = useState(
     () => localStorage.getItem("daily_notification_enabled") === "true"
   );
+  const [strategy, setStrategy] = useState<ScheduleStrategy>("sequential");
+
+  useEffect(() => {
+    invoke<string>("get_schedule_strategy").then(s => setStrategy(s as ScheduleStrategy));
+  }, []);
 
   useEffect(() => {
     localStorage.setItem("default_app", defaultApp);
@@ -60,6 +67,11 @@ export function Settings() {
     const next = !notifyEnabled;
     setNotifyEnabled(next);
     localStorage.setItem("daily_notification_enabled", String(next));
+  }
+
+  function handleStrategyChange(val: ScheduleStrategy) {
+    setStrategy(val);
+    invoke("set_schedule_strategy", { strategy: val });
   }
 
   return (
@@ -117,8 +129,32 @@ export function Settings() {
         </div>
         <Toggle on={notifyEnabled} onToggle={handleToggle} />
       </div>
+      <div className="card">
+        <h3>策略</h3>
+        <div style={{ display: "flex", gap: 16, marginTop: 12, alignItems: "center" }}>
+          <label style={{ display: "flex", alignItems: "center", gap: 8 }}>
+            <span style={{ fontSize: 14 }}>学习策略:</span>
+            <select
+              value={strategy}
+              onChange={(e) => handleStrategyChange(e.target.value as ScheduleStrategy)}
+              style={{
+                padding: "4px 8px",
+                borderRadius: "var(--radius)",
+                border: "1px solid var(--surface2)",
+                background: "var(--surface)",
+                color: "var(--text)",
+                fontSize: 14,
+              }}
+            >
+              <option value="sequential">顺序（默认）</option>
+              <option value="weakest">最弱优先</option>
+              <option value="manual">手动</option>
+            </select>
+          </label>
+        </div>
+      </div>
       <p className="dim" style={{ marginTop: 32, fontSize: 11, textAlign: "center" }}>
-        ShortcutSage v0.1 — Phase 2
+        ShortcutSage v0.1 — Phase 3
       </p>
     </div>
   );

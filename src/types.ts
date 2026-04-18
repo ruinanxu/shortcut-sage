@@ -50,3 +50,5 @@ export interface TodayStatus {
   checkin_count: number;
   streak: number;
 }
+
+export type ScheduleStrategy = "sequential" | "weakest" | "manual";
