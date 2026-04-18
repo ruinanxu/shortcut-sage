@@ -85,4 +85,44 @@ mod tests {
         let targets = get_active_targets(&conn).unwrap();
         assert_eq!(targets.len(), 0);
     }
+
+    #[test]
+    fn test_archive_nonexistent_target_returns_error() {
+        let conn = test_conn();
+        let result = archive_target(&conn, "nonexistent-uuid");
+        assert!(result.is_err());
+    }
+
+    #[test]
+    fn test_add_duplicate_target_is_idempotent() {
+        let conn = test_conn();
+        add_target(&conn, "vscode-copy", "vscode", "windows").unwrap();
+        add_target(&conn, "vscode-copy", "vscode", "windows").unwrap();
+        let targets = get_active_targets(&conn).unwrap();
+        assert_eq!(targets.len(), 1);
+    }
+
+    #[test]
+    fn test_multiple_targets_ordered_by_added_at() {
+        let conn = test_conn();
+        add_target(&conn, "first", "vscode", "windows").unwrap();
+        add_target(&conn, "second", "vscode", "windows").unwrap();
+        add_target(&conn, "third", "vscode", "windows").unwrap();
+        let targets = get_active_targets(&conn).unwrap();
+        assert_eq!(targets.len(), 3);
+        assert_eq!(targets[0].shortcut_id, "first");
+        assert_eq!(targets[2].shortcut_id, "third");
+    }
+
+    #[test]
+    fn test_archived_targets_not_returned() {
+        let conn = test_conn();
+        add_target(&conn, "a", "vscode", "windows").unwrap();
+        add_target(&conn, "b", "vscode", "windows").unwrap();
+        let targets = get_active_targets(&conn).unwrap();
+        archive_target(&conn, &targets[0].id).unwrap();
+        let targets = get_active_targets(&conn).unwrap();
+        assert_eq!(targets.len(), 1);
+        assert_eq!(targets[0].shortcut_id, "b");
+    }
 }

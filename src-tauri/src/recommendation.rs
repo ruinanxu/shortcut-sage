@@ -145,4 +145,38 @@ mod tests {
         assert_eq!(recs[0].shortcut_id, "rarely");
         assert_eq!(recs[0].reason, "low_usage");
     }
+
+    #[test]
+    fn max_three_recommendations() {
+        let shortcuts: Vec<Shortcut> = (0..10)
+            .map(|i| make_shortcut(&format!("s{i}"), i as u8))
+            .collect();
+        let recs = recommend(&shortcuts, &[], &[], 0);
+        assert_eq!(recs.len(), 3);
+    }
+
+    #[test]
+    fn all_active_returns_empty() {
+        let shortcuts = vec![make_shortcut("a", 1), make_shortcut("b", 2)];
+        let targets = vec![make_target("a"), make_target("b")];
+        let recs = recommend(&shortcuts, &targets, &[], 0);
+        assert!(recs.is_empty());
+    }
+
+    #[test]
+    fn empty_shortcuts_returns_empty() {
+        let recs = recommend(&[], &[], &[], 0);
+        assert!(recs.is_empty());
+    }
+
+    #[test]
+    fn no_usage_data_for_candidate_sorts_to_front() {
+        let shortcuts = vec![
+            make_shortcut("has_usage", 1),
+            make_shortcut("no_usage", 1),
+        ];
+        let usage = vec![make_usage("has_usage", 50)];
+        let recs = recommend(&shortcuts, &[], &usage, 1);
+        assert_eq!(recs[0].shortcut_id, "no_usage");
+    }
 }

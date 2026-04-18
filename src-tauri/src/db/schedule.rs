@@ -324,4 +324,50 @@ mod tests {
         set_strategy(&c, "sequential").unwrap();
         assert_eq!(get_strategy(&c).unwrap(), "sequential");
     }
+
+    #[test]
+    fn test_update_today_schedule() {
+        let c = conn();
+        let sched = update_today_schedule(&c, "shortcut-a", "manual").unwrap();
+        assert_eq!(sched.shortcut_id, "shortcut-a");
+        assert_eq!(sched.strategy, "manual");
+        // Update same day → different shortcut
+        let sched2 = update_today_schedule(&c, "shortcut-b", "sequential").unwrap();
+        assert_eq!(sched2.shortcut_id, "shortcut-b");
+        assert_eq!(sched2.strategy, "sequential");
+    }
+
+    #[test]
+    fn test_streak_broken_by_gap() {
+        let c = conn();
+        let today = chrono::Local::now().date_naive();
+        // today, yesterday → 2-day streak
+        let d0 = today.format("%Y-%m-%dT10:00:00").to_string();
+        let d1 = (today - chrono::Duration::days(1)).format("%Y-%m-%dT10:00:00").to_string();
+        // skip day 2, add day 3 → should not extend streak
+        let d3 = (today - chrono::Duration::days(3)).format("%Y-%m-%dT10:00:00").to_string();
+        c.execute("INSERT INTO checkins (shortcut_id, checked_at) VALUES ('x', ?1)", rusqlite::params![d0]).unwrap();
+        c.execute("INSERT INTO checkins (shortcut_id, checked_at) VALUES ('x', ?1)", rusqlite::params![d1]).unwrap();
+        c.execute("INSERT INTO checkins (shortcut_id, checked_at) VALUES ('x', ?1)", rusqlite::params![d3]).unwrap();
+        assert_eq!(streak(&c).unwrap(), 2);
+    }
+
+    #[test]
+    fn test_record_checkin_returns_row_id() {
+        let c = conn();
+        let id1 = record_checkin(&c, "x").unwrap();
+        let id2 = record_checkin(&c, "x").unwrap();
+        assert!(id2 > id1);
+    }
+
+    #[test]
+    fn test_today_checkin_count_different_shortcuts() {
+        let c = conn();
+        record_checkin(&c, "a").unwrap();
+        record_checkin(&c, "a").unwrap();
+        record_checkin(&c, "b").unwrap();
+        assert_eq!(today_checkin_count(&c, "a").unwrap(), 2);
+        assert_eq!(today_checkin_count(&c, "b").unwrap(), 1);
+        assert_eq!(today_checkin_count(&c, "c").unwrap(), 0);
+    }
 }

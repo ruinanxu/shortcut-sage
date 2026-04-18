@@ -134,4 +134,112 @@ mod tests {
         let pressed: HashSet<String> = ["ctrl", "a"].iter().map(|s| s.to_string()).collect();
         assert_eq!(match_shortcut(&pressed, &shortcuts), None);
     }
+
+    #[test]
+    fn test_match_shortcut_subset_no_match() {
+        use crate::shortcuts::schema::Shortcut;
+        let shortcuts = vec![Shortcut {
+            id: "cmd-palette".to_string(),
+            action: "Command Palette".to_string(),
+            action_zh: None,
+            keys: vec!["ctrl".to_string(), "shift".to_string(), "p".to_string()],
+            category: "test".to_string(),
+            difficulty: 1,
+            mouse_equivalent: None,
+        }];
+        // Only two of three keys pressed → no match
+        let pressed: HashSet<String> = ["ctrl", "shift"].iter().map(|s| s.to_string()).collect();
+        assert_eq!(match_shortcut(&pressed, &shortcuts), None);
+    }
+
+    #[test]
+    fn test_match_shortcut_superset_no_match() {
+        use crate::shortcuts::schema::Shortcut;
+        let shortcuts = vec![Shortcut {
+            id: "copy".to_string(),
+            action: "Copy".to_string(),
+            action_zh: None,
+            keys: vec!["ctrl".to_string(), "c".to_string()],
+            category: "test".to_string(),
+            difficulty: 1,
+            mouse_equivalent: None,
+        }];
+        // Extra key pressed → no match (exact set equality)
+        let pressed: HashSet<String> = ["ctrl", "c", "shift"].iter().map(|s| s.to_string()).collect();
+        assert_eq!(match_shortcut(&pressed, &shortcuts), None);
+    }
+
+    #[test]
+    fn test_match_shortcut_empty_shortcuts() {
+        let pressed: HashSet<String> = ["ctrl", "c"].iter().map(|s| s.to_string()).collect();
+        assert_eq!(match_shortcut(&pressed, &[]), None);
+    }
+
+    #[test]
+    fn test_match_shortcut_empty_pressed() {
+        use crate::shortcuts::schema::Shortcut;
+        let shortcuts = vec![Shortcut {
+            id: "copy".to_string(),
+            action: "Copy".to_string(),
+            action_zh: None,
+            keys: vec!["ctrl".to_string(), "c".to_string()],
+            category: "test".to_string(),
+            difficulty: 1,
+            mouse_equivalent: None,
+        }];
+        assert_eq!(match_shortcut(&HashSet::new(), &shortcuts), None);
+    }
+
+    #[test]
+    fn test_match_first_matching_shortcut() {
+        use crate::shortcuts::schema::Shortcut;
+        let shortcuts = vec![
+            Shortcut {
+                id: "first".to_string(),
+                action: "First".to_string(),
+                action_zh: None,
+                keys: vec!["ctrl".to_string(), "a".to_string()],
+                category: "test".to_string(),
+                difficulty: 1,
+                mouse_equivalent: None,
+            },
+            Shortcut {
+                id: "second".to_string(),
+                action: "Second".to_string(),
+                action_zh: None,
+                keys: vec!["ctrl".to_string(), "a".to_string()],
+                category: "test".to_string(),
+                difficulty: 1,
+                mouse_equivalent: None,
+            },
+        ];
+        let pressed: HashSet<String> = ["ctrl", "a"].iter().map(|s| s.to_string()).collect();
+        assert_eq!(match_shortcut(&pressed, &shortcuts), Some("first".to_string()));
+    }
+
+    #[test]
+    fn test_key_to_str_letters_and_numbers() {
+        assert_eq!(key_to_str(&rdev::Key::KeyA), Some("a".to_string()));
+        assert_eq!(key_to_str(&rdev::Key::KeyZ), Some("z".to_string()));
+        assert_eq!(key_to_str(&rdev::Key::Num0), Some("0".to_string()));
+        assert_eq!(key_to_str(&rdev::Key::Num9), Some("9".to_string()));
+    }
+
+    #[test]
+    fn test_key_to_str_modifiers() {
+        assert_eq!(key_to_str(&rdev::Key::ShiftLeft), Some("shift".to_string()));
+        assert_eq!(key_to_str(&rdev::Key::ShiftRight), Some("shift".to_string()));
+        assert_eq!(key_to_str(&rdev::Key::Alt), Some("alt".to_string()));
+        assert_eq!(key_to_str(&rdev::Key::MetaLeft), Some("meta".to_string()));
+    }
+
+    #[test]
+    fn test_key_to_str_special_keys() {
+        assert_eq!(key_to_str(&rdev::Key::Tab), Some("tab".to_string()));
+        assert_eq!(key_to_str(&rdev::Key::Return), Some("enter".to_string()));
+        assert_eq!(key_to_str(&rdev::Key::Escape), Some("escape".to_string()));
+        assert_eq!(key_to_str(&rdev::Key::Space), Some("space".to_string()));
+        assert_eq!(key_to_str(&rdev::Key::F1), Some("f1".to_string()));
+        assert_eq!(key_to_str(&rdev::Key::F12), Some("f12".to_string()));
+    }
 }

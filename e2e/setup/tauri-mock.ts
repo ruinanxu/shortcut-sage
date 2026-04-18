@@ -60,6 +60,20 @@ const usageData = [
   { shortcut_id: "vscode-quick-open", date: "2026-04-16", hits: 8, misses: 1 },
 ];
 
+// Daily schedule + checkin stub data
+const todayDate = new Date().toISOString().slice(0, 10);
+const initialSchedule = {
+  date: todayDate,
+  shortcut_id: "vscode-quick-open",
+  strategy: "sequential",
+};
+
+const checkinCalendar = [todayDate];
+
+const apps = [
+  { id: "vscode", name: "VS Code", platform: "windows" },
+];
+
 // ---------------------------------------------------------------------------
 // Inject mock before page load
 // ---------------------------------------------------------------------------
@@ -78,11 +92,17 @@ export async function injectTauriMock(page: Page): Promise<void> {
       recs,
       usage,
       initialTargets,
+      schedule,
+      checkinDates,
+      appList,
     }: {
       shortcuts: typeof allShortcuts;
       recs: typeof recommendations;
       usage: typeof usageData;
       initialTargets: typeof activeTargets;
+      schedule: typeof initialSchedule;
+      checkinDates: typeof checkinCalendar;
+      appList: typeof apps;
     }) => {
       // ---- callbacks registry (needed by transformCallback / runCallback) ----
       const callbacks = new Map<number, (data: unknown) => void>();
@@ -157,6 +177,9 @@ export async function injectTauriMock(page: Page): Promise<void> {
       // Mutable active targets list (stateful mock)
       const mutableTargets = initialTargets.map((t) => ({ ...t }));
       let nextTargetId = 2;
+      let mutableSchedule = { ...schedule };
+      let checkinCount = 0;
+      let currentStrategy = "sequential";
 
       // ---- core invoke mock --------------------------------------------------
       async function invoke(
@@ -207,6 +230,63 @@ export async function injectTauriMock(page: Page): Promise<void> {
             return null;
           }
 
+          case "ensure_today_schedule":
+            return mutableSchedule;
+
+          case "get_today_status":
+            return {
+              schedule: mutableSchedule,
+              checkin_count: checkinCount,
+              streak: checkinCount > 0 ? 1 : 0,
+            };
+
+          case "record_checkin_cmd": {
+            checkinCount++;
+            return {
+              schedule: mutableSchedule,
+              checkin_count: checkinCount,
+              streak: 1,
+            };
+          }
+
+          case "change_today_schedule": {
+            const ids = mutableTargets.map((t) => t.shortcut_id);
+            if (ids.length === 0) throw new Error("no active targets");
+            const pos = ids.indexOf(mutableSchedule.shortcut_id);
+            const nextPos = (pos + 1) % ids.length;
+            mutableSchedule = {
+              ...mutableSchedule,
+              shortcut_id: ids[nextPos],
+            };
+            return mutableSchedule;
+          }
+
+          case "set_today_manual": {
+            const sid = args?.["shortcutId"] as string;
+            mutableSchedule = { ...mutableSchedule, shortcut_id: sid, strategy: "manual" };
+            return mutableSchedule;
+          }
+
+          case "get_schedule_strategy":
+            return currentStrategy;
+
+          case "set_schedule_strategy": {
+            currentStrategy = args?.["strategy"] as string;
+            return null;
+          }
+
+          case "get_checkin_calendar_cmd":
+            return checkinDates;
+
+          case "list_apps_cmd":
+            return appList;
+
+          case "list_shortcuts_by_app_cmd":
+            return shortcuts;
+
+          case "show_main_window":
+            return null;
+
           default:
             console.warn(`[tauri-mock] Unhandled command: ${cmd}`);
             return null;
@@ -238,6 +318,9 @@ export async function injectTauriMock(page: Page): Promise<void> {
       recs: recommendations,
       usage: usageData,
       initialTargets: activeTargets,
+      schedule: initialSchedule,
+      checkinDates: checkinCalendar,
+      appList: apps,
     }
   );
 }

@@ -107,4 +107,42 @@ mod tests {
         assert_eq!(summary[0].0, "vscode-command-palette");
         assert_eq!(summary[0].1, 2);
     }
+
+    #[test]
+    fn test_total_usage_count_starts_at_zero() {
+        let conn = test_conn();
+        assert_eq!(total_usage_count(&conn).unwrap(), 0);
+    }
+
+    #[test]
+    fn test_total_usage_count_increments() {
+        let conn = test_conn();
+        record_hit(&conn, "a").unwrap();
+        record_hit(&conn, "b").unwrap();
+        // Each shortcut gets one row per date → 2 rows
+        assert_eq!(total_usage_count(&conn).unwrap(), 2);
+    }
+
+    #[test]
+    fn test_get_usage_empty() {
+        let conn = test_conn();
+        let records = get_usage(&conn, "nonexistent", 7).unwrap();
+        assert!(records.is_empty());
+    }
+
+    #[test]
+    fn test_get_all_usage() {
+        let conn = test_conn();
+        record_hit(&conn, "a").unwrap();
+        record_hit(&conn, "b").unwrap();
+        let all = get_all_usage(&conn, 7).unwrap();
+        assert_eq!(all.len(), 2);
+    }
+
+    #[test]
+    fn test_get_today_summary_empty() {
+        let conn = test_conn();
+        let summary = get_today_summary(&conn).unwrap();
+        assert!(summary.is_empty());
+    }
 }

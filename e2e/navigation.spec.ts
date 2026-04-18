@@ -6,8 +6,8 @@ test.beforeEach(async ({ page }) => {
   await page.goto("/");
 });
 
-test("loads on dashboard tab by default", async ({ page }) => {
-  await expect(page.getByRole("heading", { name: "本周目标" })).toBeVisible();
+test("loads on today tab by default", async ({ page }) => {
+  await expect(page.getByRole("heading", { name: "今日练习" })).toBeVisible();
 });
 
 test("switches to library tab", async ({ page }) => {
@@ -16,7 +16,7 @@ test("switches to library tab", async ({ page }) => {
 });
 
 test("switches to history tab", async ({ page }) => {
-  await page.getByRole("button", { name: "历史" }).click();
+  await page.getByRole("button", { name: "历史", exact: true }).click();
   await expect(page.getByRole("heading", { name: "历史图表" })).toBeVisible();
 });
 
@@ -25,8 +25,8 @@ test("switches to settings tab", async ({ page }) => {
   await expect(page.getByRole("heading", { name: "设置" })).toBeVisible();
 });
 
-test("navigates back to dashboard from another tab", async ({ page }) => {
+test("navigates back to today from another tab", async ({ page }) => {
   await page.getByRole("button", { name: "快捷键库" }).click();
   await page.getByRole("button", { name: "本周目标" }).click();
-  await expect(page.getByRole("heading", { name: "本周目标" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "今日练习" })).toBeVisible();
 });
