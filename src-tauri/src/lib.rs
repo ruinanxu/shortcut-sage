@@ -162,7 +162,11 @@ fn ensure_today_schedule(
     }
     let targets = db::targets::get_active_targets(&conn).map_err(|e| e.to_string())?;
     let ids: Vec<String> = targets.into_iter().map(|t| t.shortcut_id).collect();
-    db::schedule::assign_sequential(&conn, &ids).map_err(|e| e.to_string())
+    let strategy = db::schedule::get_strategy(&conn).map_err(|e| e.to_string())?;
+    match strategy.as_str() {
+        "weakest" => db::schedule::assign_weakest_first(&conn, &ids).map_err(|e| e.to_string()),
+        _ => db::schedule::assign_sequential(&conn, &ids).map_err(|e| e.to_string()),
+    }
 }
 
 #[tauri::command]
@@ -191,7 +195,11 @@ fn change_today_schedule(
     if db::schedule::get_today(&conn).map_err(|e| e.to_string())?.is_none() {
         let targets = db::targets::get_active_targets(&conn).map_err(|e| e.to_string())?;
         let ids: Vec<String> = targets.into_iter().map(|t| t.shortcut_id).collect();
-        db::schedule::assign_sequential(&conn, &ids).map_err(|e| e.to_string())?;
+        let strategy = db::schedule::get_strategy(&conn).map_err(|e| e.to_string())?;
+        match strategy.as_str() {
+            "weakest" => db::schedule::assign_weakest_first(&conn, &ids).map_err(|e| e.to_string())?,
+            _ => db::schedule::assign_sequential(&conn, &ids).map_err(|e| e.to_string())?,
+        };
     }
     let current = db::schedule::get_today(&conn)
         .map_err(|e| e.to_string())?
@@ -212,6 +220,34 @@ fn change_today_schedule(
     let schedule = db::schedule::update_today_schedule(&conn, new_id, "sequential").map_err(|e| e.to_string())?;
     let _ = app_handle.emit("schedule:updated", ());
     Ok(schedule)
+}
+
+#[tauri::command]
+fn get_schedule_strategy(
+    state: tauri::State<Arc<Mutex<Connection>>>,
+) -> Result<String, String> {
+    let conn = state.lock().map_err(|e| e.to_string())?;
+    db::schedule::get_strategy(&conn).map_err(|e| e.to_string())
+}
+
+#[tauri::command]
+fn set_schedule_strategy(
+    state: tauri::State<Arc<Mutex<Connection>>>,
+    strategy: String,
+) -> Result<(), String> {
+    if !["sequential", "weakest", "manual"].contains(&strategy.as_str()) {
+        return Err(format!("invalid strategy: {strategy}"));
+    }
+    let conn = state.lock().map_err(|e| e.to_string())?;
+    db::schedule::set_strategy(&conn, &strategy).map_err(|e| e.to_string())
+}
+
+#[tauri::command]
+fn get_checkin_calendar_cmd(
+    state: tauri::State<Arc<Mutex<Connection>>>,
+) -> Result<Vec<String>, String> {
+    let conn = state.lock().map_err(|e| e.to_string())?;
+    db::schedule::get_checkin_calendar(&conn).map_err(|e| e.to_string())
 }
 
 // ---------------------------------------------------------------------------
@@ -374,6 +410,9 @@ pub fn run() {
             ensure_today_schedule,
             record_checkin_cmd,
             change_today_schedule,
+            get_schedule_strategy,
+            set_schedule_strategy,
+            get_checkin_calendar_cmd,
             show_main_window,
         ])
         .run(tauri::generate_context!())

@@ -178,6 +178,36 @@ pub fn streak(conn: &Connection) -> Result<i64> {
     Ok(count)
 }
 
+pub fn get_checkin_calendar(conn: &Connection) -> Result<Vec<String>> {
+    let mut stmt = conn.prepare(
+        "SELECT DISTINCT date(checked_at) as d FROM checkins ORDER BY d DESC",
+    )?;
+    let dates = stmt
+        .query_map([], |row| row.get(0))?
+        .collect::<Result<Vec<String>>>()?;
+    Ok(dates)
+}
+
+pub fn get_strategy(conn: &Connection) -> Result<String> {
+    let val: Option<String> = conn
+        .query_row(
+            "SELECT value FROM settings WHERE key = 'schedule_strategy'",
+            [],
+            |row| row.get(0),
+        )
+        .ok();
+    Ok(val.unwrap_or_else(|| "sequential".to_string()))
+}
+
+pub fn set_strategy(conn: &Connection, strategy: &str) -> Result<()> {
+    conn.execute(
+        "INSERT INTO settings (key, value) VALUES ('schedule_strategy', ?1)
+         ON CONFLICT(key) DO UPDATE SET value = ?1",
+        rusqlite::params![strategy],
+    )?;
+    Ok(())
+}
+
 /// Updates (or inserts) today's schedule with the given shortcut_id and strategy.
 pub fn update_today_schedule(conn: &Connection, shortcut_id: &str, strategy: &str) -> Result<DailySchedule> {
     let today = Local::now().format("%Y-%m-%d").to_string();
@@ -259,5 +289,39 @@ mod tests {
         let c = conn();
         let result = assign_weakest_first(&c, &[]).unwrap();
         assert!(result.is_none());
+    }
+
+    #[test]
+    fn test_get_checkin_calendar_returns_distinct_dates() {
+        let c = conn();
+        c.execute(
+            "INSERT INTO checkins (shortcut_id, checked_at) VALUES ('x', '2026-01-01T10:00:00')",
+            [],
+        ).unwrap();
+        c.execute(
+            "INSERT INTO checkins (shortcut_id, checked_at) VALUES ('x', '2026-01-01T18:00:00')",
+            [],
+        ).unwrap();
+        c.execute(
+            "INSERT INTO checkins (shortcut_id, checked_at) VALUES ('x', '2026-01-03T09:00:00')",
+            [],
+        ).unwrap();
+        let dates = get_checkin_calendar(&c).unwrap();
+        assert_eq!(dates, vec!["2026-01-03".to_string(), "2026-01-01".to_string()]);
+    }
+
+    #[test]
+    fn test_strategy_default_is_sequential() {
+        let c = conn();
+        assert_eq!(get_strategy(&c).unwrap(), "sequential");
+    }
+
+    #[test]
+    fn test_set_and_get_strategy() {
+        let c = conn();
+        set_strategy(&c, "weakest").unwrap();
+        assert_eq!(get_strategy(&c).unwrap(), "weakest");
+        set_strategy(&c, "sequential").unwrap();
+        assert_eq!(get_strategy(&c).unwrap(), "sequential");
     }
 }
