@@ -94,6 +94,84 @@ fn resolve_shortcut_data(app: &tauri::AppHandle) -> Result<std::path::PathBuf, S
     Err(format!("shortcut data not found at {resource_path:?} or {dev_path:?}"))
 }
 
+#[derive(serde::Serialize)]
+pub struct AppInfo {
+    pub id: String,
+    pub name: String,
+    pub platform: String,
+}
+
+fn resolve_shortcut_dir(app: &tauri::AppHandle) -> Result<std::path::PathBuf, String> {
+    let resource_dir = app
+        .path()
+        .resource_dir()
+        .map_err(|e| e.to_string())?
+        .join("shortcut-data");
+    if resource_dir.exists() {
+        return Ok(resource_dir);
+    }
+    let manifest = std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR"));
+    let workspace_root = match manifest.parent() {
+        Some(p) => p.to_path_buf(),
+        None => std::path::PathBuf::from("."),
+    };
+    let dev_dir = workspace_root.join("shortcut-data");
+    if dev_dir.exists() {
+        return Ok(dev_dir);
+    }
+    Err(format!("shortcut-data directory not found at {resource_dir:?} or {dev_dir:?}"))
+}
+
+#[tauri::command]
+fn list_apps_cmd(app: tauri::AppHandle) -> Result<Vec<AppInfo>, String> {
+    let dir = resolve_shortcut_dir(&app)?;
+    let mut apps: Vec<AppInfo> = std::fs::read_dir(&dir)
+        .map_err(|e| e.to_string())?
+        .filter_map(|entry| {
+            let entry = entry.ok()?;
+            let path = entry.path();
+            if path.extension()?.to_str()? != "json" {
+                return None;
+            }
+            let stem = path.file_stem()?.to_str()?.to_string();
+            let app_id = stem.strip_suffix("-windows")?.to_string();
+            let lib = shortcuts::load_library(&path).ok()?;
+            Some(AppInfo {
+                id: app_id,
+                name: lib.app,
+                platform: lib.platform,
+            })
+        })
+        .collect();
+    apps.sort_by(|a, b| a.name.cmp(&b.name));
+    Ok(apps)
+}
+
+#[tauri::command]
+fn list_shortcuts_by_app_cmd(
+    app: tauri::AppHandle,
+    app_id: String,
+) -> Result<Vec<ShortcutInfo>, String> {
+    let dir = resolve_shortcut_dir(&app)?;
+    let filename = format!("{app_id}-windows.json");
+    let path = dir.join(&filename);
+    if !path.exists() {
+        return Err(format!("shortcut file not found: {filename}"));
+    }
+    let shortcuts = shortcuts::list_all(&path).map_err(|e| e.to_string())?;
+    Ok(shortcuts
+        .into_iter()
+        .map(|s| ShortcutInfo {
+            id: s.id,
+            action: s.action,
+            action_zh: s.action_zh,
+            keys: s.keys,
+            category: s.category,
+            difficulty: s.difficulty,
+        })
+        .collect())
+}
+
 #[tauri::command]
 fn list_shortcuts_cmd(app: tauri::AppHandle) -> Result<Vec<ShortcutInfo>, String> {
     let path = resolve_shortcut_data(&app)?;
@@ -418,6 +496,8 @@ pub fn run() {
             archive_target_cmd,
             get_usage_cmd,
             list_shortcuts_cmd,
+            list_apps_cmd,
+            list_shortcuts_by_app_cmd,
             get_recommendations_cmd,
             get_today_status,
             ensure_today_schedule,
