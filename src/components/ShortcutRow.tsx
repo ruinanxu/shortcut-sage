@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import type { ShortcutInfo } from "../types";
 import { KeyBadge } from "./KeyBadge";
 
@@ -8,6 +9,8 @@ interface Props {
 }
 
 export function ShortcutRow({ shortcut, onAdd, added }: Props) {
+  const { t } = useTranslation();
+
   return (
     <div className="card row" style={{ marginBottom: 8 }}>
       <div style={{ flex: 1 }}>
@@ -22,7 +25,7 @@ export function ShortcutRow({ shortcut, onAdd, added }: Props) {
         <div style={{ marginTop: 4 }}>
           <KeyBadge keys={shortcut.keys} />
           <span className="dim" style={{ marginLeft: 8, fontSize: 11 }}>
-            难度 {shortcut.difficulty} · {shortcut.category}
+            {t("common.difficulty")} {shortcut.difficulty} · {shortcut.category}
           </span>
         </div>
       </div>
@@ -31,7 +34,7 @@ export function ShortcutRow({ shortcut, onAdd, added }: Props) {
         onClick={() => !added && onAdd(shortcut.id)}
         disabled={added}
       >
-        {added ? "已添加" : "添加目标"}
+        {added ? t("library.added") : t("library.addTarget")}
       </button>
     </div>
   );

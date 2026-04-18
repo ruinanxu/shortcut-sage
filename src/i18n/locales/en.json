@@ -1,0 +1,72 @@
+{
+  "nav": {
+    "today": "Today",
+    "library": "Library",
+    "history": "History",
+    "settings": "Settings"
+  },
+  "common": {
+    "loading": "Loading…",
+    "retry": "Retry",
+    "all": "All",
+    "difficulty": "Difficulty",
+    "app": "App"
+  },
+  "today": {
+    "title": "Today's Practice",
+    "noShortcuts": "No shortcuts added yet",
+    "goAdd": "Add shortcuts",
+    "noTarget": "No target for today",
+    "hint": "Click ✓ Used in the pill widget to check in",
+    "streak": "Day streak",
+    "todayCheckins": "Today's check-ins",
+    "selectTarget": "Select today's target",
+    "changeTarget": "Change today's target",
+    "changing": "Changing…",
+    "viewHistory": "View history",
+    "confirmChange": "Change today's target?",
+    "changeFailed": "Failed to change, please retry",
+    "setFailed": "Failed to set, please retry",
+    "loadFailed": "Failed to load"
+  },
+  "library": {
+    "title": "Shortcut Library",
+    "searchPlaceholder": "Search…",
+    "clearSearch": "Clear search",
+    "showCount": "Showing {{shown}} / {{total}}",
+    "noMatch": "No matching shortcuts.",
+    "addTarget": "Add target",
+    "added": "Added"
+  },
+  "history": {
+    "title": "History",
+    "calendar": "Check-in Calendar",
+    "noTracking": "No shortcuts being tracked."
+  },
+  "settings": {
+    "title": "Settings",
+    "defaultAppPlatform": "Default App / Platform",
+    "defaultApp": "Default app:",
+    "defaultPlatform": "Default platform:",
+    "notification": "Daily Summary Notification",
+    "notificationDesc": "Automatically send a daily shortcut usage summary at 20:00 (Beijing time).",
+    "strategy": "Strategy",
+    "strategyLabel": "Learning strategy:",
+    "strategySequential": "Sequential (default)",
+    "strategyWeakest": "Weakest first",
+    "strategyManual": "Manual",
+    "language": "Language",
+    "languageLabel": "UI Language:"
+  },
+  "target": {
+    "mastered": "✓ Mastered",
+    "archive": "Archive",
+    "last7days": "Last 7 days: {{count}} times",
+    "progress": "{{pct}}% progress (50 / week = 100%)"
+  },
+  "pill": {
+    "setTarget": "Set today's target →",
+    "checkedIn": "✓ Checked in!",
+    "checkIn": "✓ Used"
+  }
+}

@@ -1,10 +1,12 @@
 import { useState, useMemo, useCallback } from "react";
+import { useTranslation } from "react-i18next";
 import { useLibrary } from "../hooks/useLibrary";
 import { useTargets } from "../hooks/useTargets";
 import { useDefaultTarget } from "../hooks/useDefaultTarget";
 import { ShortcutRow } from "../components/ShortcutRow";
 
 export function Library() {
+  const { t } = useTranslation();
   const { apps, selectedAppId, setSelectedAppId, shortcuts, loading } = useLibrary();
   const { targets, addTarget, loading: targetsLoading } = useTargets();
   const { defaultApp, defaultPlatform } = useDefaultTarget();
@@ -59,17 +61,17 @@ export function Library() {
     [addTarget, defaultApp, defaultPlatform]
   );
 
-  if (loading || targetsLoading) return <div className="page dim">加载中…</div>;
+  if (loading || targetsLoading) return <div className="page dim">{t("common.loading")}</div>;
 
   return (
     <div className="page" style={{ padding: 0 }}>
       {/* Search */}
       <div style={{ padding: "12px 16px 8px", position: "relative" }}>
-        <h2 style={{ margin: "0 0 8px" }}>快捷键库</h2>
+        <h2 style={{ margin: "0 0 8px" }}>{t("library.title")}</h2>
         <div style={{ position: "relative" }}>
           <input
             type="text"
-            placeholder="搜索…"
+            placeholder={t("library.searchPlaceholder")}
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             style={{
@@ -99,7 +101,7 @@ export function Library() {
                 lineHeight: 1,
                 padding: "0 4px",
               }}
-              aria-label="清除搜索"
+              aria-label={t("library.clearSearch")}
             >
               ×
             </button>
@@ -157,7 +159,7 @@ export function Library() {
               cursor: "pointer",
             }}
           >
-            全部
+            {t("common.all")}
           </button>
           {categories.map((cat) => (
             <button
@@ -184,7 +186,7 @@ export function Library() {
       {/* Count */}
       {isFiltered && (
         <div className="dim" style={{ fontSize: 12, padding: "0 16px 8px" }}>
-          显示 {filtered.length} / {shortcuts.length} 条
+          {t("library.showCount", { shown: filtered.length, total: shortcuts.length })}
         </div>
       )}
 
@@ -199,7 +201,7 @@ export function Library() {
           />
         ))}
         {filtered.length === 0 && (
-          <p className="dim">没有匹配的快捷键。</p>
+          <p className="dim">{t("library.noMatch")}</p>
         )}
       </div>
     </div>

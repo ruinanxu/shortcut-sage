@@ -1,16 +1,15 @@
+import { useTranslation } from "react-i18next";
+
 interface NavBarProps {
   active: string;
   onChange: (tab: string) => void;
 }
 
-const TABS = [
-  { id: "today", label: "本周目标" },
-  { id: "library", label: "快捷键库" },
-  { id: "history", label: "历史" },
-  { id: "settings", label: "设置" },
-];
+const TAB_IDS = ["today", "library", "history", "settings"] as const;
 
 export function NavBar({ active, onChange }: NavBarProps) {
+  const { t } = useTranslation();
+
   return (
     <nav style={{
       display: "flex",
@@ -19,13 +18,13 @@ export function NavBar({ active, onChange }: NavBarProps) {
       background: "var(--surface)",
       borderBottom: "1px solid var(--surface2)",
     }}>
-      {TABS.map((tab) => (
+      {TAB_IDS.map((id) => (
         <button
-          key={tab.id}
-          onClick={() => onChange(tab.id)}
-          className={`nav-item${active === tab.id ? " active" : ""}`}
+          key={id}
+          onClick={() => onChange(id)}
+          className={`nav-item${active === id ? " active" : ""}`}
         >
-          {tab.label}
+          {t(`nav.${id}`)}
         </button>
       ))}
     </nav>

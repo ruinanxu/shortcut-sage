@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { invoke } from "@tauri-apps/api/core";
+import { useTranslation } from "react-i18next";
 import { ScheduleStrategy } from "../types";
 
 const APPS = ["vscode", "chrome", "figma", "system"] as const;
@@ -40,6 +41,7 @@ function Toggle({ on, onToggle }: { on: boolean; onToggle: () => void }) {
 }
 
 export function Settings() {
+  const { t, i18n } = useTranslation();
   const [defaultApp, setDefaultApp] = useState(
     () => localStorage.getItem("default_app") ?? "vscode"
   );
@@ -76,12 +78,12 @@ export function Settings() {
 
   return (
     <div className="page">
-      <h2>设置</h2>
+      <h2>{t("settings.title")}</h2>
       <div className="card">
-        <h3>默认应用 / 平台</h3>
+        <h3>{t("settings.defaultAppPlatform")}</h3>
         <div style={{ display: "flex", gap: 16, marginTop: 12, alignItems: "center", flexWrap: "wrap" }}>
           <label style={{ display: "flex", alignItems: "center", gap: 8 }}>
-            <span style={{ fontSize: 14 }}>默认应用:</span>
+            <span style={{ fontSize: 14 }}>{t("settings.defaultApp")}</span>
             <select
               value={defaultApp}
               onChange={(e) => setDefaultApp(e.target.value)}
@@ -100,7 +102,7 @@ export function Settings() {
             </select>
           </label>
           <label style={{ display: "flex", alignItems: "center", gap: 8 }}>
-            <span style={{ fontSize: 14 }}>默认平台:</span>
+            <span style={{ fontSize: 14 }}>{t("settings.defaultPlatform")}</span>
             <select
               value={defaultPlatform}
               onChange={(e) => setDefaultPlatform(e.target.value)}
@@ -122,18 +124,18 @@ export function Settings() {
       </div>
       <div className="card row" style={{ alignItems: "center" }}>
         <div style={{ flex: 1 }}>
-          <h3>每日摘要通知</h3>
+          <h3>{t("settings.notification")}</h3>
           <p className="dim" style={{ marginTop: 4, fontSize: 13 }}>
-            每天 20:00（北京时间）自动发送今日快捷键使用摘要。
+            {t("settings.notificationDesc")}
           </p>
         </div>
         <Toggle on={notifyEnabled} onToggle={handleToggle} />
       </div>
       <div className="card">
-        <h3>策略</h3>
+        <h3>{t("settings.strategy")}</h3>
         <div style={{ display: "flex", gap: 16, marginTop: 12, alignItems: "center" }}>
           <label style={{ display: "flex", alignItems: "center", gap: 8 }}>
-            <span style={{ fontSize: 14 }}>学习策略:</span>
+            <span style={{ fontSize: 14 }}>{t("settings.strategyLabel")}</span>
             <select
               value={strategy}
               onChange={(e) => handleStrategyChange(e.target.value as ScheduleStrategy)}
@@ -146,9 +148,32 @@ export function Settings() {
                 fontSize: 14,
               }}
             >
-              <option value="sequential">顺序（默认）</option>
-              <option value="weakest">最弱优先</option>
-              <option value="manual">手动</option>
+              <option value="sequential">{t("settings.strategySequential")}</option>
+              <option value="weakest">{t("settings.strategyWeakest")}</option>
+              <option value="manual">{t("settings.strategyManual")}</option>
+            </select>
+          </label>
+        </div>
+      </div>
+      <div className="card">
+        <h3>{t("settings.language")}</h3>
+        <div style={{ display: "flex", gap: 16, marginTop: 12, alignItems: "center" }}>
+          <label style={{ display: "flex", alignItems: "center", gap: 8 }}>
+            <span style={{ fontSize: 14 }}>{t("settings.languageLabel")}</span>
+            <select
+              value={i18n.language}
+              onChange={(e) => i18n.changeLanguage(e.target.value)}
+              style={{
+                padding: "4px 8px",
+                borderRadius: "var(--radius)",
+                border: "1px solid var(--surface2)",
+                background: "var(--surface)",
+                color: "var(--text)",
+                fontSize: 14,
+              }}
+            >
+              <option value="zh">中文</option>
+              <option value="en">English</option>
             </select>
           </label>
         </div>

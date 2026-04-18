@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { invoke } from '@tauri-apps/api/core';
 import { listen } from '@tauri-apps/api/event';
+import { useTranslation } from 'react-i18next';
 import type { TodayStatus, ShortcutInfo } from '../../types';
 
 function renderKeyCombo(keys: string[]) {
@@ -17,6 +18,7 @@ function renderKeyCombo(keys: string[]) {
 }
 
 export default function PillApp() {
+  const { t } = useTranslation();
   const [status, setStatus] = useState<TodayStatus | null>(null);
   const [shortcuts, setShortcuts] = useState<ShortcutInfo[]>([]);
   const [checkedIn, setCheckedIn] = useState(false);
@@ -98,7 +100,7 @@ export default function PillApp() {
     return (
       <div className="pill">
         <div className="pill-drag-bg" data-tauri-drag-region />
-        <span className="pill-empty" onClick={handleOpenApp}>设置今日目标 →</span>
+        <span className="pill-empty" onClick={handleOpenApp}>{t("pill.setTarget")}</span>
       </div>
     );
   }
@@ -121,7 +123,7 @@ export default function PillApp() {
         onClick={handleCheckin}
         disabled={checking}
       >
-        {checkedIn ? '✓ 已打卡！' : '✓ 用了'}
+        {checkedIn ? t('pill.checkedIn') : t('pill.checkIn')}
       </button>
     </div>
   );

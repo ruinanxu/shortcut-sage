@@ -1,6 +1,9 @@
 import "@testing-library/jest-dom/vitest";
 import { vi } from "vitest";
 
+// Initialize i18n for tests (uses zh.json as default)
+import "../i18n";
+
 // Default mock responses — tests can override via vi.mocked()
 const defaultResponses: Record<string, unknown> = {
   get_active_targets: [],

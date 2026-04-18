@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { invoke } from "@tauri-apps/api/core";
 import { listen } from "@tauri-apps/api/event";
+import { useTranslation } from "react-i18next";
 import type { TodayStatus, ShortcutInfo, ShortcutTarget, ScheduleStrategy } from "../types";
 import "./Today.css";
 
@@ -22,6 +23,7 @@ function KeyCombo({ keys }: { keys: string[] }) {
 }
 
 export function Today({ onNavigate }: TodayProps) {
+  const { t } = useTranslation();
   const [status, setStatus] = useState<TodayStatus | null>(null);
   const [shortcuts, setShortcuts] = useState<ShortcutInfo[]>([]);
   const [targets, setTargets] = useState<ShortcutTarget[]>([]);
@@ -91,13 +93,13 @@ export function Today({ onNavigate }: TodayProps) {
   }, []);
 
   const handleChangeTarget = async () => {
-    if (!window.confirm("确定要更换今日目标吗？")) return;
+    if (!window.confirm(t("today.confirmChange"))) return;
     setChanging(true);
     try {
       await invoke("change_today_schedule");
       await loadAll();
     } catch (e) {
-      setError("更换失败，请重试");
+      setError(t("today.changeFailed"));
       console.error(e);
     } finally {
       setChanging(false);
@@ -111,7 +113,7 @@ export function Today({ onNavigate }: TodayProps) {
       await invoke("set_today_manual", { shortcutId });
       await loadAll();
     } catch (e) {
-      setError("设置失败，请重试");
+      setError(t("today.setFailed"));
       console.error(e);
     } finally {
       setChanging(false);
@@ -119,15 +121,15 @@ export function Today({ onNavigate }: TodayProps) {
   };
 
   if (loading) {
-    return <div className="page dim">加载中…</div>;
+    return <div className="page dim">{t("common.loading")}</div>;
   }
 
   if (error) {
     return (
       <div className="today-error">
-        <p>加载失败</p>
+        <p>{t("today.loadFailed")}</p>
         <p className="today-error-detail">{error}</p>
-        <button className="btn" onClick={loadAll}>重试</button>
+        <button className="btn" onClick={loadAll}>{t("common.retry")}</button>
       </div>
     );
   }
@@ -135,11 +137,11 @@ export function Today({ onNavigate }: TodayProps) {
   if (shortcuts.length === 0) {
     return (
       <div className="today-page">
-        <h2>今日练习</h2>
+        <h2>{t("today.title")}</h2>
         <div className="empty-state">
-          <span>还没有添加快捷键</span>
+          <span>{t("today.noShortcuts")}</span>
           <button className="btn" onClick={() => onNavigate("library")}>
-            去添加
+            {t("today.goAdd")}
           </button>
         </div>
       </div>
@@ -152,7 +154,7 @@ export function Today({ onNavigate }: TodayProps) {
 
   return (
     <div className="today-page">
-      <h2>今日练习</h2>
+      <h2>{t("today.title")}</h2>
 
       <div className={`shortcut-card${justCheckedIn ? ' shortcut-card--pulse' : ''}`}>
         {todayShortcut ? (
@@ -164,21 +166,21 @@ export function Today({ onNavigate }: TodayProps) {
             <div className="shortcut-app">{todayShortcut.category}</div>
           </>
         ) : (
-          <div className="dim">暂无今日目标</div>
+          <div className="dim">{t("today.noTarget")}</div>
         )}
       </div>
 
-      <p className="today-hint">在顶部气泡点击 ✓ 用了 即可打卡</p>
+      <p className="today-hint">{t("today.hint")}</p>
 
       <div className="streak-row">
         <div className="stat-item">
           <span className="stat-value">🔥 {status?.streak ?? 0}</span>
-          <span className="stat-label">连续天</span>
+          <span className="stat-label">{t("today.streak")}</span>
         </div>
         <div className="streak-sep" />
         <div className="stat-item">
           <span className="stat-value">{status?.checkin_count ?? 0}</span>
-          <span className="stat-label">今日打卡</span>
+          <span className="stat-label">{t("today.todayCheckins")}</span>
         </div>
       </div>
 
@@ -191,7 +193,7 @@ export function Today({ onNavigate }: TodayProps) {
             disabled={changing}
             style={{ opacity: changing ? 0.6 : 1 }}
           >
-            <option value="" disabled>选择今日目标</option>
+            <option value="" disabled>{t("today.selectTarget")}</option>
             {targets.map((t) => {
               const info = shortcuts.find((s) => s.id === t.shortcut_id);
               return (
@@ -208,11 +210,11 @@ export function Today({ onNavigate }: TodayProps) {
             disabled={changing}
             style={{ opacity: changing ? 0.6 : 1 }}
           >
-            {changing ? "更换中…" : "更换今日目标"}
+            {changing ? t("today.changing") : t("today.changeTarget")}
           </button>
         )}
         <button className="btn ghost" onClick={() => onNavigate("history")}>
-          查看历史
+          {t("today.viewHistory")}
         </button>
       </div>
     </div>

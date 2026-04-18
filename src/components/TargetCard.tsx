@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { invoke } from "@tauri-apps/api/core";
+import { useTranslation } from "react-i18next";
 import type { ShortcutTarget, UsageRecord, ShortcutInfo } from "../types";
 
 interface Props {
@@ -9,6 +10,7 @@ interface Props {
 }
 
 export function TargetCard({ target, shortcutInfo, onArchive }: Props) {
+  const { t } = useTranslation();
   const [usage, setUsage] = useState<UsageRecord[]>([]);
 
   useEffect(() => {
@@ -29,7 +31,7 @@ export function TargetCard({ target, shortcutInfo, onArchive }: Props) {
           {shortcutInfo?.action ?? target.shortcut_id}
         </span>
         {isMastered && (
-          <span style={{ color: "var(--accent2)", fontSize: 12 }}>✓ 已掌握</span>
+          <span style={{ color: "var(--accent2)", fontSize: 12 }}>{t("target.mastered")}</span>
         )}
         <span className="spacer" />
         <button
@@ -37,7 +39,7 @@ export function TargetCard({ target, shortcutInfo, onArchive }: Props) {
           onClick={() => onArchive(target.id)}
           style={{ fontSize: 12, padding: "3px 10px" }}
         >
-          归档
+          {t("target.archive")}
         </button>
       </div>
       {shortcutInfo && shortcutInfo.keys.length > 0 && (
@@ -46,8 +48,8 @@ export function TargetCard({ target, shortcutInfo, onArchive }: Props) {
         </div>
       )}
       <div className="dim" style={{ marginTop: 4, fontSize: 12 }}>
-        <span>App: {target.app}</span>
-        <span style={{ marginLeft: 12 }}>过去 7 天：{totalHits} 次</span>
+        <span>{t("common.app")}: {target.app}</span>
+        <span style={{ marginLeft: 12 }}>{t("target.last7days", { count: totalHits })}</span>
       </div>
       <div className="progress-bar">
         <div
@@ -59,7 +61,7 @@ export function TargetCard({ target, shortcutInfo, onArchive }: Props) {
         />
       </div>
       <div className="dim" style={{ marginTop: 4, fontSize: 11 }}>
-        {pct}% 进度（50 次 / 周 = 100%）
+        {t("target.progress", { pct })}
       </div>
     </div>
   );

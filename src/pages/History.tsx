@@ -1,10 +1,12 @@
 import { useState, useEffect } from "react";
 import { invoke } from "@tauri-apps/api/core";
+import { useTranslation } from "react-i18next";
 import { useTargets } from "../hooks/useTargets";
 import { useShortcuts } from "../hooks/useShortcuts";
 import { UsageChart } from "../components/UsageChart";
 
 function CheckinCalendar() {
+  const { t } = useTranslation();
   const [checkedDates, setCheckedDates] = useState<Set<string>>(new Set());
 
   useEffect(() => {
@@ -24,7 +26,7 @@ function CheckinCalendar() {
 
   return (
     <div className="card">
-      <h3>打卡日历</h3>
+      <h3>{t("history.calendar")}</h3>
       <div style={{ display: "flex", flexWrap: "wrap", gap: 4, marginTop: 12 }}>
         {days.map(day => {
           const checked = checkedDates.has(day);
@@ -57,26 +59,27 @@ function CheckinCalendar() {
 }
 
 export function History() {
+  const { t } = useTranslation();
   const { targets, loading: targetsLoading } = useTargets();
   const { shortcuts, loading: shortcutsLoading } = useShortcuts();
 
-  if (targetsLoading || shortcutsLoading) return <div className="page dim">加载中…</div>;
+  if (targetsLoading || shortcutsLoading) return <div className="page dim">{t("common.loading")}</div>;
 
   const shortcutMap = new Map(shortcuts.map((s) => [s.id, s]));
 
   if (targets.length === 0) {
     return (
       <div className="page">
-        <h2>历史图表</h2>
+        <h2>{t("history.title")}</h2>
         <CheckinCalendar />
-        <p className="dim">还没有追踪的快捷键。</p>
+        <p className="dim">{t("history.noTracking")}</p>
       </div>
     );
   }
 
   return (
     <div className="page">
-      <h2>历史图表</h2>
+      <h2>{t("history.title")}</h2>
       <CheckinCalendar />
       {targets.map((t) => {
         const shortcut = shortcutMap.get(t.shortcut_id);
