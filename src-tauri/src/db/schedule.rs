@@ -74,6 +74,49 @@ pub fn assign_sequential(
     get_today(conn)
 }
 
+pub fn assign_weakest_first(
+    conn: &Connection,
+    active_shortcut_ids: &[String],
+) -> Result<Option<DailySchedule>> {
+    if active_shortcut_ids.is_empty() {
+        return Ok(None);
+    }
+    let today = Local::now().format("%Y-%m-%d").to_string();
+
+    let mut counts: std::collections::HashMap<String, i64> = active_shortcut_ids
+        .iter()
+        .map(|id| (id.clone(), 0))
+        .collect();
+
+    let mut stmt = conn.prepare(
+        "SELECT shortcut_id, COUNT(*) as cnt FROM checkins GROUP BY shortcut_id",
+    )?;
+    let rows = stmt.query_map([], |row| {
+        Ok((row.get::<_, String>(0)?, row.get::<_, i64>(1)?))
+    })?;
+    for row in rows {
+        let (id, cnt) = row?;
+        if counts.contains_key(&id) {
+            counts.insert(id, cnt);
+        }
+    }
+
+    let weakest = active_shortcut_ids
+        .iter()
+        .min_by_key(|id| counts.get(*id).copied().unwrap_or(0)) // ties broken by position in active_shortcut_ids (insertion order)
+        .unwrap()
+        .clone();
+
+    conn.execute(
+        "INSERT INTO daily_schedule (date, shortcut_id, strategy)
+         VALUES (?1, ?2, 'weakest')
+         ON CONFLICT(date) DO NOTHING",
+        rusqlite::params![today, weakest],
+    )?;
+
+    get_today(conn)
+}
+
 /// Records a check-in for the given shortcut.
 pub fn record_checkin(conn: &Connection, shortcut_id: &str) -> Result<i64> {
     // Store as local time without timezone offset so SQLite date() can parse it.
@@ -196,5 +239,25 @@ mod tests {
             rusqlite::params![today],
         ).unwrap();
         assert_eq!(streak(&c).unwrap(), 1);
+    }
+
+    #[test]
+    fn test_assign_weakest_first_picks_least_used() {
+        let c = conn();
+        let ids = vec!["a".to_string(), "b".to_string(), "c".to_string()];
+        record_checkin(&c, "b").unwrap();
+        record_checkin(&c, "b").unwrap();
+        record_checkin(&c, "c").unwrap();
+
+        let sched = assign_weakest_first(&c, &ids).unwrap().unwrap();
+        assert_eq!(sched.shortcut_id, "a");
+        assert_eq!(sched.strategy, "weakest");
+    }
+
+    #[test]
+    fn test_assign_weakest_first_empty() {
+        let c = conn();
+        let result = assign_weakest_first(&c, &[]).unwrap();
+        assert!(result.is_none());
     }
 }
