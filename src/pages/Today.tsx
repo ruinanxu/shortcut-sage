@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { invoke } from "@tauri-apps/api/core";
 import { listen } from "@tauri-apps/api/event";
-import type { TodayStatus, ShortcutInfo } from "../types";
+import type { TodayStatus, ShortcutInfo, ShortcutTarget, ScheduleStrategy } from "../types";
 import "./Today.css";
 
 interface TodayProps {
@@ -24,6 +24,8 @@ function KeyCombo({ keys }: { keys: string[] }) {
 export function Today({ onNavigate }: TodayProps) {
   const [status, setStatus] = useState<TodayStatus | null>(null);
   const [shortcuts, setShortcuts] = useState<ShortcutInfo[]>([]);
+  const [targets, setTargets] = useState<ShortcutTarget[]>([]);
+  const [strategy, setStrategy] = useState<ScheduleStrategy>("sequential");
   const [loading, setLoading] = useState(true);
   const [changing, setChanging] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -46,12 +48,16 @@ export function Today({ onNavigate }: TodayProps) {
     setError(null);
     try {
       await invoke("ensure_today_schedule");
-      const [s, list] = await Promise.all([
+      const [s, list, activeTargets, strat] = await Promise.all([
         invoke<TodayStatus>("get_today_status"),
         invoke<ShortcutInfo[]>("list_shortcuts_cmd"),
+        invoke<ShortcutTarget[]>("get_active_targets"),
+        invoke<string>("get_schedule_strategy"),
       ]);
       setStatus(s);
       setShortcuts(list);
+      setTargets(activeTargets);
+      setStrategy(strat as ScheduleStrategy);
     } catch (e: unknown) {
       const msg = e instanceof Error ? e.message : String(e);
       setError(msg || "Failed to load");
@@ -92,6 +98,20 @@ export function Today({ onNavigate }: TodayProps) {
       await loadAll();
     } catch (e) {
       setError("更换失败，请重试");
+      console.error(e);
+    } finally {
+      setChanging(false);
+    }
+  };
+
+  const handleManualSelect = async (shortcutId: string) => {
+    if (!shortcutId) return;
+    setChanging(true);
+    try {
+      await invoke("set_today_manual", { shortcutId });
+      await loadAll();
+    } catch (e) {
+      setError("设置失败，请重试");
       console.error(e);
     } finally {
       setChanging(false);
@@ -163,14 +183,34 @@ export function Today({ onNavigate }: TodayProps) {
       </div>
 
       <div className="action-buttons">
-        <button
-          className="btn secondary"
-          onClick={handleChangeTarget}
-          disabled={changing}
-          style={{ opacity: changing ? 0.6 : 1 }}
-        >
-          {changing ? "更换中…" : "更换今日目标"}
-        </button>
+        {strategy === "manual" ? (
+          <select
+            className="btn secondary"
+            value={status?.schedule?.shortcut_id ?? ""}
+            onChange={(e) => handleManualSelect(e.target.value)}
+            disabled={changing}
+            style={{ opacity: changing ? 0.6 : 1 }}
+          >
+            <option value="" disabled>选择今日目标</option>
+            {targets.map((t) => {
+              const info = shortcuts.find((s) => s.id === t.shortcut_id);
+              return (
+                <option key={t.shortcut_id} value={t.shortcut_id}>
+                  {info ? (info.action_zh ?? info.action) : t.shortcut_id}
+                </option>
+              );
+            })}
+          </select>
+        ) : (
+          <button
+            className="btn secondary"
+            onClick={handleChangeTarget}
+            disabled={changing}
+            style={{ opacity: changing ? 0.6 : 1 }}
+          >
+            {changing ? "更换中…" : "更换今日目标"}
+          </button>
+        )}
         <button className="btn ghost" onClick={() => onNavigate("history")}>
           查看历史
         </button>

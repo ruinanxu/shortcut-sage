@@ -250,6 +250,19 @@ fn get_checkin_calendar_cmd(
     db::schedule::get_checkin_calendar(&conn).map_err(|e| e.to_string())
 }
 
+#[tauri::command]
+fn set_today_manual(
+    state: tauri::State<Arc<Mutex<Connection>>>,
+    app_handle: tauri::AppHandle,
+    shortcut_id: String,
+) -> Result<db::schedule::DailySchedule, String> {
+    let conn = state.lock().map_err(|e| e.to_string())?;
+    let schedule = db::schedule::update_today_schedule(&conn, &shortcut_id, "manual")
+        .map_err(|e| e.to_string())?;
+    let _ = app_handle.emit("schedule:updated", ());
+    Ok(schedule)
+}
+
 // ---------------------------------------------------------------------------
 // Tauri commands — window management
 // ---------------------------------------------------------------------------
@@ -413,6 +426,7 @@ pub fn run() {
             get_schedule_strategy,
             set_schedule_strategy,
             get_checkin_calendar_cmd,
+            set_today_manual,
             show_main_window,
         ])
         .run(tauri::generate_context!())
