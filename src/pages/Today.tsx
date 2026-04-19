@@ -32,6 +32,7 @@ export function Today({ onNavigate }: TodayProps) {
   const [changing, setChanging] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [justCheckedIn, setJustCheckedIn] = useState(false);
+  const [checkingIn, setCheckingIn] = useState(false);
 
   const loadStatus = async () => {
     setError(null);
@@ -91,6 +92,21 @@ export function Today({ onNavigate }: TodayProps) {
       unlistenFn?.();
     };
   }, []);
+
+  const handleCheckin = async () => {
+    if (!status?.schedule || checkingIn) return;
+    setCheckingIn(true);
+    try {
+      await invoke("record_checkin_cmd", { shortcutId: status.schedule.shortcut_id });
+      setJustCheckedIn(true);
+      setTimeout(() => setJustCheckedIn(false), 2000);
+      await loadStatus();
+    } catch (e) {
+      console.error(e);
+    } finally {
+      setCheckingIn(false);
+    }
+  };
 
   const handleChangeTarget = async () => {
     if (!window.confirm(t("today.confirmChange"))) return;
@@ -152,6 +168,23 @@ export function Today({ onNavigate }: TodayProps) {
     ? shortcuts.find((s) => s.id === status.schedule!.shortcut_id)
     : null;
 
+  // Fix #2: When no target is scheduled, show a proper empty state with CTA
+  if (!todayShortcut && targets.length === 0) {
+    return (
+      <div className="today-page">
+        <h2>{t("today.title")}</h2>
+        <div className="shortcut-card" style={{ textAlign: "center", padding: "40px 24px" }}>
+          <div style={{ fontSize: 40, marginBottom: 12 }}>🎯</div>
+          <div style={{ fontSize: 16, fontWeight: 600, marginBottom: 8 }}>{t("today.emptyTitle")}</div>
+          <div className="dim" style={{ marginBottom: 20 }}>{t("today.emptyDesc")}</div>
+          <button className="btn" onClick={() => onNavigate("library")}>
+            {t("today.emptyAction")}
+          </button>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="today-page">
       <h2>{t("today.title")}</h2>
@@ -163,12 +196,24 @@ export function Today({ onNavigate }: TodayProps) {
             <div className="shortcut-name">
               {todayShortcut.action_zh ?? todayShortcut.action}
             </div>
-            <div className="shortcut-app">{todayShortcut.category}</div>
+            <div className="shortcut-app">{t(`category.${todayShortcut.category}`, { defaultValue: todayShortcut.category })}</div>
           </>
         ) : (
           <div className="dim">{t("today.noTarget")}</div>
         )}
       </div>
+
+      {/* Fix #3: Add checkin button directly on Today page */}
+      {todayShortcut && (
+        <button
+          className={`btn${justCheckedIn ? " secondary" : ""}`}
+          onClick={handleCheckin}
+          disabled={checkingIn || justCheckedIn}
+          style={{ width: "100%", padding: "10px 0", fontSize: 15, marginBottom: 8 }}
+        >
+          {justCheckedIn ? t("today.checkedIn") : t("today.checkin")}
+        </button>
+      )}
 
       <p className="today-hint">{t("today.hint")}</p>
 

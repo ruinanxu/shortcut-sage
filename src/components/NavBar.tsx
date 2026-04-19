@@ -13,10 +13,12 @@ export function NavBar({ active, onChange }: NavBarProps) {
   return (
     <nav style={{
       display: "flex",
-      gap: "4px",
-      padding: "8px 16px",
+      alignItems: "center",
+      height: 44,
+      padding: "0 24px",
       background: "var(--surface)",
-      borderBottom: "1px solid var(--surface2)",
+      borderBottom: "1px solid rgba(255,255,255,0.06)",
+      gap: 0,
     }}>
       {TAB_IDS.map((id) => (
         <button

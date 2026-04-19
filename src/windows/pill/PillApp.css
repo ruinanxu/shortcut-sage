@@ -4,25 +4,38 @@
   padding: 0;
 }
 
-body {
-  background: transparent;
+html, body, #root {
+  background: transparent !important;
   overflow: hidden;
   user-select: none;
   -webkit-user-select: none;
+  height: 100%;
 }
 
 .pill {
   position: relative;
   display: inline-flex;
   align-items: center;
-  height: 40px;
-  border-radius: 20px;
-  background: linear-gradient(135deg, #6366f1, #4f46e5);
-  box-shadow: 0 2px 12px rgba(99, 102, 241, 0.5);
-  padding: 0 14px;
+  height: 38px;
+  border-radius: 19px;
+  background: rgba(24, 24, 27, 0.92);
+  backdrop-filter: blur(16px) saturate(1.4);
+  -webkit-backdrop-filter: blur(16px) saturate(1.4);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow:
+    0 4px 16px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  padding: 0 6px 0 14px;
   gap: 8px;
   cursor: default;
   white-space: nowrap;
+  transition: box-shadow 200ms ease;
+}
+
+.pill:hover {
+  box-shadow:
+    0 6px 24px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
 }
 
 .pill-drag-bg {
@@ -47,13 +60,13 @@ body {
   z-index: 1;
   display: inline-flex;
   align-items: center;
-  background: rgba(0, 0, 0, 0.25);
+  background: rgba(59, 130, 246, 0.15);
+  border: 1px solid rgba(59, 130, 246, 0.25);
   border-radius: 6px;
   padding: 3px 8px;
   font-size: 13px;
   font-weight: 700;
-  color: white;
-  border-bottom: 2px solid rgba(0, 0, 0, 0.35);
+  color: #60a5fa;
   letter-spacing: 0.03em;
 }
 
@@ -81,19 +94,20 @@ body {
 .checkin-btn {
   position: relative;
   z-index: 1;
-  background: rgba(255, 255, 255, 0.2);
+  background: #3b82f6;
   border: none;
-  border-radius: 12px;
+  border-radius: 14px;
   color: white;
   font-size: 12px;
   font-weight: 600;
-  padding: 4px 10px;
+  padding: 5px 12px;
   cursor: pointer;
-  transition: background 0.2s, transform 0.1s;
+  transition: background 0.15s ease, transform 0.1s ease;
+  box-shadow: 0 1px 4px rgba(59, 130, 246, 0.3);
 }
 
 .checkin-btn:hover {
-  background: rgba(255, 255, 255, 0.3);
+  background: #2563eb;
 }
 
 .checkin-btn.checked {
@@ -108,8 +122,8 @@ body {
 .pill-name {
   position: relative;
   z-index: 1;
-  color: rgba(255, 255, 255, 0.9);
-  font-size: 13px;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 12px;
   font-weight: 500;
 }
 

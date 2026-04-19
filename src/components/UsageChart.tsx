@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { invoke } from "@tauri-apps/api/core";
+import { useTranslation } from "react-i18next";
 import {
   LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer
 } from "recharts";
@@ -10,6 +11,7 @@ interface Props {
 }
 
 export function UsageChart({ shortcutId }: Props) {
+  const { t } = useTranslation();
   const [data, setData] = useState<UsageRecord[]>([]);
 
   useEffect(() => {
@@ -19,12 +21,12 @@ export function UsageChart({ shortcutId }: Props) {
   }, [shortcutId]);
 
   if (data.length === 0) {
-    return <div className="dim" style={{ fontSize: 12, padding: "8px 0" }}>暂无使用数据</div>;
+    return <div className="dim" style={{ fontSize: 12, padding: "8px 0" }}>{t("history.noData", { defaultValue: "暂无使用数据" })}</div>;
   }
 
+  // Fix #6: Sort ascending so X-axis reads left-to-right chronologically
   const chartData = [...data]
     .sort((a, b) => a.date.localeCompare(b.date))
-    .reverse()
     .map((r) => ({
     date: r.date.slice(5),
     hits: r.hits,

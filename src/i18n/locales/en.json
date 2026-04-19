@@ -17,13 +17,18 @@
     "noShortcuts": "No shortcuts added yet",
     "goAdd": "Add shortcuts",
     "noTarget": "No target for today",
-    "hint": "Click ✓ Used in the pill widget to check in",
+    "hint": "Click “Check in ✓” in the floating pill at the top-right corner",
     "streak": "Day streak",
     "todayCheckins": "Today's check-ins",
     "selectTarget": "Select today's target",
     "changeTarget": "Change today's target",
     "changing": "Changing…",
     "viewHistory": "View history",
+    "checkin": "Check in ✓",
+    "checkedIn": "✓ Checked in!",
+    "emptyTitle": "No target for today",
+    "emptyDesc": "Add your first learning target from the shortcut library!",
+    "emptyAction": "Browse Shortcut Library →",
     "confirmChange": "Change today's target?",
     "changeFailed": "Failed to change, please retry",
     "setFailed": "Failed to set, please retry",
@@ -67,6 +72,17 @@
   "pill": {
     "setTarget": "Set today's target →",
     "checkedIn": "✓ Checked in!",
-    "checkIn": "✓ Used"
+    "checkIn": "Check in ✓"
+  },
+  "category": {
+    "navigation": "Navigation",
+    "editing": "Editing",
+    "search": "Search",
+    "debug": "Debug",
+    "terminal": "Terminal",
+    "file": "File",
+    "view": "View",
+    "selection": "Selection",
+    "general": "General"
   }
 }

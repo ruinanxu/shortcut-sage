@@ -446,14 +446,18 @@ pub fn run() {
                 })
                 .build(app)?;
 
-            // Position pill window top-right of primary monitor
+            // Position pill window and set WebView2 background to transparent
             if let Some(pill) = app.get_webview_window("pill") {
+                // Fix WebView2 opaque background on Windows
+                let _ = pill.set_background_color(Some(tauri::webview::Color(0, 0, 0, 0)));
+
                 if let Ok(Some(monitor)) = pill.current_monitor() {
                     let size = monitor.size();
                     let scale = monitor.scale_factor();
-                    let pill_w = (280.0 * scale) as i32;
-                    let x = size.width as i32 - pill_w - 20;
-                    let y = 40;
+                    let pill_w = (320.0 * scale) as i32;
+                    // Position: top-center-right, clear of taskbar and system tray
+                    let x = (size.width as i32 / 2) + (size.width as i32 / 4) - (pill_w / 2);
+                    let y = (8.0 * scale) as i32;
                     let _ = pill.set_position(tauri::PhysicalPosition::new(x, y));
                 }
             }

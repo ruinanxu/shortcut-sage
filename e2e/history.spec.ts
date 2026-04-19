@@ -4,7 +4,7 @@ import { injectTauriMock } from "./setup/tauri-mock";
 test.beforeEach(async ({ page }) => {
   await injectTauriMock(page);
   await page.goto("/");
-  await page.getByRole("button", { name: "历史", exact: true }).click();
+  await page.getByRole("button", { name: /历史/ }).first().click();
   await expect(page.getByRole("heading", { name: "历史图表" })).toBeVisible();
 });
 

@@ -16,18 +16,21 @@ export function KeyBadge({ keys }: Props) {
               display: "inline-flex",
               alignItems: "center",
               justifyContent: "center",
-              minWidth: 28,
-              height: 22,
-              padding: "0 6px",
-              background: "#1a1b2e",
-              border: `1px solid ${isModifier ? "#4f46e5" : "#4b5563"}`,
-              borderBottom: `2px solid ${isModifier ? "#3730a3" : "#374151"}`,
-              borderRadius: 5,
+              minWidth: 30,
+              height: 26,
+              padding: "0 8px",
+              background: isModifier
+                ? "linear-gradient(180deg, #1e293b 0%, #0f172a 100%)"
+                : "linear-gradient(180deg, #27272a 0%, #18181b 100%)",
+              border: `1px solid ${isModifier ? "rgba(59,130,246,0.3)" : "rgba(255,255,255,0.12)"}`,
+              borderBottom: `3px solid ${isModifier ? "#0c1629" : "#09090b"}`,
+              borderRadius: 6,
               fontSize: 12,
-              fontWeight: 500,
-              color: isModifier ? "#a5b4fc" : "#e5e7eb",
-              boxShadow: "0 1px 0 0 #374151",
-              fontFamily: "inherit",
+              fontWeight: 600,
+              color: isModifier ? "#60a5fa" : "#e4e4e7",
+              boxShadow: "0 1px 0 rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.06)",
+              fontFamily: "'JetBrains Mono', 'SF Mono', 'Cascadia Code', monospace",
+              letterSpacing: "0.02em",
             }}
           >
             {k}

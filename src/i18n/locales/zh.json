@@ -1,6 +1,6 @@
 {
   "nav": {
-    "today": "本周目标",
+    "today": "今日练习",
     "library": "快捷键库",
     "history": "历史",
     "settings": "设置"
@@ -17,13 +17,18 @@
     "noShortcuts": "还没有添加快捷键",
     "goAdd": "去添加",
     "noTarget": "暂无今日目标",
-    "hint": "在顶部气泡点击 ✓ 用了 即可打卡",
+    "hint": "在屏幕右上角的浮窗中点击“打卡 ✓”即可打卡",
     "streak": "连续天",
     "todayCheckins": "今日打卡",
     "selectTarget": "选择今日目标",
     "changeTarget": "更换今日目标",
     "changing": "更换中…",
     "viewHistory": "查看历史",
+    "checkin": "打卡 ✓",
+    "checkedIn": "✓ 已打卡！",
+    "emptyTitle": "还没有今日目标",
+    "emptyDesc": "去快捷键库添加第一个学习目标吧！",
+    "emptyAction": "浏览快捷键库 →",
     "confirmChange": "确定要更换今日目标吗？",
     "changeFailed": "更换失败，请重试",
     "setFailed": "设置失败，请重试",
@@ -67,6 +72,17 @@
   "pill": {
     "setTarget": "设置今日目标 →",
     "checkedIn": "✓ 已打卡！",
-    "checkIn": "✓ 用了"
+    "checkIn": "打卡 ✓"
+  },
+  "category": {
+    "navigation": "导航",
+    "editing": "编辑",
+    "search": "搜索",
+    "debug": "调试",
+    "terminal": "终端",
+    "file": "文件",
+    "view": "视图",
+    "selection": "选择",
+    "general": "通用"
   }
 }

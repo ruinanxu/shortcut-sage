@@ -4,7 +4,7 @@ import { injectTauriMock } from "./setup/tauri-mock";
 test.beforeEach(async ({ page }) => {
   await injectTauriMock(page);
   await page.goto("/");
-  await page.getByRole("button", { name: "快捷键库" }).click();
+  await page.getByRole("button", { name: /快捷键库/ }).click();
   // Wait for the shortcut list to load (loading spinner disappears)
   await expect(page.getByRole("heading", { name: "快捷键库" })).toBeVisible();
 });

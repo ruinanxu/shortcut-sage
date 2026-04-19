@@ -25,17 +25,19 @@ export function ShortcutRow({ shortcut, onAdd, added }: Props) {
         <div style={{ marginTop: 4 }}>
           <KeyBadge keys={shortcut.keys} />
           <span className="dim" style={{ marginLeft: 8, fontSize: 11 }}>
-            {t("common.difficulty")} {shortcut.difficulty} · {shortcut.category}
+            {t("common.difficulty")} {shortcut.difficulty} · {t(`category.${shortcut.category}`, { defaultValue: shortcut.category })}
           </span>
         </div>
       </div>
-      <button
-        className={`btn${added ? " secondary" : ""}`}
-        onClick={() => !added && onAdd(shortcut.id)}
-        disabled={added}
-      >
-        {added ? t("library.added") : t("library.addTarget")}
-      </button>
+      {added ? (
+        <span style={{ color: "var(--accent2)", fontSize: 13, fontWeight: 600, whiteSpace: "nowrap" }}>
+          ✓ {t("library.added")}
+        </span>
+      ) : (
+        <button className="btn" onClick={() => onAdd(shortcut.id)}>
+          {t("library.addTarget")}
+        </button>
+      )}
     </div>
   );
 }
