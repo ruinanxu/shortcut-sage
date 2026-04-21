@@ -25,3 +25,7 @@ src-tauri/gen/
 .superpowers/
 docs/superpowers/code-review/
 docs/superpowers/ui-ux-review/
+
+# Test artifacts
+test-results/
+playwright-report/
