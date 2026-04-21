@@ -73,7 +73,8 @@
     "completedToday": "Done for today",
     "streakDays": "{{count}}-day streak",
     "openApp": "Open App",
-    "quit": "Quit"
+    "quit": "Quit",
+    "loadFailed": "Failed to load"
   },
   "category": {
     "navigation": "Navigation",

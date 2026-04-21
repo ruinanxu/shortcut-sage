@@ -6,6 +6,16 @@ import { useTranslation } from 'react-i18next';
 import { appDisplayName } from '../../lib/appNames';
 import type { TodayStatus, ShortcutInfo } from '../../types';
 
+function invokeWithTimeout<T>(cmd: string, args: Record<string, unknown> | undefined, timeoutMs: number): Promise<T> {
+  return new Promise<T>((resolve, reject) => {
+    const timer = setTimeout(() => reject(new Error(`invoke '${cmd}' timed out after ${timeoutMs}ms`)), timeoutMs);
+    invoke<T>(cmd, args).then(
+      (v) => { clearTimeout(timer); resolve(v); },
+      (e) => { clearTimeout(timer); reject(e); },
+    );
+  });
+}
+
 function renderKeyCombo(keys: string[]) {
   return (
     <>
@@ -78,6 +88,7 @@ export default function PillApp() {
   const [shortcuts, setShortcuts] = useState<ShortcutInfo[]>([]);
   const [busy, setBusy] = useState<Set<number>>(new Set());
   const [menu, setMenu] = useState(false);
+  const [loadError, setLoadError] = useState<string | null>(null);
 
   const handleContextMenu = useCallback((e: React.MouseEvent) => {
     e.preventDefault();
@@ -98,19 +109,21 @@ export default function PillApp() {
 
   const reloadStatus = async () => {
     try {
-      const s = await invoke<TodayStatus>('get_today_status');
+      const s = await invokeWithTimeout<TodayStatus>('get_today_status', undefined, 8000);
       setStatus(s);
+      setLoadError(null);
     } catch (e) {
-      console.error(e);
+      console.error('[pill] get_today_status failed:', e);
+      setLoadError(String(e));
     }
   };
 
   const loadShortcuts = async () => {
     try {
-      const list = await invoke<ShortcutInfo[]>('list_all_shortcuts_cmd');
+      const list = await invokeWithTimeout<ShortcutInfo[]>('list_all_shortcuts_cmd', undefined, 8000);
       setShortcuts(list);
     } catch (e) {
-      console.error(e);
+      console.error('[pill] list_all_shortcuts_cmd failed:', e);
     }
   };
 
@@ -203,8 +216,25 @@ export default function PillApp() {
     );
   }
 
+  if (loadError) {
+    return (
+      <div className="pill pill-error" onMouseDown={handlePillMouseDown} onContextMenu={handleContextMenu} onClick={closeMenu}>
+        <span className="pill-error-text">{t('pill.loadFailed')}</span>
+        <button className="checkin-mini" onClick={(e) => { e.stopPropagation(); reloadStatus(); loadShortcuts(); }}>
+          {t('common.retry')}
+        </button>
+        {menu && <PillMenu onClose={closeMenu} onOpenApp={handleOpenApp} onQuit={handleQuit} t={t} />}
+      </div>
+    );
+  }
+
   if (!status) {
-    return <div className="pill" />;
+    return (
+      <div className="pill" onMouseDown={handlePillMouseDown} onContextMenu={handleContextMenu} onClick={closeMenu}>
+        <span className="pill-empty">{t('common.loading')}</span>
+        {menu && <PillMenu onClose={closeMenu} onOpenApp={handleOpenApp} onQuit={handleQuit} t={t} />}
+      </div>
+    );
   }
 
   return (

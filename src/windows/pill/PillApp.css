@@ -237,3 +237,17 @@ html, body, #root {
   padding: 0 14px;
   height: 38px;
 }
+
+.pill-error {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 8px 0 14px;
+  height: 38px;
+}
+
+.pill-error-text {
+  font-size: 12px;
+  color: #f87171;
+  font-weight: 500;
+}
