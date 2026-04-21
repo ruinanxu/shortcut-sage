@@ -1,7 +1,9 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useCallback, useRef } from 'react';
 import { invoke } from '@tauri-apps/api/core';
 import { listen } from '@tauri-apps/api/event';
+import { getCurrentWindow } from '@tauri-apps/api/window';
 import { useTranslation } from 'react-i18next';
+import { appDisplayName } from '../../lib/appNames';
 import type { TodayStatus, ShortcutInfo } from '../../types';
 
 function renderKeyCombo(keys: string[]) {
@@ -17,17 +19,86 @@ function renderKeyCombo(keys: string[]) {
   );
 }
 
+function PillMenu({ onClose, onOpenApp, onQuit, t }: {
+  onClose: () => void;
+  onOpenApp: () => void;
+  onQuit: () => void;
+  t: (key: string) => string;
+}) {
+  const menuRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const handleBlur = () => onClose();
+    window.addEventListener('blur', handleBlur);
+    const handleMouseDown = (e: MouseEvent) => {
+      if (menuRef.current && !menuRef.current.contains(e.target as Node)) onClose();
+    };
+    document.addEventListener('mousedown', handleMouseDown);
+    const handleKey = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose(); };
+    document.addEventListener('keydown', handleKey);
+    return () => {
+      window.removeEventListener('blur', handleBlur);
+      document.removeEventListener('mousedown', handleMouseDown);
+      document.removeEventListener('keydown', handleKey);
+    };
+  }, [onClose]);
+
+  return (
+    <div ref={menuRef} style={{
+      position: 'absolute', left: 8, top: 'calc(100% + 4px)', zIndex: 100,
+      background: '#18181b', border: '1px solid rgba(255,255,255,0.12)',
+      borderRadius: 8, padding: '4px 0', minWidth: 160,
+      boxShadow: '0 8px 24px rgba(0,0,0,0.5)',
+    }}>
+      <button onClick={() => { onClose(); onOpenApp(); }} style={menuItemStyle}
+        onMouseEnter={e => (e.currentTarget.style.background = 'rgba(255,255,255,0.06)')}
+        onMouseLeave={e => (e.currentTarget.style.background = 'transparent')}>
+        {t('pill.openApp')}
+      </button>
+      <div style={{ height: 1, background: 'rgba(255,255,255,0.08)', margin: '4px 0' }} />
+      <button onClick={() => { onClose(); onQuit(); }}
+        style={{ ...menuItemStyle, color: '#ef4444' }}
+        onMouseEnter={e => (e.currentTarget.style.background = 'rgba(255,255,255,0.06)')}
+        onMouseLeave={e => (e.currentTarget.style.background = 'transparent')}>
+        {t('pill.quit')}
+      </button>
+    </div>
+  );
+}
+
+const menuItemStyle: React.CSSProperties = {
+  display: 'block', width: '100%', padding: '8px 14px',
+  background: 'transparent', border: 'none', color: '#e4e4e7',
+  fontSize: 13, textAlign: 'left', cursor: 'pointer',
+};
+
 export default function PillApp() {
   const { t } = useTranslation();
   const [status, setStatus] = useState<TodayStatus | null>(null);
   const [shortcuts, setShortcuts] = useState<ShortcutInfo[]>([]);
-  const [checkedIn, setCheckedIn] = useState(false);
-  const [checking, setChecking] = useState(false);
+  const [busy, setBusy] = useState<Set<number>>(new Set());
+  const [menu, setMenu] = useState(false);
 
-  const loadStatus = async () => {
+  const handleContextMenu = useCallback((e: React.MouseEvent) => {
+    e.preventDefault();
+    setMenu(true);
+  }, []);
+
+  const closeMenu = useCallback(() => setMenu(false), []);
+
+  const handlePillMouseDown = useCallback((e: React.MouseEvent) => {
+    if (e.buttons !== 1) return;
+    if ((e.target as HTMLElement).closest('button, .pill-shortcut, .pill-empty, select')) return;
+    getCurrentWindow().startDragging().catch(() => { /* ignore */ });
+  }, []);
+
+  const handleQuit = async () => {
+    try { await invoke('quit_app'); } catch { /* app exits */ }
+  };
+
+  const reloadStatus = async () => {
     try {
-      await invoke('ensure_today_schedule');
-      const s = await invoke<TodayStatus>('get_today_status');
+      const s = await invoke<TodayStatus>('ensure_today_schedule');
       setStatus(s);
     } catch (e) {
       console.error(e);
@@ -44,87 +115,132 @@ export default function PillApp() {
   };
 
   useEffect(() => {
-    loadStatus();
+    reloadStatus();
     loadShortcuts();
 
-    let cancelledCheckin = false;
-    let unlistenCheckinFn: (() => void) | null = null;
-    listen('checkin:recorded', () => {
-      if (!cancelledCheckin) loadStatus();
-    }).then((fn) => {
-      unlistenCheckinFn = fn;
-      if (cancelledCheckin) fn();
-    });
+    let cancelled = false;
+    let unlistenCheckin: (() => void) | null = null;
+    let unlistenSchedule: (() => void) | null = null;
 
-    let cancelledSchedule = false;
-    let unlistenScheduleFn: (() => void) | null = null;
-    listen('schedule:updated', () => {
-      if (!cancelledSchedule) loadStatus();
-    }).then((fn) => {
-      unlistenScheduleFn = fn;
-      if (cancelledSchedule) fn();
+    listen('checkin:recorded', () => { if (!cancelled) reloadStatus(); }).then((fn) => {
+      unlistenCheckin = fn;
+      if (cancelled) fn();
+    });
+    listen('schedule:updated', () => { if (!cancelled) reloadStatus(); }).then((fn) => {
+      unlistenSchedule = fn;
+      if (cancelled) fn();
     });
 
     return () => {
-      cancelledCheckin = true;
-      unlistenCheckinFn?.();
-      cancelledSchedule = true;
-      unlistenScheduleFn?.();
+      cancelled = true;
+      unlistenCheckin?.();
+      unlistenSchedule?.();
     };
   }, []);
 
-  const handleCheckin = async () => {
-    if (!status?.schedule) return;
-    if (checking) return;
-    setChecking(true);
+  const handleCheckin = async (slot: number, shortcutId: string) => {
+    if (busy.has(slot)) return;
+    setBusy((prev) => new Set(prev).add(slot));
     try {
-      await invoke('record_checkin_cmd', { shortcutId: status.schedule.shortcut_id });
-      setCheckedIn(true);
-      setTimeout(() => setCheckedIn(false), 2000);
+      const s = await invoke<TodayStatus>('record_checkin_cmd', { shortcutId });
+      setStatus(s);
     } catch (e) {
       console.error(e);
     } finally {
-      setChecking(false);
+      setBusy((prev) => {
+        const next = new Set(prev);
+        next.delete(slot);
+        return next;
+      });
+    }
+  };
+
+  const handleReplace = async (slot: number) => {
+    if (busy.has(slot)) return;
+    setBusy((prev) => new Set(prev).add(slot));
+    try {
+      const s = await invoke<TodayStatus>('replace_today_slot_cmd', { slot });
+      setStatus(s);
+    } catch (e) {
+      console.error(e);
+    } finally {
+      setBusy((prev) => {
+        const next = new Set(prev);
+        next.delete(slot);
+        return next;
+      });
     }
   };
 
   const handleOpenApp = async () => {
-    try {
-      await invoke('show_main_window');
-    } catch (e) {
-      console.error(e);
-    }
+    try { await invoke('show_main_window'); } catch (e) { console.error(e); }
   };
 
-  if (!status?.schedule) {
+  // 0-slot empty state
+  if (status && status.slots.length === 0) {
     return (
-      <div className="pill">
-        <div className="pill-drag-bg" data-tauri-drag-region />
-        <span className="pill-empty" onClick={handleOpenApp}>{t("pill.setTarget")}</span>
+      <div className="pill" onMouseDown={handlePillMouseDown} onContextMenu={handleContextMenu} onClick={closeMenu}>
+        <span className="pill-empty" onClick={handleOpenApp}>{t('pill.setTarget')}</span>
+        {menu && <PillMenu onClose={closeMenu} onOpenApp={handleOpenApp} onQuit={handleQuit} t={t} />}
       </div>
     );
   }
 
-  const shortcut = shortcuts.find(s => s.id === status.schedule!.shortcut_id);
-  const shortcutName = shortcut ? (shortcut.action_zh ?? shortcut.action) : '';
+  // Completion state
+  if (status?.is_complete) {
+    return (
+      <div className="pill pill-complete" onMouseDown={handlePillMouseDown} onContextMenu={handleContextMenu} onClick={closeMenu}>
+        <span>🎉 {t('pill.completedToday')}</span>
+        <span style={{ color: '#fbbf24' }}>· {t('pill.streakDays', { count: status.streak })}</span>
+        {menu && <PillMenu onClose={closeMenu} onOpenApp={handleOpenApp} onQuit={handleQuit} t={t} />}
+      </div>
+    );
+  }
+
+  if (!status) {
+    return <div className="pill" />;
+  }
 
   return (
-    <div className="pill">
-      <div className="pill-drag-bg" data-tauri-drag-region />
-      <span className="pill-shortcut" onClick={handleOpenApp}>
-        <span className="key-badge">
-          {shortcut ? renderKeyCombo(shortcut.keys) : status.schedule.shortcut_id}
-        </span>
-        {shortcutName && <span className="pill-name">{shortcutName}</span>}
-      </span>
-      <span className="pill-divider" />
-      <button
-        className={`checkin-btn${checkedIn ? ' checked' : ''}`}
-        onClick={handleCheckin}
-        disabled={checking}
-      >
-        {checkedIn ? t('pill.checkedIn') : t('pill.checkIn')}
-      </button>
+    <div className="pill pill-multi" onMouseDown={handlePillMouseDown} onContextMenu={handleContextMenu} onClick={closeMenu}>
+      {status.slots.map((slot) => {
+        const sc = shortcuts.find((s) => s.id === slot.shortcut_id);
+        const checked = slot.checkin_count > 0;
+        const slotBusy = busy.has(slot.slot);
+        return (
+          <div key={slot.slot} className="pill-row">
+            {sc && <span className="app-tag">{appDisplayName(sc.app)}</span>}
+            <span className="key-badge" onClick={handleOpenApp}>
+              {sc ? renderKeyCombo(sc.keys) : slot.shortcut_id}
+            </span>
+            <span className="row-action-name">
+              {sc ? (sc.action_zh ?? sc.action) : ''}
+            </span>
+            {checked ? (
+              <span className="checked-mini">✓</span>
+            ) : (
+              <button
+                className="checkin-mini"
+                onClick={() => handleCheckin(slot.slot, slot.shortcut_id)}
+                disabled={slotBusy}
+              >
+                {t('pill.checkIn')}
+              </button>
+            )}
+            {!checked && (
+              <button
+                className="replace-btn"
+                onClick={() => handleReplace(slot.slot)}
+                disabled={slotBusy}
+                title={t('pill.replace')}
+              >
+                ↻
+              </button>
+            )}
+          </div>
+        );
+      })}
+      {menu && <PillMenu onClose={closeMenu} onOpenApp={handleOpenApp} onQuit={handleQuit} t={t} />}
     </div>
   );
 }

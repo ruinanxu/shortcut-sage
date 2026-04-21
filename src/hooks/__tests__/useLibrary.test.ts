@@ -19,6 +19,7 @@ const stubShortcuts: ShortcutInfo[] = [
     keys: ["ctrl", "c"],
     category: "editing",
     difficulty: 1,
+    app: "vscode",
   },
 ];
 

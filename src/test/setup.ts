@@ -14,14 +14,13 @@ const defaultResponses: Record<string, unknown> = {
   archive_target_cmd: null,
   list_apps_cmd: [],
   list_shortcuts_by_app_cmd: [],
-  ensure_today_schedule: null,
-  get_today_status: { schedule: null, checkin_count: 0, streak: 0 },
-  record_checkin_cmd: { schedule: null, checkin_count: 1, streak: 1 },
-  change_today_schedule: { date: "2026-04-18", shortcut_id: "test", strategy: "sequential" },
+  ensure_today_schedule: { slots: [], streak: 0, is_complete: false },
+  get_today_status: { slots: [], streak: 0, is_complete: false },
+  record_checkin_cmd: { slots: [], streak: 1, is_complete: false },
+  replace_today_slot_cmd: { slots: [], streak: 0, is_complete: false },
   get_schedule_strategy: "sequential",
   set_schedule_strategy: null,
   get_checkin_calendar_cmd: [],
-  set_today_manual: { date: "2026-04-18", shortcut_id: "test", strategy: "manual" },
   show_main_window: null,
 };
 

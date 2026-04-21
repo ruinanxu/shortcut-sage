@@ -67,6 +67,7 @@ pub struct ShortcutInfo {
     pub keys: Vec<String>,
     pub category: String,
     pub difficulty: u8,
+    pub app: String,
 }
 
 fn resolve_shortcut_data(app: &tauri::AppHandle) -> Result<std::path::PathBuf, String> {
@@ -158,8 +159,9 @@ fn list_shortcuts_by_app_cmd(
     if !path.exists() {
         return Err(format!("shortcut file not found: {filename}"));
     }
-    let shortcuts = shortcuts::list_all(&path).map_err(|e| e.to_string())?;
-    Ok(shortcuts
+    let lib = shortcuts::load_library(&path).map_err(|e| e.to_string())?;
+    let app_name = lib.app;
+    Ok(lib.shortcuts
         .into_iter()
         .map(|s| ShortcutInfo {
             id: s.id,
@@ -168,6 +170,7 @@ fn list_shortcuts_by_app_cmd(
             keys: s.keys,
             category: s.category,
             difficulty: s.difficulty,
+            app: app_name.clone(),
         })
         .collect())
 }
@@ -175,8 +178,9 @@ fn list_shortcuts_by_app_cmd(
 #[tauri::command]
 fn list_shortcuts_cmd(app: tauri::AppHandle) -> Result<Vec<ShortcutInfo>, String> {
     let path = resolve_shortcut_data(&app)?;
-    let shortcuts = shortcuts::list_all(&path).map_err(|e| e.to_string())?;
-    Ok(shortcuts
+    let lib = shortcuts::load_library(&path).map_err(|e| e.to_string())?;
+    let app_name = lib.app;
+    Ok(lib.shortcuts
         .into_iter()
         .map(|s| ShortcutInfo {
             id: s.id,
@@ -185,6 +189,7 @@ fn list_shortcuts_cmd(app: tauri::AppHandle) -> Result<Vec<ShortcutInfo>, String
             keys: s.keys,
             category: s.category,
             difficulty: s.difficulty,
+            app: app_name.clone(),
         })
         .collect())
 }
@@ -333,6 +338,11 @@ fn show_main_window(app: tauri::AppHandle) -> Result<(), String> {
         return Err("main window not found".into());
     }
     Ok(())
+}
+
+#[tauri::command]
+fn quit_app(app: tauri::AppHandle) {
+    app.exit(0);
 }
 
 // ---------------------------------------------------------------------------
@@ -490,6 +500,7 @@ pub fn run() {
             set_schedule_strategy,
             get_checkin_calendar_cmd,
             show_main_window,
+            quit_app,
         ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");

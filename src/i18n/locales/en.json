@@ -14,25 +14,18 @@
   },
   "today": {
     "title": "Today's Practice",
-    "noShortcuts": "No shortcuts added yet",
-    "goAdd": "Add shortcuts",
     "noTarget": "No target for today",
-    "hint": "Click “Check in ✓” in the floating pill at the top-right corner",
     "streak": "Day streak",
-    "todayCheckins": "Today's check-ins",
-    "selectTarget": "Select today's target",
-    "changeTarget": "Change today's target",
-    "changing": "Changing…",
     "viewHistory": "View history",
     "checkin": "Check in ✓",
     "checkedIn": "✓ Checked in!",
     "emptyTitle": "No target for today",
     "emptyDesc": "Add your first learning target from the shortcut library!",
     "emptyAction": "Browse Shortcut Library →",
-    "confirmChange": "Change today's target?",
-    "changeFailed": "Failed to change, please retry",
-    "setFailed": "Failed to set, please retry",
-    "loadFailed": "Failed to load"
+    "loadFailed": "Failed to load",
+    "replace": "Replace",
+    "completedToday": "All done today",
+    "todayProgress": "Today's progress"
   },
   "library": {
     "title": "Shortcut Library",
@@ -59,7 +52,6 @@
     "strategyLabel": "Learning strategy:",
     "strategySequential": "Sequential (default)",
     "strategyWeakest": "Weakest first",
-    "strategyManual": "Manual",
     "language": "Language",
     "languageLabel": "UI Language:"
   },
@@ -72,7 +64,12 @@
   "pill": {
     "setTarget": "Set today's target →",
     "checkedIn": "✓ Checked in!",
-    "checkIn": "Check in ✓"
+    "checkIn": "Check in",
+    "replace": "Replace",
+    "completedToday": "Done for today",
+    "streakDays": "{{count}}-day streak",
+    "openApp": "Open App",
+    "quit": "Quit"
   },
   "category": {
     "navigation": "Navigation",

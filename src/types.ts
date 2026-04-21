@@ -21,6 +21,7 @@ export interface ShortcutInfo {
   keys: string[];
   category: string;
   difficulty: number;
+  app: string;
 }
 
 export interface Recommendation {
@@ -33,22 +34,23 @@ export interface Recommendation {
   reason: "new_user" | "low_usage";
 }
 
-export interface DailySchedule {
-  date: string;
-  shortcut_id: string;
-  strategy: string;
-}
-
 export interface CheckinRecord {
   id: number;
   shortcut_id: string;
   checked_at: string;
 }
 
-export interface TodayStatus {
-  schedule: DailySchedule | null;
+export interface SlotStatus {
+  slot: number;
+  shortcut_id: string;
+  strategy: string;
   checkin_count: number;
-  streak: number;
 }
 
-export type ScheduleStrategy = "sequential" | "weakest" | "manual";
+export interface TodayStatus {
+  slots: SlotStatus[];
+  streak: number;
+  is_complete: boolean;
+}
+
+export type ScheduleStrategy = "sequential" | "weakest";

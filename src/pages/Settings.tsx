@@ -150,7 +150,6 @@ export function Settings() {
             >
               <option value="sequential">{t("settings.strategySequential")}</option>
               <option value="weakest">{t("settings.strategyWeakest")}</option>
-              <option value="manual">{t("settings.strategyManual")}</option>
             </select>
           </label>
         </div>
