@@ -308,6 +308,14 @@ pub struct SlotStatus {
 }
 
 fn build_today_status(conn: &Connection) -> Result<TodayStatus, String> {
+    // If there are no active targets, garbage-collect any leftover slots from
+    // earlier today so the pill doesn't show shortcuts the user has archived.
+    // Slots that already have check-ins are preserved to keep streak/history.
+    let active = db::targets::get_active_targets(conn).map_err(|e| e.to_string())?;
+    if active.is_empty() {
+        db::schedule::clear_today_unchecked_slots(conn).map_err(|e| e.to_string())?;
+    }
+
     let slots = db::schedule::get_today_slots(conn).map_err(|e| e.to_string())?;
     let mut slot_statuses = Vec::with_capacity(slots.len());
     for s in slots {

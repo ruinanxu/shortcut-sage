@@ -122,6 +122,22 @@ pub fn ensure_today_slots(
     get_today_slots(conn)
 }
 
+/// Delete all of today's slots that have no check-ins yet.
+/// Returns the number of rows removed. Slots with check-ins are preserved
+/// to keep streak/history accurate.
+pub fn clear_today_unchecked_slots(conn: &Connection) -> Result<usize> {
+    let today = Local::now().format("%Y-%m-%d").to_string();
+    let removed = conn.execute(
+        "DELETE FROM daily_schedule
+         WHERE date = ?1
+           AND shortcut_id NOT IN (
+             SELECT shortcut_id FROM checkins WHERE date(checked_at) = ?1
+           )",
+        rusqlite::params![today],
+    )?;
+    Ok(removed)
+}
+
 /// Replace the shortcut at the given slot with the next available one (not already in today's list).
 /// Returns the updated slot. Errors if the slot doesn't exist or has check-ins today.
 pub fn replace_today_slot(
@@ -495,5 +511,27 @@ mod tests {
         c.execute("INSERT INTO checkins (shortcut_id, checked_at) VALUES ('x', '2026-01-03T09:00:00')", []).unwrap();
         let dates = get_checkin_calendar(&c).unwrap();
         assert_eq!(dates, vec!["2026-01-03".to_string(), "2026-01-01".to_string()]);
+    }
+
+    #[test]
+    fn clear_today_unchecked_slots_removes_unchecked_only() {
+        let c = conn();
+        let ids = vec!["a".to_string(), "b".to_string()];
+        ensure_today_slots(&c, &ids, "sequential").unwrap();
+        record_checkin(&c, "a").unwrap();
+
+        let removed = clear_today_unchecked_slots(&c).unwrap();
+        assert_eq!(removed, 1);
+
+        let remaining = get_today_slots(&c).unwrap();
+        assert_eq!(remaining.len(), 1);
+        assert_eq!(remaining[0].shortcut_id, "a");
+    }
+
+    #[test]
+    fn clear_today_unchecked_slots_noop_when_nothing_scheduled() {
+        let c = conn();
+        let removed = clear_today_unchecked_slots(&c).unwrap();
+        assert_eq!(removed, 0);
     }
 }
