@@ -33,7 +33,12 @@
     "showCount": "Showing {{shown}} / {{total}}",
     "noMatch": "No matching shortcuts.",
     "addTarget": "Add target",
-    "added": "Added"
+    "added": "Added",
+    "addFailed": "Failed to add, please retry",
+    "sortLabel": "Sort:",
+    "sortDifficulty": "Difficulty",
+    "sortName": "Name",
+    "sortCategory": "Category"
   },
   "history": {
     "title": "History",

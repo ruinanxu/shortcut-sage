@@ -6,9 +6,11 @@ interface Props {
   shortcut: ShortcutInfo;
   onAdd: (id: string) => void;
   added: boolean;
+  loading?: boolean;
+  error?: boolean;
 }
 
-export function ShortcutRow({ shortcut, onAdd, added }: Props) {
+export function ShortcutRow({ shortcut, onAdd, added, loading, error }: Props) {
   const { t } = useTranslation();
 
   return (
@@ -33,9 +35,18 @@ export function ShortcutRow({ shortcut, onAdd, added }: Props) {
         <span style={{ color: "var(--accent2)", fontSize: 13, fontWeight: 600, whiteSpace: "nowrap" }}>
           ✓ {t("library.added")}
         </span>
+      ) : error ? (
+        <span style={{ color: "var(--warn)", fontSize: 12, whiteSpace: "nowrap" }}>
+          {t("library.addFailed")}
+        </span>
       ) : (
-        <button className="btn" onClick={() => onAdd(shortcut.id)}>
-          {t("library.addTarget")}
+        <button
+          className="btn"
+          onClick={() => onAdd(shortcut.id)}
+          disabled={loading}
+          style={{ opacity: loading ? 0.6 : 1 }}
+        >
+          {loading ? "…" : t("library.addTarget")}
         </button>
       )}
     </div>

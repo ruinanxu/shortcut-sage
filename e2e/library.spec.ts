@@ -38,3 +38,39 @@ test("clearing search restores full list", async ({ page }) => {
   await page.getByPlaceholder("搜索…").fill("");
   await expect(page.getByText("Quick Open File")).toBeVisible();
 });
+
+test("default sort is by difficulty", async ({ page }) => {
+  // The "难度" sort button should be active by default
+  const difficultyBtn = page.locator("button", { hasText: "难度" }).last();
+  await expect(difficultyBtn).toHaveCSS("color", "rgb(59, 130, 246)"); // accent color = active
+});
+
+test("sort by name reorders list alphabetically", async ({ page }) => {
+  // Click "名称" sort button
+  await page.locator("button", { hasText: "名称" }).last().click();
+  // Get all shortcut action names in order
+  const cards = page.locator(".card.row");
+  const first = cards.nth(0);
+  const last = cards.nth(2);
+  // "Open Command Palette" < "Quick Open File" < "Toggle Terminal" alphabetically
+  await expect(first).toContainText("Open Command Palette");
+  await expect(last).toContainText("Toggle Terminal");
+});
+
+test("difficulty sort puts easier shortcuts first", async ({ page }) => {
+  // difficulty sort is default; difficulty 1 items should come before difficulty 2
+  const cards = page.locator(".card.row");
+  const lastCard = cards.last();
+  // Toggle Terminal has difficulty 2, should be last
+  await expect(lastCard).toContainText("Toggle Terminal");
+});
+
+test("clicking add target shows added state", async ({ page }) => {
+  // Find a shortcut that is not yet added (Toggle Terminal)
+  const terminalRow = page.locator(".card.row").filter({ hasText: "Toggle Terminal" });
+  const addBtn = terminalRow.getByRole("button", { name: "添加目标" });
+  await expect(addBtn).toBeVisible();
+  await addBtn.click();
+  // After adding, should show "✓ 已添加" text instead of button
+  await expect(terminalRow.getByText("✓ 已添加")).toBeVisible();
+});

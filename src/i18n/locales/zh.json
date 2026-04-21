@@ -33,7 +33,12 @@
     "showCount": "显示 {{shown}} / {{total}} 条",
     "noMatch": "没有匹配的快捷键。",
     "addTarget": "添加目标",
-    "added": "已添加"
+    "added": "已添加",
+    "addFailed": "添加失败，请重试",
+    "sortLabel": "排序：",
+    "sortDifficulty": "难度",
+    "sortName": "名称",
+    "sortCategory": "分类"
   },
   "history": {
     "title": "历史图表",

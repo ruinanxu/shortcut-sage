@@ -5,6 +5,8 @@ import { useTargets } from "../hooks/useTargets";
 import { useDefaultTarget } from "../hooks/useDefaultTarget";
 import { ShortcutRow } from "../components/ShortcutRow";
 
+type SortKey = "difficulty" | "name" | "category";
+
 export function Library() {
   const { t } = useTranslation();
   const { apps, selectedAppId, setSelectedAppId, shortcuts, loading } = useLibrary();
@@ -12,6 +14,9 @@ export function Library() {
   const { defaultApp, defaultPlatform } = useDefaultTarget();
   const [search, setSearch] = useState("");
   const [activeCategories, setActiveCategories] = useState<Set<string>>(new Set());
+  const [sortBy, setSortBy] = useState<SortKey>("difficulty");
+  const [adding, setAdding] = useState<string | null>(null);
+  const [addError, setAddError] = useState<string | null>(null);
 
   const activeIds = useMemo(
     () => new Set(targets.map((t) => t.shortcut_id)),
@@ -42,7 +47,7 @@ export function Library() {
 
   const filtered = useMemo(() => {
     const q = search.toLowerCase();
-    return shortcuts.filter((s) => {
+    const list = shortcuts.filter((s) => {
       const matchesSearch =
         !q ||
         s.action.toLowerCase().includes(q) ||
@@ -52,12 +57,37 @@ export function Library() {
         activeCategories.size === 0 || activeCategories.has(s.category);
       return matchesSearch && matchesCategory;
     });
-  }, [shortcuts, search, activeCategories]);
+
+    // Sort
+    return list.sort((a, b) => {
+      switch (sortBy) {
+        case "difficulty":
+          return a.difficulty - b.difficulty;
+        case "name":
+          return a.action.localeCompare(b.action);
+        case "category":
+          return a.category.localeCompare(b.category) || a.difficulty - b.difficulty;
+        default:
+          return 0;
+      }
+    });
+  }, [shortcuts, search, activeCategories, sortBy]);
 
   const isFiltered = search.length > 0 || activeCategories.size > 0;
 
   const handleAdd = useCallback(
-    (id: string) => addTarget(id, defaultApp, defaultPlatform),
+    async (id: string) => {
+      setAdding(id);
+      setAddError(null);
+      try {
+        await addTarget(id, defaultApp, defaultPlatform);
+      } catch {
+        setAddError(id);
+        setTimeout(() => setAddError(null), 3000);
+      } finally {
+        setAdding(null);
+      }
+    },
     [addTarget, defaultApp, defaultPlatform]
   );
 
@@ -183,12 +213,34 @@ export function Library() {
         </div>
       )}
 
-      {/* Count */}
-      {isFiltered && (
-        <div className="dim" style={{ fontSize: 12, padding: "0 16px 8px" }}>
-          {t("library.showCount", { shown: filtered.length, total: shortcuts.length })}
+      {/* Count + Sort */}
+      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "0 16px 8px" }}>
+        {isFiltered ? (
+          <span className="dim" style={{ fontSize: 12 }}>
+            {t("library.showCount", { shown: filtered.length, total: shortcuts.length })}
+          </span>
+        ) : <span />}
+        <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
+          <span className="dim" style={{ fontSize: 11 }}>{t("library.sortLabel")}</span>
+          {(["difficulty", "name", "category"] as SortKey[]).map((key) => (
+            <button
+              key={key}
+              onClick={() => setSortBy(key)}
+              style={{
+                padding: "2px 8px",
+                borderRadius: 10,
+                border: `1px solid ${sortBy === key ? "var(--accent)" : "var(--surface2)"}`,
+                background: sortBy === key ? "rgba(59,130,246,0.12)" : "transparent",
+                color: sortBy === key ? "var(--accent)" : "var(--text-dim)",
+                fontSize: 11,
+                cursor: "pointer",
+              }}
+            >
+              {t(`library.sort${key.charAt(0).toUpperCase() + key.slice(1)}` as "library.sortDifficulty")}
+            </button>
+          ))}
         </div>
-      )}
+      </div>
 
       {/* Shortcut list */}
       <div style={{ padding: "0 16px 16px" }}>
@@ -198,6 +250,8 @@ export function Library() {
             shortcut={s}
             added={activeIds.has(s.id)}
             onAdd={handleAdd}
+            loading={adding === s.id}
+            error={addError === s.id}
           />
         ))}
         {filtered.length === 0 && (
