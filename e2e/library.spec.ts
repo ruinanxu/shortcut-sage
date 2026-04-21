@@ -71,6 +71,26 @@ test("clicking add target shows added state", async ({ page }) => {
   const addBtn = terminalRow.getByRole("button", { name: "添加目标" });
   await expect(addBtn).toBeVisible();
   await addBtn.click();
-  // After adding, should show "✓ 已添加" text instead of button
+  // After adding, should show "✓ 已添加" button instead of "添加目标"
   await expect(terminalRow.getByText("✓ 已添加")).toBeVisible();
+});
+
+test("clicking added button removes the target", async ({ page }) => {
+  // vscode-quick-open is already added in stub data
+  const quickOpenRow = page.locator(".card.row").filter({ hasText: "Quick Open File" });
+  const addedBtn = quickOpenRow.getByRole("button", { name: /已添加/ });
+  await expect(addedBtn).toBeVisible();
+  await addedBtn.click();
+  // After removing, should show "添加目标" button again
+  await expect(quickOpenRow.getByRole("button", { name: "添加目标" })).toBeVisible();
+});
+
+test("re-add after remove works", async ({ page }) => {
+  // Remove vscode-quick-open first
+  const row = page.locator(".card.row").filter({ hasText: "Quick Open File" });
+  await row.getByRole("button", { name: /已添加/ }).click();
+  await expect(row.getByRole("button", { name: "添加目标" })).toBeVisible();
+  // Re-add it
+  await row.getByRole("button", { name: "添加目标" }).click();
+  await expect(row.getByText("✓ 已添加")).toBeVisible();
 });

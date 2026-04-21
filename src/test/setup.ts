@@ -8,6 +8,7 @@ import "../i18n";
 const defaultResponses: Record<string, unknown> = {
   get_active_targets: [],
   list_shortcuts_cmd: [],
+  list_all_shortcuts_cmd: [],
   get_recommendations_cmd: [],
   get_usage_cmd: [],
   add_target_cmd: null,

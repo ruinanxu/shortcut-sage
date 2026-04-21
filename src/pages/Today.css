@@ -18,16 +18,14 @@
   width: 100%;
   max-width: 480px;
   background: var(--surface);
-  background-image: linear-gradient(135deg, rgba(255,255,255,0.02) 0%, transparent 60%);
-  border: 1px solid rgba(59, 130, 246, 0.2);
-  border-radius: 12px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
   padding: 32px 24px;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 16px;
   text-align: center;
-  box-shadow: 0 4px 24px -4px rgba(59, 130, 246, 0.1);
 }
 
 .key-display {
@@ -41,20 +39,18 @@
 .key-token {
   display: inline-block;
   font-family: 'JetBrains Mono', 'SF Mono', 'Cascadia Code', monospace;
-  font-size: 26px;
-  font-weight: 700;
+  font-size: 24px;
+  font-weight: 600;
   color: var(--text);
-  background: linear-gradient(180deg, #27272a 0%, #18181b 100%);
-  border: 1px solid rgba(255,255,255,0.1);
+  background: var(--surface2);
+  border: 1px solid var(--border-strong);
   border-radius: 8px;
-  padding: 8px 16px;
-  border-bottom: 4px solid #09090b;
-  box-shadow: 0 2px 0 rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.06);
+  padding: 6px 14px;
   line-height: 1.2;
 }
 
 .key-sep {
-  font-size: 20px;
+  font-size: 18px;
   color: var(--text-dim);
   margin: 0 2px;
   user-select: none;
@@ -98,7 +94,7 @@
 .streak-sep {
   width: 1px;
   height: 32px;
-  background: var(--surface2);
+  background: var(--border);
 }
 
 .action-buttons {
@@ -155,13 +151,13 @@
   color: var(--text);
 }
 
-@keyframes pulse-glow {
-  0% { box-shadow: 0 0 0 0 rgba(99, 102, 241, 0.5); }
-  50% { box-shadow: 0 0 0 8px rgba(99, 102, 241, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(99, 102, 241, 0); }
+@keyframes tap-pop {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.02); }
+  100% { transform: scale(1); }
 }
 .shortcut-card--pulse {
-  animation: pulse-glow 0.6s ease-out;
+  animation: tap-pop 220ms ease-out;
 }
 
 .btn:focus-visible {
@@ -171,8 +167,8 @@
 
 /* Multi-slot today UI */
 .today-complete-banner {
-  background: linear-gradient(90deg, rgba(34, 197, 94, 0.15), rgba(34, 197, 94, 0.05));
-  border: 1px solid rgba(34, 197, 94, 0.3);
+  background: rgba(34, 197, 94, 0.08);
+  border: 1px solid rgba(34, 197, 94, 0.22);
   color: #4ade80;
   padding: 10px 16px;
   border-radius: 8px;
@@ -184,24 +180,25 @@
 .slot-list {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 0;
   margin-bottom: 16px;
+  border-top: 1px solid var(--border);
 }
 
 .slot-card {
-  background: var(--surface);
-  border: 1px solid var(--surface2);
-  border-radius: 10px;
-  padding: 12px 14px;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--border);
+  border-radius: 0;
+  padding: 14px 4px;
   display: flex;
   flex-direction: column;
   gap: 8px;
-  transition: border-color 200ms ease, opacity 200ms ease;
+  transition: opacity 200ms ease;
 }
 
 .slot-card--done {
-  opacity: 0.7;
-  border-color: rgba(34, 197, 94, 0.3);
+  opacity: 0.55;
 }
 
 .slot-meta {
@@ -230,13 +227,13 @@
 
 .app-tag {
   display: inline-flex;
-  background: rgba(168, 85, 247, 0.15);
-  border: 1px solid rgba(168, 85, 247, 0.3);
+  background: var(--surface2);
+  border: 1px solid var(--border);
   border-radius: 4px;
   padding: 1px 7px;
   font-size: 10px;
   font-weight: 600;
-  color: #c084fc;
+  color: var(--text-dim);
   text-transform: uppercase;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.06em;
 }

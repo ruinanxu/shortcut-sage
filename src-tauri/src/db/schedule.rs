@@ -8,7 +8,7 @@ fn schedule_err(msg: impl Into<String>) -> rusqlite::Error {
     )
 }
 
-const MAX_SLOTS: u8 = 3;
+pub const MAX_SLOTS: u8 = 3;
 
 #[derive(Debug, serde::Serialize, serde::Deserialize, Clone)]
 pub struct DailyScheduleSlot {
@@ -296,6 +296,15 @@ mod tests {
         assert_eq!(slots[0].shortcut_id, "a");
         assert_eq!(slots[1].shortcut_id, "b");
         assert_eq!(slots[2].shortcut_id, "c");
+    }
+
+    #[test]
+    fn ensure_today_slots_caps_at_max_slots() {
+        let c = conn();
+        // 5 active IDs but MAX_SLOTS=3 → only 3 slots created
+        let ids: Vec<String> = (0..5).map(|i| format!("s{i}")).collect();
+        let slots = ensure_today_slots(&c, &ids, "sequential").unwrap();
+        assert_eq!(slots.len(), MAX_SLOTS as usize);
     }
 
     #[test]

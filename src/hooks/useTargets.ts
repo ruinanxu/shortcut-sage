@@ -20,29 +20,37 @@ export function useTargets() {
 
   useEffect(() => {
     let cancelled = false;
-    let unlisten: (() => void) | undefined;
+    let unlistenMatch: (() => void) | undefined;
+    let unlistenChanged: (() => void) | undefined;
 
     (async () => {
       await refresh();
       if (cancelled) return;
-      unlisten = await listen<string>("shortcut-matched", () => {
+      unlistenMatch = await listen<string>("shortcut-matched", () => {
         refresh();
       });
-      if (cancelled) {
-        unlisten();
-      }
+      if (cancelled) { unlistenMatch(); }
     })();
+
+    // Also refresh when targets are added/removed from any window
+    listen("targets:changed", () => {
+      if (!cancelled) refresh();
+    }).then((fn) => {
+      unlistenChanged = fn;
+      if (cancelled) fn();
+    });
 
     return () => {
       cancelled = true;
-      unlisten?.();
+      unlistenMatch?.();
+      unlistenChanged?.();
     };
   }, [refresh]);
 
   const addTarget = useCallback(
     async (shortcut_id: string, app: string, platform: string) => {
       try {
-        await invoke("add_target_cmd", { shortcut_id, app, platform });
+        await invoke("add_target_cmd", { shortcutId: shortcut_id, app, platform });
         await refresh();
       } catch (e) {
         console.error("add_target_cmd failed:", e);
@@ -55,7 +63,7 @@ export function useTargets() {
   const archiveTarget = useCallback(
     async (target_id: string) => {
       try {
-        await invoke("archive_target_cmd", { target_id });
+        await invoke("archive_target_cmd", { targetId: target_id });
         await refresh();
       } catch (e) {
         console.error("archive_target_cmd failed:", e);

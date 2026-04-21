@@ -10,7 +10,7 @@ type SortKey = "difficulty" | "name" | "category";
 export function Library() {
   const { t } = useTranslation();
   const { apps, selectedAppId, setSelectedAppId, shortcuts, loading } = useLibrary();
-  const { targets, addTarget, loading: targetsLoading } = useTargets();
+  const { targets, addTarget, archiveTarget, loading: targetsLoading } = useTargets();
   const { defaultApp, defaultPlatform } = useDefaultTarget();
   const [search, setSearch] = useState("");
   const [activeCategories, setActiveCategories] = useState<Set<string>>(new Set());
@@ -22,6 +22,8 @@ export function Library() {
     () => new Set(targets.map((t) => t.shortcut_id)),
     [targets]
   );
+
+  const maxReached = targets.length >= 3;
 
   const categories = useMemo(() => {
     const cats = Array.from(new Set(shortcuts.map((s) => s.category)));
@@ -89,6 +91,20 @@ export function Library() {
       }
     },
     [addTarget, defaultApp, defaultPlatform]
+  );
+
+  const handleRemove = useCallback(
+    async (shortcutId: string) => {
+      const target = targets.find((t) => t.shortcut_id === shortcutId);
+      if (target) {
+        try {
+          await archiveTarget(target.id);
+        } catch (e) {
+          console.error("archive failed:", e);
+        }
+      }
+    },
+    [targets, archiveTarget]
   );
 
   if (loading || targetsLoading) return <div className="page dim">{t("common.loading")}</div>;
@@ -250,8 +266,10 @@ export function Library() {
             shortcut={s}
             added={activeIds.has(s.id)}
             onAdd={handleAdd}
+            onRemove={handleRemove}
             loading={adding === s.id}
             error={addError === s.id}
+            disabled={maxReached && !activeIds.has(s.id)}
           />
         ))}
         {filtered.length === 0 && (

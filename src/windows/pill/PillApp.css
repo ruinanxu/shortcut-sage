@@ -6,7 +6,7 @@
 
 html, body, #root {
   background: transparent !important;
-  overflow: hidden;
+  overflow: visible;
   user-select: none;
   -webkit-user-select: none;
   height: 100%;
@@ -27,9 +27,10 @@ html, body, #root {
     inset 0 1px 0 rgba(255, 255, 255, 0.06);
   padding: 0 6px 0 14px;
   gap: 8px;
-  cursor: default;
+  cursor: grab;
   white-space: nowrap;
   transition: box-shadow 200ms ease;
+  -webkit-app-region: drag;
 }
 
 .pill:hover {
@@ -38,12 +39,15 @@ html, body, #root {
     inset 0 1px 0 rgba(255, 255, 255, 0.08);
 }
 
-.pill-drag-bg {
-  position: absolute;
-  inset: 0;
-  border-radius: 20px;
-  z-index: 0;
-  cursor: grab;
+/* Interactive children opt out of drag */
+.pill-shortcut,
+.pill-empty,
+.pill-row,
+.checkin-btn,
+.checkin-mini,
+.replace-btn {
+  -webkit-app-region: no-drag;
+  cursor: pointer;
 }
 
 .pill-shortcut {
@@ -60,14 +64,14 @@ html, body, #root {
   z-index: 1;
   display: inline-flex;
   align-items: center;
-  background: rgba(59, 130, 246, 0.15);
-  border: 1px solid rgba(59, 130, 246, 0.25);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 6px;
   padding: 3px 8px;
   font-size: 13px;
-  font-weight: 700;
-  color: #60a5fa;
-  letter-spacing: 0.03em;
+  font-weight: 600;
+  color: #e4e4e7;
+  letter-spacing: 0.02em;
 }
 
 .key-token {
@@ -162,15 +166,15 @@ html, body, #root {
 
 .app-tag {
   display: inline-flex;
-  background: rgba(168, 85, 247, 0.15);
-  border: 1px solid rgba(168, 85, 247, 0.3);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 4px;
   padding: 1px 6px;
   font-size: 10px;
   font-weight: 600;
-  color: #c084fc;
+  color: rgba(255, 255, 255, 0.55);
   text-transform: uppercase;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.06em;
   flex-shrink: 0;
 }
 

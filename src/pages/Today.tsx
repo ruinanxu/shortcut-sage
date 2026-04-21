@@ -37,8 +37,8 @@ export function Today({ onNavigate }: TodayProps) {
     setError(null);
     try {
       const [s, list, activeTargets] = await Promise.all([
-        invoke<TodayStatus>("ensure_today_schedule"),
-        invoke<ShortcutInfo[]>("list_shortcuts_cmd"),
+        invoke("ensure_today_schedule").then(() => invoke<TodayStatus>("get_today_status")),
+        invoke<ShortcutInfo[]>("list_all_shortcuts_cmd"),
         invoke<ShortcutTarget[]>("get_active_targets"),
       ]);
       setStatus(s);
@@ -54,22 +54,38 @@ export function Today({ onNavigate }: TodayProps) {
 
   useEffect(() => {
     let cancelled = false;
-    let unlistenFn: (() => void) | null = null;
+    let unlistenCheckin: (() => void) | null = null;
+    let unlistenTargets: (() => void) | null = null;
+    let unlistenSchedule: (() => void) | null = null;
 
     loadAll();
+
+    // Refresh when window becomes visible (e.g. opened from pill/tray)
+    const handleFocus = () => { if (!cancelled) loadAll(); };
+    window.addEventListener("focus", handleFocus);
 
     listen("checkin:recorded", () => {
       if (!cancelled) {
         invoke<TodayStatus>("get_today_status").then(setStatus).catch(console.error);
       }
-    }).then((fn) => {
-      unlistenFn = fn;
-      if (cancelled) fn();
-    });
+    }).then((fn) => { unlistenCheckin = fn; if (cancelled) fn(); });
+
+    listen("targets:changed", () => {
+      if (!cancelled) loadAll();
+    }).then((fn) => { unlistenTargets = fn; if (cancelled) fn(); });
+
+    listen("schedule:updated", () => {
+      if (!cancelled) {
+        invoke<TodayStatus>("get_today_status").then(setStatus).catch(console.error);
+      }
+    }).then((fn) => { unlistenSchedule = fn; if (cancelled) fn(); });
 
     return () => {
       cancelled = true;
-      unlistenFn?.();
+      window.removeEventListener("focus", handleFocus);
+      unlistenCheckin?.();
+      unlistenTargets?.();
+      unlistenSchedule?.();
     };
   }, []);
 
@@ -105,6 +121,17 @@ export function Today({ onNavigate }: TodayProps) {
         next.delete(slot);
         return next;
       });
+    }
+  };
+
+  const handleRemoveTarget = async (shortcutId: string) => {
+    const target = targets.find((t) => t.shortcut_id === shortcutId);
+    if (!target) return;
+    try {
+      await invoke("archive_target_cmd", { targetId: target.id });
+      // Refresh handled by targets:changed event
+    } catch (e) {
+      console.error("archive failed:", e);
     }
   };
 
@@ -179,6 +206,14 @@ export function Today({ onNavigate }: TodayProps) {
                       disabled={isBusy}
                     >
                       ↻ {t("today.replace")}
+                    </button>
+                    <button
+                      className="btn ghost"
+                      onClick={() => handleRemoveTarget(slot.shortcut_id)}
+                      disabled={isBusy}
+                      style={{ color: "var(--warn)" }}
+                    >
+                      ✕ {t("target.archive")}
                     </button>
                   </>
                 )}

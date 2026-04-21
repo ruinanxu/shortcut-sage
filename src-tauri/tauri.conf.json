@@ -27,7 +27,7 @@
         "skipTaskbar": true,
         "shadow": false,
         "width": 360,
-        "height": 200,
+        "height": 400,
         "resizable": false,
         "url": "pill.html"
       }

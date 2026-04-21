@@ -35,6 +35,7 @@
     "addTarget": "添加目标",
     "added": "已添加",
     "addFailed": "添加失败，请重试",
+    "maxTargets": "最多添加 3 个目标",
     "sortLabel": "排序：",
     "sortDifficulty": "难度",
     "sortName": "名称",

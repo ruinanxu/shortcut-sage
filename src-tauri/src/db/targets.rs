@@ -18,7 +18,7 @@ pub fn add_target(conn: &Connection, shortcut_id: &str, app: &str, platform: &st
     conn.execute(
         "INSERT INTO shortcut_targets (id, shortcut_id, app, platform, added_at, status)
          VALUES (?1, ?2, ?3, ?4, ?5, 'active')
-         ON CONFLICT(shortcut_id, app, platform) DO NOTHING",
+         ON CONFLICT(shortcut_id, app, platform) DO UPDATE SET status = 'active', added_at = ?5",
         rusqlite::params![id, shortcut_id, app, platform, now.to_rfc3339()],
     )?;
     Ok(())
@@ -124,5 +124,24 @@ mod tests {
         let targets = get_active_targets(&conn).unwrap();
         assert_eq!(targets.len(), 1);
         assert_eq!(targets[0].shortcut_id, "b");
+    }
+
+    #[test]
+    fn test_re_add_after_archive() {
+        let conn = test_conn();
+        add_target(&conn, "vscode-copy", "vscode", "windows").unwrap();
+        let targets = get_active_targets(&conn).unwrap();
+        assert_eq!(targets.len(), 1);
+
+        // Archive it
+        archive_target(&conn, &targets[0].id).unwrap();
+        assert_eq!(get_active_targets(&conn).unwrap().len(), 0);
+
+        // Re-add the same shortcut — should reactivate, not silently fail
+        add_target(&conn, "vscode-copy", "vscode", "windows").unwrap();
+        let targets = get_active_targets(&conn).unwrap();
+        assert_eq!(targets.len(), 1);
+        assert_eq!(targets[0].shortcut_id, "vscode-copy");
+        assert_eq!(targets[0].status, "active");
     }
 }

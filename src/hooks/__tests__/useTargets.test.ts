@@ -43,7 +43,7 @@ describe("useTargets", () => {
     });
 
     expect(mockInvoke).toHaveBeenCalledWith("add_target_cmd", {
-      shortcut_id: "vscode-paste",
+      shortcutId: "vscode-paste",
       app: "vscode",
       platform: "windows",
     });
@@ -58,7 +58,7 @@ describe("useTargets", () => {
     });
 
     expect(mockInvoke).toHaveBeenCalledWith("archive_target_cmd", {
-      target_id: "t1",
+      targetId: "t1",
     });
   });
 

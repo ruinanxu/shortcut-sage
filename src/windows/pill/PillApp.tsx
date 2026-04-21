@@ -98,7 +98,7 @@ export default function PillApp() {
 
   const reloadStatus = async () => {
     try {
-      const s = await invoke<TodayStatus>('ensure_today_schedule');
+      const s = await invoke<TodayStatus>('get_today_status');
       setStatus(s);
     } catch (e) {
       console.error(e);
@@ -107,7 +107,7 @@ export default function PillApp() {
 
   const loadShortcuts = async () => {
     try {
-      const list = await invoke<ShortcutInfo[]>('list_shortcuts_cmd');
+      const list = await invoke<ShortcutInfo[]>('list_all_shortcuts_cmd');
       setShortcuts(list);
     } catch (e) {
       console.error(e);
@@ -121,13 +121,18 @@ export default function PillApp() {
     let cancelled = false;
     let unlistenCheckin: (() => void) | null = null;
     let unlistenSchedule: (() => void) | null = null;
+    let unlistenTargets: (() => void) | null = null;
 
     listen('checkin:recorded', () => { if (!cancelled) reloadStatus(); }).then((fn) => {
       unlistenCheckin = fn;
       if (cancelled) fn();
     });
-    listen('schedule:updated', () => { if (!cancelled) reloadStatus(); }).then((fn) => {
+    listen('schedule:updated', () => { if (!cancelled) { reloadStatus(); loadShortcuts(); } }).then((fn) => {
       unlistenSchedule = fn;
+      if (cancelled) fn();
+    });
+    listen('targets:changed', () => { if (!cancelled) { reloadStatus(); loadShortcuts(); } }).then((fn) => {
+      unlistenTargets = fn;
       if (cancelled) fn();
     });
 
@@ -135,6 +140,7 @@ export default function PillApp() {
       cancelled = true;
       unlistenCheckin?.();
       unlistenSchedule?.();
+      unlistenTargets?.();
     };
   }, []);
 

@@ -5,12 +5,14 @@ import { KeyBadge } from "./KeyBadge";
 interface Props {
   shortcut: ShortcutInfo;
   onAdd: (id: string) => void;
+  onRemove?: (id: string) => void;
   added: boolean;
   loading?: boolean;
   error?: boolean;
+  disabled?: boolean;
 }
 
-export function ShortcutRow({ shortcut, onAdd, added, loading, error }: Props) {
+export function ShortcutRow({ shortcut, onAdd, onRemove, added, loading, error, disabled }: Props) {
   const { t } = useTranslation();
 
   return (
@@ -32,9 +34,13 @@ export function ShortcutRow({ shortcut, onAdd, added, loading, error }: Props) {
         </div>
       </div>
       {added ? (
-        <span style={{ color: "var(--accent2)", fontSize: 13, fontWeight: 600, whiteSpace: "nowrap" }}>
+        <button
+          className="btn secondary"
+          onClick={() => onRemove?.(shortcut.id)}
+          style={{ fontSize: 12, padding: "4px 10px" }}
+        >
           ✓ {t("library.added")}
-        </span>
+        </button>
       ) : error ? (
         <span style={{ color: "var(--warn)", fontSize: 12, whiteSpace: "nowrap" }}>
           {t("library.addFailed")}
@@ -43,8 +49,9 @@ export function ShortcutRow({ shortcut, onAdd, added, loading, error }: Props) {
         <button
           className="btn"
           onClick={() => onAdd(shortcut.id)}
-          disabled={loading}
-          style={{ opacity: loading ? 0.6 : 1 }}
+          disabled={loading || disabled}
+          style={{ opacity: (loading || disabled) ? 0.5 : 1 }}
+          title={disabled ? t("library.maxTargets") : undefined}
         >
           {loading ? "…" : t("library.addTarget")}
         </button>

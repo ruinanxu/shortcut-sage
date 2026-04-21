@@ -24,25 +24,74 @@ fn get_active_targets(
     db::targets::get_active_targets(&conn).map_err(|e| e.to_string())
 }
 
+const MAX_TARGETS: usize = 3;
+
 #[tauri::command]
 fn add_target_cmd(
     state: tauri::State<Arc<Mutex<Connection>>>,
+    app_handle: tauri::AppHandle,
     shortcut_id: String,
     app: String,
     platform: String,
 ) -> Result<(), String> {
     let conn = state.lock().map_err(|e| e.to_string())?;
+
+    // Enforce max active targets
+    let active = db::targets::get_active_targets(&conn).map_err(|e| e.to_string())?;
+    let already_active = active.iter().any(|t| t.shortcut_id == shortcut_id);
+    if !already_active && active.len() >= MAX_TARGETS {
+        return Err(format!("Maximum {MAX_TARGETS} active targets allowed"));
+    }
+
     db::targets::add_target(&conn, &shortcut_id, &app, &platform)
-        .map_err(|e| e.to_string())
+        .map_err(|e| e.to_string())?;
+
+    // Add a slot for the new target in today's schedule if there's room
+    let strategy = db::schedule::get_strategy(&conn).map_err(|e| e.to_string())?;
+    let existing_slots = db::schedule::get_today_slots(&conn).map_err(|e| e.to_string())?;
+    let scheduled_ids: Vec<String> = existing_slots.iter().map(|s| s.shortcut_id.clone()).collect();
+
+    // If the new shortcut isn't already scheduled and there's room, add a slot
+    if !scheduled_ids.contains(&shortcut_id) && existing_slots.len() < db::schedule::MAX_SLOTS as usize {
+        let today = chrono::Local::now().format("%Y-%m-%d").to_string();
+        let next_slot = existing_slots.len() as i64;
+        let _ = conn.execute(
+            "INSERT INTO daily_schedule (date, slot, shortcut_id, strategy) VALUES (?1, ?2, ?3, ?4)",
+            rusqlite::params![today, next_slot, shortcut_id, strategy],
+        );
+    }
+
+    // Notify all windows to refresh
+    let _ = app_handle.emit("targets:changed", ());
+    let _ = app_handle.emit("schedule:updated", ());
+    Ok(())
 }
 
 #[tauri::command]
 fn archive_target_cmd(
     state: tauri::State<Arc<Mutex<Connection>>>,
+    app_handle: tauri::AppHandle,
     target_id: String,
 ) -> Result<(), String> {
     let conn = state.lock().map_err(|e| e.to_string())?;
-    db::targets::archive_target(&conn, &target_id).map_err(|e| e.to_string())
+    let shortcut_id = {
+        let targets = db::targets::get_active_targets(&conn).map_err(|e| e.to_string())?;
+        targets.iter().find(|t| t.id == target_id).map(|t| t.shortcut_id.clone())
+    };
+    db::targets::archive_target(&conn, &target_id).map_err(|e| e.to_string())?;
+
+    // Remove the archived target's slot from today's schedule
+    if let Some(sid) = &shortcut_id {
+        let today = chrono::Local::now().format("%Y-%m-%d").to_string();
+        let _ = conn.execute(
+            "DELETE FROM daily_schedule WHERE date = ?1 AND shortcut_id = ?2",
+            rusqlite::params![today, sid],
+        );
+    }
+
+    let _ = app_handle.emit("targets:changed", ());
+    let _ = app_handle.emit("schedule:updated", ());
+    Ok(())
 }
 
 #[tauri::command]
@@ -192,6 +241,36 @@ fn list_shortcuts_cmd(app: tauri::AppHandle) -> Result<Vec<ShortcutInfo>, String
             app: app_name.clone(),
         })
         .collect())
+}
+
+/// Load shortcuts from ALL app JSON files.
+#[tauri::command]
+fn list_all_shortcuts_cmd(app: tauri::AppHandle) -> Result<Vec<ShortcutInfo>, String> {
+    let dir = resolve_shortcut_dir(&app)?;
+    let mut all: Vec<ShortcutInfo> = Vec::new();
+    let entries = std::fs::read_dir(&dir).map_err(|e| e.to_string())?;
+    for entry in entries {
+        let entry = entry.map_err(|e| e.to_string())?;
+        let path = entry.path();
+        if path.extension().and_then(|e| e.to_str()) != Some("json") {
+            continue;
+        }
+        if let Ok(lib) = shortcuts::load_library(&path) {
+            let app_name = lib.app;
+            for s in lib.shortcuts {
+                all.push(ShortcutInfo {
+                    id: s.id,
+                    action: s.action,
+                    action_zh: s.action_zh,
+                    keys: s.keys,
+                    category: s.category,
+                    difficulty: s.difficulty,
+                    app: app_name.clone(),
+                });
+            }
+        }
+    }
+    Ok(all)
 }
 
 #[tauri::command]
@@ -489,6 +568,7 @@ pub fn run() {
             archive_target_cmd,
             get_usage_cmd,
             list_shortcuts_cmd,
+            list_all_shortcuts_cmd,
             list_apps_cmd,
             list_shortcuts_by_app_cmd,
             get_recommendations_cmd,
@@ -502,6 +582,15 @@ pub fn run() {
             show_main_window,
             quit_app,
         ])
+        .on_window_event(|window, event| {
+            // Hide main window on close instead of destroying it
+            if let tauri::WindowEvent::CloseRequested { api, .. } = event {
+                if window.label() == "main" {
+                    api.prevent_close();
+                    let _ = window.hide();
+                }
+            }
+        })
         .run(tauri::generate_context!())
         .expect("error while running tauri application");
 }

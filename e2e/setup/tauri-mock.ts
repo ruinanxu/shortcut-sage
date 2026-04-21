@@ -194,7 +194,8 @@ export async function injectTauriMock(page: Page): Promise<void> {
           case "get_active_targets":
             return mutableTargets.map((t) => ({ ...t }));
 
-          case "list_shortcuts_cmd": {
+          case "list_shortcuts_cmd":
+          case "list_all_shortcuts_cmd": {
             const category = args?.["category"] as string | undefined;
             if (category) {
               return shortcuts.filter((s) => s.category === category);
@@ -209,7 +210,7 @@ export async function injectTauriMock(page: Page): Promise<void> {
             return usage;
 
           case "add_target_cmd": {
-            const shortcutId = args?.["shortcut_id"] as string | undefined;
+            const shortcutId = args?.["shortcutId"] as string | undefined;
             if (shortcutId) {
               mutableTargets.push({
                 id: `target-${nextTargetId++}`,
@@ -220,52 +221,58 @@ export async function injectTauriMock(page: Page): Promise<void> {
                 status: "active",
               });
             }
+            handleEventPlugin("plugin:event|emit", { event: "targets:changed", payload: null });
+            handleEventPlugin("plugin:event|emit", { event: "schedule:updated", payload: null });
             return null;
           }
 
           case "archive_target_cmd": {
-            const targetId = args?.["target_id"] as string | undefined;
+            const targetId = args?.["targetId"] as string | undefined;
             const idx = mutableTargets.findIndex((t) => t.id === targetId);
             if (idx !== -1) mutableTargets.splice(idx, 1);
+            handleEventPlugin("plugin:event|emit", { event: "targets:changed", payload: null });
+            handleEventPlugin("plugin:event|emit", { event: "schedule:updated", payload: null });
             return null;
           }
 
           case "ensure_today_schedule":
-            return mutableSchedule;
-
           case "get_today_status":
             return {
-              schedule: mutableSchedule,
-              checkin_count: checkinCount,
+              slots: mutableTargets.map((t, i) => ({
+                slot: i,
+                shortcut_id: t.shortcut_id,
+                strategy: currentStrategy,
+                checkin_count: checkinCount > 0 ? 1 : 0,
+              })),
               streak: checkinCount > 0 ? 1 : 0,
+              is_complete: checkinCount > 0 && mutableTargets.length > 0,
             };
 
           case "record_checkin_cmd": {
             checkinCount++;
             return {
-              schedule: mutableSchedule,
-              checkin_count: checkinCount,
+              slots: mutableTargets.map((t, i) => ({
+                slot: i,
+                shortcut_id: t.shortcut_id,
+                strategy: currentStrategy,
+                checkin_count: 1,
+              })),
               streak: 1,
+              is_complete: true,
             };
           }
 
-          case "change_today_schedule": {
-            const ids = mutableTargets.map((t) => t.shortcut_id);
-            if (ids.length === 0) throw new Error("no active targets");
-            const pos = ids.indexOf(mutableSchedule.shortcut_id);
-            const nextPos = (pos + 1) % ids.length;
-            mutableSchedule = {
-              ...mutableSchedule,
-              shortcut_id: ids[nextPos],
+          case "replace_today_slot_cmd":
+            return {
+              slots: mutableTargets.map((t, i) => ({
+                slot: i,
+                shortcut_id: t.shortcut_id,
+                strategy: currentStrategy,
+                checkin_count: 0,
+              })),
+              streak: 0,
+              is_complete: false,
             };
-            return mutableSchedule;
-          }
-
-          case "set_today_manual": {
-            const sid = args?.["shortcutId"] as string;
-            mutableSchedule = { ...mutableSchedule, shortcut_id: sid, strategy: "manual" };
-            return mutableSchedule;
-          }
 
           case "get_schedule_strategy":
             return currentStrategy;
@@ -285,6 +292,9 @@ export async function injectTauriMock(page: Page): Promise<void> {
             return shortcuts;
 
           case "show_main_window":
+            return null;
+
+          case "quit_app":
             return null;
 
           default:
