@@ -1,9 +1,19 @@
 use rusqlite::{Connection, Result};
 use chrono::Local;
 
+fn schedule_err(msg: impl Into<String>) -> rusqlite::Error {
+    rusqlite::Error::SqliteFailure(
+        rusqlite::ffi::Error::new(rusqlite::ffi::SQLITE_MISUSE),
+        Some(msg.into()),
+    )
+}
+
+const MAX_SLOTS: u8 = 3;
+
 #[derive(Debug, serde::Serialize, serde::Deserialize, Clone)]
-pub struct DailySchedule {
+pub struct DailyScheduleSlot {
     pub date: String,
+    pub slot: u8,
     pub shortcut_id: String,
     pub strategy: String,
 }
@@ -15,111 +25,139 @@ pub struct CheckinRecord {
     pub checked_at: String,
 }
 
-/// Returns today's schedule row, or None if not yet assigned.
-pub fn get_today(conn: &Connection) -> Result<Option<DailySchedule>> {
+/// Returns today's schedule slots in slot order.
+pub fn get_today_slots(conn: &Connection) -> Result<Vec<DailyScheduleSlot>> {
     let today = Local::now().format("%Y-%m-%d").to_string();
     let mut stmt = conn.prepare(
-        "SELECT date, shortcut_id, strategy FROM daily_schedule WHERE date = ?1",
+        "SELECT date, slot, shortcut_id, strategy FROM daily_schedule WHERE date = ?1 ORDER BY slot ASC",
     )?;
-    let mut rows = stmt.query_map(rusqlite::params![today], |row| {
-        Ok(DailySchedule {
+    let rows = stmt.query_map(rusqlite::params![today], |row| {
+        Ok(DailyScheduleSlot {
             date: row.get(0)?,
-            shortcut_id: row.get(1)?,
-            strategy: row.get(2)?,
+            slot: row.get::<_, i64>(1)? as u8,
+            shortcut_id: row.get(2)?,
+            strategy: row.get(3)?,
         })
     })?;
-    Ok(rows.next().transpose()?)
+    rows.collect()
 }
 
-/// Assigns today's shortcut using the sequential strategy.
-/// Picks the active target that comes after the most-recently-scheduled one.
-/// `active_shortcut_ids` must be ordered by `added_at ASC`.
-pub fn assign_sequential(
-    conn: &Connection,
-    active_shortcut_ids: &[String],
-) -> Result<Option<DailySchedule>> {
-    if active_shortcut_ids.is_empty() {
+fn pick_sequential(active_ids: &[String], used: &[String], last_scheduled: Option<&str>) -> Option<String> {
+    if active_ids.is_empty() {
+        return None;
+    }
+    let start = match last_scheduled {
+        None => 0,
+        Some(id) => active_ids.iter().position(|x| x == id).map(|p| (p + 1) % active_ids.len()).unwrap_or(0),
+    };
+    for offset in 0..active_ids.len() {
+        let idx = (start + offset) % active_ids.len();
+        if !used.contains(&active_ids[idx]) {
+            return Some(active_ids[idx].clone());
+        }
+    }
+    None
+}
+
+fn pick_weakest(conn: &Connection, active_ids: &[String], used: &[String]) -> Result<Option<String>> {
+    if active_ids.is_empty() {
         return Ok(None);
     }
-    let today = Local::now().format("%Y-%m-%d").to_string();
+    let mut counts: std::collections::HashMap<String, i64> = active_ids.iter().map(|id| (id.clone(), 0)).collect();
+    let mut stmt = conn.prepare("SELECT shortcut_id, COUNT(*) FROM checkins GROUP BY shortcut_id")?;
+    let rows = stmt.query_map([], |row| Ok((row.get::<_, String>(0)?, row.get::<_, i64>(1)?)))?;
+    for r in rows {
+        let (id, cnt) = r?;
+        if counts.contains_key(&id) {
+            counts.insert(id, cnt);
+        }
+    }
+    let mut candidates: Vec<&String> = active_ids.iter().filter(|id| !used.contains(id)).collect();
+    if candidates.is_empty() {
+        return Ok(None);
+    }
+    candidates.sort_by_key(|id| counts.get(*id).copied().unwrap_or(0));
+    Ok(Some(candidates[0].clone()))
+}
 
-    // Find the last scheduled shortcut_id (from any past date).
-    let last: Option<String> = conn
+/// Ensure today has up to MAX_SLOTS rows. Returns current slots in slot order.
+/// If today already has rows, returns them as-is.
+pub fn ensure_today_slots(
+    conn: &Connection,
+    active_ids: &[String],
+    strategy: &str,
+) -> Result<Vec<DailyScheduleSlot>> {
+    let existing = get_today_slots(conn)?;
+    if !existing.is_empty() {
+        return Ok(existing);
+    }
+
+    let today = Local::now().format("%Y-%m-%d").to_string();
+    let last_scheduled: Option<String> = conn
         .query_row(
-            "SELECT shortcut_id FROM daily_schedule ORDER BY date DESC LIMIT 1",
+            "SELECT shortcut_id FROM daily_schedule ORDER BY date DESC, slot DESC LIMIT 1",
             [],
             |row| row.get(0),
         )
         .ok();
 
-    let next_id = match last {
-        None => active_shortcut_ids[0].clone(),
-        Some(last_id) => {
-            let pos = active_shortcut_ids
-                .iter()
-                .position(|id| id == &last_id)
-                .unwrap_or(active_shortcut_ids.len() - 1);
-            let next_pos = (pos + 1) % active_shortcut_ids.len();
-            active_shortcut_ids[next_pos].clone()
+    let mut used: Vec<String> = Vec::new();
+    let target_count = std::cmp::min(MAX_SLOTS as usize, active_ids.len());
+
+    let tx = conn.unchecked_transaction()?;
+    for slot_idx in 0..target_count {
+        let pick = match strategy {
+            "weakest" => pick_weakest(&tx, active_ids, &used)?,
+            _ => pick_sequential(active_ids, &used, last_scheduled.as_deref()),
+        };
+        if let Some(id) = pick {
+            tx.execute(
+                "INSERT INTO daily_schedule (date, slot, shortcut_id, strategy) VALUES (?1, ?2, ?3, ?4)",
+                rusqlite::params![today, slot_idx as i64, id, strategy],
+            )?;
+            used.push(id);
         }
-    };
-
-    conn.execute(
-        "INSERT INTO daily_schedule (date, shortcut_id, strategy)
-         VALUES (?1, ?2, 'sequential')
-         ON CONFLICT(date) DO NOTHING",
-        rusqlite::params![today, next_id],
-    )?;
-
-    get_today(conn)
+    }
+    tx.commit()?;
+    get_today_slots(conn)
 }
 
-pub fn assign_weakest_first(
+/// Replace the shortcut at the given slot with the next available one (not already in today's list).
+/// Returns the updated slot. Errors if the slot doesn't exist or has check-ins today.
+pub fn replace_today_slot(
     conn: &Connection,
-    active_shortcut_ids: &[String],
-) -> Result<Option<DailySchedule>> {
-    if active_shortcut_ids.is_empty() {
-        return Ok(None);
-    }
+    slot: u8,
+    active_ids: &[String],
+) -> Result<DailyScheduleSlot> {
     let today = Local::now().format("%Y-%m-%d").to_string();
+    let slots = get_today_slots(conn)?;
+    let target_slot = slots.iter().find(|s| s.slot == slot)
+        .ok_or_else(|| schedule_err(format!("slot {} not found", slot)))?;
 
-    let mut counts: std::collections::HashMap<String, i64> = active_shortcut_ids
-        .iter()
-        .map(|id| (id.clone(), 0))
-        .collect();
-
-    let mut stmt = conn.prepare(
-        "SELECT shortcut_id, COUNT(*) as cnt FROM checkins GROUP BY shortcut_id",
-    )?;
-    let rows = stmt.query_map([], |row| {
-        Ok((row.get::<_, String>(0)?, row.get::<_, i64>(1)?))
-    })?;
-    for row in rows {
-        let (id, cnt) = row?;
-        if counts.contains_key(&id) {
-            counts.insert(id, cnt);
-        }
+    // Disallow replacing a slot that's already been checked in today.
+    let count = today_checkin_count(conn, &target_slot.shortcut_id)?;
+    if count > 0 {
+        return Err(schedule_err(format!("slot {} already checked in today", slot)));
     }
 
-    let weakest = active_shortcut_ids
-        .iter()
-        .min_by_key(|id| counts.get(*id).copied().unwrap_or(0)) // ties broken by position in active_shortcut_ids (insertion order)
-        .unwrap()
-        .clone();
+    let mut used: Vec<String> = slots.iter().filter(|s| s.slot != slot).map(|s| s.shortcut_id.clone()).collect();
+    // Also exclude the current slot's shortcut so we don't "replace" it with itself.
+    used.push(target_slot.shortcut_id.clone());
+    let next_id = pick_sequential(active_ids, &used, Some(&target_slot.shortcut_id))
+        .ok_or_else(|| schedule_err("no available shortcut to replace with"))?;
 
     conn.execute(
-        "INSERT INTO daily_schedule (date, shortcut_id, strategy)
-         VALUES (?1, ?2, 'weakest')
-         ON CONFLICT(date) DO NOTHING",
-        rusqlite::params![today, weakest],
+        "UPDATE daily_schedule SET shortcut_id = ?1, strategy = 'manual' WHERE date = ?2 AND slot = ?3",
+        rusqlite::params![next_id, today, slot as i64],
     )?;
 
-    get_today(conn)
+    let updated = get_today_slots(conn)?.into_iter().find(|s| s.slot == slot)
+        .ok_or_else(|| schedule_err(format!("slot {} disappeared after update", slot)))?;
+    Ok(updated)
 }
 
 /// Records a check-in for the given shortcut.
 pub fn record_checkin(conn: &Connection, shortcut_id: &str) -> Result<i64> {
-    // Store as local time without timezone offset so SQLite date() can parse it.
     let now = Local::now().format("%Y-%m-%dT%H:%M:%S").to_string();
     conn.execute(
         "INSERT INTO checkins (shortcut_id, checked_at) VALUES (?1, ?2)",
@@ -138,39 +176,64 @@ pub fn today_checkin_count(conn: &Connection, shortcut_id: &str) -> Result<i64> 
     )
 }
 
-/// Streak: consecutive calendar days (including today) that have at least one checkin.
-pub fn streak(conn: &Connection) -> Result<i64> {
-    // Pull all distinct dates with checkins, ordered DESC.
-    let mut stmt =
-        conn.prepare("SELECT DISTINCT date(checked_at) as d FROM checkins ORDER BY d DESC")?;
-    let dates: Vec<String> = stmt
-        .query_map([], |row| row.get(0))?
-        .collect::<Result<Vec<_>>>()?;
-
-    if dates.is_empty() {
-        return Ok(0);
+/// True if today has at least 1 slot AND every slot has ≥1 checkin.
+pub fn is_today_complete(conn: &Connection) -> Result<bool> {
+    let slots = get_today_slots(conn)?;
+    if slots.is_empty() {
+        return Ok(false);
     }
+    for s in &slots {
+        if today_checkin_count(conn, &s.shortcut_id)? == 0 {
+            return Ok(false);
+        }
+    }
+    Ok(true)
+}
 
+/// Returns true iff a given date has at least 1 schedule slot AND every slot had ≥1 checkin on that date.
+fn date_was_complete(conn: &Connection, date: &str) -> Result<bool> {
+    let mut stmt = conn.prepare(
+        "SELECT shortcut_id FROM daily_schedule WHERE date = ?1",
+    )?;
+    let slots: Vec<String> = stmt.query_map(rusqlite::params![date], |r| r.get::<_, String>(0))?
+        .collect::<Result<Vec<_>>>()?;
+    if slots.is_empty() {
+        return Ok(false);
+    }
+    for s in &slots {
+        let count: i64 = conn.query_row(
+            "SELECT COUNT(*) FROM checkins WHERE shortcut_id = ?1 AND date(checked_at) = ?2",
+            rusqlite::params![s, date],
+            |row| row.get(0),
+        )?;
+        if count == 0 {
+            return Ok(false);
+        }
+    }
+    Ok(true)
+}
+
+/// Streak: consecutive calendar days (counting today if complete, else starting at yesterday)
+/// where all of that day's scheduled slots had check-ins.
+pub fn streak(conn: &Connection) -> Result<i64> {
     let today = Local::now().date_naive();
-    let yesterday = today.pred_opt().unwrap_or(today);
-
-    let first_date = chrono::NaiveDate::parse_from_str(&dates[0], "%Y-%m-%d")
-        .map_err(|e| rusqlite::Error::InvalidParameterName(e.to_string()))?;
-
-    let valid_start = if first_date == today || first_date == yesterday {
-        first_date
-    } else {
-        return Ok(0);
-    };
-
+    let mut day = today;
+    if !date_was_complete(conn, &day.format("%Y-%m-%d").to_string())? {
+        // If today incomplete, fall back to counting from yesterday onward.
+        day = today.pred_opt().unwrap_or(today);
+        if day == today {
+            return Ok(0);
+        }
+    }
     let mut count = 0i64;
-    let mut expected = valid_start;
-    for date in &dates {
-        let d = chrono::NaiveDate::parse_from_str(date, "%Y-%m-%d")
-            .map_err(|e| rusqlite::Error::InvalidParameterName(e.to_string()))?;
-        if d == expected {
+    loop {
+        let date_str = day.format("%Y-%m-%d").to_string();
+        if date_was_complete(conn, &date_str)? {
             count += 1;
-            expected = expected - chrono::Duration::days(1);
+            match day.pred_opt() {
+                Some(prev) => day = prev,
+                None => break,
+            }
         } else {
             break;
         }
@@ -208,17 +271,6 @@ pub fn set_strategy(conn: &Connection, strategy: &str) -> Result<()> {
     Ok(())
 }
 
-/// Updates (or inserts) today's schedule with the given shortcut_id and strategy.
-pub fn update_today_schedule(conn: &Connection, shortcut_id: &str, strategy: &str) -> Result<DailySchedule> {
-    let today = Local::now().format("%Y-%m-%d").to_string();
-    conn.execute(
-        "INSERT INTO daily_schedule (date, shortcut_id, strategy) VALUES (?1, ?2, ?3)
-         ON CONFLICT(date) DO UPDATE SET shortcut_id = ?2, strategy = ?3",
-        rusqlite::params![today, shortcut_id, strategy],
-    )?;
-    Ok(DailySchedule { date: today, shortcut_id: shortcut_id.to_string(), strategy: strategy.into() })
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -231,129 +283,159 @@ mod tests {
     }
 
     #[test]
-    fn test_assign_sequential_empty() {
+    fn ensure_today_slots_creates_three_when_three_active() {
         let c = conn();
-        let result = assign_sequential(&c, &[]).unwrap();
-        assert!(result.is_none());
+        let ids = vec!["a".into(), "b".into(), "c".into(), "d".into()];
+        let slots = ensure_today_slots(&c, &ids, "sequential").unwrap();
+        assert_eq!(slots.len(), 3);
+        assert_eq!(slots[0].slot, 0);
+        assert_eq!(slots[1].slot, 1);
+        assert_eq!(slots[2].slot, 2);
+        assert_eq!(slots[0].shortcut_id, "a");
+        assert_eq!(slots[1].shortcut_id, "b");
+        assert_eq!(slots[2].shortcut_id, "c");
     }
 
     #[test]
-    fn test_assign_sequential_picks_first_when_no_history() {
+    fn ensure_today_slots_creates_n_when_fewer_active() {
         let c = conn();
-        let ids = vec!["a".to_string(), "b".to_string(), "c".to_string()];
-        let sched = assign_sequential(&c, &ids).unwrap().unwrap();
-        assert_eq!(sched.shortcut_id, "a");
+        let ids = vec!["a".into(), "b".into()];
+        let slots = ensure_today_slots(&c, &ids, "sequential").unwrap();
+        assert_eq!(slots.len(), 2);
     }
 
     #[test]
-    fn test_checkin_and_count() {
+    fn ensure_today_slots_empty_active_yields_empty() {
         let c = conn();
-        record_checkin(&c, "vscode-delete-line").unwrap();
-        record_checkin(&c, "vscode-delete-line").unwrap();
-        let count = today_checkin_count(&c, "vscode-delete-line").unwrap();
-        assert_eq!(count, 2);
+        let slots = ensure_today_slots(&c, &[], "sequential").unwrap();
+        assert!(slots.is_empty());
     }
 
     #[test]
-    fn test_streak_zero_with_no_checkins() {
+    fn ensure_today_slots_idempotent() {
+        let c = conn();
+        let ids = vec!["a".into(), "b".into(), "c".into()];
+        let first = ensure_today_slots(&c, &ids, "sequential").unwrap();
+        let again = ensure_today_slots(&c, &ids, "sequential").unwrap();
+        assert_eq!(first.len(), again.len());
+        assert_eq!(first[0].shortcut_id, again[0].shortcut_id);
+    }
+
+    #[test]
+    fn ensure_today_slots_weakest_picks_least_used() {
+        let c = conn();
+        let ids = vec!["a".into(), "b".into(), "c".into(), "d".into()];
+        record_checkin(&c, "a").unwrap();
+        record_checkin(&c, "a").unwrap();
+        record_checkin(&c, "b").unwrap();
+        // c, d have 0 checkins — should be picked first; a is most-used → last
+        let slots = ensure_today_slots(&c, &ids, "weakest").unwrap();
+        let picked: Vec<&str> = slots.iter().map(|s| s.shortcut_id.as_str()).collect();
+        assert!(!picked.contains(&"a"), "weakest should not pick most-used 'a' first; got {:?}", picked);
+    }
+
+    #[test]
+    fn replace_today_slot_swaps_to_unused_active_id() {
+        let c = conn();
+        let ids = vec!["a".into(), "b".into(), "c".into(), "d".into()];
+        ensure_today_slots(&c, &ids, "sequential").unwrap();
+        // slot 0 is "a"; replace it → should become "d" (next not in {b, c})
+        let updated = replace_today_slot(&c, 0, &ids).unwrap();
+        assert_eq!(updated.shortcut_id, "d");
+        assert_eq!(updated.strategy, "manual");
+    }
+
+    #[test]
+    fn replace_today_slot_errors_if_already_checked_in() {
+        let c = conn();
+        let ids = vec!["a".into(), "b".into(), "c".into(), "d".into()];
+        ensure_today_slots(&c, &ids, "sequential").unwrap();
+        record_checkin(&c, "a").unwrap();
+        let result = replace_today_slot(&c, 0, &ids);
+        assert!(result.is_err());
+    }
+
+    #[test]
+    fn replace_today_slot_errors_if_no_unused_id_available() {
+        let c = conn();
+        let ids = vec!["a".into(), "b".into(), "c".into()];
+        ensure_today_slots(&c, &ids, "sequential").unwrap();
+        // slot 0 = a, slot 1 = b, slot 2 = c; only 3 ids — no replacement possible
+        let result = replace_today_slot(&c, 0, &ids);
+        assert!(result.is_err());
+    }
+
+    #[test]
+    fn is_today_complete_false_when_no_slots() {
+        let c = conn();
+        assert_eq!(is_today_complete(&c).unwrap(), false);
+    }
+
+    #[test]
+    fn is_today_complete_false_when_partial() {
+        let c = conn();
+        let ids = vec!["a".into(), "b".into(), "c".into()];
+        ensure_today_slots(&c, &ids, "sequential").unwrap();
+        record_checkin(&c, "a").unwrap();
+        assert_eq!(is_today_complete(&c).unwrap(), false);
+    }
+
+    #[test]
+    fn is_today_complete_true_when_all_checked_in() {
+        let c = conn();
+        let ids = vec!["a".into(), "b".into(), "c".into()];
+        ensure_today_slots(&c, &ids, "sequential").unwrap();
+        record_checkin(&c, "a").unwrap();
+        record_checkin(&c, "b").unwrap();
+        record_checkin(&c, "c").unwrap();
+        assert_eq!(is_today_complete(&c).unwrap(), true);
+    }
+
+    #[test]
+    fn streak_zero_when_no_checkins() {
         let c = conn();
         assert_eq!(streak(&c).unwrap(), 0);
     }
 
     #[test]
-    fn test_streak_one_today() {
+    fn streak_one_when_today_complete() {
         let c = conn();
-        let today = chrono::Local::now().format("%Y-%m-%dT%H:%M:%S").to_string();
-        c.execute(
-            "INSERT INTO checkins (shortcut_id, checked_at) VALUES ('x', ?1)",
-            rusqlite::params![today],
-        ).unwrap();
+        let ids = vec!["a".into(), "b".into(), "c".into()];
+        ensure_today_slots(&c, &ids, "sequential").unwrap();
+        record_checkin(&c, "a").unwrap();
+        record_checkin(&c, "b").unwrap();
+        record_checkin(&c, "c").unwrap();
         assert_eq!(streak(&c).unwrap(), 1);
     }
 
     #[test]
-    fn test_assign_weakest_first_picks_least_used() {
-        let c = conn();
-        let ids = vec!["a".to_string(), "b".to_string(), "c".to_string()];
-        record_checkin(&c, "b").unwrap();
-        record_checkin(&c, "b").unwrap();
-        record_checkin(&c, "c").unwrap();
-
-        let sched = assign_weakest_first(&c, &ids).unwrap().unwrap();
-        assert_eq!(sched.shortcut_id, "a");
-        assert_eq!(sched.strategy, "weakest");
-    }
-
-    #[test]
-    fn test_assign_weakest_first_empty() {
-        let c = conn();
-        let result = assign_weakest_first(&c, &[]).unwrap();
-        assert!(result.is_none());
-    }
-
-    #[test]
-    fn test_get_checkin_calendar_returns_distinct_dates() {
-        let c = conn();
-        c.execute(
-            "INSERT INTO checkins (shortcut_id, checked_at) VALUES ('x', '2026-01-01T10:00:00')",
-            [],
-        ).unwrap();
-        c.execute(
-            "INSERT INTO checkins (shortcut_id, checked_at) VALUES ('x', '2026-01-01T18:00:00')",
-            [],
-        ).unwrap();
-        c.execute(
-            "INSERT INTO checkins (shortcut_id, checked_at) VALUES ('x', '2026-01-03T09:00:00')",
-            [],
-        ).unwrap();
-        let dates = get_checkin_calendar(&c).unwrap();
-        assert_eq!(dates, vec!["2026-01-03".to_string(), "2026-01-01".to_string()]);
-    }
-
-    #[test]
-    fn test_strategy_default_is_sequential() {
-        let c = conn();
-        assert_eq!(get_strategy(&c).unwrap(), "sequential");
-    }
-
-    #[test]
-    fn test_set_and_get_strategy() {
-        let c = conn();
-        set_strategy(&c, "weakest").unwrap();
-        assert_eq!(get_strategy(&c).unwrap(), "weakest");
-        set_strategy(&c, "sequential").unwrap();
-        assert_eq!(get_strategy(&c).unwrap(), "sequential");
-    }
-
-    #[test]
-    fn test_update_today_schedule() {
-        let c = conn();
-        let sched = update_today_schedule(&c, "shortcut-a", "manual").unwrap();
-        assert_eq!(sched.shortcut_id, "shortcut-a");
-        assert_eq!(sched.strategy, "manual");
-        // Update same day → different shortcut
-        let sched2 = update_today_schedule(&c, "shortcut-b", "sequential").unwrap();
-        assert_eq!(sched2.shortcut_id, "shortcut-b");
-        assert_eq!(sched2.strategy, "sequential");
-    }
-
-    #[test]
-    fn test_streak_broken_by_gap() {
+    fn streak_skips_today_if_incomplete_but_yesterday_complete() {
         let c = conn();
         let today = chrono::Local::now().date_naive();
-        // today, yesterday → 2-day streak
-        let d0 = today.format("%Y-%m-%dT10:00:00").to_string();
-        let d1 = (today - chrono::Duration::days(1)).format("%Y-%m-%dT10:00:00").to_string();
-        // skip day 2, add day 3 → should not extend streak
-        let d3 = (today - chrono::Duration::days(3)).format("%Y-%m-%dT10:00:00").to_string();
-        c.execute("INSERT INTO checkins (shortcut_id, checked_at) VALUES ('x', ?1)", rusqlite::params![d0]).unwrap();
-        c.execute("INSERT INTO checkins (shortcut_id, checked_at) VALUES ('x', ?1)", rusqlite::params![d1]).unwrap();
-        c.execute("INSERT INTO checkins (shortcut_id, checked_at) VALUES ('x', ?1)", rusqlite::params![d3]).unwrap();
-        assert_eq!(streak(&c).unwrap(), 2);
+        let yesterday = today.pred_opt().unwrap();
+        let ystr = yesterday.format("%Y-%m-%d").to_string();
+        // Insert yesterday's full schedule + checkins.
+        c.execute("INSERT INTO daily_schedule (date, slot, shortcut_id, strategy) VALUES (?1, 0, 'a', 'sequential')", rusqlite::params![ystr]).unwrap();
+        c.execute("INSERT INTO checkins (shortcut_id, checked_at) VALUES ('a', ?1)", rusqlite::params![format!("{}T10:00:00", ystr)]).unwrap();
+        // Today: schedule but no checkins.
+        let ids = vec!["a".into(), "b".into()];
+        ensure_today_slots(&c, &ids, "sequential").unwrap();
+        assert_eq!(streak(&c).unwrap(), 1);
     }
 
     #[test]
-    fn test_record_checkin_returns_row_id() {
+    fn streak_zero_if_neither_today_nor_yesterday_complete() {
+        let c = conn();
+        let today = chrono::Local::now().date_naive();
+        let two_ago = today - chrono::Duration::days(2);
+        let dstr = two_ago.format("%Y-%m-%d").to_string();
+        c.execute("INSERT INTO daily_schedule (date, slot, shortcut_id, strategy) VALUES (?1, 0, 'a', 'sequential')", rusqlite::params![dstr]).unwrap();
+        c.execute("INSERT INTO checkins (shortcut_id, checked_at) VALUES ('a', ?1)", rusqlite::params![format!("{}T10:00:00", dstr)]).unwrap();
+        assert_eq!(streak(&c).unwrap(), 0);
+    }
+
+    #[test]
+    fn record_checkin_returns_row_id() {
         let c = conn();
         let id1 = record_checkin(&c, "x").unwrap();
         let id2 = record_checkin(&c, "x").unwrap();
@@ -361,7 +443,7 @@ mod tests {
     }
 
     #[test]
-    fn test_today_checkin_count_different_shortcuts() {
+    fn today_checkin_count_filters_by_shortcut() {
         let c = conn();
         record_checkin(&c, "a").unwrap();
         record_checkin(&c, "a").unwrap();
@@ -369,5 +451,28 @@ mod tests {
         assert_eq!(today_checkin_count(&c, "a").unwrap(), 2);
         assert_eq!(today_checkin_count(&c, "b").unwrap(), 1);
         assert_eq!(today_checkin_count(&c, "c").unwrap(), 0);
+    }
+
+    #[test]
+    fn strategy_default_sequential() {
+        let c = conn();
+        assert_eq!(get_strategy(&c).unwrap(), "sequential");
+    }
+
+    #[test]
+    fn set_and_get_strategy() {
+        let c = conn();
+        set_strategy(&c, "weakest").unwrap();
+        assert_eq!(get_strategy(&c).unwrap(), "weakest");
+    }
+
+    #[test]
+    fn get_checkin_calendar_returns_distinct_dates_desc() {
+        let c = conn();
+        c.execute("INSERT INTO checkins (shortcut_id, checked_at) VALUES ('x', '2026-01-01T10:00:00')", []).unwrap();
+        c.execute("INSERT INTO checkins (shortcut_id, checked_at) VALUES ('x', '2026-01-01T18:00:00')", []).unwrap();
+        c.execute("INSERT INTO checkins (shortcut_id, checked_at) VALUES ('x', '2026-01-03T09:00:00')", []).unwrap();
+        let dates = get_checkin_calendar(&c).unwrap();
+        assert_eq!(dates, vec!["2026-01-03".to_string(), "2026-01-01".to_string()]);
     }
 }

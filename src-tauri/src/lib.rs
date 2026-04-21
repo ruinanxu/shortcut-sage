@@ -210,9 +210,34 @@ fn get_recommendations_cmd(
 
 #[derive(serde::Serialize, serde::Deserialize)]
 pub struct TodayStatus {
-    pub schedule: Option<db::schedule::DailySchedule>,
-    pub checkin_count: i64,
+    pub slots: Vec<SlotStatus>,
     pub streak: i64,
+    pub is_complete: bool,
+}
+
+#[derive(serde::Serialize, serde::Deserialize)]
+pub struct SlotStatus {
+    pub slot: u8,
+    pub shortcut_id: String,
+    pub strategy: String,
+    pub checkin_count: i64,
+}
+
+fn build_today_status(conn: &Connection) -> Result<TodayStatus, String> {
+    let slots = db::schedule::get_today_slots(conn).map_err(|e| e.to_string())?;
+    let mut slot_statuses = Vec::with_capacity(slots.len());
+    for s in slots {
+        let count = db::schedule::today_checkin_count(conn, &s.shortcut_id).map_err(|e| e.to_string())?;
+        slot_statuses.push(SlotStatus {
+            slot: s.slot,
+            shortcut_id: s.shortcut_id,
+            strategy: s.strategy,
+            checkin_count: count,
+        });
+    }
+    let streak = db::schedule::streak(conn).map_err(|e| e.to_string())?;
+    let is_complete = !slot_statuses.is_empty() && slot_statuses.iter().all(|s| s.checkin_count > 0);
+    Ok(TodayStatus { slots: slot_statuses, streak, is_complete })
 }
 
 #[tauri::command]
@@ -220,31 +245,19 @@ fn get_today_status(
     state: tauri::State<Arc<Mutex<Connection>>>,
 ) -> Result<TodayStatus, String> {
     let conn = state.lock().map_err(|e| e.to_string())?;
-    let schedule = db::schedule::get_today(&conn).map_err(|e| e.to_string())?;
-    let checkin_count = match &schedule {
-        Some(s) => db::schedule::today_checkin_count(&conn, &s.shortcut_id)
-            .map_err(|e| e.to_string())?,
-        None => 0,
-    };
-    let streak = db::schedule::streak(&conn).map_err(|e| e.to_string())?;
-    Ok(TodayStatus { schedule, checkin_count, streak })
+    build_today_status(&conn)
 }
 
 #[tauri::command]
 fn ensure_today_schedule(
     state: tauri::State<Arc<Mutex<Connection>>>,
-) -> Result<Option<db::schedule::DailySchedule>, String> {
+) -> Result<TodayStatus, String> {
     let conn = state.lock().map_err(|e| e.to_string())?;
-    if let Some(existing) = db::schedule::get_today(&conn).map_err(|e| e.to_string())? {
-        return Ok(Some(existing));
-    }
     let targets = db::targets::get_active_targets(&conn).map_err(|e| e.to_string())?;
     let ids: Vec<String> = targets.into_iter().map(|t| t.shortcut_id).collect();
     let strategy = db::schedule::get_strategy(&conn).map_err(|e| e.to_string())?;
-    match strategy.as_str() {
-        "weakest" => db::schedule::assign_weakest_first(&conn, &ids).map_err(|e| e.to_string()),
-        _ => db::schedule::assign_sequential(&conn, &ids).map_err(|e| e.to_string()),
-    }
+    db::schedule::ensure_today_slots(&conn, &ids, &strategy).map_err(|e| e.to_string())?;
+    build_today_status(&conn)
 }
 
 #[tauri::command]
@@ -255,49 +268,24 @@ fn record_checkin_cmd(
 ) -> Result<TodayStatus, String> {
     let conn = state.lock().map_err(|e| e.to_string())?;
     db::schedule::record_checkin(&conn, &shortcut_id).map_err(|e| e.to_string())?;
-    let checkin_count = db::schedule::today_checkin_count(&conn, &shortcut_id)
-        .map_err(|e| e.to_string())?;
-    let streak = db::schedule::streak(&conn).map_err(|e| e.to_string())?;
-    let schedule = db::schedule::get_today(&conn).map_err(|e| e.to_string())?;
+    let status = build_today_status(&conn)?;
     let _ = app_handle.emit("checkin:recorded", ());
-    Ok(TodayStatus { schedule, checkin_count, streak })
+    Ok(status)
 }
 
 #[tauri::command]
-fn change_today_schedule(
+fn replace_today_slot_cmd(
     state: tauri::State<Arc<Mutex<Connection>>>,
     app_handle: tauri::AppHandle,
-) -> Result<db::schedule::DailySchedule, String> {
+    slot: u8,
+) -> Result<TodayStatus, String> {
     let conn = state.lock().map_err(|e| e.to_string())?;
-    // Ensure today has a schedule row; create one if absent.
-    if db::schedule::get_today(&conn).map_err(|e| e.to_string())?.is_none() {
-        let targets = db::targets::get_active_targets(&conn).map_err(|e| e.to_string())?;
-        let ids: Vec<String> = targets.into_iter().map(|t| t.shortcut_id).collect();
-        let strategy = db::schedule::get_strategy(&conn).map_err(|e| e.to_string())?;
-        match strategy.as_str() {
-            "weakest" => db::schedule::assign_weakest_first(&conn, &ids).map_err(|e| e.to_string())?,
-            _ => db::schedule::assign_sequential(&conn, &ids).map_err(|e| e.to_string())?,
-        };
-    }
-    let current = db::schedule::get_today(&conn)
-        .map_err(|e| e.to_string())?
-        .ok_or_else(|| "no active targets to schedule".to_string())?;
-
     let targets = db::targets::get_active_targets(&conn).map_err(|e| e.to_string())?;
     let ids: Vec<String> = targets.into_iter().map(|t| t.shortcut_id).collect();
-    if ids.is_empty() {
-        return Err("no active targets".into());
-    }
-    let pos = ids.iter().position(|id| id == &current.shortcut_id).unwrap_or_else(|| {
-        eprintln!("[change_today_schedule] shortcut_id {} not in active list, resetting to start", current.shortcut_id);
-        0
-    });
-    let next_pos = (pos + 1) % ids.len();
-    let new_id = &ids[next_pos];
-
-    let schedule = db::schedule::update_today_schedule(&conn, new_id, "sequential").map_err(|e| e.to_string())?;
+    db::schedule::replace_today_slot(&conn, slot, &ids).map_err(|e| e.to_string())?;
+    let status = build_today_status(&conn)?;
     let _ = app_handle.emit("schedule:updated", ());
-    Ok(schedule)
+    Ok(status)
 }
 
 #[tauri::command]
@@ -313,7 +301,7 @@ fn set_schedule_strategy(
     state: tauri::State<Arc<Mutex<Connection>>>,
     strategy: String,
 ) -> Result<(), String> {
-    if !["sequential", "weakest", "manual"].contains(&strategy.as_str()) {
+    if !["sequential", "weakest"].contains(&strategy.as_str()) {
         return Err(format!("invalid strategy: {strategy}"));
     }
     let conn = state.lock().map_err(|e| e.to_string())?;
@@ -326,19 +314,6 @@ fn get_checkin_calendar_cmd(
 ) -> Result<Vec<String>, String> {
     let conn = state.lock().map_err(|e| e.to_string())?;
     db::schedule::get_checkin_calendar(&conn).map_err(|e| e.to_string())
-}
-
-#[tauri::command]
-fn set_today_manual(
-    state: tauri::State<Arc<Mutex<Connection>>>,
-    app_handle: tauri::AppHandle,
-    shortcut_id: String,
-) -> Result<db::schedule::DailySchedule, String> {
-    let conn = state.lock().map_err(|e| e.to_string())?;
-    let schedule = db::schedule::update_today_schedule(&conn, &shortcut_id, "manual")
-        .map_err(|e| e.to_string())?;
-    let _ = app_handle.emit("schedule:updated", ());
-    Ok(schedule)
 }
 
 // ---------------------------------------------------------------------------
@@ -510,11 +485,10 @@ pub fn run() {
             get_today_status,
             ensure_today_schedule,
             record_checkin_cmd,
-            change_today_schedule,
+            replace_today_slot_cmd,
             get_schedule_strategy,
             set_schedule_strategy,
             get_checkin_calendar_cmd,
-            set_today_manual,
             show_main_window,
         ])
         .run(tauri::generate_context!())
