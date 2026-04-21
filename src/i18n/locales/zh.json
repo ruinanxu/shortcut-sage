@@ -14,7 +14,6 @@
   },
   "today": {
     "title": "今日练习",
-    "noTarget": "暂无今日目标",
     "streak": "连续天",
     "viewHistory": "查看历史",
     "checkin": "打卡 ✓",
@@ -63,7 +62,6 @@
   },
   "pill": {
     "setTarget": "设置今日目标 →",
-    "checkedIn": "✓ 已打卡！",
     "checkIn": "打卡",
     "replace": "换一个",
     "completedToday": "今日完成",

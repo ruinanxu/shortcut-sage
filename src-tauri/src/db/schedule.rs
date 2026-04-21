@@ -259,7 +259,9 @@ pub fn get_strategy(conn: &Connection) -> Result<String> {
             |row| row.get(0),
         )
         .ok();
-    Ok(val.unwrap_or_else(|| "sequential".to_string()))
+    let s = val.unwrap_or_else(|| "sequential".to_string());
+    // Legacy 'manual' strategy was removed; fall back to sequential.
+    if s == "manual" { Ok("sequential".to_string()) } else { Ok(s) }
 }
 
 pub fn set_strategy(conn: &Connection, strategy: &str) -> Result<()> {
@@ -464,6 +466,16 @@ mod tests {
         let c = conn();
         set_strategy(&c, "weakest").unwrap();
         assert_eq!(get_strategy(&c).unwrap(), "weakest");
+    }
+
+    #[test]
+    fn get_strategy_maps_legacy_manual_to_sequential() {
+        let c = conn();
+        c.execute(
+            "INSERT INTO settings (key, value) VALUES ('schedule_strategy', 'manual')",
+            [],
+        ).unwrap();
+        assert_eq!(get_strategy(&c).unwrap(), "sequential");
     }
 
     #[test]

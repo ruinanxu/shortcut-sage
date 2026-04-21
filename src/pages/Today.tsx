@@ -30,7 +30,7 @@ export function Today({ onNavigate }: TodayProps) {
   const [targets, setTargets] = useState<ShortcutTarget[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  const [busySlot, setBusySlot] = useState<number | null>(null);
+  const [busy, setBusy] = useState<Set<number>>(new Set());
 
   const loadAll = async () => {
     setLoading(true);
@@ -74,21 +74,25 @@ export function Today({ onNavigate }: TodayProps) {
   }, []);
 
   const handleCheckin = async (slot: number, shortcutId: string) => {
-    if (busySlot !== null) return;
-    setBusySlot(slot);
+    if (busy.has(slot)) return;
+    setBusy((prev) => new Set(prev).add(slot));
     try {
       const s = await invoke<TodayStatus>("record_checkin_cmd", { shortcutId });
       setStatus(s);
     } catch (e) {
       console.error(e);
     } finally {
-      setBusySlot(null);
+      setBusy((prev) => {
+        const next = new Set(prev);
+        next.delete(slot);
+        return next;
+      });
     }
   };
 
   const handleReplace = async (slot: number) => {
-    if (busySlot !== null) return;
-    setBusySlot(slot);
+    if (busy.has(slot)) return;
+    setBusy((prev) => new Set(prev).add(slot));
     try {
       const s = await invoke<TodayStatus>("replace_today_slot_cmd", { slot });
       setStatus(s);
@@ -96,7 +100,11 @@ export function Today({ onNavigate }: TodayProps) {
       const msg = e instanceof Error ? e.message : String(e);
       setError(msg || "Failed to replace");
     } finally {
-      setBusySlot(null);
+      setBusy((prev) => {
+        const next = new Set(prev);
+        next.delete(slot);
+        return next;
+      });
     }
   };
 
@@ -143,7 +151,7 @@ export function Today({ onNavigate }: TodayProps) {
         {status.slots.map((slot) => {
           const sc = shortcuts.find((s) => s.id === slot.shortcut_id);
           const checked = slot.checkin_count > 0;
-          const isBusy = busySlot === slot.slot;
+          const isBusy = busy.has(slot.slot);
           return (
             <div key={slot.slot} className={`slot-card${checked ? ' slot-card--done' : ''}`}>
               <div className="slot-meta">

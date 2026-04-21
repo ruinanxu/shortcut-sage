@@ -14,7 +14,6 @@
   },
   "today": {
     "title": "Today's Practice",
-    "noTarget": "No target for today",
     "streak": "Day streak",
     "viewHistory": "View history",
     "checkin": "Check in ✓",
@@ -63,7 +62,6 @@
   },
   "pill": {
     "setTarget": "Set today's target →",
-    "checkedIn": "✓ Checked in!",
     "checkIn": "Check in",
     "replace": "Replace",
     "completedToday": "Done for today",
