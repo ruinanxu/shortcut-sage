@@ -50,17 +50,6 @@ function CheckMini() {
   );
 }
 
-/* ── Keyboard decoration for cold start ── */
-function KeyboardDecoration() {
-  return (
-    <div className="coldstart-keys" aria-hidden="true">
-      <span className="ghost-key ghost-key--1">Ctrl</span>
-      <span className="ghost-key ghost-key--2">Shift</span>
-      <span className="ghost-key ghost-key--3">P</span>
-    </div>
-  );
-}
-
 function renderKeyCombo(keys: string[]) {
   return (
     <>
@@ -213,14 +202,13 @@ export default function HudApp() {
           <span className="brand">{t('hud.brand')}</span>
         </div>
         <div className="hud-body coldstart-body">
-          <div className="coldstart-content">
+          <div className="coldstart-text">
             <div className="coldstart-title">{t('hud.coldStartTitle')}</div>
             <div className="coldstart-sub">{t('hud.coldStartSubtitle')}</div>
-            <button className="coldstart-cta" onClick={handleOpenApp}>
-              {t('hud.coldStartCta')}
-            </button>
           </div>
-          <KeyboardDecoration />
+          <button className="coldstart-cta" onClick={handleOpenApp}>
+            {t('hud.coldStartCta')}
+          </button>
         </div>
       </div>
     );
