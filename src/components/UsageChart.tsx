@@ -15,7 +15,7 @@ export function UsageChart({ shortcutId }: Props) {
   const [data, setData] = useState<UsageRecord[]>([]);
 
   useEffect(() => {
-    invoke<UsageRecord[]>("get_usage_cmd", { shortcut_id: shortcutId, days: 30 })
+    invoke<UsageRecord[]>("get_usage_cmd", { shortcutId, days: 30 })
       .then(setData)
       .catch(console.error);
   }, [shortcutId]);
