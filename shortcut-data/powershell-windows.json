@@ -1,0 +1,355 @@
+{
+  "app": "powershell",
+  "platform": "windows",
+  "version": "1.0.0",
+  "shortcuts": [
+    {
+      "id": "ps-history-prev",
+      "action": "Previous Command in History",
+      "action_zh": "上一条历史命令",
+      "keys": ["Up"],
+      "category": "history",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "No direct mouse equivalent",
+        "detectable": false
+      }
+    },
+    {
+      "id": "ps-history-next",
+      "action": "Next Command in History",
+      "action_zh": "下一条历史命令",
+      "keys": ["Down"],
+      "category": "history",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "No direct mouse equivalent",
+        "detectable": false
+      }
+    },
+    {
+      "id": "ps-history-search-back",
+      "action": "Reverse History Search",
+      "action_zh": "反向搜索历史",
+      "keys": ["Ctrl", "R"],
+      "category": "history",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "No direct mouse equivalent",
+        "detectable": false
+      }
+    },
+    {
+      "id": "ps-history-search-forward",
+      "action": "Forward History Search",
+      "action_zh": "正向搜索历史",
+      "keys": ["Ctrl", "S"],
+      "category": "history",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "No direct mouse equivalent",
+        "detectable": false
+      }
+    },
+    {
+      "id": "ps-history-search-back-prefix",
+      "action": "History Search Backward by Prefix",
+      "action_zh": "按前缀向后搜索历史",
+      "keys": ["F8"],
+      "category": "history",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "No direct mouse equivalent",
+        "detectable": false
+      }
+    },
+    {
+      "id": "ps-history-search-forward-prefix",
+      "action": "History Search Forward by Prefix",
+      "action_zh": "按前缀向前搜索历史",
+      "keys": ["Shift", "F8"],
+      "category": "history",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "No direct mouse equivalent",
+        "detectable": false
+      }
+    },
+    {
+      "id": "ps-cursor-line-start",
+      "action": "Move Cursor to Line Start",
+      "action_zh": "光标移到行首",
+      "keys": ["Home"],
+      "category": "cursor",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Click at start of line",
+        "detectable": false
+      }
+    },
+    {
+      "id": "ps-cursor-line-end",
+      "action": "Move Cursor to Line End",
+      "action_zh": "光标移到行尾",
+      "keys": ["End"],
+      "category": "cursor",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Click at end of line",
+        "detectable": false
+      }
+    },
+    {
+      "id": "ps-cursor-word-back",
+      "action": "Move Cursor Word Left",
+      "action_zh": "光标按词向左",
+      "keys": ["Ctrl", "Left"],
+      "category": "cursor",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Click at word start",
+        "detectable": false
+      }
+    },
+    {
+      "id": "ps-cursor-word-forward",
+      "action": "Move Cursor Word Right",
+      "action_zh": "光标按词向右",
+      "keys": ["Ctrl", "Right"],
+      "category": "cursor",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Click at word end",
+        "detectable": false
+      }
+    },
+    {
+      "id": "ps-delete-char",
+      "action": "Delete Character at Cursor",
+      "action_zh": "删除光标处字符",
+      "keys": ["Delete"],
+      "category": "editing",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "No direct mouse equivalent",
+        "detectable": false
+      }
+    },
+    {
+      "id": "ps-backspace",
+      "action": "Backward Delete Character",
+      "action_zh": "向后删除字符",
+      "keys": ["Backspace"],
+      "category": "editing",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "No direct mouse equivalent",
+        "detectable": false
+      }
+    },
+    {
+      "id": "ps-delete-word-back",
+      "action": "Delete Word Backward",
+      "action_zh": "向后删除单词",
+      "keys": ["Ctrl", "Backspace"],
+      "category": "editing",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "No direct mouse equivalent",
+        "detectable": false
+      }
+    },
+    {
+      "id": "ps-delete-word-forward",
+      "action": "Delete Word Forward",
+      "action_zh": "向前删除单词",
+      "keys": ["Ctrl", "Delete"],
+      "category": "editing",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "No direct mouse equivalent",
+        "detectable": false
+      }
+    },
+    {
+      "id": "ps-kill-line",
+      "action": "Cut to End of Line",
+      "action_zh": "剪切到行尾",
+      "keys": ["Ctrl", "K"],
+      "category": "editing",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "No direct mouse equivalent",
+        "detectable": false
+      }
+    },
+    {
+      "id": "ps-undo",
+      "action": "Undo",
+      "action_zh": "撤销",
+      "keys": ["Ctrl", "Z"],
+      "category": "editing",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "No direct mouse equivalent",
+        "detectable": false
+      }
+    },
+    {
+      "id": "ps-redo",
+      "action": "Redo",
+      "action_zh": "重做",
+      "keys": ["Ctrl", "Y"],
+      "category": "editing",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "No direct mouse equivalent",
+        "detectable": false
+      }
+    },
+    {
+      "id": "ps-cancel-line",
+      "action": "Cancel Current Line",
+      "action_zh": "取消当前行",
+      "keys": ["Ctrl", "C"],
+      "category": "editing",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "No direct mouse equivalent",
+        "detectable": false
+      }
+    },
+    {
+      "id": "ps-revert-line",
+      "action": "Revert Line",
+      "action_zh": "还原当前行",
+      "keys": ["Esc"],
+      "category": "editing",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "No direct mouse equivalent",
+        "detectable": false
+      }
+    },
+    {
+      "id": "ps-paste",
+      "action": "Paste from Clipboard",
+      "action_zh": "粘贴",
+      "keys": ["Ctrl", "V"],
+      "category": "editing",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Right-click in console",
+        "detectable": false
+      }
+    },
+    {
+      "id": "ps-tab-complete",
+      "action": "Tab Completion",
+      "action_zh": "Tab 补全",
+      "keys": ["Tab"],
+      "category": "completion",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "No direct mouse equivalent",
+        "detectable": false
+      }
+    },
+    {
+      "id": "ps-tab-complete-prev",
+      "action": "Previous Tab Completion",
+      "action_zh": "上一个补全候选",
+      "keys": ["Shift", "Tab"],
+      "category": "completion",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "No direct mouse equivalent",
+        "detectable": false
+      }
+    },
+    {
+      "id": "ps-menu-complete",
+      "action": "Menu Completion",
+      "action_zh": "菜单补全",
+      "keys": ["Ctrl", "Space"],
+      "category": "completion",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "No direct mouse equivalent",
+        "detectable": false
+      }
+    },
+    {
+      "id": "ps-show-command-help",
+      "action": "Show Command Help",
+      "action_zh": "显示命令帮助",
+      "keys": ["F1"],
+      "category": "completion",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "No direct mouse equivalent",
+        "detectable": false
+      }
+    },
+    {
+      "id": "ps-accept-line",
+      "action": "Accept Line (Execute)",
+      "action_zh": "执行命令",
+      "keys": ["Enter"],
+      "category": "execution",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "No direct mouse equivalent",
+        "detectable": false
+      }
+    },
+    {
+      "id": "ps-accept-suggestion",
+      "action": "Accept IntelliSense Suggestion",
+      "action_zh": "接受 IntelliSense 建议",
+      "keys": ["Right"],
+      "category": "execution",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "No direct mouse equivalent",
+        "detectable": false
+      }
+    },
+    {
+      "id": "ps-accept-suggestion-word",
+      "action": "Accept Next Word of Suggestion",
+      "action_zh": "接受建议中的下一个单词",
+      "keys": ["Ctrl", "F"],
+      "category": "execution",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "No direct mouse equivalent",
+        "detectable": false
+      }
+    },
+    {
+      "id": "ps-clear-screen",
+      "action": "Clear Screen",
+      "action_zh": "清屏",
+      "keys": ["Ctrl", "L"],
+      "category": "screen",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "No direct mouse equivalent",
+        "detectable": false
+      }
+    },
+    {
+      "id": "ps-show-key-bindings",
+      "action": "Show All Key Bindings",
+      "action_zh": "显示所有按键绑定",
+      "keys": ["Ctrl", "Alt", "Shift", "?"],
+      "category": "screen",
+      "difficulty": 3,
+      "mouse_equivalent": {
+        "description": "Run Get-PSReadLineKeyHandler",
+        "detectable": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,571 @@
+{
+  "app": "windows-terminal",
+  "platform": "windows",
+  "version": "1.0.0",
+  "shortcuts": [
+    {
+      "id": "wt-copy",
+      "action": "Copy to Clipboard",
+      "action_zh": "复制到剪贴板",
+      "keys": ["Ctrl", "Shift", "C"],
+      "category": "editing",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Right-click selected text",
+        "detectable": false
+      }
+    },
+    {
+      "id": "wt-paste",
+      "action": "Paste from Clipboard",
+      "action_zh": "从剪贴板粘贴",
+      "keys": ["Ctrl", "Shift", "V"],
+      "category": "editing",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Right-click in terminal",
+        "detectable": false
+      }
+    },
+    {
+      "id": "wt-select-all",
+      "action": "Select All",
+      "action_zh": "全选",
+      "keys": ["Ctrl", "Shift", "A"],
+      "category": "editing",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Click and drag to select",
+        "detectable": false
+      }
+    },
+    {
+      "id": "wt-find",
+      "action": "Find Text",
+      "action_zh": "查找文本",
+      "keys": ["Ctrl", "Shift", "F"],
+      "category": "editing",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "No direct mouse equivalent",
+        "detectable": false
+      }
+    },
+    {
+      "id": "wt-mark-mode",
+      "action": "Toggle Mark Mode",
+      "action_zh": "切换标记模式",
+      "keys": ["Ctrl", "Shift", "M"],
+      "category": "editing",
+      "difficulty": 3,
+      "mouse_equivalent": {
+        "description": "No direct mouse equivalent",
+        "detectable": false
+      }
+    },
+    {
+      "id": "wt-new-tab",
+      "action": "New Tab (Default Profile)",
+      "action_zh": "新建标签页（默认配置）",
+      "keys": ["Ctrl", "Shift", "T"],
+      "category": "tab",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Click + button on tab bar",
+        "detectable": false
+      }
+    },
+    {
+      "id": "wt-new-tab-profile-1",
+      "action": "New Tab (Profile 1)",
+      "action_zh": "新建标签页（配置 1）",
+      "keys": ["Ctrl", "Shift", "1"],
+      "category": "tab",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Click dropdown arrow > Select profile",
+        "detectable": false
+      }
+    },
+    {
+      "id": "wt-new-tab-profile-2",
+      "action": "New Tab (Profile 2)",
+      "action_zh": "新建标签页（配置 2）",
+      "keys": ["Ctrl", "Shift", "2"],
+      "category": "tab",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Click dropdown arrow > Select profile",
+        "detectable": false
+      }
+    },
+    {
+      "id": "wt-new-tab-profile-3",
+      "action": "New Tab (Profile 3)",
+      "action_zh": "新建标签页（配置 3）",
+      "keys": ["Ctrl", "Shift", "3"],
+      "category": "tab",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Click dropdown arrow > Select profile",
+        "detectable": false
+      }
+    },
+    {
+      "id": "wt-new-tab-dropdown",
+      "action": "Open New Tab Dropdown",
+      "action_zh": "打开新建标签下拉菜单",
+      "keys": ["Ctrl", "Shift", "Space"],
+      "category": "tab",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Click dropdown arrow on tab bar",
+        "detectable": false
+      }
+    },
+    {
+      "id": "wt-duplicate-tab",
+      "action": "Duplicate Tab",
+      "action_zh": "复制标签页",
+      "keys": ["Ctrl", "Shift", "D"],
+      "category": "tab",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Right-click tab > Duplicate Tab",
+        "detectable": false
+      }
+    },
+    {
+      "id": "wt-close-tab",
+      "action": "Close Tab",
+      "action_zh": "关闭标签页",
+      "keys": ["Ctrl", "Shift", "W"],
+      "category": "tab",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Click X button on tab",
+        "detectable": false
+      }
+    },
+    {
+      "id": "wt-next-tab",
+      "action": "Next Tab",
+      "action_zh": "下一个标签页",
+      "keys": ["Ctrl", "Tab"],
+      "category": "tab",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Click on next tab",
+        "detectable": false
+      }
+    },
+    {
+      "id": "wt-prev-tab",
+      "action": "Previous Tab",
+      "action_zh": "上一个标签页",
+      "keys": ["Ctrl", "Shift", "Tab"],
+      "category": "tab",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Click on previous tab",
+        "detectable": false
+      }
+    },
+    {
+      "id": "wt-switch-tab-1",
+      "action": "Switch to Tab 1",
+      "action_zh": "切换到标签 1",
+      "keys": ["Ctrl", "Alt", "1"],
+      "category": "tab",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Click on tab",
+        "detectable": false
+      }
+    },
+    {
+      "id": "wt-switch-tab-2",
+      "action": "Switch to Tab 2",
+      "action_zh": "切换到标签 2",
+      "keys": ["Ctrl", "Alt", "2"],
+      "category": "tab",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Click on tab",
+        "detectable": false
+      }
+    },
+    {
+      "id": "wt-switch-tab-3",
+      "action": "Switch to Tab 3",
+      "action_zh": "切换到标签 3",
+      "keys": ["Ctrl", "Alt", "3"],
+      "category": "tab",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Click on tab",
+        "detectable": false
+      }
+    },
+    {
+      "id": "wt-new-window",
+      "action": "New Window",
+      "action_zh": "新建窗口",
+      "keys": ["Ctrl", "Shift", "N"],
+      "category": "window",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Right-click Terminal in taskbar > Windows Terminal",
+        "detectable": false
+      }
+    },
+    {
+      "id": "wt-close-window",
+      "action": "Close Window",
+      "action_zh": "关闭窗口",
+      "keys": ["Alt", "F4"],
+      "category": "window",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Click X button on title bar",
+        "detectable": false
+      }
+    },
+    {
+      "id": "wt-toggle-fullscreen",
+      "action": "Toggle Fullscreen",
+      "action_zh": "切换全屏",
+      "keys": ["Alt", "Enter"],
+      "category": "window",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "F11 also works in some configs",
+        "detectable": false
+      }
+    },
+    {
+      "id": "wt-toggle-fullscreen-f11",
+      "action": "Toggle Fullscreen (F11)",
+      "action_zh": "切换全屏 (F11)",
+      "keys": ["F11"],
+      "category": "window",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "No direct mouse equivalent",
+        "detectable": false
+      }
+    },
+    {
+      "id": "wt-system-menu",
+      "action": "Open System Menu",
+      "action_zh": "打开系统菜单",
+      "keys": ["Alt", "Space"],
+      "category": "window",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Right-click on title bar",
+        "detectable": false
+      }
+    },
+    {
+      "id": "wt-duplicate-pane-auto",
+      "action": "Duplicate Pane (Auto Split)",
+      "action_zh": "复制窗格（自动分割）",
+      "keys": ["Alt", "Shift", "D"],
+      "category": "pane",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "No direct mouse equivalent",
+        "detectable": false
+      }
+    },
+    {
+      "id": "wt-duplicate-pane-down",
+      "action": "Duplicate Pane (Down)",
+      "action_zh": "复制窗格（向下分割）",
+      "keys": ["Alt", "Shift", "Minus"],
+      "category": "pane",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "No direct mouse equivalent",
+        "detectable": false
+      }
+    },
+    {
+      "id": "wt-duplicate-pane-right",
+      "action": "Duplicate Pane (Right)",
+      "action_zh": "复制窗格（向右分割）",
+      "keys": ["Alt", "Shift", "Plus"],
+      "category": "pane",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "No direct mouse equivalent",
+        "detectable": false
+      }
+    },
+    {
+      "id": "wt-close-pane",
+      "action": "Close Pane",
+      "action_zh": "关闭窗格",
+      "keys": ["Ctrl", "Shift", "W"],
+      "category": "pane",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Right-click pane > Close Pane",
+        "detectable": false
+      }
+    },
+    {
+      "id": "wt-focus-pane-up",
+      "action": "Move Focus Up",
+      "action_zh": "焦点上移窗格",
+      "keys": ["Alt", "Up"],
+      "category": "pane",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Click on pane",
+        "detectable": false
+      }
+    },
+    {
+      "id": "wt-focus-pane-down",
+      "action": "Move Focus Down",
+      "action_zh": "焦点下移窗格",
+      "keys": ["Alt", "Down"],
+      "category": "pane",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Click on pane",
+        "detectable": false
+      }
+    },
+    {
+      "id": "wt-focus-pane-left",
+      "action": "Move Focus Left",
+      "action_zh": "焦点左移窗格",
+      "keys": ["Alt", "Left"],
+      "category": "pane",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Click on pane",
+        "detectable": false
+      }
+    },
+    {
+      "id": "wt-focus-pane-right",
+      "action": "Move Focus Right",
+      "action_zh": "焦点右移窗格",
+      "keys": ["Alt", "Right"],
+      "category": "pane",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Click on pane",
+        "detectable": false
+      }
+    },
+    {
+      "id": "wt-focus-pane-prev",
+      "action": "Move Focus to Previous Pane",
+      "action_zh": "焦点切到上一个窗格",
+      "keys": ["Ctrl", "Alt", "Left"],
+      "category": "pane",
+      "difficulty": 3,
+      "mouse_equivalent": {
+        "description": "Click on pane",
+        "detectable": false
+      }
+    },
+    {
+      "id": "wt-resize-pane-up",
+      "action": "Resize Pane Up",
+      "action_zh": "调整窗格大小（上）",
+      "keys": ["Alt", "Shift", "Up"],
+      "category": "pane",
+      "difficulty": 3,
+      "mouse_equivalent": {
+        "description": "Drag pane border",
+        "detectable": false
+      }
+    },
+    {
+      "id": "wt-resize-pane-down",
+      "action": "Resize Pane Down",
+      "action_zh": "调整窗格大小（下）",
+      "keys": ["Alt", "Shift", "Down"],
+      "category": "pane",
+      "difficulty": 3,
+      "mouse_equivalent": {
+        "description": "Drag pane border",
+        "detectable": false
+      }
+    },
+    {
+      "id": "wt-resize-pane-left",
+      "action": "Resize Pane Left",
+      "action_zh": "调整窗格大小（左）",
+      "keys": ["Alt", "Shift", "Left"],
+      "category": "pane",
+      "difficulty": 3,
+      "mouse_equivalent": {
+        "description": "Drag pane border",
+        "detectable": false
+      }
+    },
+    {
+      "id": "wt-resize-pane-right",
+      "action": "Resize Pane Right",
+      "action_zh": "调整窗格大小（右）",
+      "keys": ["Alt", "Shift", "Right"],
+      "category": "pane",
+      "difficulty": 3,
+      "mouse_equivalent": {
+        "description": "Drag pane border",
+        "detectable": false
+      }
+    },
+    {
+      "id": "wt-scroll-up",
+      "action": "Scroll Up One Line",
+      "action_zh": "向上滚动一行",
+      "keys": ["Ctrl", "Shift", "Up"],
+      "category": "scroll",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Scroll wheel up",
+        "detectable": false
+      }
+    },
+    {
+      "id": "wt-scroll-down",
+      "action": "Scroll Down One Line",
+      "action_zh": "向下滚动一行",
+      "keys": ["Ctrl", "Shift", "Down"],
+      "category": "scroll",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Scroll wheel down",
+        "detectable": false
+      }
+    },
+    {
+      "id": "wt-scroll-page-up",
+      "action": "Scroll Up One Page",
+      "action_zh": "向上滚动一页",
+      "keys": ["Ctrl", "Shift", "PageUp"],
+      "category": "scroll",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Scroll wheel up",
+        "detectable": false
+      }
+    },
+    {
+      "id": "wt-scroll-page-down",
+      "action": "Scroll Down One Page",
+      "action_zh": "向下滚动一页",
+      "keys": ["Ctrl", "Shift", "PageDown"],
+      "category": "scroll",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Scroll wheel down",
+        "detectable": false
+      }
+    },
+    {
+      "id": "wt-scroll-top",
+      "action": "Scroll to Top",
+      "action_zh": "滚动到顶部",
+      "keys": ["Ctrl", "Shift", "Home"],
+      "category": "scroll",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Drag scrollbar to top",
+        "detectable": false
+      }
+    },
+    {
+      "id": "wt-scroll-bottom",
+      "action": "Scroll to Bottom",
+      "action_zh": "滚动到底部",
+      "keys": ["Ctrl", "Shift", "End"],
+      "category": "scroll",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Drag scrollbar to bottom",
+        "detectable": false
+      }
+    },
+    {
+      "id": "wt-font-size-increase",
+      "action": "Increase Font Size",
+      "action_zh": "增大字号",
+      "keys": ["Ctrl", "Plus"],
+      "category": "view",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Ctrl + Scroll wheel up",
+        "detectable": false
+      }
+    },
+    {
+      "id": "wt-font-size-decrease",
+      "action": "Decrease Font Size",
+      "action_zh": "减小字号",
+      "keys": ["Ctrl", "Minus"],
+      "category": "view",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Ctrl + Scroll wheel down",
+        "detectable": false
+      }
+    },
+    {
+      "id": "wt-font-size-reset",
+      "action": "Reset Font Size",
+      "action_zh": "重置字号",
+      "keys": ["Ctrl", "0"],
+      "category": "view",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Settings > Profile > Font size",
+        "detectable": false
+      }
+    },
+    {
+      "id": "wt-open-settings-ui",
+      "action": "Open Settings UI",
+      "action_zh": "打开设置界面",
+      "keys": ["Ctrl", "Comma"],
+      "category": "view",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Click dropdown arrow > Settings",
+        "detectable": false
+      }
+    },
+    {
+      "id": "wt-open-settings-file",
+      "action": "Open Settings File (JSON)",
+      "action_zh": "打开设置文件 (JSON)",
+      "keys": ["Ctrl", "Shift", "Comma"],
+      "category": "view",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Click dropdown arrow > Settings (with Shift)",
+        "detectable": false
+      }
+    },
+    {
+      "id": "wt-open-default-settings",
+      "action": "Open Default Settings File",
+      "action_zh": "打开默认设置文件",
+      "keys": ["Ctrl", "Alt", "Comma"],
+      "category": "view",
+      "difficulty": 3,
+      "mouse_equivalent": {
+        "description": "No direct mouse equivalent",
+        "detectable": false
+      }
+    }
+  ]
+}

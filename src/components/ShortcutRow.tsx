@@ -4,6 +4,7 @@ import { KeyBadge } from "./KeyBadge";
 
 interface Props {
   shortcut: ShortcutInfo;
+  index?: number;
   onAdd: (id: string) => void;
   onRemove?: (id: string) => void;
   added: boolean;
@@ -12,50 +13,58 @@ interface Props {
   disabled?: boolean;
 }
 
-export function ShortcutRow({ shortcut, onAdd, onRemove, added, loading, error, disabled }: Props) {
+function CheckIcon() {
+  return (
+    <svg width="12" height="12" viewBox="0 0 14 14" fill="none" style={{ flexShrink: 0 }}>
+      <path d="M3 7.5L5.5 10L11 4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+    </svg>
+  );
+}
+
+export function ShortcutRow({ shortcut, index = 0, onAdd, onRemove, added, loading, error, disabled }: Props) {
   const { t } = useTranslation();
 
   return (
-    <div className="card row" style={{ marginBottom: 8 }}>
-      <div style={{ flex: 1 }}>
-        <div style={{ fontWeight: 600 }}>
-          {shortcut.action}
-          {shortcut.action_zh && (
-            <span className="dim" style={{ fontWeight: 400, marginLeft: 8, fontSize: 12 }}>
-              {shortcut.action_zh}
-            </span>
-          )}
-        </div>
-        <div style={{ marginTop: 4 }}>
+    <div
+      className={`lib-row${added ? " lib-row--added" : ""}`}
+      style={{ "--index": index } as React.CSSProperties}
+    >
+      <div className="lib-row-content">
+        <div className="lib-row-top">
           <KeyBadge keys={shortcut.keys} />
-          <span className="dim" style={{ marginLeft: 8, fontSize: 11 }}>
-            {t("common.difficulty")} {shortcut.difficulty} · {t(`category.${shortcut.category}`, { defaultValue: shortcut.category })}
+          <span className="lib-row-action">
+            {shortcut.action}
+            {shortcut.action_zh && (
+              <span className="lib-row-action-zh">{shortcut.action_zh}</span>
+            )}
           </span>
         </div>
+        <div className="lib-row-meta">
+          {t("common.difficulty")} {shortcut.difficulty} · {t(`category.${shortcut.category}`, { defaultValue: shortcut.category })}
+        </div>
       </div>
-      {added ? (
-        <button
-          className="btn secondary"
-          onClick={() => onRemove?.(shortcut.id)}
-          style={{ fontSize: 12, padding: "4px 10px" }}
-        >
-          ✓ {t("library.added")}
-        </button>
-      ) : error ? (
-        <span style={{ color: "var(--warn)", fontSize: 12, whiteSpace: "nowrap" }}>
-          {t("library.addFailed")}
-        </span>
-      ) : (
-        <button
-          className="btn"
-          onClick={() => onAdd(shortcut.id)}
-          disabled={loading || disabled}
-          style={{ opacity: (loading || disabled) ? 0.5 : 1 }}
-          title={disabled ? t("library.maxTargets") : undefined}
-        >
-          {loading ? "…" : t("library.addTarget")}
-        </button>
-      )}
+      <div className="lib-row-actions">
+        {added ? (
+          <button
+            className="btn ghost btn-sm lib-row-added-btn"
+            onClick={() => onRemove?.(shortcut.id)}
+          >
+            <CheckIcon /> {t("library.added")}
+          </button>
+        ) : error ? (
+          <span className="lib-row-error">{t("library.addFailed")}</span>
+        ) : (
+          <button
+            className="btn btn-sm"
+            onClick={() => onAdd(shortcut.id)}
+            disabled={loading || disabled}
+            style={{ opacity: (loading || disabled) ? 0.5 : 1 }}
+            title={disabled ? t("library.maxTargets") : undefined}
+          >
+            {loading ? "..." : t("library.addTarget")}
+          </button>
+        )}
+      </div>
     </div>
   );
 }

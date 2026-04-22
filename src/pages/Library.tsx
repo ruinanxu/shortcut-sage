@@ -4,6 +4,7 @@ import { useLibrary } from "../hooks/useLibrary";
 import { useTargets } from "../hooks/useTargets";
 import { useDefaultTarget } from "../hooks/useDefaultTarget";
 import { ShortcutRow } from "../components/ShortcutRow";
+import "./Library.css";
 
 type SortKey = "difficulty" | "name" | "category";
 
@@ -60,7 +61,6 @@ export function Library() {
       return matchesSearch && matchesCategory;
     });
 
-    // Sort
     return list.sort((a, b) => {
       switch (sortBy) {
         case "difficulty":
@@ -111,42 +111,31 @@ export function Library() {
 
   return (
     <div className="page">
-      {/* Search */}
-      <div style={{ position: "relative" }}>
-        <h2 style={{ margin: "0 0 8px" }}>{t("library.title")}</h2>
-        <div style={{ position: "relative" }}>
+      <h2>{t("library.title")}</h2>
+
+      {/* Search bar: [app select] [search input] */}
+      <div className="lib-search-bar">
+        <select
+          className="lib-app-select"
+          value={selectedAppId}
+          onChange={(e) => selectApp(e.target.value)}
+        >
+          {apps.map((a) => (
+            <option key={a.id} value={a.id}>{a.name}</option>
+          ))}
+        </select>
+        <div className="lib-search-wrap">
           <input
+            className="lib-search-input"
             type="text"
             placeholder={t("library.searchPlaceholder")}
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            style={{
-              width: "100%",
-              padding: "8px 36px 8px 12px",
-              borderRadius: "var(--radius)",
-              border: "1px solid var(--surface2)",
-              background: "var(--surface)",
-              color: "var(--text)",
-              fontSize: 14,
-              boxSizing: "border-box",
-            }}
           />
           {search && (
             <button
+              className="lib-search-clear"
               onClick={() => setSearch("")}
-              style={{
-                position: "absolute",
-                right: 8,
-                top: "50%",
-                transform: "translateY(-50%)",
-                background: "none",
-                border: "none",
-                cursor: "pointer",
-                color: "var(--dim)",
-                fontSize: 16,
-                lineHeight: 1,
-                padding: "0 4px",
-              }}
               aria-label={t("library.clearSearch")}
             >
               ×
@@ -155,103 +144,41 @@ export function Library() {
         </div>
       </div>
 
-      {/* App tabs */}
-      <div
-        style={{
-          display: "flex",
-          gap: 4,
-          paddingTop: 12,
-          paddingBottom: 10,
-          overflowX: "auto",
-          flexWrap: "nowrap",
-          borderBottom: "1px solid var(--surface2)",
-        }}
-      >
-        {apps.map((a) => (
-          <button
-            key={a.id}
-            onClick={() => selectApp(a.id)}
-            style={{
-              padding: "5px 12px",
-              borderRadius: 20,
-              border: "1px solid var(--surface2)",
-              background: a.id === selectedAppId ? "var(--accent)" : "var(--surface)",
-              color: a.id === selectedAppId ? "#fff" : "var(--dim)",
-              fontSize: 13,
-              cursor: "pointer",
-              whiteSpace: "nowrap",
-              flexShrink: 0,
-            }}
-          >
-            {a.name}
-          </button>
-        ))}
-      </div>
-
       {/* Category chips */}
       {categories.length > 0 && (
-        <div style={{ display: "flex", gap: 6, paddingTop: 10, paddingBottom: 8, flexWrap: "wrap" }}>
+        <div className="lib-categories">
           <button
+            className={`lib-chip${activeCategories.size === 0 ? " lib-chip--active" : ""}`}
             onClick={() => setActiveCategories(new Set())}
-            style={{
-              padding: "3px 10px",
-              borderRadius: 12,
-              border: `1px solid ${activeCategories.size === 0 ? "var(--accent)" : "var(--surface2)"}`,
-              background:
-                activeCategories.size === 0
-                  ? "color-mix(in srgb, var(--accent) 15%, transparent)"
-                  : "var(--surface)",
-              color: activeCategories.size === 0 ? "var(--accent)" : "var(--dim)",
-              fontSize: 12,
-              cursor: "pointer",
-            }}
           >
             {t("common.all")}
           </button>
           {categories.map((cat) => (
             <button
               key={cat}
+              className={`lib-chip${activeCategories.has(cat) ? " lib-chip--active" : ""}`}
               onClick={() => toggleCategory(cat)}
-              style={{
-                padding: "3px 10px",
-                borderRadius: 12,
-                border: `1px solid ${activeCategories.has(cat) ? "var(--accent)" : "var(--surface2)"}`,
-                background: activeCategories.has(cat)
-                  ? "color-mix(in srgb, var(--accent) 15%, transparent)"
-                  : "var(--surface)",
-                color: activeCategories.has(cat) ? "var(--accent)" : "var(--dim)",
-                fontSize: 12,
-                cursor: "pointer",
-              }}
             >
-              {cat}
+              {t(`category.${cat}`, { defaultValue: cat })}
             </button>
           ))}
         </div>
       )}
 
       {/* Count + Sort */}
-      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", paddingBottom: 8 }}>
+      <div className="lib-toolbar">
         {isFiltered ? (
-          <span className="dim" style={{ fontSize: 12 }}>
+          <span className="lib-count">
             {t("library.showCount", { shown: filtered.length, total: shortcuts.length })}
           </span>
         ) : <span />}
-        <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
-          <span className="dim" style={{ fontSize: 11 }}>{t("library.sortLabel")}</span>
+        <div className="lib-sort">
+          <span className="lib-sort-label">{t("library.sortLabel")}</span>
           {(["difficulty", "name", "category"] as SortKey[]).map((key) => (
             <button
               key={key}
+              className={`lib-sort-btn${sortBy === key ? " lib-sort-btn--active" : ""}`}
               onClick={() => setSortBy(key)}
-              style={{
-                padding: "2px 8px",
-                borderRadius: 10,
-                border: `1px solid ${sortBy === key ? "var(--accent)" : "var(--surface2)"}`,
-                background: sortBy === key ? "rgba(59,130,246,0.12)" : "transparent",
-                color: sortBy === key ? "var(--accent)" : "var(--text-dim)",
-                fontSize: 11,
-                cursor: "pointer",
-              }}
             >
               {t(`library.sort${key.charAt(0).toUpperCase() + key.slice(1)}` as "library.sortDifficulty")}
             </button>
@@ -260,11 +187,12 @@ export function Library() {
       </div>
 
       {/* Shortcut list */}
-      <div>
-        {filtered.map((s) => (
+      <div className="lib-list">
+        {filtered.map((s, idx) => (
           <ShortcutRow
             key={s.id}
             shortcut={s}
+            index={idx}
             added={activeIds.has(s.id)}
             onAdd={handleAdd}
             onRemove={handleRemove}
@@ -274,7 +202,7 @@ export function Library() {
           />
         ))}
         {filtered.length === 0 && (
-          <p className="dim">{t("library.noMatch")}</p>
+          <p className="dim" style={{ padding: "20px 0" }}>{t("library.noMatch")}</p>
         )}
       </div>
     </div>

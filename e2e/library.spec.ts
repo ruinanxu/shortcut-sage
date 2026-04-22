@@ -41,17 +41,17 @@ test("clearing search restores full list", async ({ page }) => {
 
 test("default sort is by difficulty", async ({ page }) => {
   // The "难度" sort button should be active by default
-  const difficultyBtn = page.locator("button", { hasText: "难度" }).last();
+  const difficultyBtn = page.locator(".lib-sort-btn", { hasText: "难度" });
   await expect(difficultyBtn).toHaveCSS("color", "rgb(59, 130, 246)"); // accent color = active
 });
 
 test("sort by name reorders list alphabetically", async ({ page }) => {
   // Click "名称" sort button
-  await page.locator("button", { hasText: "名称" }).last().click();
-  // Get all shortcut action names in order
-  const cards = page.locator(".card.row");
-  const first = cards.nth(0);
-  const last = cards.nth(2);
+  await page.locator(".lib-sort-btn", { hasText: "名称" }).click();
+  // Get all shortcut rows in order
+  const rows = page.locator(".lib-row");
+  const first = rows.nth(0);
+  const last = rows.nth(2);
   // "Open Command Palette" < "Quick Open File" < "Toggle Terminal" alphabetically
   await expect(first).toContainText("Open Command Palette");
   await expect(last).toContainText("Toggle Terminal");
@@ -59,25 +59,25 @@ test("sort by name reorders list alphabetically", async ({ page }) => {
 
 test("difficulty sort puts easier shortcuts first", async ({ page }) => {
   // difficulty sort is default; difficulty 1 items should come before difficulty 2
-  const cards = page.locator(".card.row");
-  const lastCard = cards.last();
+  const rows = page.locator(".lib-row");
+  const lastRow = rows.last();
   // Toggle Terminal has difficulty 2, should be last
-  await expect(lastCard).toContainText("Toggle Terminal");
+  await expect(lastRow).toContainText("Toggle Terminal");
 });
 
 test("clicking add target shows added state", async ({ page }) => {
   // Find a shortcut that is not yet added (Toggle Terminal)
-  const terminalRow = page.locator(".card.row").filter({ hasText: "Toggle Terminal" });
+  const terminalRow = page.locator(".lib-row").filter({ hasText: "Toggle Terminal" });
   const addBtn = terminalRow.getByRole("button", { name: "添加目标" });
   await expect(addBtn).toBeVisible();
   await addBtn.click();
-  // After adding, should show "✓ 已添加" button instead of "添加目标"
-  await expect(terminalRow.getByText("✓ 已添加")).toBeVisible();
+  // After adding, should show "已添加" button instead of "添加目标"
+  await expect(terminalRow.getByText("已添加")).toBeVisible();
 });
 
 test("clicking added button removes the target", async ({ page }) => {
   // vscode-quick-open is already added in stub data
-  const quickOpenRow = page.locator(".card.row").filter({ hasText: "Quick Open File" });
+  const quickOpenRow = page.locator(".lib-row").filter({ hasText: "Quick Open File" });
   const addedBtn = quickOpenRow.getByRole("button", { name: /已添加/ });
   await expect(addedBtn).toBeVisible();
   await addedBtn.click();
@@ -87,10 +87,10 @@ test("clicking added button removes the target", async ({ page }) => {
 
 test("re-add after remove works", async ({ page }) => {
   // Remove vscode-quick-open first
-  const row = page.locator(".card.row").filter({ hasText: "Quick Open File" });
+  const row = page.locator(".lib-row").filter({ hasText: "Quick Open File" });
   await row.getByRole("button", { name: /已添加/ }).click();
   await expect(row.getByRole("button", { name: "添加目标" })).toBeVisible();
   // Re-add it
   await row.getByRole("button", { name: "添加目标" }).click();
-  await expect(row.getByText("✓ 已添加")).toBeVisible();
+  await expect(row.getByText("已添加")).toBeVisible();
 });

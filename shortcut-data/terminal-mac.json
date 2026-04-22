@@ -1,0 +1,415 @@
+{
+  "app": "terminal",
+  "platform": "mac",
+  "version": "1.0.0",
+  "shortcuts": [
+    {
+      "id": "term-mac-new-window",
+      "action": "New Window",
+      "action_zh": "新建窗口",
+      "keys": ["Cmd", "N"],
+      "category": "window",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Shell menu > New Window",
+        "detectable": false
+      }
+    },
+    {
+      "id": "term-mac-new-tab",
+      "action": "New Tab",
+      "action_zh": "新建标签页",
+      "keys": ["Cmd", "T"],
+      "category": "tab",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Shell menu > New Tab",
+        "detectable": false
+      }
+    },
+    {
+      "id": "term-mac-close-tab",
+      "action": "Close Tab",
+      "action_zh": "关闭标签页",
+      "keys": ["Cmd", "W"],
+      "category": "tab",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Click X on tab",
+        "detectable": false
+      }
+    },
+    {
+      "id": "term-mac-close-window",
+      "action": "Close Window",
+      "action_zh": "关闭窗口",
+      "keys": ["Cmd", "Shift", "W"],
+      "category": "window",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Click red close button",
+        "detectable": false
+      }
+    },
+    {
+      "id": "term-mac-next-tab",
+      "action": "Next Tab",
+      "action_zh": "下一个标签页",
+      "keys": ["Cmd", "Shift", "Right"],
+      "category": "tab",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Click on tab",
+        "detectable": false
+      }
+    },
+    {
+      "id": "term-mac-prev-tab",
+      "action": "Previous Tab",
+      "action_zh": "上一个标签页",
+      "keys": ["Cmd", "Shift", "Left"],
+      "category": "tab",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Click on tab",
+        "detectable": false
+      }
+    },
+    {
+      "id": "term-mac-split",
+      "action": "Split Pane",
+      "action_zh": "分屏",
+      "keys": ["Cmd", "D"],
+      "category": "pane",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Shell menu > Split",
+        "detectable": false
+      }
+    },
+    {
+      "id": "term-mac-close-split",
+      "action": "Close Split",
+      "action_zh": "关闭分屏",
+      "keys": ["Cmd", "Shift", "D"],
+      "category": "pane",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Shell menu > Close Split",
+        "detectable": false
+      }
+    },
+    {
+      "id": "term-mac-copy",
+      "action": "Copy",
+      "action_zh": "复制",
+      "keys": ["Cmd", "C"],
+      "category": "editing",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Right-click > Copy",
+        "detectable": false
+      }
+    },
+    {
+      "id": "term-mac-paste",
+      "action": "Paste",
+      "action_zh": "粘贴",
+      "keys": ["Cmd", "V"],
+      "category": "editing",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Right-click > Paste",
+        "detectable": false
+      }
+    },
+    {
+      "id": "term-mac-paste-escaped",
+      "action": "Paste Escaped Text",
+      "action_zh": "粘贴转义文本",
+      "keys": ["Cmd", "Shift", "Option", "V"],
+      "category": "editing",
+      "difficulty": 3,
+      "mouse_equivalent": {
+        "description": "Edit menu > Paste Escaped Text",
+        "detectable": false
+      }
+    },
+    {
+      "id": "term-mac-clear-screen",
+      "action": "Clear Screen",
+      "action_zh": "清屏",
+      "keys": ["Cmd", "K"],
+      "category": "screen",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Edit menu > Clear Screen",
+        "detectable": false
+      }
+    },
+    {
+      "id": "term-mac-clear-to-start",
+      "action": "Clear to Start",
+      "action_zh": "清到开头",
+      "keys": ["Cmd", "L"],
+      "category": "screen",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Edit menu > Clear to Start",
+        "detectable": false
+      }
+    },
+    {
+      "id": "term-mac-find",
+      "action": "Find",
+      "action_zh": "查找",
+      "keys": ["Cmd", "F"],
+      "category": "editing",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Edit menu > Find > Find",
+        "detectable": false
+      }
+    },
+    {
+      "id": "term-mac-find-next",
+      "action": "Find Next",
+      "action_zh": "查找下一个",
+      "keys": ["Cmd", "G"],
+      "category": "editing",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Edit menu > Find > Find Next",
+        "detectable": false
+      }
+    },
+    {
+      "id": "term-mac-find-prev",
+      "action": "Find Previous",
+      "action_zh": "查找上一个",
+      "keys": ["Cmd", "Shift", "G"],
+      "category": "editing",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Edit menu > Find > Find Previous",
+        "detectable": false
+      }
+    },
+    {
+      "id": "term-mac-font-bigger",
+      "action": "Bigger Font",
+      "action_zh": "增大字号",
+      "keys": ["Cmd", "Plus"],
+      "category": "view",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "View menu > Bigger",
+        "detectable": false
+      }
+    },
+    {
+      "id": "term-mac-font-smaller",
+      "action": "Smaller Font",
+      "action_zh": "减小字号",
+      "keys": ["Cmd", "Minus"],
+      "category": "view",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "View menu > Smaller",
+        "detectable": false
+      }
+    },
+    {
+      "id": "term-mac-fullscreen",
+      "action": "Toggle Full Screen",
+      "action_zh": "切换全屏",
+      "keys": ["Cmd", "Ctrl", "F"],
+      "category": "view",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Click green button on title bar",
+        "detectable": false
+      }
+    },
+    {
+      "id": "term-mac-cursor-line-start",
+      "action": "Move Cursor to Line Start",
+      "action_zh": "光标移到行首",
+      "keys": ["Ctrl", "A"],
+      "category": "cursor",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "No direct mouse equivalent",
+        "detectable": false
+      }
+    },
+    {
+      "id": "term-mac-cursor-line-end",
+      "action": "Move Cursor to Line End",
+      "action_zh": "光标移到行尾",
+      "keys": ["Ctrl", "E"],
+      "category": "cursor",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "No direct mouse equivalent",
+        "detectable": false
+      }
+    },
+    {
+      "id": "term-mac-cursor-word-back",
+      "action": "Move Cursor Word Left",
+      "action_zh": "光标按词向左",
+      "keys": ["Option", "Left"],
+      "category": "cursor",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "No direct mouse equivalent",
+        "detectable": false
+      }
+    },
+    {
+      "id": "term-mac-cursor-word-forward",
+      "action": "Move Cursor Word Right",
+      "action_zh": "光标按词向右",
+      "keys": ["Option", "Right"],
+      "category": "cursor",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "No direct mouse equivalent",
+        "detectable": false
+      }
+    },
+    {
+      "id": "term-mac-delete-word-back",
+      "action": "Delete Word Backward",
+      "action_zh": "向后删除单词",
+      "keys": ["Option", "Delete"],
+      "category": "editing",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "No direct mouse equivalent",
+        "detectable": false
+      }
+    },
+    {
+      "id": "term-mac-kill-line",
+      "action": "Cut to End of Line",
+      "action_zh": "剪切到行尾",
+      "keys": ["Ctrl", "K"],
+      "category": "editing",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "No direct mouse equivalent",
+        "detectable": false
+      }
+    },
+    {
+      "id": "term-mac-kill-line-back",
+      "action": "Cut to Start of Line",
+      "action_zh": "剪切到行首",
+      "keys": ["Ctrl", "U"],
+      "category": "editing",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "No direct mouse equivalent",
+        "detectable": false
+      }
+    },
+    {
+      "id": "term-mac-kill-word-back",
+      "action": "Cut Word Backward",
+      "action_zh": "剪切前一个单词",
+      "keys": ["Ctrl", "W"],
+      "category": "editing",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "No direct mouse equivalent",
+        "detectable": false
+      }
+    },
+    {
+      "id": "term-mac-yank",
+      "action": "Yank (Paste Killed Text)",
+      "action_zh": "粘贴剪切环内容",
+      "keys": ["Ctrl", "Y"],
+      "category": "editing",
+      "difficulty": 3,
+      "mouse_equivalent": {
+        "description": "No direct mouse equivalent",
+        "detectable": false
+      }
+    },
+    {
+      "id": "term-mac-cancel",
+      "action": "Cancel/Interrupt",
+      "action_zh": "取消/中断",
+      "keys": ["Ctrl", "C"],
+      "category": "execution",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "No direct mouse equivalent",
+        "detectable": false
+      }
+    },
+    {
+      "id": "term-mac-eof",
+      "action": "Send EOF / Exit",
+      "action_zh": "发送 EOF / 退出",
+      "keys": ["Ctrl", "D"],
+      "category": "execution",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "No direct mouse equivalent",
+        "detectable": false
+      }
+    },
+    {
+      "id": "term-mac-suspend",
+      "action": "Suspend Process",
+      "action_zh": "挂起进程",
+      "keys": ["Ctrl", "Z"],
+      "category": "execution",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "No direct mouse equivalent",
+        "detectable": false
+      }
+    },
+    {
+      "id": "term-mac-history-search",
+      "action": "Reverse History Search",
+      "action_zh": "反向搜索历史",
+      "keys": ["Ctrl", "R"],
+      "category": "history",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "No direct mouse equivalent",
+        "detectable": false
+      }
+    },
+    {
+      "id": "term-mac-history-prev",
+      "action": "Previous Command",
+      "action_zh": "上一条历史命令",
+      "keys": ["Up"],
+      "category": "history",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "No direct mouse equivalent",
+        "detectable": false
+      }
+    },
+    {
+      "id": "term-mac-history-next",
+      "action": "Next Command",
+      "action_zh": "下一条历史命令",
+      "keys": ["Down"],
+      "category": "history",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "No direct mouse equivalent",
+        "detectable": false
+      }
+    }
+  ]
+}

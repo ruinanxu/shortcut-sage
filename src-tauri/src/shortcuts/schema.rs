@@ -21,7 +21,7 @@ pub struct Shortcut {
 
 #[derive(Debug, Serialize, Deserialize, Clone)]
 pub struct MouseEquivalent {
-    pub description: String,
+    pub description: Option<String>,
     pub detectable: bool,
 }
 

@@ -1,0 +1,799 @@
+{
+  "app": "vim",
+  "platform": "windows",
+  "version": "1.0.0",
+  "shortcuts": [
+    {
+      "id": "vim-insert-before",
+      "action": "Insert Before Cursor",
+      "action_zh": "在光标前插入",
+      "keys": ["I"],
+      "category": "mode",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "No direct mouse equivalent",
+        "detectable": false
+      }
+    },
+    {
+      "id": "vim-insert-after",
+      "action": "Append After Cursor",
+      "action_zh": "在光标后追加",
+      "keys": ["A"],
+      "category": "mode",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "No direct mouse equivalent",
+        "detectable": false
+      }
+    },
+    {
+      "id": "vim-insert-line-start",
+      "action": "Insert at Line Start",
+      "action_zh": "在行首插入",
+      "keys": ["Shift", "I"],
+      "category": "mode",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "No direct mouse equivalent",
+        "detectable": false
+      }
+    },
+    {
+      "id": "vim-append-line-end",
+      "action": "Append at Line End",
+      "action_zh": "在行尾追加",
+      "keys": ["Shift", "A"],
+      "category": "mode",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "No direct mouse equivalent",
+        "detectable": false
+      }
+    },
+    {
+      "id": "vim-open-line-below",
+      "action": "Open New Line Below",
+      "action_zh": "下方新建行",
+      "keys": ["O"],
+      "category": "mode",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "No direct mouse equivalent",
+        "detectable": false
+      }
+    },
+    {
+      "id": "vim-open-line-above",
+      "action": "Open New Line Above",
+      "action_zh": "上方新建行",
+      "keys": ["Shift", "O"],
+      "category": "mode",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "No direct mouse equivalent",
+        "detectable": false
+      }
+    },
+    {
+      "id": "vim-normal-mode",
+      "action": "Exit to Normal Mode",
+      "action_zh": "返回普通模式",
+      "keys": ["Esc"],
+      "category": "mode",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "No direct mouse equivalent",
+        "detectable": false
+      }
+    },
+    {
+      "id": "vim-visual-char",
+      "action": "Visual Mode (Character)",
+      "action_zh": "可视模式（字符）",
+      "keys": ["V"],
+      "category": "mode",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Click and drag to select",
+        "detectable": false
+      }
+    },
+    {
+      "id": "vim-visual-line",
+      "action": "Visual Mode (Line)",
+      "action_zh": "可视模式（行）",
+      "keys": ["Shift", "V"],
+      "category": "mode",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "No direct mouse equivalent",
+        "detectable": false
+      }
+    },
+    {
+      "id": "vim-visual-block",
+      "action": "Visual Mode (Block)",
+      "action_zh": "可视模式（块）",
+      "keys": ["Ctrl", "V"],
+      "category": "mode",
+      "difficulty": 3,
+      "mouse_equivalent": {
+        "description": "No direct mouse equivalent",
+        "detectable": false
+      }
+    },
+    {
+      "id": "vim-move-left",
+      "action": "Move Cursor Left",
+      "action_zh": "光标左移",
+      "keys": ["H"],
+      "category": "navigation",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Click target position",
+        "detectable": false
+      }
+    },
+    {
+      "id": "vim-move-down",
+      "action": "Move Cursor Down",
+      "action_zh": "光标下移",
+      "keys": ["J"],
+      "category": "navigation",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Click target position",
+        "detectable": false
+      }
+    },
+    {
+      "id": "vim-move-up",
+      "action": "Move Cursor Up",
+      "action_zh": "光标上移",
+      "keys": ["K"],
+      "category": "navigation",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Click target position",
+        "detectable": false
+      }
+    },
+    {
+      "id": "vim-move-right",
+      "action": "Move Cursor Right",
+      "action_zh": "光标右移",
+      "keys": ["L"],
+      "category": "navigation",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Click target position",
+        "detectable": false
+      }
+    },
+    {
+      "id": "vim-word-forward",
+      "action": "Jump to Next Word",
+      "action_zh": "跳到下一个单词",
+      "keys": ["W"],
+      "category": "navigation",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Click target position",
+        "detectable": false
+      }
+    },
+    {
+      "id": "vim-word-back",
+      "action": "Jump to Previous Word",
+      "action_zh": "跳到上一个单词",
+      "keys": ["B"],
+      "category": "navigation",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Click target position",
+        "detectable": false
+      }
+    },
+    {
+      "id": "vim-word-end",
+      "action": "Jump to Word End",
+      "action_zh": "跳到单词末尾",
+      "keys": ["E"],
+      "category": "navigation",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Click target position",
+        "detectable": false
+      }
+    },
+    {
+      "id": "vim-line-start",
+      "action": "Jump to Line Start",
+      "action_zh": "跳到行首",
+      "keys": ["0"],
+      "category": "navigation",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Click line start",
+        "detectable": false
+      }
+    },
+    {
+      "id": "vim-line-end",
+      "action": "Jump to Line End",
+      "action_zh": "跳到行尾",
+      "keys": ["Shift", "4"],
+      "category": "navigation",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Click line end",
+        "detectable": false
+      }
+    },
+    {
+      "id": "vim-line-first-non-blank",
+      "action": "Jump to First Non-Blank in Line",
+      "action_zh": "跳到行首非空字符",
+      "keys": ["Shift", "6"],
+      "category": "navigation",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Click first non-blank character",
+        "detectable": false
+      }
+    },
+    {
+      "id": "vim-file-start",
+      "action": "Jump to File Start",
+      "action_zh": "跳到文件开头",
+      "keys": ["G", "G"],
+      "category": "navigation",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Scroll to top",
+        "detectable": false
+      }
+    },
+    {
+      "id": "vim-file-end",
+      "action": "Jump to File End",
+      "action_zh": "跳到文件末尾",
+      "keys": ["Shift", "G"],
+      "category": "navigation",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Scroll to bottom",
+        "detectable": false
+      }
+    },
+    {
+      "id": "vim-match-bracket",
+      "action": "Jump to Matching Bracket",
+      "action_zh": "跳到匹配的括号",
+      "keys": ["Shift", "5"],
+      "category": "navigation",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "No direct mouse equivalent",
+        "detectable": false
+      }
+    },
+    {
+      "id": "vim-half-page-down",
+      "action": "Scroll Half Page Down",
+      "action_zh": "向下滚动半页",
+      "keys": ["Ctrl", "D"],
+      "category": "navigation",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Scroll wheel down",
+        "detectable": false
+      }
+    },
+    {
+      "id": "vim-half-page-up",
+      "action": "Scroll Half Page Up",
+      "action_zh": "向上滚动半页",
+      "keys": ["Ctrl", "U"],
+      "category": "navigation",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Scroll wheel up",
+        "detectable": false
+      }
+    },
+    {
+      "id": "vim-page-down",
+      "action": "Scroll Full Page Down",
+      "action_zh": "向下滚动整页",
+      "keys": ["Ctrl", "F"],
+      "category": "navigation",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Scroll wheel down",
+        "detectable": false
+      }
+    },
+    {
+      "id": "vim-page-up",
+      "action": "Scroll Full Page Up",
+      "action_zh": "向上滚动整页",
+      "keys": ["Ctrl", "B"],
+      "category": "navigation",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Scroll wheel up",
+        "detectable": false
+      }
+    },
+    {
+      "id": "vim-delete-char",
+      "action": "Delete Character",
+      "action_zh": "删除字符",
+      "keys": ["X"],
+      "category": "editing",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "No direct mouse equivalent",
+        "detectable": false
+      }
+    },
+    {
+      "id": "vim-delete-line",
+      "action": "Delete Line",
+      "action_zh": "删除整行",
+      "keys": ["D", "D"],
+      "category": "editing",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "No direct mouse equivalent",
+        "detectable": false
+      }
+    },
+    {
+      "id": "vim-delete-word",
+      "action": "Delete Word",
+      "action_zh": "删除单词",
+      "keys": ["D", "W"],
+      "category": "editing",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "No direct mouse equivalent",
+        "detectable": false
+      }
+    },
+    {
+      "id": "vim-delete-to-line-end",
+      "action": "Delete to Line End",
+      "action_zh": "删除到行尾",
+      "keys": ["Shift", "D"],
+      "category": "editing",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "No direct mouse equivalent",
+        "detectable": false
+      }
+    },
+    {
+      "id": "vim-change-word",
+      "action": "Change Word",
+      "action_zh": "替换单词",
+      "keys": ["C", "W"],
+      "category": "editing",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "No direct mouse equivalent",
+        "detectable": false
+      }
+    },
+    {
+      "id": "vim-change-line",
+      "action": "Change Line",
+      "action_zh": "替换整行",
+      "keys": ["C", "C"],
+      "category": "editing",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "No direct mouse equivalent",
+        "detectable": false
+      }
+    },
+    {
+      "id": "vim-change-to-line-end",
+      "action": "Change to Line End",
+      "action_zh": "替换到行尾",
+      "keys": ["Shift", "C"],
+      "category": "editing",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "No direct mouse equivalent",
+        "detectable": false
+      }
+    },
+    {
+      "id": "vim-replace-char",
+      "action": "Replace Single Character",
+      "action_zh": "替换单个字符",
+      "keys": ["R"],
+      "category": "editing",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "No direct mouse equivalent",
+        "detectable": false
+      }
+    },
+    {
+      "id": "vim-yank-line",
+      "action": "Yank (Copy) Line",
+      "action_zh": "复制整行",
+      "keys": ["Y", "Y"],
+      "category": "editing",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "No direct mouse equivalent",
+        "detectable": false
+      }
+    },
+    {
+      "id": "vim-yank-word",
+      "action": "Yank Word",
+      "action_zh": "复制单词",
+      "keys": ["Y", "W"],
+      "category": "editing",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "No direct mouse equivalent",
+        "detectable": false
+      }
+    },
+    {
+      "id": "vim-paste-after",
+      "action": "Paste After Cursor",
+      "action_zh": "光标后粘贴",
+      "keys": ["P"],
+      "category": "editing",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "No direct mouse equivalent",
+        "detectable": false
+      }
+    },
+    {
+      "id": "vim-paste-before",
+      "action": "Paste Before Cursor",
+      "action_zh": "光标前粘贴",
+      "keys": ["Shift", "P"],
+      "category": "editing",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "No direct mouse equivalent",
+        "detectable": false
+      }
+    },
+    {
+      "id": "vim-undo",
+      "action": "Undo",
+      "action_zh": "撤销",
+      "keys": ["U"],
+      "category": "editing",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "No direct mouse equivalent",
+        "detectable": false
+      }
+    },
+    {
+      "id": "vim-redo",
+      "action": "Redo",
+      "action_zh": "重做",
+      "keys": ["Ctrl", "R"],
+      "category": "editing",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "No direct mouse equivalent",
+        "detectable": false
+      }
+    },
+    {
+      "id": "vim-repeat",
+      "action": "Repeat Last Command",
+      "action_zh": "重复上一条命令",
+      "keys": ["Period"],
+      "category": "editing",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "No direct mouse equivalent",
+        "detectable": false
+      }
+    },
+    {
+      "id": "vim-join-line",
+      "action": "Join Lines",
+      "action_zh": "合并行",
+      "keys": ["Shift", "J"],
+      "category": "editing",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "No direct mouse equivalent",
+        "detectable": false
+      }
+    },
+    {
+      "id": "vim-indent-right",
+      "action": "Indent Right",
+      "action_zh": "右缩进",
+      "keys": ["Shift", "Period"],
+      "category": "editing",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "No direct mouse equivalent",
+        "detectable": false
+      }
+    },
+    {
+      "id": "vim-indent-left",
+      "action": "Indent Left",
+      "action_zh": "左缩进",
+      "keys": ["Shift", "Comma"],
+      "category": "editing",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "No direct mouse equivalent",
+        "detectable": false
+      }
+    },
+    {
+      "id": "vim-search-forward",
+      "action": "Search Forward",
+      "action_zh": "向后搜索",
+      "keys": ["Slash"],
+      "category": "search",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "No direct mouse equivalent",
+        "detectable": false
+      }
+    },
+    {
+      "id": "vim-search-backward",
+      "action": "Search Backward",
+      "action_zh": "向前搜索",
+      "keys": ["Shift", "Slash"],
+      "category": "search",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "No direct mouse equivalent",
+        "detectable": false
+      }
+    },
+    {
+      "id": "vim-search-next",
+      "action": "Next Match",
+      "action_zh": "下一个匹配",
+      "keys": ["N"],
+      "category": "search",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "No direct mouse equivalent",
+        "detectable": false
+      }
+    },
+    {
+      "id": "vim-search-prev",
+      "action": "Previous Match",
+      "action_zh": "上一个匹配",
+      "keys": ["Shift", "N"],
+      "category": "search",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "No direct mouse equivalent",
+        "detectable": false
+      }
+    },
+    {
+      "id": "vim-search-word-under-cursor",
+      "action": "Search Word Under Cursor",
+      "action_zh": "搜索光标下单词",
+      "keys": ["Shift", "8"],
+      "category": "search",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "No direct mouse equivalent",
+        "detectable": false
+      }
+    },
+    {
+      "id": "vim-substitute-line",
+      "action": "Substitute in Current Line",
+      "action_zh": "当前行替换",
+      "keys": ["Shift", "Semicolon", "S"],
+      "category": "search",
+      "difficulty": 3,
+      "mouse_equivalent": {
+        "description": "No direct mouse equivalent",
+        "detectable": false
+      }
+    },
+    {
+      "id": "vim-substitute-all",
+      "action": "Substitute All Occurrences",
+      "action_zh": "全文替换",
+      "keys": ["Shift", "Semicolon", "Shift", "5", "S"],
+      "category": "search",
+      "difficulty": 3,
+      "mouse_equivalent": {
+        "description": "No direct mouse equivalent",
+        "detectable": false
+      }
+    },
+    {
+      "id": "vim-save",
+      "action": "Save File",
+      "action_zh": "保存文件",
+      "keys": ["Shift", "Semicolon", "W"],
+      "category": "file",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "No direct mouse equivalent",
+        "detectable": false
+      }
+    },
+    {
+      "id": "vim-quit",
+      "action": "Quit",
+      "action_zh": "退出",
+      "keys": ["Shift", "Semicolon", "Q"],
+      "category": "file",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "No direct mouse equivalent",
+        "detectable": false
+      }
+    },
+    {
+      "id": "vim-save-quit",
+      "action": "Save and Quit",
+      "action_zh": "保存并退出",
+      "keys": ["Shift", "Semicolon", "W", "Q"],
+      "category": "file",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "No direct mouse equivalent",
+        "detectable": false
+      }
+    },
+    {
+      "id": "vim-quit-force",
+      "action": "Quit Without Saving",
+      "action_zh": "强制退出不保存",
+      "keys": ["Shift", "Semicolon", "Q", "Shift", "1"],
+      "category": "file",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "No direct mouse equivalent",
+        "detectable": false
+      }
+    },
+    {
+      "id": "vim-split-horizontal",
+      "action": "Horizontal Split",
+      "action_zh": "水平分屏",
+      "keys": ["Shift", "Semicolon", "S", "P"],
+      "category": "window",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "No direct mouse equivalent",
+        "detectable": false
+      }
+    },
+    {
+      "id": "vim-split-vertical",
+      "action": "Vertical Split",
+      "action_zh": "垂直分屏",
+      "keys": ["Shift", "Semicolon", "V", "S"],
+      "category": "window",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "No direct mouse equivalent",
+        "detectable": false
+      }
+    },
+    {
+      "id": "vim-window-switch",
+      "action": "Switch Window",
+      "action_zh": "切换分屏窗口",
+      "keys": ["Ctrl", "W", "W"],
+      "category": "window",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Click target window",
+        "detectable": false
+      }
+    },
+    {
+      "id": "vim-window-close",
+      "action": "Close Window",
+      "action_zh": "关闭分屏窗口",
+      "keys": ["Ctrl", "W", "Q"],
+      "category": "window",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "No direct mouse equivalent",
+        "detectable": false
+      }
+    },
+    {
+      "id": "vim-tab-new",
+      "action": "New Tab",
+      "action_zh": "新建标签",
+      "keys": ["Shift", "Semicolon", "T", "A", "B", "N", "E", "W"],
+      "category": "window",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "No direct mouse equivalent",
+        "detectable": false
+      }
+    },
+    {
+      "id": "vim-tab-next",
+      "action": "Next Tab",
+      "action_zh": "下一个标签",
+      "keys": ["G", "T"],
+      "category": "window",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Click on tab",
+        "detectable": false
+      }
+    },
+    {
+      "id": "vim-tab-prev",
+      "action": "Previous Tab",
+      "action_zh": "上一个标签",
+      "keys": ["G", "Shift", "T"],
+      "category": "window",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Click on tab",
+        "detectable": false
+      }
+    },
+    {
+      "id": "vim-mark-set",
+      "action": "Set Mark",
+      "action_zh": "设置标记",
+      "keys": ["M"],
+      "category": "marks",
+      "difficulty": 3,
+      "mouse_equivalent": {
+        "description": "No direct mouse equivalent",
+        "detectable": false
+      }
+    },
+    {
+      "id": "vim-jump-back",
+      "action": "Jump Back",
+      "action_zh": "跳回上一位置",
+      "keys": ["Ctrl", "O"],
+      "category": "marks",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "No direct mouse equivalent",
+        "detectable": false
+      }
+    },
+    {
+      "id": "vim-jump-forward",
+      "action": "Jump Forward",
+      "action_zh": "跳到下一位置",
+      "keys": ["Ctrl", "I"],
+      "category": "marks",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "No direct mouse equivalent",
+        "detectable": false
+      }
+    }
+  ]
+}

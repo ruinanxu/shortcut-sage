@@ -554,6 +554,378 @@
         "description": "Settings > Accessibility > Contrast themes",
         "detectable": false
       }
+    },
+    {
+      "id": "windows-italic",
+      "action": "Italic",
+      "action_zh": "斜体",
+      "keys": ["Ctrl", "I"],
+      "category": "editing",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Format menu > Italic",
+        "detectable": false
+      }
+    },
+    {
+      "id": "windows-underline",
+      "action": "Underline",
+      "action_zh": "下划线",
+      "keys": ["Ctrl", "U"],
+      "category": "editing",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Format menu > Underline",
+        "detectable": false
+      }
+    },
+    {
+      "id": "windows-delete-word-left",
+      "action": "Delete Word to the Left",
+      "action_zh": "删除左侧单词",
+      "keys": ["Ctrl", "Backspace"],
+      "category": "editing",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "No direct mouse equivalent",
+        "detectable": false
+      }
+    },
+    {
+      "id": "windows-delete-word-right",
+      "action": "Delete Word to the Right",
+      "action_zh": "删除右侧单词",
+      "keys": ["Ctrl", "Delete"],
+      "category": "editing",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "No direct mouse equivalent",
+        "detectable": false
+      }
+    },
+    {
+      "id": "windows-emoji-picker-alt",
+      "action": "Open Emoji Picker (Semicolon)",
+      "action_zh": "打开表情选择器（分号）",
+      "keys": ["Win", "Semicolon"],
+      "category": "editing",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Right-click in text field > Emoji",
+        "detectable": false
+      }
+    },
+    {
+      "id": "windows-quick-link-menu",
+      "action": "Open Quick Link Menu",
+      "action_zh": "打开快速链接菜单",
+      "keys": ["Win", "X"],
+      "category": "system",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Right-click Start button",
+        "detectable": false
+      }
+    },
+    {
+      "id": "windows-project-display",
+      "action": "Open Project Display Mode",
+      "action_zh": "打开投影显示模式",
+      "keys": ["Win", "P"],
+      "category": "system",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Settings > System > Display > Multiple displays",
+        "detectable": false
+      }
+    },
+    {
+      "id": "windows-voice-dictation",
+      "action": "Open Voice Dictation",
+      "action_zh": "打开语音输入",
+      "keys": ["Win", "H"],
+      "category": "system",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "No direct mouse equivalent",
+        "detectable": false
+      }
+    },
+    {
+      "id": "windows-cast",
+      "action": "Open Cast (Connect)",
+      "action_zh": "打开投放（连接）",
+      "keys": ["Win", "K"],
+      "category": "system",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Quick Settings > Cast",
+        "detectable": false
+      }
+    },
+    {
+      "id": "windows-game-bar",
+      "action": "Open Game Bar",
+      "action_zh": "打开游戏栏",
+      "keys": ["Win", "G"],
+      "category": "system",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Settings > Gaming > Xbox Game Bar",
+        "detectable": false
+      }
+    },
+    {
+      "id": "windows-peek-desktop",
+      "action": "Peek at Desktop",
+      "action_zh": "临时查看桌面",
+      "keys": ["Win", "Comma"],
+      "category": "desktop",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Hover over Show Desktop button at far right of taskbar",
+        "detectable": false
+      }
+    },
+    {
+      "id": "windows-cycle-taskbar",
+      "action": "Cycle Through Taskbar Apps",
+      "action_zh": "循环切换任务栏应用",
+      "keys": ["Win", "T"],
+      "category": "desktop",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Click on app in taskbar",
+        "detectable": false
+      }
+    },
+    {
+      "id": "windows-screen-record",
+      "action": "Screen Record Region",
+      "action_zh": "录制区域屏幕",
+      "keys": ["Win", "Shift", "R"],
+      "category": "screenshot",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Open Snipping Tool and select Record",
+        "detectable": false
+      }
+    },
+    {
+      "id": "windows-snap-top-half",
+      "action": "Snap Window to Top Half",
+      "action_zh": "窗口贴靠上半屏",
+      "keys": ["Win", "Alt", "Up"],
+      "category": "window",
+      "difficulty": 3,
+      "mouse_equivalent": {
+        "description": "Drag window to top of screen",
+        "detectable": false
+      }
+    },
+    {
+      "id": "windows-snap-bottom-half",
+      "action": "Snap Window to Bottom Half",
+      "action_zh": "窗口贴靠下半屏",
+      "keys": ["Win", "Alt", "Down"],
+      "category": "window",
+      "difficulty": 3,
+      "mouse_equivalent": {
+        "description": "Drag window to bottom of screen",
+        "detectable": false
+      }
+    },
+    {
+      "id": "windows-stretch-vertical",
+      "action": "Stretch Window Vertically",
+      "action_zh": "垂直拉伸窗口",
+      "keys": ["Win", "Shift", "Up"],
+      "category": "window",
+      "difficulty": 3,
+      "mouse_equivalent": {
+        "description": "No direct mouse equivalent",
+        "detectable": false
+      }
+    },
+    {
+      "id": "windows-restore-vertical",
+      "action": "Restore Vertical Size",
+      "action_zh": "恢复垂直尺寸",
+      "keys": ["Win", "Shift", "Down"],
+      "category": "window",
+      "difficulty": 3,
+      "mouse_equivalent": {
+        "description": "No direct mouse equivalent",
+        "detectable": false
+      }
+    },
+    {
+      "id": "windows-move-monitor-left",
+      "action": "Move Window to Monitor Left",
+      "action_zh": "移动窗口到左侧显示器",
+      "keys": ["Win", "Shift", "Left"],
+      "category": "window",
+      "difficulty": 3,
+      "mouse_equivalent": {
+        "description": "Drag window to other monitor",
+        "detectable": false
+      }
+    },
+    {
+      "id": "windows-move-monitor-right",
+      "action": "Move Window to Monitor Right",
+      "action_zh": "移动窗口到右侧显示器",
+      "keys": ["Win", "Shift", "Right"],
+      "category": "window",
+      "difficulty": 3,
+      "mouse_equivalent": {
+        "description": "Drag window to other monitor",
+        "detectable": false
+      }
+    },
+    {
+      "id": "windows-snap-layouts",
+      "action": "Open Snap Layouts",
+      "action_zh": "打开贴靠布局",
+      "keys": ["Win", "Z"],
+      "category": "window",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Hover over maximize button on title bar",
+        "detectable": false
+      }
+    },
+    {
+      "id": "windows-switch-app-reverse",
+      "action": "Switch Application (Reverse)",
+      "action_zh": "反向切换应用",
+      "keys": ["Alt", "Shift", "Tab"],
+      "category": "window",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Click on app in taskbar",
+        "detectable": false
+      }
+    },
+    {
+      "id": "windows-window-context-menu",
+      "action": "Open Window Context Menu",
+      "action_zh": "打开窗口上下文菜单",
+      "keys": ["Alt", "Space"],
+      "category": "window",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Right-click on window title bar",
+        "detectable": false
+      }
+    },
+    {
+      "id": "windows-properties",
+      "action": "Show Properties",
+      "action_zh": "显示属性",
+      "keys": ["Alt", "Enter"],
+      "category": "system",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Right-click item > Properties",
+        "detectable": false
+      }
+    },
+    {
+      "id": "windows-rename",
+      "action": "Rename Selected Item",
+      "action_zh": "重命名所选项",
+      "keys": ["F2"],
+      "category": "system",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Right-click item > Rename",
+        "detectable": false
+      }
+    },
+    {
+      "id": "windows-refresh",
+      "action": "Refresh Active Window",
+      "action_zh": "刷新当前窗口",
+      "keys": ["F5"],
+      "category": "system",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "Right-click empty area > Refresh",
+        "detectable": false
+      }
+    },
+    {
+      "id": "windows-restart-graphics",
+      "action": "Restart Graphics Driver",
+      "action_zh": "重启显卡驱动",
+      "keys": ["Win", "Ctrl", "Shift", "B"],
+      "category": "system",
+      "difficulty": 3,
+      "mouse_equivalent": {
+        "description": "No direct mouse equivalent",
+        "detectable": false
+      }
+    },
+    {
+      "id": "windows-secure-attention",
+      "action": "Open Security Options Screen",
+      "action_zh": "打开安全选项屏幕",
+      "keys": ["Ctrl", "Alt", "Delete"],
+      "category": "system",
+      "difficulty": 1,
+      "mouse_equivalent": {
+        "description": "No direct mouse equivalent",
+        "detectable": false
+      }
+    },
+    {
+      "id": "windows-widgets",
+      "action": "Open Widgets",
+      "action_zh": "打开小组件",
+      "keys": ["Win", "W"],
+      "category": "system",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Click Widgets icon on taskbar",
+        "detectable": false
+      }
+    },
+    {
+      "id": "windows-quick-settings",
+      "action": "Open Quick Settings",
+      "action_zh": "打开快速设置",
+      "keys": ["Win", "A"],
+      "category": "system",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Click network/sound icon in system tray",
+        "detectable": false
+      }
+    },
+    {
+      "id": "windows-notification-center",
+      "action": "Open Notification Center",
+      "action_zh": "打开通知中心",
+      "keys": ["Win", "N"],
+      "category": "system",
+      "difficulty": 2,
+      "mouse_equivalent": {
+        "description": "Click date/time in system tray",
+        "detectable": false
+      }
+    },
+    {
+      "id": "windows-focus-assist-tray",
+      "action": "Set Focus on Taskbar Tray",
+      "action_zh": "焦点切换到系统托盘",
+      "keys": ["Win", "B"],
+      "category": "system",
+      "difficulty": 3,
+      "mouse_equivalent": {
+        "description": "Click hidden icons arrow in system tray",
+        "detectable": false
+      }
     }
   ]
 }
