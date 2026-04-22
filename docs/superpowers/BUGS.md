@@ -3,7 +3,7 @@
 **目的**：本文件只记录**仍有回归风险**的 bug —— 即没有自动测试守护、AI/人改动易再次踩中的坑。
 **已被测试/守卫覆盖**的历史 bug 见 `BUGS_RESOLVED.md`。
 
-每次改动 `src/windows/pill/`、`src-tauri/src/lib.rs`、`src-tauri/src/db/schedule.rs` 前请扫一眼。
+每次改动 `src/windows/hud/`、`src-tauri/src/lib.rs`、`src-tauri/src/db/schedule.rs` 前请扫一眼。
 
 ---
 
@@ -21,7 +21,7 @@ CI / pre-commit 应同时运行这三条。任一失败即对应一条 BUG 重�
 
 ## RISK-A：跨窗口数据同步
 
-任何写入 DB 的 Tauri command 都必须 `app_handle.emit(...)` 至少一个事件，否则 Today / Pill / 其他窗口看到的是过期数据。当前事件契约：
+任何写入 DB 的 Tauri command 都必须 `app_handle.emit(...)` 至少一个事件，否则 Today / HUD / 其他窗口看到的是过期数据。当前事件契约：
 
 | 事件 | 触发命令（已知） |
 |---|---|
@@ -38,13 +38,13 @@ CI / pre-commit 应同时运行这三条。任一失败即对应一条 BUG 重�
 
 ---
 
-## RISK-B：Pill 窗口拖拽 / 双击冲突
+## RISK-B：HUD 窗口拖拽 / 双击冲突
 
-Pill 的拖拽和"双击打开主窗"在同一个 div 上，CSS 一改容易互相干扰。守则：
+HUD 的拖拽和"双击打开主窗"在同一个 div 上，CSS 一改容易互相干扰。守则：
 
 1. **拖拽必须用 JS** `getCurrentWindow().startDragging()`，**禁止** CSS `-webkit-app-region: drag`（已有 grep 守卫）
-2. **每个 `<div className="pill ...">` 渲染分支**都要带 `onContextMenu={handleContextMenu}` + `onDoubleClick={handleOpenApp}`（已有 grep + vitest 双重守卫）
-3. **右键菜单是原生 Tauri Menu**（`show_pill_menu` command），**不要**改回 React 自绘菜单 —— 自绘菜单会再次踩"窗口边界裁切 / 失焦不关闭"系列 bug
+2. **每个 `<div className="hud ...">` 渲染分支**都要带 `onContextMenu={handleContextMenu}` + `onDoubleClick={handleOpenApp}`（已有 grep + vitest 双重守卫）
+3. **右键菜单是原生 Tauri Menu**（`show_hud_menu` command），**不要**改回 React 自绘菜单 —— 自绘菜单会再次踩"窗口边界裁切 / 失焦不关闭"系列 bug
 4. **窗口必须保持不透明** (`transparent: false` in tauri.conf.json) —— 透明窗口的隐藏区域会拦截下方 app 的点击事件
 
 ---

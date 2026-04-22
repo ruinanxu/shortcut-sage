@@ -19,26 +19,26 @@ fail() {
 # BUG-002: CSS -webkit-app-region: drag swallows right-click and double-click
 # in WebView2. We dragged via JS startDragging() instead.
 # ---------------------------------------------------------------------------
-if grep -rEn '\-webkit-app-region:\s*drag' src/windows/pill/ 2>/dev/null; then
-  fail "BUG-002 — '-webkit-app-region: drag' found in pill CSS. \
+if grep -rEn '\-webkit-app-region:\s*drag' src/windows/hud/ 2>/dev/null; then
+  fail "BUG-002 — '-webkit-app-region: drag' found in HUD CSS. \
 Use JS startDragging() instead; the CSS form blocks right-click and double-click."
 fi
 
 # ---------------------------------------------------------------------------
-# BUG-007: Every <div className="pill ..."> render branch must wire
+# BUG-007: Every <div className="hud ..."> render branch must wire
 # onDoubleClick to open the main window.
 # ---------------------------------------------------------------------------
-pill_divs=$(grep -cE 'className="pill( [^"]*)?"' src/windows/pill/PillApp.tsx 2>/dev/null || echo 0)
-pill_dblclick=$(grep -cE 'className="pill( [^"]*)?".*onDoubleClick' src/windows/pill/PillApp.tsx 2>/dev/null || echo 0)
-if [ "$pill_divs" != "$pill_dblclick" ] || [ "$pill_divs" = "0" ]; then
-  fail "BUG-007 — pill divs without onDoubleClick: ${pill_divs} divs, ${pill_dblclick} have onDoubleClick. \
-Every render branch of <div className=\"pill ...\"> must include onDoubleClick={handleOpenApp}."
+hud_divs=$(grep -cE 'className="hud( [^"]*)?"' src/windows/hud/HudApp.tsx 2>/dev/null || echo 0)
+hud_dblclick=$(grep -cE 'className="hud( [^"]*)?".*onDoubleClick' src/windows/hud/HudApp.tsx 2>/dev/null || echo 0)
+if [ "$hud_divs" != "$hud_dblclick" ] || [ "$hud_divs" = "0" ]; then
+  fail "BUG-007 — HUD divs without onDoubleClick: ${hud_divs} divs, ${hud_dblclick} have onDoubleClick. \
+Every render branch of <div className=\"hud ...\"> must include onDoubleClick={handleOpenApp}."
 fi
 
-# Also: every pill div must wire onContextMenu (covers right-click menu bug).
-pill_ctx=$(grep -cE 'className="pill( [^"]*)?".*onContextMenu' src/windows/pill/PillApp.tsx 2>/dev/null || echo 0)
-if [ "$pill_divs" != "$pill_ctx" ]; then
-  fail "BUG-002b — pill divs without onContextMenu: ${pill_divs} divs, ${pill_ctx} have onContextMenu."
+# Also: every HUD div must wire onContextMenu (covers right-click menu bug).
+hud_ctx=$(grep -cE 'className="hud( [^"]*)?".*onContextMenu' src/windows/hud/HudApp.tsx 2>/dev/null || echo 0)
+if [ "$hud_divs" != "$hud_ctx" ]; then
+  fail "BUG-002b — HUD divs without onContextMenu: ${hud_divs} divs, ${hud_ctx} have onContextMenu."
 fi
 
 # ---------------------------------------------------------------------------
@@ -69,13 +69,13 @@ Removing it brings back the Windows default scrollbar."
 fi
 
 # ---------------------------------------------------------------------------
-# BUG-020: pill window must stay opaque. Transparent windows let mouse events
-# fall through hidden regions and intercept clicks on apps below the pill.
+# BUG-020: HUD window must stay opaque. Transparent windows let mouse events
+# fall through hidden regions and intercept clicks on apps below the HUD.
 # ---------------------------------------------------------------------------
 if grep -qE '"transparent"\s*:\s*true' src-tauri/tauri.conf.json && \
-   grep -A 20 '"label":\s*"pill"' src-tauri/tauri.conf.json | grep -qE '"transparent"\s*:\s*true'; then
-  fail "BUG-020 — pill window has 'transparent: true' in tauri.conf.json. \
-Transparent regions intercept clicks on apps below the pill. Keep it opaque."
+   grep -A 20 '"label":\s*"hud"' src-tauri/tauri.conf.json | grep -qE '"transparent"\s*:\s*true'; then
+  fail "BUG-020 — HUD window has 'transparent: true' in tauri.conf.json. \
+Transparent regions intercept clicks on apps below the HUD. Keep it opaque."
 fi
 
 if [ "$failed" = "0" ]; then

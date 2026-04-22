@@ -19,8 +19,8 @@
         "visible": false
       },
       {
-        "label": "pill",
-        "title": "ShortcutSage Pill",
+        "label": "hud",
+        "title": "ShortcutSage HUD",
         "decorations": false,
         "transparent": false,
         "alwaysOnTop": true,
@@ -29,7 +29,7 @@
         "width": 360,
         "height": 220,
         "resizable": false,
-        "url": "pill.html"
+        "url": "hud.html"
       }
     ],
     "security": {

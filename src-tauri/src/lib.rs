@@ -309,7 +309,7 @@ pub struct SlotStatus {
 
 fn build_today_status(conn: &Connection) -> Result<TodayStatus, String> {
     // If there are no active targets, garbage-collect any leftover slots from
-    // earlier today so the pill doesn't show shortcuts the user has archived.
+    // earlier today so the HUD doesn't show shortcuts the user has archived.
     // Slots that already have check-ins are preserved to keep streak/history.
     let active = db::targets::get_active_targets(conn).map_err(|e| e.to_string())?;
     if active.is_empty() {
@@ -442,14 +442,14 @@ fn quit_app(app: tauri::AppHandle) {
 }
 
 #[tauri::command]
-fn show_pill_menu(window: tauri::WebviewWindow) -> Result<(), String> {
+fn show_hud_menu(window: tauri::WebviewWindow) -> Result<(), String> {
     use tauri::menu::{MenuBuilder, MenuItemBuilder, PredefinedMenuItem};
     let app_handle = window.app_handle();
-    let open = MenuItemBuilder::with_id("pill_open_app", "Open ShortcutSage")
+    let open = MenuItemBuilder::with_id("hud_open_app", "Open ShortcutSage")
         .build(app_handle)
         .map_err(|e| e.to_string())?;
     let sep = PredefinedMenuItem::separator(app_handle).map_err(|e| e.to_string())?;
-    let quit = MenuItemBuilder::with_id("pill_quit", "Quit")
+    let quit = MenuItemBuilder::with_id("hud_quit", "Quit")
         .build(app_handle)
         .map_err(|e| e.to_string())?;
     let menu = MenuBuilder::new(app_handle)
@@ -546,16 +546,16 @@ pub fn run() {
                 })
                 .build(app)?;
 
-            // Position pill window
-            if let Some(pill) = app.get_webview_window("pill") {
-                if let Ok(Some(monitor)) = pill.current_monitor() {
+            // Position HUD window
+            if let Some(hud) = app.get_webview_window("hud") {
+                if let Ok(Some(monitor)) = hud.current_monitor() {
                     let size = monitor.size();
                     let scale = monitor.scale_factor();
-                    let pill_w = (320.0 * scale) as i32;
+                    let hud_w = (320.0 * scale) as i32;
                     // Position: top-center-right, clear of taskbar and system tray
-                    let x = (size.width as i32 / 2) + (size.width as i32 / 4) - (pill_w / 2);
+                    let x = (size.width as i32 / 2) + (size.width as i32 / 4) - (hud_w / 2);
                     let y = (8.0 * scale) as i32;
-                    let _ = pill.set_position(tauri::PhysicalPosition::new(x, y));
+                    let _ = hud.set_position(tauri::PhysicalPosition::new(x, y));
                 }
             }
 
@@ -614,17 +614,17 @@ pub fn run() {
             get_checkin_calendar_cmd,
             show_main_window,
             quit_app,
-            show_pill_menu,
+            show_hud_menu,
         ])
         .on_menu_event(|app, event| {
             match event.id().0.as_str() {
-                "pill_open_app" => {
+                "hud_open_app" => {
                     if let Some(window) = app.get_webview_window("main") {
                         let _ = window.show();
                         let _ = window.set_focus();
                     }
                 }
-                "pill_quit" => app.exit(0),
+                "hud_quit" => app.exit(0),
                 _ => {}
             }
         })

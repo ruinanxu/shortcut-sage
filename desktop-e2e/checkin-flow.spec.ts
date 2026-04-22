@@ -1,8 +1,8 @@
 /**
- * IPC happy-path smoke — exercises real Tauri commands through the pill UI.
+ * IPC happy-path smoke — exercises real Tauri commands through the HUD UI.
  *
  * Skips automatically when __TAURI_INTERNALS__ is missing (pure browser nav).
- * To run for real, the test runner must launch the pill window via Tauri,
+ * To run for real, the test runner must launch the HUD window via Tauri,
  * not via browser.url(). Tracked as a separate task.
  */
 
@@ -12,12 +12,12 @@ async function tauriIpcAvailable(): Promise<boolean> {
 
 describe("IPC smoke: check-in flow", () => {
   before(async () => {
-    await browser.url("http://localhost:1420/pill.html");
+    await browser.url("http://localhost:1420/hud.html");
     await browser.waitUntil(
-      async () => (await browser.getPageSource()).includes("pill"),
-      { timeout: 15_000, timeoutMsg: "Pill page did not load" }
+      async () => (await browser.getPageSource()).includes("hud"),
+      { timeout: 15_000, timeoutMsg: "HUD page did not load" }
     );
-    await (await $(".pill")).waitForDisplayed({ timeout: 10_000 });
+    await (await $(".hud")).waitForDisplayed({ timeout: 10_000 });
   });
 
   it("check-in flips an open slot to done", async function () {

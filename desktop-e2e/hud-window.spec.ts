@@ -1,5 +1,5 @@
 /**
- * Pill window — multi-slot UI smoke.
+ * HUD window — multi-slot UI smoke.
  *
  * Note: when the Tauri webview navigates via browser.url() the framework's
  * __TAURI_INTERNALS__ is not re-injected into the destination page, so any
@@ -11,36 +11,36 @@ async function tauriIpcAvailable(): Promise<boolean> {
   return browser.execute(() => typeof (window as any).__TAURI_INTERNALS__ !== "undefined");
 }
 
-describe("Pill Window", () => {
+describe("HUD Window", () => {
   before(async () => {
-    await browser.url("http://localhost:1420/pill.html");
+    await browser.url("http://localhost:1420/hud.html");
     await browser.waitUntil(
-      async () => (await browser.getPageSource()).includes("pill"),
-      { timeout: 15_000, timeoutMsg: "Pill page did not load" }
+      async () => (await browser.getPageSource()).includes("hud"),
+      { timeout: 15_000, timeoutMsg: "HUD page did not load" }
     );
   });
 
-  it("renders the pill container", async () => {
-    const pill = await $(".pill");
-    await pill.waitForDisplayed({ timeout: 10_000 });
-    expect(await pill.isDisplayed()).toBe(true);
+  it("renders the HUD container", async () => {
+    const hud = await $(".hud");
+    await hud.waitForDisplayed({ timeout: 10_000 });
+    expect(await hud.isDisplayed()).toBe(true);
   });
 
-  it("shows either slot rows or the empty CTA when IPC is available", async function () {
+  it("shows either slot rows or the cold-start CTA when IPC is available", async function () {
     if (!(await tauriIpcAvailable())) return this.skip();
     await browser.waitUntil(
       async () => {
-        const rows = await $$(".pill-row");
-        const empty = await $(".pill-empty");
-        return (await rows.length) > 0 || (await empty.isExisting());
+        const rows = await $$(".hud-row");
+        const cold = await $(".hud-coldstart");
+        return (await rows.length) > 0 || (await cold.isExisting());
       },
-      { timeout: 10_000, timeoutMsg: "Neither slot rows nor empty CTA appeared" }
+      { timeout: 10_000, timeoutMsg: "Neither slot rows nor cold-start CTA appeared" }
     );
   });
 
   it("if rows exist, each row has a key badge and a check-in or done state", async function () {
     if (!(await tauriIpcAvailable())) return this.skip();
-    const rows = await $$(".pill-row");
+    const rows = await $$(".hud-row");
     if ((await rows.length) === 0) return;
     for (const row of rows) {
       const badge = await row.$(".key-badge");

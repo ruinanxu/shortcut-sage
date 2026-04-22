@@ -69,7 +69,7 @@
     "last7days": "Last 7 days: {{count}} times",
     "progress": "{{pct}}% progress (50 / week = 100%)"
   },
-  "pill": {
+  "hud": {
     "setTarget": "Set today's target →",
     "checkIn": "Check in",
     "replace": "Replace",

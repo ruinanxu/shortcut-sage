@@ -1,7 +1,7 @@
 /**
  * Tauri WebDriver — Integration tests.
  *
- * Navigate to main and pill pages via URL to test both UIs
+ * Navigate to main and HUD pages via URL to test both UIs
  * through the real Tauri backend.
  */
 
@@ -27,14 +27,14 @@ describe("Integration", () => {
     expect(text).toBe("快捷键库");
   });
 
-  it("pill page loads pill UI", async () => {
-    await browser.url("http://localhost:1420/pill.html");
+  it("HUD page loads HUD UI", async () => {
+    await browser.url("http://localhost:1420/hud.html");
     await browser.waitUntil(
-      async () => (await browser.getPageSource()).includes("pill"),
-      { timeout: 15_000, timeoutMsg: "Pill page did not load" }
+      async () => (await browser.getPageSource()).includes("hud"),
+      { timeout: 15_000, timeoutMsg: "HUD page did not load" }
     );
-    const pill = await $(".pill");
-    await pill.waitForDisplayed({ timeout: 10_000 });
-    expect(await pill.isDisplayed()).toBe(true);
+    const hud = await $(".hud");
+    await hud.waitForDisplayed({ timeout: 10_000 });
+    expect(await hud.isDisplayed()).toBe(true);
   });
 });

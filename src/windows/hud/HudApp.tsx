@@ -29,7 +29,7 @@ function renderKeyCombo(keys: string[]) {
   );
 }
 
-export default function PillApp() {
+export default function HudApp() {
   const { t } = useTranslation();
   const [status, setStatus] = useState<TodayStatus | null>(null);
   const [shortcuts, setShortcuts] = useState<ShortcutInfo[]>([]);
@@ -40,19 +40,19 @@ export default function PillApp() {
 
   const handleContextMenu = useCallback((e: React.MouseEvent) => {
     e.preventDefault();
-    invoke('show_pill_menu').catch((err) => console.error('[pill] show_pill_menu failed:', err));
+    invoke('show_hud_menu').catch((err) => console.error('[hud] show_hud_menu failed:', err));
   }, []);
 
   const handleOpenApp = useCallback(async () => {
     try { await invoke('show_main_window'); } catch (e) { console.error(e); }
   }, []);
 
-  const handlePillMouseDown = useCallback((e: React.MouseEvent) => {
+  const handleHudMouseDown = useCallback((e: React.MouseEvent) => {
     if (e.buttons !== 1) return;
     if ((e.target as HTMLElement).closest('button, select, a')) return;
 
     // Detect double-click manually: native startDragging() consumes mousedowns,
-    // so React's synthetic onDoubleClick never fires reliably on the pill.
+    // so React's synthetic onDoubleClick never fires reliably on the HUD.
     const now = Date.now();
     if (now - lastMouseDownRef.current < 350) {
       lastMouseDownRef.current = 0;
@@ -70,7 +70,7 @@ export default function PillApp() {
       setStatus(s);
       setLoadError(null);
     } catch (e) {
-      console.error('[pill] get_today_status failed:', e);
+      console.error('[hud] get_today_status failed:', e);
       setLoadError(String(e));
     }
   };
@@ -80,7 +80,7 @@ export default function PillApp() {
       const list = await invokeWithTimeout<ShortcutInfo[]>('list_all_shortcuts_cmd', undefined, 8000);
       setShortcuts(list);
     } catch (e) {
-      console.error('[pill] list_all_shortcuts_cmd failed:', e);
+      console.error('[hud] list_all_shortcuts_cmd failed:', e);
     }
   };
 
@@ -149,25 +149,25 @@ export default function PillApp() {
   };
 
   const dragProps = {
-    onMouseDown: handlePillMouseDown,
+    onMouseDown: handleHudMouseDown,
   };
 
   // Cold start (no targets)
   if (status && status.slots.length === 0) {
     return (
-      <div className="pill pill-card pill-coldstart" {...dragProps} onContextMenu={handleContextMenu} onDoubleClick={handleOpenApp}>
-        <div className="pill-header">
+      <div className="hud hud-card hud-coldstart" {...dragProps} onContextMenu={handleContextMenu} onDoubleClick={handleOpenApp}>
+        <div className="hud-header">
           <span className="status-dot" />
-          <span className="brand">{t('pill.brand')}</span>
+          <span className="brand">{t('hud.brand')}</span>
           <span className="header-meta">· day 0</span>
         </div>
-        <div className="pill-body coldstart-body">
+        <div className="hud-body coldstart-body">
           <div className="coldstart-text">
-            <div className="coldstart-title">{t('pill.coldStartTitle')}</div>
-            <div className="coldstart-sub">{t('pill.coldStartSubtitle')}</div>
+            <div className="coldstart-title">{t('hud.coldStartTitle')}</div>
+            <div className="coldstart-sub">{t('hud.coldStartSubtitle')}</div>
           </div>
           <button className="coldstart-cta" onClick={handleOpenApp}>
-            {t('pill.coldStartCta')}
+            {t('hud.coldStartCta')}
           </button>
         </div>
       </div>
@@ -177,17 +177,17 @@ export default function PillApp() {
   // Completion
   if (status?.is_complete) {
     return (
-      <div className="pill pill-card pill-complete" {...dragProps} onContextMenu={handleContextMenu} onDoubleClick={handleOpenApp}>
-        <div className="pill-header">
+      <div className="hud hud-card hud-complete" {...dragProps} onContextMenu={handleContextMenu} onDoubleClick={handleOpenApp}>
+        <div className="hud-header">
           <span className="status-dot status-dot-done" />
-          <span className="brand">{t('pill.completedToday')}</span>
+          <span className="brand">{t('hud.completedToday')}</span>
           <span className="header-meta header-meta-streak">
-            🔥 {t('pill.streakDays', { count: status.streak })}
+            🔥 {t('hud.streakDays', { count: status.streak })}
           </span>
         </div>
-        <div className="pill-body complete-body">
+        <div className="hud-body complete-body">
           <div className="complete-glyph">✓</div>
-          <div className="complete-sub">{t('pill.footerHint')}</div>
+          <div className="complete-sub">{t('hud.footerHint')}</div>
         </div>
       </div>
     );
@@ -196,13 +196,13 @@ export default function PillApp() {
   // Hard error
   if (loadError) {
     return (
-      <div className="pill pill-card pill-error" {...dragProps} onContextMenu={handleContextMenu} onDoubleClick={handleOpenApp}>
-        <div className="pill-header">
+      <div className="hud hud-card hud-error" {...dragProps} onContextMenu={handleContextMenu} onDoubleClick={handleOpenApp}>
+        <div className="hud-header">
           <span className="status-dot status-dot-error" />
-          <span className="brand">{t('pill.brand')}</span>
+          <span className="brand">{t('hud.brand')}</span>
         </div>
-        <div className="pill-body error-body">
-          <span className="pill-error-text">{t('pill.loadFailed')}</span>
+        <div className="hud-body error-body">
+          <span className="hud-error-text">{t('hud.loadFailed')}</span>
           <button
             className="checkin-mini"
             onClick={(e) => { e.stopPropagation(); reloadStatus(); loadShortcuts(); }}
@@ -217,12 +217,12 @@ export default function PillApp() {
   // Loading
   if (!status) {
     return (
-      <div className="pill pill-card pill-loading" {...dragProps} onContextMenu={handleContextMenu} onDoubleClick={handleOpenApp}>
-        <div className="pill-header">
+      <div className="hud hud-card hud-loading" {...dragProps} onContextMenu={handleContextMenu} onDoubleClick={handleOpenApp}>
+        <div className="hud-header">
           <span className="status-dot" />
-          <span className="brand">{t('pill.brand')}</span>
+          <span className="brand">{t('hud.brand')}</span>
         </div>
-        <div className="pill-body loading-body">
+        <div className="hud-body loading-body">
           <span>{t('common.loading')}</span>
         </div>
       </div>
@@ -234,21 +234,21 @@ export default function PillApp() {
   const done = status.slots.filter((s) => s.checkin_count > 0).length;
 
   return (
-    <div className="pill pill-card pill-multi" {...dragProps} onContextMenu={handleContextMenu} onDoubleClick={handleOpenApp}>
-      <div className="pill-header">
+    <div className="hud hud-card hud-multi" {...dragProps} onContextMenu={handleContextMenu} onDoubleClick={handleOpenApp}>
+      <div className="hud-header">
         <span className={`status-dot${done === total ? ' status-dot-done' : ''}`} />
-        <span className="brand">{t('pill.todayProgress', { done, total })}</span>
+        <span className="brand">{t('hud.todayProgress', { done, total })}</span>
         <span className="header-meta header-meta-streak">
-          🔥 {t('pill.streakDays', { count: status.streak })}
+          🔥 {t('hud.streakDays', { count: status.streak })}
         </span>
       </div>
-      <div className="pill-body multi-body">
+      <div className="hud-body multi-body">
         {status.slots.map((slot) => {
           const sc = shortcuts.find((s) => s.id === slot.shortcut_id);
           const checked = slot.checkin_count > 0;
           const slotBusy = busy.has(slot.slot);
           return (
-            <div key={slot.slot} className="pill-row">
+            <div key={slot.slot} className="hud-row">
               {sc && <span className="app-tag">{appDisplayName(sc.app)}</span>}
               <span className="key-badge" onClick={handleOpenApp}>
                 {sc ? renderKeyCombo(sc.keys) : slot.shortcut_id}
@@ -264,7 +264,7 @@ export default function PillApp() {
                   onClick={() => handleCheckin(slot.slot, slot.shortcut_id)}
                   disabled={slotBusy}
                 >
-                  {t('pill.checkIn')}
+                  {t('hud.checkIn')}
                 </button>
               )}
               {!checked && (
@@ -272,7 +272,7 @@ export default function PillApp() {
                   className="replace-btn"
                   onClick={() => handleReplace(slot.slot)}
                   disabled={slotBusy}
-                  title={t('pill.replace')}
+                  title={t('hud.replace')}
                 >
                   ↻
                 </button>

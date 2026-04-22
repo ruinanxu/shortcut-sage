@@ -142,7 +142,7 @@ export function Today({ onNavigate }: TodayProps) {
 
     loadAll();
 
-    // Refresh when window becomes visible (e.g. opened from pill/tray)
+    // Refresh when window becomes visible (e.g. opened from HUD/tray)
     const handleFocus = () => { if (!cancelled) loadAll(); };
     window.addEventListener("focus", handleFocus);
 

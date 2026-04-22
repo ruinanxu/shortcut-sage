@@ -2,7 +2,7 @@ import { describe, it, expect, vi, beforeEach } from "vitest";
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { invoke } from "@tauri-apps/api/core";
-import PillApp from "./PillApp";
+import HudApp from "./HudApp";
 
 vi.mock("@tauri-apps/api/window", () => ({
   getCurrentWindow: () => ({ startDragging: vi.fn().mockResolvedValue(undefined) }),
@@ -12,7 +12,7 @@ function mockInvoke(impl: (cmd: string) => Promise<unknown>) {
   vi.mocked(invoke).mockImplementation((cmd: string) => impl(cmd) as Promise<never>);
 }
 
-describe("PillApp — silent IPC failure regression", () => {
+describe("HudApp — silent IPC failure regression", () => {
   beforeEach(() => {
     vi.mocked(invoke).mockReset();
   });
@@ -24,7 +24,7 @@ describe("PillApp — silent IPC failure regression", () => {
       return null;
     });
 
-    render(<PillApp />);
+    render(<HudApp />);
 
     await waitFor(() => expect(screen.getByText(/加载失败|Failed to load/)).toBeInTheDocument());
     expect(screen.getByText(/重试|Retry/)).toBeInTheDocument();
@@ -42,7 +42,7 @@ describe("PillApp — silent IPC failure regression", () => {
       return null;
     });
 
-    render(<PillApp />);
+    render(<HudApp />);
 
     const retry = await screen.findByText(/重试|Retry/);
     await userEvent.click(retry);
@@ -60,7 +60,7 @@ describe("PillApp — silent IPC failure regression", () => {
     });
 
     vi.useFakeTimers({ shouldAdvanceTime: true });
-    render(<PillApp />);
+    render(<HudApp />);
 
     vi.advanceTimersByTime(8500);
 
@@ -73,19 +73,19 @@ describe("PillApp — silent IPC failure regression", () => {
   });
 });
 
-describe("PillApp — BUG-007 regression: every render branch must be double-clickable", () => {
+describe("HudApp — BUG-007 regression: every render branch must be double-clickable", () => {
   beforeEach(() => {
     vi.mocked(invoke).mockReset();
   });
 
   async function expectDoubleClickOpensApp(label: string) {
-    render(<PillApp />);
-    const pill = await waitFor(() => {
-      const el = document.querySelector(".pill") as HTMLElement | null;
-      if (!el) throw new Error(`pill not rendered for ${label}`);
+    render(<HudApp />);
+    const hud = await waitFor(() => {
+      const el = document.querySelector(".hud") as HTMLElement | null;
+      if (!el) throw new Error(`hud not rendered for ${label}`);
       return el;
     });
-    await userEvent.dblClick(pill);
+    await userEvent.dblClick(hud);
     await waitFor(() =>
       expect(vi.mocked(invoke)).toHaveBeenCalledWith("show_main_window"),
     );

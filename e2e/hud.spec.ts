@@ -3,12 +3,12 @@ import { injectTauriMock } from "./setup/tauri-mock";
 
 test.beforeEach(async ({ page }) => {
   await injectTauriMock(page);
-  await page.goto("/pill.html");
-  await page.waitForSelector(".pill");
+  await page.goto("/hud.html");
+  await page.waitForSelector(".hud");
 });
 
-test("renders pill widget", async ({ page }) => {
-  await expect(page.locator(".pill")).toBeVisible();
+test("renders HUD widget", async ({ page }) => {
+  await expect(page.locator(".hud")).toBeVisible();
 });
 
 test("shows today's shortcut name", async ({ page }) => {
@@ -20,9 +20,9 @@ test("shows checkin button", async ({ page }) => {
 });
 
 test("right-click opens context menu", async ({ page }) => {
-  const pill = page.locator(".pill");
+  const hud = page.locator(".hud");
   // Use evaluate to fire contextmenu event that React can catch
-  await pill.evaluate((el) => {
+  await hud.evaluate((el) => {
     const evt = new MouseEvent("contextmenu", { bubbles: true, cancelable: true, clientX: 50, clientY: 20 });
     el.dispatchEvent(evt);
   });
@@ -33,20 +33,15 @@ test("right-click opens context menu", async ({ page }) => {
 });
 
 test("double-click has onDoubleClick handler", async ({ page }) => {
-  // Verify the pill element has the onDoubleClick handler wired up
-  // (actual show_main_window is mocked, we just verify the handler exists)
-  const pill = page.locator(".pill");
-  await pill.dblclick();
-  // If onDoubleClick is not wired, this would be a no-op.
-  // The mock returns null for show_main_window, so no error.
-  // We verify the pill is still visible (no crash).
-  await expect(pill).toBeVisible();
+  const hud = page.locator(".hud");
+  await hud.dblclick();
+  await expect(hud).toBeVisible();
 });
 
-test("pill has no -webkit-app-region drag CSS", async ({ page }) => {
+test("HUD has no -webkit-app-region drag CSS", async ({ page }) => {
   // Regression guard: -webkit-app-region:drag swallows right-click and dblclick
-  const pill = page.locator(".pill");
-  const region = await pill.evaluate(
+  const hud = page.locator(".hud");
+  const region = await hud.evaluate(
     (el) => getComputedStyle(el).getPropertyValue("-webkit-app-region") || "none"
   );
   expect(region).not.toBe("drag");

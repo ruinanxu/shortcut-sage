@@ -40,7 +40,7 @@ export default defineConfig(async () => ({
     rollupOptions: {
       input: {
         main: resolve(__dirname, "index.html"),
-        pill: resolve(__dirname, "pill.html"),
+        hud: resolve(__dirname, "hud.html"),
       },
     },
   },

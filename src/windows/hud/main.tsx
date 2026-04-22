@@ -1,11 +1,11 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
-import PillApp from './PillApp';
+import HudApp from './HudApp';
 import '../../i18n';
-import './PillApp.css';
+import './HudApp.css';
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
-    <PillApp />
+    <HudApp />
   </React.StrictMode>
 );

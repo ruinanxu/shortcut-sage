@@ -69,7 +69,7 @@
     "last7days": "过去 7 天：{{count}} 次",
     "progress": "{{pct}}% 进度（50 次 / 周 = 100%）"
   },
-  "pill": {
+  "hud": {
     "setTarget": "点击开始练习 →",
     "checkIn": "打卡",
     "replace": "换一个",

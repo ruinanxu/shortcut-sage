@@ -201,16 +201,16 @@ def main():
         page2.close()
 
         # ============================================================
-        # Page 6: Pill
+        # Page 6: HUD
         # ============================================================
-        print("\n[6/6] Pill window")
+        print("\n[6/6] HUD window")
         page3 = context.new_page()
         page3.set_viewport_size({"width": 400, "height": 100})
         page3.add_init_script(TAURI_MOCK)
-        page3.goto(BASE + "/pill.html")
+        page3.goto(BASE + "/hud.html")
         page3.wait_for_load_state("networkidle")
         page3.wait_for_timeout(1000)
-        screenshot(page3, "07-pill", full_page=False)
+        screenshot(page3, "07-hud", full_page=False)
         page3.close()
 
         page.close()
