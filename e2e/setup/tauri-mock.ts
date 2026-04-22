@@ -297,6 +297,12 @@ export async function injectTauriMock(page: Page): Promise<void> {
           case "show_hud_menu":
             return null;
 
+          case "get_notification_enabled":
+            return false;
+
+          case "set_notification_enabled":
+            return null;
+
           case "quit_app":
             return null;
 

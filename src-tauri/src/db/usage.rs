@@ -1,5 +1,5 @@
 use rusqlite::{Connection, Result};
-use chrono::Utc;
+use chrono::Local;
 
 #[derive(Debug, serde::Serialize, serde::Deserialize)]
 pub struct UsageRecord {
@@ -10,7 +10,7 @@ pub struct UsageRecord {
 }
 
 pub fn record_hit(conn: &Connection, shortcut_id: &str) -> Result<()> {
-    let date = Utc::now().format("%Y-%m-%d").to_string();
+    let date = Local::now().format("%Y-%m-%d").to_string();
     conn.execute(
         "INSERT INTO usage_records (shortcut_id, date, hits, misses)
          VALUES (?1, ?2, 1, 0)
@@ -23,7 +23,7 @@ pub fn record_hit(conn: &Connection, shortcut_id: &str) -> Result<()> {
 pub fn get_usage(conn: &Connection, shortcut_id: &str, days: u32) -> Result<Vec<UsageRecord>> {
     // Issue #23: days=N means the last N calendar days (today inclusive).
     // No saturating_sub(1): days=1 returns only today, days=7 returns 7 days, etc.
-    let since = (Utc::now() - chrono::Duration::days(days as i64))
+    let since = (Local::now() - chrono::Duration::days(days as i64))
         .format("%Y-%m-%d").to_string();
     let mut stmt = conn.prepare(
         "SELECT shortcut_id, date, hits, misses FROM usage_records
@@ -42,7 +42,7 @@ pub fn get_usage(conn: &Connection, shortcut_id: &str, days: u32) -> Result<Vec<
 
 pub fn get_all_usage(conn: &Connection, days: u32) -> Result<Vec<UsageRecord>> {
     // Issue #23: same fix as get_usage — days=N means last N calendar days.
-    let since = (Utc::now() - chrono::Duration::days(days as i64))
+    let since = (Local::now() - chrono::Duration::days(days as i64))
         .format("%Y-%m-%d").to_string();
     let mut stmt = conn.prepare(
         "SELECT shortcut_id, date, hits, misses FROM usage_records
@@ -66,7 +66,7 @@ pub fn total_usage_count(conn: &Connection) -> Result<i64> {
 }
 
 pub fn get_today_summary(conn: &Connection) -> Result<Vec<(String, i64)>> {
-    let date = Utc::now().format("%Y-%m-%d").to_string();
+    let date = Local::now().format("%Y-%m-%d").to_string();
     let mut stmt = conn.prepare(
         "SELECT shortcut_id, hits FROM usage_records WHERE date = ?1"
     )?;

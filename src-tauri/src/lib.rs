@@ -460,6 +460,33 @@ fn show_hud_menu(window: tauri::WebviewWindow) -> Result<(), String> {
     Ok(())
 }
 
+#[tauri::command]
+fn get_notification_enabled(
+    state: tauri::State<Arc<Mutex<Connection>>>,
+) -> Result<bool, String> {
+    let conn = state.lock().map_err(|e| e.to_string())?;
+    let val: Option<String> = conn.query_row(
+        "SELECT value FROM settings WHERE key = 'notification_enabled'",
+        [],
+        |row| row.get(0),
+    ).ok();
+    Ok(val.as_deref() == Some("true"))
+}
+
+#[tauri::command]
+fn set_notification_enabled(
+    state: tauri::State<Arc<Mutex<Connection>>>,
+    enabled: bool,
+) -> Result<(), String> {
+    let conn = state.lock().map_err(|e| e.to_string())?;
+    conn.execute(
+        "INSERT INTO settings (key, value) VALUES ('notification_enabled', ?1)
+         ON CONFLICT(key) DO UPDATE SET value = ?1",
+        rusqlite::params![if enabled { "true" } else { "false" }],
+    ).map_err(|e| e.to_string())?;
+    Ok(())
+}
+
 // ---------------------------------------------------------------------------
 // Entry point
 // ---------------------------------------------------------------------------
@@ -566,12 +593,19 @@ pub fn run() {
                 std::thread::spawn(move || {
                     loop {
                         std::thread::sleep(std::time::Duration::from_secs(60));
-                        let now = chrono::Utc::now();
+                        let now = chrono::Local::now();
                         let today = now.format("%Y-%m-%d").to_string();
-                        // Send at UTC 12:00 (Beijing 20:00), once per day.
-                        // Issue #12: compare against DB-persisted date so restarts don't re-fire.
-                        if now.time().hour() >= 12 {
+                        // Send at 20:00 local time, once per day.
+                        if now.time().hour() >= 20 {
                             if let Ok(c) = conn_for_notif.lock() {
+                                // Check if notifications are enabled
+                                let enabled: bool = c.query_row(
+                                    "SELECT value FROM settings WHERE key = 'notification_enabled'",
+                                    [],
+                                    |row| row.get::<_, String>(0),
+                                ).map(|v| v == "true").unwrap_or(false);
+                                if !enabled { continue; }
+
                                 let last_sent: Option<String> = c.query_row(
                                     "SELECT value FROM settings WHERE key = 'last_notification_date'",
                                     [],
@@ -615,6 +649,8 @@ pub fn run() {
             show_main_window,
             quit_app,
             show_hud_menu,
+            get_notification_enabled,
+            set_notification_enabled,
         ])
         .on_menu_event(|app, event| {
             match event.id().0.as_str() {

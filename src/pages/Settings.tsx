@@ -49,12 +49,13 @@ export function Settings() {
   const [defaultPlatform, setDefaultPlatform] = useState(
     () => localStorage.getItem("default_platform") ?? "windows"
   );
-  const [notifyEnabled, setNotifyEnabled] = useState(
-    () => localStorage.getItem("daily_notification_enabled") === "true"
-  );
+  const [notifyEnabled, setNotifyEnabled] = useState(false);
   const [strategy, setStrategy] = useState<ScheduleStrategy>("sequential");
 
   useEffect(() => {
+    invoke<boolean>("get_notification_enabled")
+      .then(setNotifyEnabled)
+      .catch(e => console.error("get_notification_enabled failed:", e));
     invoke<string>("get_schedule_strategy")
       .then(s => setStrategy(s as ScheduleStrategy))
       .catch(e => console.error("get_schedule_strategy failed:", e));
@@ -71,7 +72,7 @@ export function Settings() {
   function handleToggle() {
     const next = !notifyEnabled;
     setNotifyEnabled(next);
-    localStorage.setItem("daily_notification_enabled", String(next));
+    invoke("set_notification_enabled", { enabled: next }).catch(console.error);
   }
 
   function handleStrategyChange(val: ScheduleStrategy) {
