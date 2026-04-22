@@ -1,127 +1,103 @@
-# ShortcutSage Bug 记录
+# Regression Watchlist
 
-记录已发现和修复的 Bug，以及 AI 改代码时容易引入的 regression。每次改代码前应对照检查。
+**目的**：本文件只记录**仍有回归风险**的 bug —— 即没有自动测试守护、AI/人改动易再次踩中的坑。
+**已被测试/守卫覆盖**的历史 bug 见 `BUGS_RESOLVED.md`。
 
----
-
-## Pill 浮窗相关
-
-### BUG-001: Pill 无法拖拽
-- **现象**: Pill 浮窗不能拖动位置
-- **根因**: Tauri v2 的 `startDragging()` API 需要 `core:window:allow-start-dragging` 权限，capabilities 中缺失
-- **修复**: `capabilities/default.json` 添加权限 + JS `handlePillMouseDown` 调用 `getCurrentWindow().startDragging()`
-- **回归风险**: 不要用 CSS `-webkit-app-region: drag`，会吞掉右键和双击事件
-
-### BUG-002: Pill 右键菜单不弹出
-- **现象**: 右键 Pill 无反应
-- **根因**: CSS `-webkit-app-region: drag` 在 WebView2 原生层拦截了所有鼠标事件（包括右键）
-- **修复**: 移除 CSS drag，完全用 JS `startDragging()` 方案；`onContextMenu` 放在 `.pill` div 上
-- **回归风险**: 每次改 PillApp.css 时检查不能出现 `-webkit-app-region: drag`
-
-### BUG-003: Pill 右键菜单被裁切
-- **现象**: 多行 Pill 右键菜单显示不全
-- **根因**: `#root` 设了 `overflow: hidden`，菜单超出 Pill 元素被裁切
-- **修复**: `#root` 改为 `overflow: visible`；窗口高度从 200→400px
-
-### BUG-004: Pill 右键菜单失焦不消失
-- **现象**: 点击 Pill 窗口外部菜单不关闭
-- **根因**: `position: fixed; inset: 0` 遮罩层在小窗口（320×400）中无法覆盖窗口外
-- **修复**: 用 `window.blur` + `document.mousedown` + `Escape` 键三种方式关闭
-
-### BUG-005: Pill 只显示一个目标
-- **现象**: 添加了 3 个目标但 Pill 只显示 1 行
-- **根因**: `ensure_today_schedule` 有短路逻辑（已有 slots 就直接返回），新 slot 是 `add_target_cmd` 后插入的但刷新时 ensure 返回旧数据
-- **修复**: 刷新流程改为先调 `ensure_today_schedule` 再调 `get_today_status`
-
-### BUG-006: Pill 背景不透明
-- **现象**: Pill 胶囊周围有矩形不透明区域
-- **根因**: WebView2 默认不透明背景，`transparent: true` 只作用于窗口框架
-- **修复**: Rust 侧调 `pill.set_background_color(Color(0,0,0,0))` + html/body `background: transparent !important`
-
-### BUG-007: 双击 Pill 打开面板功能丢失
-- **现象**: 双击 Pill 无反应
-- **根因**: 代码重构时 `onDoubleClick={handleOpenApp}` 没加到所有 `.pill` div 上
-- **修复**: 5 处 `.pill` div 全部加 `onDoubleClick`
-- **回归风险**: 新增 Pill 渲染路径时必须包含 `onDoubleClick`
-
-### BUG-008: 双击 Pill 导致面板闪烁
-- **现象**: 面板已打开时双击 Pill 导致闪烁
-- **根因**: `show_main_window` 无条件执行 `set_always_on_top(true/false)` 切换
-- **修复**: 先检查 `is_visible()` + `is_focused()`，已可见有焦点则直接 return
+每次改动 `src/windows/pill/`、`src-tauri/src/lib.rs`、`src-tauri/src/db/schedule.rs` 前请扫一眼。
 
 ---
 
-## 数据同步相关
+## 自动守卫（先于本文件触发）
 
-### BUG-009: 添加/删除目标后 Today 页和 Pill 不同步
-- **现象**: 在快捷键库添加目标后，Today 页和 Pill 仍显示旧状态
-- **根因**: 各页面独立管理状态，`add_target_cmd`/`archive_target_cmd` 没发事件通知
-- **修复**: 两个命令都 emit `targets:changed` + `schedule:updated` 事件；`useTargets` hook 和 Today 页监听这些事件
-- **回归风险**: 新增修改目标的命令时必须 emit 这两个事件
+```bash
+pnpm check:regressions   # scripts/check-regressions.sh
+pnpm test:unit           # vitest，含 BUG-002/BUG-007 断言
+cargo test --manifest-path src-tauri/Cargo.toml --lib
+```
 
-### BUG-010: Today 页和 Pill 数据不一致（隐藏窗口）
-- **现象**: 先通过 Pill 操作，再打开主窗口，Today 页显示空
-- **根因**: 主窗口隐藏时 WebView 可能不接收 Tauri IPC 事件
-- **修复**: Today 页加 `window.focus` 事件监听，窗口获焦时重新 loadAll
-
-### BUG-011: 策略变更后不刷新
-- **现象**: 在设置里改策略，Today/Pill 无变化
-- **根因**: `set_schedule_strategy` 没有 emit `schedule:updated`
-- **修复**: 函数签名加 `app_handle`，末尾 emit 事件
+CI / pre-commit 应同时运行这三条。任一失败即对应一条 BUG 重现。
 
 ---
 
-## IPC / 参数相关
+## RISK-A：跨窗口数据同步
 
-### BUG-012: 添加目标显示"添加失败"
-- **现象**: Release build 中点击"添加目标"始终失败
-- **根因**: Tauri v2 自动将 Rust snake_case 参数映射为 JS camelCase，但前端用了 `{ shortcut_id }` 而不是 `{ shortcutId }`
-- **修复**: `useTargets.ts` 中 `shortcut_id` → `shortcutId`，`target_id` → `targetId`；`UsageChart.tsx` 同理
-- **回归风险**: 每次新增 invoke 调用时参数名必须用 camelCase
+任何写入 DB 的 Tauri command 都必须 `app_handle.emit(...)` 至少一个事件，否则 Today / Pill / 其他窗口看到的是过期数据。当前事件契约：
 
-### BUG-013: 跨 app 快捷键不显示
-- **现象**: 添加了 emacs 的快捷键但 Today/Pill 找不到
-- **根因**: `list_shortcuts_cmd` 只加载 vscode-windows.json 一个文件
-- **修复**: 新增 `list_all_shortcuts_cmd` 加载所有 app 文件；Today/Pill 改用此命令
-- **回归风险**: Today.tsx 的 `loadAll` 里也有直接 invoke，不要忘记改
+| 事件 | 触发命令（已知） |
+|---|---|
+| `targets:changed` | `add_target_cmd`, `archive_target_cmd` |
+| `schedule:updated` | 上面两个 + `replace_today_slot_cmd`, `set_schedule_strategy` |
+| `checkin:recorded` | `record_checkin_cmd` |
 
----
+**回归触发条件**：
+- 新增任何写 DB 的 command 而忘记 emit
+- 修改命令但没补上对应事件
+- 前端某个 hook 没 listen 这些事件
 
-## 数据库相关
-
-### BUG-014: 归档后重新添加不生效
-- **现象**: 取消添加快捷键后再次添加无反应
-- **根因**: SQL 用 `ON CONFLICT DO NOTHING`，归档行仍在表中，再次 INSERT 被跳过
-- **修复**: 改为 `ON CONFLICT DO UPDATE SET status = 'active', added_at = ?5`
-
-### BUG-015: 删除目标后 schedule slot 残留
-- **现象**: 删除目标后 Pill 仍显示该目标
-- **根因**: `archive_target_cmd` 只归档 target 表，没清理 daily_schedule
-- **修复**: 归档时同时 `DELETE FROM daily_schedule WHERE date = today AND shortcut_id = ?`
+**没有自动测试覆盖**。改 `src-tauri/src/lib.rs` 时人肉对照本表。
 
 ---
 
-## UI / 样式相关
+## RISK-B：Pill 窗口拖拽 / 右键 / 双击的相互冲突
 
-### BUG-016: 滚动条与深色主题不搭
-- **现象**: 首次打开就有 Windows 默认灰白滚动条
-- **修复**: 自定义 `::-webkit-scrollbar` 样式；`html/body` 设 `overflow: hidden`，只在 `.page` 滚动
+Pill 三个交互（拖、右键菜单、双击打开主窗）极易互相干扰。守则：
 
-### BUG-017: 关闭面板后无法重新打开
-- **现象**: 关闭主窗口后点 Pill/托盘打不开
-- **根因**: 默认关闭行为销毁窗口，`get_webview_window("main")` 返回 None
-- **修复**: `on_window_event` 拦截 main 的 `CloseRequested`，改为 `hide()`
+1. **拖拽必须用 JS** `getCurrentWindow().startDragging()`，**禁止** CSS `-webkit-app-region: drag`（已有 grep 守卫）
+2. **每个 `<div className="pill ...">` 渲染分支**都要带 `onContextMenu={handleContextMenu}` + `onDoubleClick={handleOpenApp}`（已有 grep + vitest 双重守卫）
+3. **`#root` 必须 `overflow: visible`**，否则右键菜单超出 pill 时会被裁切。窗口高度 ≥ 400px
+
+**残余风险**：CSS 改动可能加回 `overflow: hidden` 到 `#root`。建议手动验证：右键菜单完全显示、双击有响应、可以拖动。
 
 ---
 
-## E2E Mock 相关
+## RISK-C：跨日 / 时区边界
 
-### BUG-018: E2E mock 参数名不匹配
-- **现象**: E2E 测试通过但真实构建失败
-- **根因**: mock 中 `add_target_cmd` 读 `args?.["shortcut_id"]`，但实际 invoke 发的是 `shortcutId`
-- **修复**: mock 参数名改为 camelCase；mock 的 add/archive 也要 emit 事件
+- `daily_schedule` 用本地日期字符串 `YYYY-MM-DD`（`chrono::Local::now()`），跨天逻辑依赖系统时钟
+- Streak 计算 `streak()` 在 `db/schedule.rs` 假设连续日期没有空缺
+- 如果用户改系统时区或时间，可能出现"今日"漂移
 
-### BUG-019: E2E mock TodayStatus 结构过时
-- **现象**: 新增多 slot 后 E2E 测试全挂
-- **根因**: mock 还返回旧结构 `{ schedule, checkin_count }`，实际是 `{ slots: [...], streak, is_complete }`
-- **修复**: 更新 mock 的 `ensure_today_schedule` / `get_today_status` 返回新结构
+**没有自动测试覆盖时区切换**。改 schedule.rs 任何日期相关函数时手测：手动改系统日期 +1 天，确认 streak、is_complete、ensure_today_slots 行为正确。
+
+---
+
+## RISK-D：Mutex poison 不可恢复
+
+`Arc<Mutex<Connection>>` 一旦某个 command panic，所有后续 `state.lock()` 永久返回 poisoned error。当前所有 command 都通过 `map_err(|e| e.to_string())?` 把这个错误冒给前端，但前端没有"数据库不可用"的全局错误处理。
+
+**没有自动测试**。理论上不该 panic，但 unwrap/expect 是隐患来源。改 Rust 时优先 `?` + `Result`。
+
+---
+
+## RISK-E：前后端类型漂移
+
+`ShortcutInfo` / `TodayStatus` / `SlotStatus` 在 Rust 和 TS 各定义一份。Rust 加字段不会让 TS 编译失败，反之亦然。
+
+**没有自动同步**。修改任一边时手动更新另一边：
+- Rust: `src-tauri/src/lib.rs`（结构体）
+- TS: `src/types.ts`
+- E2E mock: `src/test/setup.ts` defaultResponses
+
+**长期**：考虑引入 `ts-rs` 或 `specta` 自动生成 TS 类型。
+
+---
+
+## RISK-F：测试 mock 与真实 IPC 漂移
+
+E2E / unit 的 invoke mock 是手写的 `defaultResponses` 表（`src/test/setup.ts`）。新增/重命名 Rust command 时 mock 不会自动同步，导致：
+- 测试通过但实际 release 调用未注册的命令
+- mock 用 snake_case key 但前端真实代码已经全用 camelCase（BUG-018 历史）
+
+**残余风险**：每次 invoke 调用的 args 必须用 camelCase（已有 grep 守卫），但 mock 内部 key 也要保持 camelCase 才能匹配。
+
+---
+
+## 添加新 RISK 条目的标准
+
+只有当满足下面**全部**条件时才往这里加：
+1. 已经踩过至少一次（不是理论上的）
+2. 没有简单的自动检测能盖住
+3. 改动相关代码时容易再次踩中
+
+否则要么**写自动测试 / 守卫**移到 RESOLVED，要么删掉。
+
+文档不是替代测试，是**测试盖不住的最后一道纸面防线**。保持 ≤ 100 行，超过就该升级覆盖手段。
