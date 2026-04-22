@@ -18,9 +18,12 @@
     "viewHistory": "查看历史",
     "checkin": "打卡 ✓",
     "checkedIn": "✓ 已打卡！",
-    "emptyTitle": "还没有今日目标",
-    "emptyDesc": "去快捷键库添加第一个学习目标吧！",
+    "emptyTitle": "欢迎使用 ShortcutSage",
+    "emptyDesc": "每天练习几个快捷键，打造背过身的操作效率",
     "emptyAction": "浏览快捷键库 →",
+    "emptyQuickAdd": "快速添加推荐",
+    "emptyOr": "或者",
+    "emptyTip": "每天只需 3 个快捷键，坚持一周就能形成肌肉记忆",
     "loadFailed": "加载失败",
     "replace": "换一个",
     "completedToday": "今日全部完成",
@@ -67,7 +70,7 @@
     "progress": "{{pct}}% 进度（50 次 / 周 = 100%）"
   },
   "pill": {
-    "setTarget": "设置今日目标 →",
+    "setTarget": "点击开始练习 →",
     "checkIn": "打卡",
     "replace": "换一个",
     "completedToday": "今日完成",

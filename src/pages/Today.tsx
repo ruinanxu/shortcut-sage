@@ -1,9 +1,10 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useCallback } from "react";
 import { invoke } from "@tauri-apps/api/core";
 import { listen } from "@tauri-apps/api/event";
 import { useTranslation } from "react-i18next";
-import type { TodayStatus, ShortcutInfo, ShortcutTarget } from "../types";
+import type { TodayStatus, ShortcutInfo, ShortcutTarget, Recommendation } from "../types";
 import { appDisplayName } from "../lib/appNames";
+import { KeyBadge } from "../components/KeyBadge";
 import "./Today.css";
 
 interface TodayProps {
@@ -19,6 +20,87 @@ function KeyCombo({ keys }: { keys: string[] }) {
           <span className="key-token">{k}</span>
         </span>
       ))}
+    </div>
+  );
+}
+
+function OnboardingCard({ onNavigate, t }: {
+  onNavigate: (tab: string) => void;
+  t: (key: string, opts?: Record<string, unknown>) => string;
+}) {
+  const [recs, setRecs] = useState<Recommendation[]>([]);
+  const [addingId, setAddingId] = useState<string | null>(null);
+  const [addedIds, setAddedIds] = useState<Set<string>>(new Set());
+
+  useEffect(() => {
+    invoke<Recommendation[]>("get_recommendations_cmd")
+      .then(setRecs)
+      .catch(() => {});
+  }, []);
+
+  const handleQuickAdd = useCallback(async (rec: Recommendation) => {
+    setAddingId(rec.shortcut_id);
+    try {
+      const defaultApp = localStorage.getItem("default_app") ?? "vscode";
+      const defaultPlatform = localStorage.getItem("default_platform") ?? "windows";
+      await invoke("add_target_cmd", {
+        shortcutId: rec.shortcut_id,
+        app: defaultApp,
+        platform: defaultPlatform,
+      });
+      setAddedIds((prev) => new Set(prev).add(rec.shortcut_id));
+    } catch (e) {
+      console.error(e);
+    } finally {
+      setAddingId(null);
+    }
+  }, []);
+
+  return (
+    <div className="onboarding">
+      <div className="onboarding-hero">
+        <h3 className="onboarding-title">{t("today.emptyTitle")}</h3>
+        <p className="onboarding-desc">{t("today.emptyDesc")}</p>
+      </div>
+
+      {recs.length > 0 && (
+        <div className="onboarding-recs">
+          <div className="onboarding-recs-label">{t("today.emptyQuickAdd")}</div>
+          {recs.map((rec) => {
+            const added = addedIds.has(rec.shortcut_id);
+            const loading = addingId === rec.shortcut_id;
+            return (
+              <div key={rec.shortcut_id} className="onboarding-rec-row">
+                <div className="onboarding-rec-info">
+                  <KeyBadge keys={rec.keys} />
+                  <span className="onboarding-rec-name">
+                    {rec.action_zh ?? rec.action}
+                  </span>
+                </div>
+                {added ? (
+                  <span style={{ color: "#4ade80", fontSize: 12, fontWeight: 600 }}>Added</span>
+                ) : (
+                  <button
+                    className="btn"
+                    style={{ fontSize: 12, padding: "4px 12px" }}
+                    onClick={() => handleQuickAdd(rec)}
+                    disabled={loading}
+                  >
+                    {loading ? "..." : t("library.addTarget")}
+                  </button>
+                )}
+              </div>
+            );
+          })}
+        </div>
+      )}
+
+      <div className="onboarding-footer">
+        <button className="btn ghost" onClick={() => onNavigate("library")}>
+          {t("today.emptyAction")}
+        </button>
+        <span className="onboarding-tip">{t("today.emptyTip")}</span>
+      </div>
     </div>
   );
 }
@@ -95,8 +177,10 @@ export function Today({ onNavigate }: TodayProps) {
     try {
       const s = await invoke<TodayStatus>("record_checkin_cmd", { shortcutId });
       setStatus(s);
-    } catch (e) {
-      console.error(e);
+    } catch (e: unknown) {
+      const msg = e instanceof Error ? e.message : String(e);
+      setError(msg || "Checkin failed");
+      setTimeout(() => setError(null), 3000);
     } finally {
       setBusy((prev) => {
         const next = new Set(prev);
@@ -147,19 +231,15 @@ export function Today({ onNavigate }: TodayProps) {
     );
   }
 
-  // No active targets
+  // No active targets — onboarding experience
   if (targets.length === 0 || !status || status.slots.length === 0) {
     return (
       <div className="today-page">
         <h2>{t("today.title")}</h2>
-        <div className="shortcut-card" style={{ textAlign: "center", padding: "40px 24px" }}>
-          <div style={{ fontSize: 40, marginBottom: 12 }}>🎯</div>
-          <div style={{ fontSize: 16, fontWeight: 600, marginBottom: 8 }}>{t("today.emptyTitle")}</div>
-          <div className="dim" style={{ marginBottom: 20 }}>{t("today.emptyDesc")}</div>
-          <button className="btn" onClick={() => onNavigate("library")}>
-            {t("today.emptyAction")}
-          </button>
-        </div>
+        <OnboardingCard
+          onNavigate={onNavigate}
+          t={t}
+        />
       </div>
     );
   }
@@ -170,7 +250,7 @@ export function Today({ onNavigate }: TodayProps) {
 
       {status.is_complete && (
         <div className="today-complete-banner">
-          🎉 {t("today.completedToday")}
+          {t("today.completedToday")}
         </div>
       )}
 

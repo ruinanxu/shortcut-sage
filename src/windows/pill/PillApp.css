@@ -30,24 +30,14 @@ html, body, #root {
   cursor: grab;
   white-space: nowrap;
   transition: box-shadow 200ms ease;
-  -webkit-app-region: drag;
+  /* Drag handled by JS handlePillMouseDown — no -webkit-app-region here
+     so that contextmenu and dblclick events are not swallowed */
 }
 
 .pill:hover {
   box-shadow:
     0 6px 24px rgba(0, 0, 0, 0.5),
     inset 0 1px 0 rgba(255, 255, 255, 0.08);
-}
-
-/* Interactive children opt out of drag */
-.pill-shortcut,
-.pill-empty,
-.pill-row,
-.checkin-btn,
-.checkin-mini,
-.replace-btn {
-  -webkit-app-region: no-drag;
-  cursor: pointer;
 }
 
 .pill-shortcut {
@@ -129,6 +119,10 @@ html, body, #root {
   color: rgba(255, 255, 255, 0.7);
   font-size: 12px;
   font-weight: 500;
+}
+
+.pill-empty-icon {
+  font-size: 16px;
 }
 
 .pill-empty {

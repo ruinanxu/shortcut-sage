@@ -10,9 +10,9 @@ function CheckinCalendar() {
   const [checkedDates, setCheckedDates] = useState<Set<string>>(new Set());
 
   useEffect(() => {
-    invoke<string[]>("get_checkin_calendar_cmd").then(dates =>
-      setCheckedDates(new Set(dates))
-    );
+    invoke<string[]>("get_checkin_calendar_cmd")
+      .then(dates => setCheckedDates(new Set(dates)))
+      .catch(e => console.error("get_checkin_calendar_cmd failed:", e));
   }, []);
 
   // Build last 30 days newest first

@@ -54,7 +54,9 @@ export function Settings() {
   const [strategy, setStrategy] = useState<ScheduleStrategy>("sequential");
 
   useEffect(() => {
-    invoke<string>("get_schedule_strategy").then(s => setStrategy(s as ScheduleStrategy));
+    invoke<string>("get_schedule_strategy")
+      .then(s => setStrategy(s as ScheduleStrategy))
+      .catch(e => console.error("get_schedule_strategy failed:", e));
   }, []);
 
   useEffect(() => {

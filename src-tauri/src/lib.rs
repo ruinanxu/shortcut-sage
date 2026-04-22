@@ -391,13 +391,16 @@ fn get_schedule_strategy(
 #[tauri::command]
 fn set_schedule_strategy(
     state: tauri::State<Arc<Mutex<Connection>>>,
+    app_handle: tauri::AppHandle,
     strategy: String,
 ) -> Result<(), String> {
     if !["sequential", "weakest"].contains(&strategy.as_str()) {
         return Err(format!("invalid strategy: {strategy}"));
     }
     let conn = state.lock().map_err(|e| e.to_string())?;
-    db::schedule::set_strategy(&conn, &strategy).map_err(|e| e.to_string())
+    db::schedule::set_strategy(&conn, &strategy).map_err(|e| e.to_string())?;
+    let _ = app_handle.emit("schedule:updated", ());
+    Ok(())
 }
 
 #[tauri::command]
@@ -415,6 +418,12 @@ fn get_checkin_calendar_cmd(
 #[tauri::command]
 fn show_main_window(app: tauri::AppHandle) -> Result<(), String> {
     if let Some(window) = app.get_webview_window("main") {
+        // Skip if already visible and focused to avoid flicker
+        let visible = window.is_visible().unwrap_or(false);
+        let focused = window.is_focused().unwrap_or(false);
+        if visible && focused {
+            return Ok(());
+        }
         let _ = window.unminimize();
         window.show().map_err(|e| e.to_string())?;
         let _ = window.set_always_on_top(true);

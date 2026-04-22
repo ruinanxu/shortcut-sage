@@ -99,7 +99,8 @@ export default function PillApp() {
 
   const handlePillMouseDown = useCallback((e: React.MouseEvent) => {
     if (e.buttons !== 1) return;
-    if ((e.target as HTMLElement).closest('button, .pill-shortcut, .pill-empty, select')) return;
+    // Don't drag when clicking interactive elements
+    if ((e.target as HTMLElement).closest('button, select, a')) return;
     getCurrentWindow().startDragging().catch(() => { /* ignore */ });
   }, []);
 
@@ -198,7 +199,7 @@ export default function PillApp() {
   // 0-slot empty state
   if (status && status.slots.length === 0) {
     return (
-      <div className="pill" onMouseDown={handlePillMouseDown} onContextMenu={handleContextMenu} onClick={closeMenu}>
+      <div className="pill" onMouseDown={handlePillMouseDown} onContextMenu={handleContextMenu} onDoubleClick={handleOpenApp} onClick={closeMenu}>
         <span className="pill-empty" onClick={handleOpenApp}>{t('pill.setTarget')}</span>
         {menu && <PillMenu onClose={closeMenu} onOpenApp={handleOpenApp} onQuit={handleQuit} t={t} />}
       </div>
@@ -208,7 +209,7 @@ export default function PillApp() {
   // Completion state
   if (status?.is_complete) {
     return (
-      <div className="pill pill-complete" onMouseDown={handlePillMouseDown} onContextMenu={handleContextMenu} onClick={closeMenu}>
+      <div className="pill pill-complete" onMouseDown={handlePillMouseDown} onContextMenu={handleContextMenu} onDoubleClick={handleOpenApp} onClick={closeMenu}>
         <span>🎉 {t('pill.completedToday')}</span>
         <span style={{ color: '#fbbf24' }}>· {t('pill.streakDays', { count: status.streak })}</span>
         {menu && <PillMenu onClose={closeMenu} onOpenApp={handleOpenApp} onQuit={handleQuit} t={t} />}
@@ -218,7 +219,7 @@ export default function PillApp() {
 
   if (loadError) {
     return (
-      <div className="pill pill-error" onMouseDown={handlePillMouseDown} onContextMenu={handleContextMenu} onClick={closeMenu}>
+      <div className="pill pill-error" onMouseDown={handlePillMouseDown} onContextMenu={handleContextMenu} onDoubleClick={handleOpenApp} onClick={closeMenu}>
         <span className="pill-error-text">{t('pill.loadFailed')}</span>
         <button className="checkin-mini" onClick={(e) => { e.stopPropagation(); reloadStatus(); loadShortcuts(); }}>
           {t('common.retry')}
@@ -230,7 +231,7 @@ export default function PillApp() {
 
   if (!status) {
     return (
-      <div className="pill" onMouseDown={handlePillMouseDown} onContextMenu={handleContextMenu} onClick={closeMenu}>
+      <div className="pill" onMouseDown={handlePillMouseDown} onContextMenu={handleContextMenu} onDoubleClick={handleOpenApp} onClick={closeMenu}>
         <span className="pill-empty">{t('common.loading')}</span>
         {menu && <PillMenu onClose={closeMenu} onOpenApp={handleOpenApp} onQuit={handleQuit} t={t} />}
       </div>
@@ -238,7 +239,7 @@ export default function PillApp() {
   }
 
   return (
-    <div className="pill pill-multi" onMouseDown={handlePillMouseDown} onContextMenu={handleContextMenu} onClick={closeMenu}>
+    <div className="pill pill-multi" onMouseDown={handlePillMouseDown} onContextMenu={handleContextMenu} onDoubleClick={handleOpenApp} onClick={closeMenu}>
       {status.slots.map((slot) => {
         const sc = shortcuts.find((s) => s.id === slot.shortcut_id);
         const checked = slot.checkin_count > 0;
