@@ -12,7 +12,8 @@
     "test:unit:watch": "vitest",
     "test:e2e": "playwright test",
     "test:e2e:ui": "playwright test --ui",
-    "test:desktop": "wdio run wdio.conf.ts"
+    "test:desktop": "wdio run wdio.conf.ts",
+    "check:regressions": "bash scripts/check-regressions.sh"
   },
   "packageManager": "pnpm@latest",
   "dependencies": {

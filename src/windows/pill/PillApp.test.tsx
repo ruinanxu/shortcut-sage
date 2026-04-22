@@ -8,6 +8,10 @@ vi.mock("@tauri-apps/api/window", () => ({
   getCurrentWindow: () => ({ startDragging: vi.fn().mockResolvedValue(undefined) }),
 }));
 
+function mockInvoke(impl: (cmd: string) => Promise<unknown>) {
+  vi.mocked(invoke).mockImplementation((cmd: string) => impl(cmd) as Promise<never>);
+}
+
 describe("PillApp — silent IPC failure regression", () => {
   beforeEach(() => {
     vi.mocked(invoke).mockReset();
@@ -66,5 +70,72 @@ describe("PillApp — silent IPC failure regression", () => {
     );
 
     vi.useRealTimers();
+  });
+});
+
+describe("PillApp — BUG-007 regression: every render branch must be double-clickable", () => {
+  beforeEach(() => {
+    vi.mocked(invoke).mockReset();
+  });
+
+  async function expectDoubleClickOpensApp(label: string) {
+    render(<PillApp />);
+    const pill = await waitFor(() => {
+      const el = document.querySelector(".pill") as HTMLElement | null;
+      if (!el) throw new Error(`pill not rendered for ${label}`);
+      return el;
+    });
+    await userEvent.dblClick(pill);
+    await waitFor(() =>
+      expect(vi.mocked(invoke)).toHaveBeenCalledWith("show_main_window"),
+    );
+  }
+
+  it("empty state: double-click opens main window", async () => {
+    mockInvoke(async (cmd) => {
+      if (cmd === "get_today_status") return { slots: [], streak: 0, is_complete: false };
+      if (cmd === "list_all_shortcuts_cmd") return [];
+      if (cmd === "show_main_window") return null;
+      return null;
+    });
+    await expectDoubleClickOpensApp("empty");
+  });
+
+  it("complete state: double-click opens main window", async () => {
+    mockInvoke(async (cmd) => {
+      if (cmd === "get_today_status") return {
+        slots: [{ slot: 0, shortcut_id: "x", strategy: "sequential", checkin_count: 1 }],
+        streak: 1, is_complete: true,
+      };
+      if (cmd === "list_all_shortcuts_cmd") return [];
+      if (cmd === "show_main_window") return null;
+      return null;
+    });
+    await expectDoubleClickOpensApp("complete");
+  });
+
+  it("error state: double-click opens main window", async () => {
+    mockInvoke(async (cmd) => {
+      if (cmd === "get_today_status") throw new Error("boom");
+      if (cmd === "list_all_shortcuts_cmd") return [];
+      if (cmd === "show_main_window") return null;
+      return null;
+    });
+    await expectDoubleClickOpensApp("error");
+  });
+
+  it("multi-row state: double-click opens main window", async () => {
+    mockInvoke(async (cmd) => {
+      if (cmd === "get_today_status") return {
+        slots: [{ slot: 0, shortcut_id: "x", strategy: "sequential", checkin_count: 0 }],
+        streak: 0, is_complete: false,
+      };
+      if (cmd === "list_all_shortcuts_cmd") return [
+        { id: "x", action: "Test", action_zh: null, keys: ["Ctrl", "X"], category: "general", difficulty: 1, app: "vscode" },
+      ];
+      if (cmd === "show_main_window") return null;
+      return null;
+    });
+    await expectDoubleClickOpensApp("multi-row");
   });
 });
