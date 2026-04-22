@@ -195,6 +195,8 @@ fn list_apps_cmd(app: tauri::AppHandle) -> Result<Vec<AppInfo>, String> {
         apps.push(AppInfo { id: app_id, name: lib.app, platform: lib.platform });
     })?;
     apps.sort_by(|a, b| a.name.cmp(&b.name));
+    // Deduplicate by app id (old renamed files may linger in build output)
+    apps.dedup_by(|a, b| a.id == b.id);
     Ok(apps)
 }
 
