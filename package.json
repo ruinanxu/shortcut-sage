@@ -15,7 +15,7 @@
     "test:desktop": "wdio run wdio.conf.ts",
     "check:regressions": "bash scripts/check-regressions.sh"
   },
-  "packageManager": "pnpm@latest",
+  "packageManager": "pnpm@9.15.0",
   "dependencies": {
     "@tauri-apps/api": "^2",
     "i18next": "^26.0.5",
