@@ -1,6 +1,6 @@
 [package]
 name = "shortcut-sage"
-version = "0.0.0"
+version = "0.1.0"
 description = "ShortcutSage - Build keyboard shortcut muscle memory"
 authors = []
 license = ""
