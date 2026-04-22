@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { invoke } from "@tauri-apps/api/core";
+import { emit } from "@tauri-apps/api/event";
 import { useTranslation } from "react-i18next";
 import { ScheduleStrategy } from "../types";
 
@@ -163,7 +164,11 @@ export function Settings() {
             <span style={{ fontSize: 14 }}>{t("settings.languageLabel")}</span>
             <select
               value={i18n.language}
-              onChange={(e) => i18n.changeLanguage(e.target.value)}
+              onChange={(e) => {
+                const lang = e.target.value;
+                i18n.changeLanguage(lang);
+                emit('language:changed', lang).catch(() => {});
+              }}
               style={{
                 padding: "4px 8px",
                 borderRadius: "var(--radius)",

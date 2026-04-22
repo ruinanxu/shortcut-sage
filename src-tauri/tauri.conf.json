@@ -27,7 +27,7 @@
         "skipTaskbar": true,
         "shadow": true,
         "width": 360,
-        "height": 220,
+        "height": 160,
         "resizable": false,
         "url": "hud.html"
       }

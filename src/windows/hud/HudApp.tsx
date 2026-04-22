@@ -1,10 +1,15 @@
 import { useEffect, useState, useCallback, useRef } from 'react';
 import { invoke } from '@tauri-apps/api/core';
 import { listen } from '@tauri-apps/api/event';
-import { getCurrentWindow } from '@tauri-apps/api/window';
+import { getCurrentWindow, LogicalSize } from '@tauri-apps/api/window';
 import { useTranslation } from 'react-i18next';
+import i18n from '../../i18n';
 import { appDisplayName } from '../../lib/appNames';
 import type { TodayStatus, ShortcutInfo } from '../../types';
+
+const HUD_WIDTH = 360;
+const HUD_HEIGHT_SMALL = 160;
+const HUD_HEIGHT_FULL = 220;
 
 function invokeWithTimeout<T>(cmd: string, args: Record<string, unknown> | undefined, timeoutMs: number): Promise<T> {
   return new Promise<T>((resolve, reject) => {
@@ -14,6 +19,46 @@ function invokeWithTimeout<T>(cmd: string, args: Record<string, unknown> | undef
       (e) => { clearTimeout(timer); reject(e); },
     );
   });
+}
+
+/* ── SVG Icons (ANTI-EMOJI policy) ── */
+
+function FlameIcon({ size = 12 }: { size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 16 16" fill="none" style={{ flexShrink: 0 }}>
+      <path d="M8 1C8 1 3 6 3 9.5C3 12.5 5.2 14.5 8 14.5C10.8 14.5 13 12.5 13 9.5C13 6 8 1 8 1Z" fill="#f97316" opacity="0.9"/>
+      <path d="M8 6C8 6 5.5 8.5 5.5 10.2C5.5 11.8 6.6 12.8 8 12.8C9.4 12.8 10.5 11.8 10.5 10.2C10.5 8.5 8 6 8 6Z" fill="#fbbf24"/>
+    </svg>
+  );
+}
+
+function CheckCircleIcon() {
+  return (
+    <svg width="28" height="28" viewBox="0 0 28 28" fill="none" className="check-circle-icon">
+      <circle cx="14" cy="14" r="13" stroke="#4ade80" strokeWidth="2" opacity="0.3"/>
+      <circle cx="14" cy="14" r="13" stroke="#4ade80" strokeWidth="2" strokeDasharray="82" strokeDashoffset="0" className="check-circle-ring"/>
+      <path d="M9 14.5L12.5 18L19 11" stroke="#4ade80" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"/>
+    </svg>
+  );
+}
+
+function CheckMini() {
+  return (
+    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" style={{ flexShrink: 0 }}>
+      <path d="M3 7.5L5.5 10L11 4" stroke="#4ade80" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+    </svg>
+  );
+}
+
+/* ── Keyboard decoration for cold start ── */
+function KeyboardDecoration() {
+  return (
+    <div className="coldstart-keys" aria-hidden="true">
+      <span className="ghost-key ghost-key--1">Ctrl</span>
+      <span className="ghost-key ghost-key--2">Shift</span>
+      <span className="ghost-key ghost-key--3">P</span>
+    </div>
+  );
 }
 
 function renderKeyCombo(keys: string[]) {
@@ -27,6 +72,13 @@ function renderKeyCombo(keys: string[]) {
       ))}
     </>
   );
+}
+
+/* ── Resize helper ── */
+function resizeHud(height: number) {
+  try {
+    getCurrentWindow().setSize(new LogicalSize(HUD_WIDTH, height)).catch(() => {});
+  } catch { /* ignore in browser/test */ }
 }
 
 export default function HudApp() {
@@ -51,8 +103,6 @@ export default function HudApp() {
     if (e.buttons !== 1) return;
     if ((e.target as HTMLElement).closest('button, select, a')) return;
 
-    // Detect double-click manually: native startDragging() consumes mousedowns,
-    // so React's synthetic onDoubleClick never fires reliably on the HUD.
     const now = Date.now();
     if (now - lastMouseDownRef.current < 350) {
       lastMouseDownRef.current = 0;
@@ -61,7 +111,7 @@ export default function HudApp() {
     }
     lastMouseDownRef.current = now;
 
-    getCurrentWindow().startDragging().catch(() => { /* ignore */ });
+    getCurrentWindow().startDragging().catch(() => {});
   }, [handleOpenApp]);
 
   const reloadStatus = async () => {
@@ -94,16 +144,20 @@ export default function HudApp() {
     let unlistenTargets: (() => void) | null = null;
 
     listen('checkin:recorded', () => { if (!cancelled) reloadStatus(); }).then((fn) => {
-      unlistenCheckin = fn;
-      if (cancelled) fn();
+      unlistenCheckin = fn; if (cancelled) fn();
     });
     listen('schedule:updated', () => { if (!cancelled) { reloadStatus(); loadShortcuts(); } }).then((fn) => {
-      unlistenSchedule = fn;
-      if (cancelled) fn();
+      unlistenSchedule = fn; if (cancelled) fn();
     });
     listen('targets:changed', () => { if (!cancelled) { reloadStatus(); loadShortcuts(); } }).then((fn) => {
-      unlistenTargets = fn;
-      if (cancelled) fn();
+      unlistenTargets = fn; if (cancelled) fn();
+    });
+
+    let unlistenLang: (() => void) | null = null;
+    listen<string>('language:changed', (ev) => {
+      if (!cancelled && ev.payload) i18n.changeLanguage(ev.payload);
+    }).then((fn) => {
+      unlistenLang = fn; if (cancelled) fn();
     });
 
     return () => {
@@ -111,8 +165,16 @@ export default function HudApp() {
       unlistenCheckin?.();
       unlistenSchedule?.();
       unlistenTargets?.();
+      unlistenLang?.();
     };
   }, []);
+
+  // Dynamic window resize based on state
+  useEffect(() => {
+    if (!status) return;
+    const hasSlots = status.slots.length > 0 && !status.is_complete;
+    resizeHud(hasSlots ? HUD_HEIGHT_FULL : HUD_HEIGHT_SMALL);
+  }, [status]);
 
   const handleCheckin = async (slot: number, shortcutId: string) => {
     if (busy.has(slot)) return;
@@ -123,11 +185,7 @@ export default function HudApp() {
     } catch (e) {
       console.error(e);
     } finally {
-      setBusy((prev) => {
-        const next = new Set(prev);
-        next.delete(slot);
-        return next;
-      });
+      setBusy((prev) => { const next = new Set(prev); next.delete(slot); return next; });
     }
   };
 
@@ -140,41 +198,35 @@ export default function HudApp() {
     } catch (e) {
       console.error(e);
     } finally {
-      setBusy((prev) => {
-        const next = new Set(prev);
-        next.delete(slot);
-        return next;
-      });
+      setBusy((prev) => { const next = new Set(prev); next.delete(slot); return next; });
     }
   };
 
-  const dragProps = {
-    onMouseDown: handleHudMouseDown,
-  };
+  const dragProps = { onMouseDown: handleHudMouseDown };
 
-  // Cold start (no targets)
+  // ── Cold start (no targets) ──
   if (status && status.slots.length === 0) {
     return (
       <div className="hud hud-card hud-coldstart" {...dragProps} onContextMenu={handleContextMenu} onDoubleClick={handleOpenApp}>
         <div className="hud-header">
           <span className="status-dot" />
           <span className="brand">{t('hud.brand')}</span>
-          <span className="header-meta">· day 0</span>
         </div>
         <div className="hud-body coldstart-body">
-          <div className="coldstart-text">
+          <div className="coldstart-content">
             <div className="coldstart-title">{t('hud.coldStartTitle')}</div>
             <div className="coldstart-sub">{t('hud.coldStartSubtitle')}</div>
+            <button className="coldstart-cta" onClick={handleOpenApp}>
+              {t('hud.coldStartCta')}
+            </button>
           </div>
-          <button className="coldstart-cta" onClick={handleOpenApp}>
-            {t('hud.coldStartCta')}
-          </button>
+          <KeyboardDecoration />
         </div>
       </div>
     );
   }
 
-  // Completion
+  // ── Completion ──
   if (status?.is_complete) {
     return (
       <div className="hud hud-card hud-complete" {...dragProps} onContextMenu={handleContextMenu} onDoubleClick={handleOpenApp}>
@@ -182,18 +234,19 @@ export default function HudApp() {
           <span className="status-dot status-dot-done" />
           <span className="brand">{t('hud.completedToday')}</span>
           <span className="header-meta header-meta-streak">
-            🔥 {t('hud.streakDays', { count: status.streak })}
+            <FlameIcon size={11} />
+            <span>{t('hud.streakDays', { count: status.streak })}</span>
           </span>
         </div>
         <div className="hud-body complete-body">
-          <div className="complete-glyph">✓</div>
+          <CheckCircleIcon />
           <div className="complete-sub">{t('hud.footerHint')}</div>
         </div>
       </div>
     );
   }
 
-  // Hard error
+  // ── Error ──
   if (loadError) {
     return (
       <div className="hud hud-card hud-error" {...dragProps} onContextMenu={handleContextMenu} onDoubleClick={handleOpenApp}>
@@ -214,7 +267,7 @@ export default function HudApp() {
     );
   }
 
-  // Loading
+  // ── Loading ──
   if (!status) {
     return (
       <div className="hud hud-card hud-loading" {...dragProps} onContextMenu={handleContextMenu} onDoubleClick={handleOpenApp}>
@@ -229,7 +282,7 @@ export default function HudApp() {
     );
   }
 
-  // Active: 1-3 slots
+  // ── Active: 1-3 slots ──
   const total = status.slots.length;
   const done = status.slots.filter((s) => s.checkin_count > 0).length;
 
@@ -239,7 +292,8 @@ export default function HudApp() {
         <span className={`status-dot${done === total ? ' status-dot-done' : ''}`} />
         <span className="brand">{t('hud.todayProgress', { done, total })}</span>
         <span className="header-meta header-meta-streak">
-          🔥 {t('hud.streakDays', { count: status.streak })}
+          <FlameIcon size={11} />
+          <span>{t('hud.streakDays', { count: status.streak })}</span>
         </span>
       </div>
       <div className="hud-body multi-body">
@@ -248,8 +302,8 @@ export default function HudApp() {
           const checked = slot.checkin_count > 0;
           const slotBusy = busy.has(slot.slot);
           return (
-            <div key={slot.slot} className="hud-row">
-              {sc && <span className="app-tag">{appDisplayName(sc.app)}</span>}
+            <div key={slot.slot} className={`hud-row${checked ? ' hud-row--done' : ''}`}>
+              {sc && <span className={`app-tag app-tag--${sc.app}`}>{appDisplayName(sc.app)}</span>}
               <span className="key-badge" onClick={handleOpenApp}>
                 {sc ? renderKeyCombo(sc.keys) : slot.shortcut_id}
               </span>
@@ -257,7 +311,7 @@ export default function HudApp() {
                 {sc ? (sc.action_zh ?? sc.action) : ''}
               </span>
               {checked ? (
-                <span className="checked-mini">✓</span>
+                <span className="checked-mini"><CheckMini /></span>
               ) : (
                 <button
                   className="checkin-mini"
@@ -274,7 +328,7 @@ export default function HudApp() {
                   disabled={slotBusy}
                   title={t('hud.replace')}
                 >
-                  ↻
+                  {t('hud.replace')}
                 </button>
               )}
             </div>
