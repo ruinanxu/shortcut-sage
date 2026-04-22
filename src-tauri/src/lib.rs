@@ -119,38 +119,6 @@ pub struct ShortcutInfo {
     pub app: String,
 }
 
-fn resolve_shortcut_data(app: &tauri::AppHandle) -> Result<std::path::PathBuf, String> {
-    let resource_path = app
-        .path()
-        .resource_dir()
-        .map_err(|e| e.to_string())?
-        .join("shortcut-data/vscode-windows.json");
-    if resource_path.exists() {
-        return Ok(resource_path);
-    }
-    // Dev mode fallback: CARGO_MANIFEST_DIR is src-tauri/, go up one level
-    let manifest = std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR"));
-    let workspace_root = match manifest.parent() {
-        Some(p) => p.to_path_buf(),
-        None => {
-            eprintln!("[resolve_shortcut_data] CARGO_MANIFEST_DIR has no parent; falling back to '.'");
-            std::path::PathBuf::from(".")
-        }
-    };
-    let dev_path = workspace_root.join("shortcut-data/vscode-windows.json");
-    if dev_path.exists() {
-        return Ok(dev_path);
-    }
-    Err(format!("shortcut data not found at {resource_path:?} or {dev_path:?}"))
-}
-
-#[derive(serde::Serialize)]
-pub struct AppInfo {
-    pub id: String,
-    pub name: String,
-    pub platform: String,
-}
-
 fn resolve_shortcut_dir(app: &tauri::AppHandle) -> Result<std::path::PathBuf, String> {
     let resource_dir = app
         .path()
@@ -172,27 +140,60 @@ fn resolve_shortcut_dir(app: &tauri::AppHandle) -> Result<std::path::PathBuf, St
     Err(format!("shortcut-data directory not found at {resource_dir:?} or {dev_dir:?}"))
 }
 
+#[derive(serde::Serialize)]
+pub struct AppInfo {
+    pub id: String,
+    pub name: String,
+    pub platform: String,
+}
+
+/// Walk every JSON library in `dir` for the current host platform and call
+/// `f` with each `(path, ShortcutLibrary)`. Files tagged for the other OS
+/// (`*-windows.json` on mac, `*-mac.json` on windows) and unparseable files
+/// are skipped silently (parse errors are logged).
+fn for_each_library<F: FnMut(&std::path::Path, shortcuts::schema::ShortcutLibrary)>(
+    dir: &std::path::Path,
+    mut f: F,
+) -> Result<(), String> {
+    let current = shortcuts::current_platform();
+    for entry in std::fs::read_dir(dir).map_err(|e| e.to_string())? {
+        let entry = entry.map_err(|e| e.to_string())?;
+        let path = entry.path();
+        if path.extension().and_then(|e| e.to_str()) != Some("json") {
+            continue;
+        }
+        if let Some(stem) = path.file_stem().and_then(|s| s.to_str()) {
+            if stem.ends_with("-windows") && current != "windows" { continue; }
+            if stem.ends_with("-mac") && current != "mac" { continue; }
+        }
+        match shortcuts::load_library(&path) {
+            Ok(lib) => f(&path, lib),
+            Err(e) => eprintln!("[shortcut-data] failed to load {:?}: {e}", path),
+        }
+    }
+    Ok(())
+}
+
 #[tauri::command]
 fn list_apps_cmd(app: tauri::AppHandle) -> Result<Vec<AppInfo>, String> {
     let dir = resolve_shortcut_dir(&app)?;
-    let mut apps: Vec<AppInfo> = std::fs::read_dir(&dir)
-        .map_err(|e| e.to_string())?
-        .filter_map(|entry| {
-            let entry = entry.ok()?;
-            let path = entry.path();
-            if path.extension()?.to_str()? != "json" {
-                return None;
-            }
-            let stem = path.file_stem()?.to_str()?.to_string();
-            let app_id = stem.strip_suffix("-windows")?.to_string();
-            let lib = shortcuts::load_library(&path).ok()?;
-            Some(AppInfo {
-                id: app_id,
-                name: lib.app,
-                platform: lib.platform,
-            })
-        })
-        .collect();
+    let mut apps: Vec<AppInfo> = Vec::new();
+    for_each_library(&dir, |path, lib| {
+        // Cross-platform files may yield zero shortcuts on a platform if every
+        // entry is platform-specific for the other OS — hide those.
+        if lib.shortcuts.is_empty() { return; }
+        let stem = match path.file_stem().and_then(|s| s.to_str()) {
+            Some(s) => s.to_string(),
+            None => return,
+        };
+        // Strip platform suffix from filename to derive app id; otherwise use stem as-is.
+        let app_id = stem
+            .strip_suffix("-windows")
+            .or_else(|| stem.strip_suffix("-mac"))
+            .map(|s| s.to_string())
+            .unwrap_or(stem);
+        apps.push(AppInfo { id: app_id, name: lib.app, platform: lib.platform });
+    })?;
     apps.sort_by(|a, b| a.name.cmp(&b.name));
     Ok(apps)
 }
@@ -203,11 +204,18 @@ fn list_shortcuts_by_app_cmd(
     app_id: String,
 ) -> Result<Vec<ShortcutInfo>, String> {
     let dir = resolve_shortcut_dir(&app)?;
-    let filename = format!("{app_id}-windows.json");
-    let path = dir.join(&filename);
-    if !path.exists() {
-        return Err(format!("shortcut file not found: {filename}"));
-    }
+    let current = shortcuts::current_platform();
+    // Probe filename variants in priority order: platform-specific first
+    // (matches what `list_apps_cmd` advertised), then cross-platform.
+    let candidates = [
+        format!("{app_id}-{current}.json"),
+        format!("{app_id}.json"),
+    ];
+    let path = candidates
+        .iter()
+        .map(|name| dir.join(name))
+        .find(|p| p.exists())
+        .ok_or_else(|| format!("shortcut file not found for app: {app_id}"))?;
     let lib = shortcuts::load_library(&path).map_err(|e| e.to_string())?;
     let app_name = lib.app;
     Ok(lib.shortcuts
@@ -222,55 +230,38 @@ fn list_shortcuts_by_app_cmd(
             app: app_name.clone(),
         })
         .collect())
+}
+
+/// Load shortcuts from ALL app JSON files for the current platform.
+/// Used by Dashboard, History, and HUD to resolve shortcut ids → display info.
+fn load_all_shortcuts(app: &tauri::AppHandle) -> Result<Vec<ShortcutInfo>, String> {
+    let dir = resolve_shortcut_dir(app)?;
+    let mut all: Vec<ShortcutInfo> = Vec::new();
+    for_each_library(&dir, |_path, lib| {
+        let app_name = lib.app;
+        for s in lib.shortcuts {
+            all.push(ShortcutInfo {
+                id: s.id,
+                action: s.action,
+                action_zh: s.action_zh,
+                keys: s.keys,
+                category: s.category,
+                difficulty: s.difficulty,
+                app: app_name.clone(),
+            });
+        }
+    })?;
+    Ok(all)
 }
 
 #[tauri::command]
 fn list_shortcuts_cmd(app: tauri::AppHandle) -> Result<Vec<ShortcutInfo>, String> {
-    let path = resolve_shortcut_data(&app)?;
-    let lib = shortcuts::load_library(&path).map_err(|e| e.to_string())?;
-    let app_name = lib.app;
-    Ok(lib.shortcuts
-        .into_iter()
-        .map(|s| ShortcutInfo {
-            id: s.id,
-            action: s.action,
-            action_zh: s.action_zh,
-            keys: s.keys,
-            category: s.category,
-            difficulty: s.difficulty,
-            app: app_name.clone(),
-        })
-        .collect())
+    load_all_shortcuts(&app)
 }
 
-/// Load shortcuts from ALL app JSON files.
 #[tauri::command]
 fn list_all_shortcuts_cmd(app: tauri::AppHandle) -> Result<Vec<ShortcutInfo>, String> {
-    let dir = resolve_shortcut_dir(&app)?;
-    let mut all: Vec<ShortcutInfo> = Vec::new();
-    let entries = std::fs::read_dir(&dir).map_err(|e| e.to_string())?;
-    for entry in entries {
-        let entry = entry.map_err(|e| e.to_string())?;
-        let path = entry.path();
-        if path.extension().and_then(|e| e.to_str()) != Some("json") {
-            continue;
-        }
-        if let Ok(lib) = shortcuts::load_library(&path) {
-            let app_name = lib.app;
-            for s in lib.shortcuts {
-                all.push(ShortcutInfo {
-                    id: s.id,
-                    action: s.action,
-                    action_zh: s.action_zh,
-                    keys: s.keys,
-                    category: s.category,
-                    difficulty: s.difficulty,
-                    app: app_name.clone(),
-                });
-            }
-        }
-    }
-    Ok(all)
+    load_all_shortcuts(&app)
 }
 
 #[tauri::command]
@@ -283,8 +274,11 @@ fn get_recommendations_cmd(
     let all_usage = db::usage::get_all_usage(&conn, 7).map_err(|e| e.to_string())?;
     // Issue #15: determine new-user status from total historical count, not the 7-day window.
     let total_records = db::usage::total_usage_count(&conn).map_err(|e| e.to_string())?;
-    let path = resolve_shortcut_data(&app)?;
-    let shortcuts_list = shortcuts::list_all(&path).map_err(|e| e.to_string())?;
+    let dir = resolve_shortcut_dir(&app)?;
+    let mut shortcuts_list: Vec<shortcuts::schema::Shortcut> = Vec::new();
+    for_each_library(&dir, |_path, lib| {
+        shortcuts_list.extend(lib.shortcuts);
+    })?;
     Ok(recommendation::recommend(&shortcuts_list, &active, &all_usage, total_records))
 }
 
@@ -503,33 +497,31 @@ pub fn run() {
             // Register state — commands receive State<Arc<Mutex<Connection>>>.
             app.manage(conn.clone());
 
-            // Load shortcuts from the bundled JSON data for the hook engine.
-            // The DB has no shortcuts table; shortcut definitions come from
-            // the JSON library files.  We attempt to load vscode-windows as a
-            // default; fall back to empty vec so the hook starts regardless.
+            // Load shortcuts from ALL bundled JSON libraries for the hook
+            // engine.  The DB has no shortcuts table; shortcut definitions
+            // come from the JSON library files.  Loading every app means the
+            // global keyboard hook can match any shortcut the user practices,
+            // not just one app's.
             //
             // Use Tauri's resource_dir() so the path works at runtime in
             // installed/bundled builds (CARGO_MANIFEST_DIR is build-time only).
-            let shortcut_data_path = app
+            let shortcut_data_dir = app
                 .path()
                 .resource_dir()
-                .map(|dir| dir.join("shortcut-data/vscode-windows.json"))
+                .map(|dir| dir.join("shortcut-data"))
                 .unwrap_or_else(|e| {
                     eprintln!("[setup] could not resolve resource_dir: {e}");
                     std::path::PathBuf::new()
                 });
 
-            let loaded_shortcuts = if shortcut_data_path.exists() {
-                match shortcuts::load_library(&shortcut_data_path) {
-                    Ok(lib) => lib.shortcuts,
-                    Err(e) => {
-                        eprintln!("[setup] failed to load shortcut library: {e}");
-                        vec![]
-                    }
+            let mut loaded_shortcuts: Vec<shortcuts::schema::Shortcut> = Vec::new();
+            if shortcut_data_dir.exists() {
+                if let Err(e) = for_each_library(&shortcut_data_dir, |_path, lib| {
+                    loaded_shortcuts.extend(lib.shortcuts);
+                }) {
+                    eprintln!("[setup] for_each_library failed: {e}");
                 }
-            } else {
-                vec![]
-            };
+            }
 
             // Channel: hook thread -> receiver thread.
             let (tx, rx) = std::sync::mpsc::channel::<String>();

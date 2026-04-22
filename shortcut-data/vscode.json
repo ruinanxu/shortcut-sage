@@ -1,13 +1,23 @@
 {
   "app": "vscode",
-  "platform": "windows",
   "version": "1.0.0",
   "shortcuts": [
     {
       "id": "vscode-command-palette",
       "action": "Open Command Palette",
       "action_zh": "打开命令面板",
-      "keys": ["Ctrl", "Shift", "P"],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "Shift",
+          "P"
+        ],
+        "mac": [
+          "Cmd",
+          "Shift",
+          "P"
+        ]
+      },
       "category": "navigation",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -19,7 +29,16 @@
       "id": "vscode-quick-open",
       "action": "Quick Open File",
       "action_zh": "快速打开文件",
-      "keys": ["Ctrl", "P"],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "P"
+        ],
+        "mac": [
+          "Cmd",
+          "P"
+        ]
+      },
       "category": "navigation",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -31,7 +50,16 @@
       "id": "vscode-toggle-terminal",
       "action": "Toggle Terminal",
       "action_zh": "切换终端",
-      "keys": ["Ctrl", "`"],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "`"
+        ],
+        "mac": [
+          "Cmd",
+          "`"
+        ]
+      },
       "category": "terminal",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -43,7 +71,16 @@
       "id": "vscode-new-file",
       "action": "New File",
       "action_zh": "新建文件",
-      "keys": ["Ctrl", "N"],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "N"
+        ],
+        "mac": [
+          "Cmd",
+          "N"
+        ]
+      },
       "category": "navigation",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -55,7 +92,16 @@
       "id": "vscode-save-file",
       "action": "Save File",
       "action_zh": "保存文件",
-      "keys": ["Ctrl", "S"],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "S"
+        ],
+        "mac": [
+          "Cmd",
+          "S"
+        ]
+      },
       "category": "editing",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -67,7 +113,18 @@
       "id": "vscode-save-all",
       "action": "Save All Files",
       "action_zh": "保存所有文件",
-      "keys": ["Ctrl", "K", "S"],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "K",
+          "S"
+        ],
+        "mac": [
+          "Cmd",
+          "K",
+          "S"
+        ]
+      },
       "category": "editing",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -79,7 +136,16 @@
       "id": "vscode-close-editor",
       "action": "Close Editor Tab",
       "action_zh": "关闭编辑器标签页",
-      "keys": ["Ctrl", "W"],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "W"
+        ],
+        "mac": [
+          "Cmd",
+          "W"
+        ]
+      },
       "category": "navigation",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -91,7 +157,16 @@
       "id": "vscode-undo",
       "action": "Undo",
       "action_zh": "撤销",
-      "keys": ["Ctrl", "Z"],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "Z"
+        ],
+        "mac": [
+          "Cmd",
+          "Z"
+        ]
+      },
       "category": "editing",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -103,7 +178,17 @@
       "id": "vscode-redo",
       "action": "Redo",
       "action_zh": "重做",
-      "keys": ["Ctrl", "Y"],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "Y"
+        ],
+        "mac": [
+          "Cmd",
+          "Shift",
+          "Z"
+        ]
+      },
       "category": "editing",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -115,7 +200,16 @@
       "id": "vscode-cut",
       "action": "Cut Line",
       "action_zh": "剪切行",
-      "keys": ["Ctrl", "X"],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "X"
+        ],
+        "mac": [
+          "Cmd",
+          "X"
+        ]
+      },
       "category": "editing",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -127,7 +221,16 @@
       "id": "vscode-copy",
       "action": "Copy Line",
       "action_zh": "复制行",
-      "keys": ["Ctrl", "C"],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "C"
+        ],
+        "mac": [
+          "Cmd",
+          "C"
+        ]
+      },
       "category": "editing",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -139,7 +242,16 @@
       "id": "vscode-find",
       "action": "Find in File",
       "action_zh": "在文件中查找",
-      "keys": ["Ctrl", "F"],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "F"
+        ],
+        "mac": [
+          "Cmd",
+          "F"
+        ]
+      },
       "category": "search",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -151,7 +263,16 @@
       "id": "vscode-replace",
       "action": "Replace in File",
       "action_zh": "在文件中替换",
-      "keys": ["Ctrl", "H"],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "H"
+        ],
+        "mac": [
+          "Cmd",
+          "H"
+        ]
+      },
       "category": "search",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -163,7 +284,18 @@
       "id": "vscode-find-in-files",
       "action": "Find in All Files",
       "action_zh": "在所有文件中查找",
-      "keys": ["Ctrl", "Shift", "F"],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "Shift",
+          "F"
+        ],
+        "mac": [
+          "Cmd",
+          "Shift",
+          "F"
+        ]
+      },
       "category": "search",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -175,7 +307,18 @@
       "id": "vscode-replace-in-files",
       "action": "Replace in All Files",
       "action_zh": "在所有文件中替换",
-      "keys": ["Ctrl", "Shift", "H"],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "Shift",
+          "H"
+        ],
+        "mac": [
+          "Cmd",
+          "Shift",
+          "H"
+        ]
+      },
       "category": "search",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -187,7 +330,16 @@
       "id": "vscode-go-to-line",
       "action": "Go to Line",
       "action_zh": "跳转到行",
-      "keys": ["Ctrl", "G"],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "G"
+        ],
+        "mac": [
+          "Ctrl",
+          "G"
+        ]
+      },
       "category": "navigation",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -199,7 +351,18 @@
       "id": "vscode-go-to-symbol",
       "action": "Go to Symbol in File",
       "action_zh": "跳转到文件中的符号",
-      "keys": ["Ctrl", "Shift", "O"],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "Shift",
+          "O"
+        ],
+        "mac": [
+          "Cmd",
+          "Shift",
+          "O"
+        ]
+      },
       "category": "navigation",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -211,7 +374,16 @@
       "id": "vscode-go-to-symbol-workspace",
       "action": "Go to Symbol in Workspace",
       "action_zh": "跳转到工作区中的符号",
-      "keys": ["Ctrl", "T"],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "T"
+        ],
+        "mac": [
+          "Cmd",
+          "T"
+        ]
+      },
       "category": "navigation",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -223,7 +395,14 @@
       "id": "vscode-go-to-definition",
       "action": "Go to Definition",
       "action_zh": "跳转到定义",
-      "keys": ["F12"],
+      "keys": {
+        "windows": [
+          "F12"
+        ],
+        "mac": [
+          "F12"
+        ]
+      },
       "category": "navigation",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -235,7 +414,16 @@
       "id": "vscode-peek-definition",
       "action": "Peek Definition",
       "action_zh": "预览定义",
-      "keys": ["Alt", "F12"],
+      "keys": {
+        "windows": [
+          "Alt",
+          "F12"
+        ],
+        "mac": [
+          "Option",
+          "F12"
+        ]
+      },
       "category": "navigation",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -247,7 +435,16 @@
       "id": "vscode-go-back",
       "action": "Go Back",
       "action_zh": "后退",
-      "keys": ["Alt", "Left"],
+      "keys": {
+        "windows": [
+          "Alt",
+          "Left"
+        ],
+        "mac": [
+          "Option",
+          "Left"
+        ]
+      },
       "category": "navigation",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -259,7 +456,16 @@
       "id": "vscode-go-forward",
       "action": "Go Forward",
       "action_zh": "前进",
-      "keys": ["Alt", "Right"],
+      "keys": {
+        "windows": [
+          "Alt",
+          "Right"
+        ],
+        "mac": [
+          "Option",
+          "Right"
+        ]
+      },
       "category": "navigation",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -271,7 +477,16 @@
       "id": "vscode-move-line-up",
       "action": "Move Line Up",
       "action_zh": "向上移动行",
-      "keys": ["Alt", "Up"],
+      "keys": {
+        "windows": [
+          "Alt",
+          "Up"
+        ],
+        "mac": [
+          "Option",
+          "Up"
+        ]
+      },
       "category": "editing",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -283,7 +498,16 @@
       "id": "vscode-move-line-down",
       "action": "Move Line Down",
       "action_zh": "向下移动行",
-      "keys": ["Alt", "Down"],
+      "keys": {
+        "windows": [
+          "Alt",
+          "Down"
+        ],
+        "mac": [
+          "Option",
+          "Down"
+        ]
+      },
       "category": "editing",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -295,7 +519,18 @@
       "id": "vscode-copy-line-up",
       "action": "Copy Line Up",
       "action_zh": "向上复制行",
-      "keys": ["Shift", "Alt", "Up"],
+      "keys": {
+        "windows": [
+          "Shift",
+          "Alt",
+          "Up"
+        ],
+        "mac": [
+          "Shift",
+          "Option",
+          "Up"
+        ]
+      },
       "category": "editing",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -307,7 +542,18 @@
       "id": "vscode-copy-line-down",
       "action": "Copy Line Down",
       "action_zh": "向下复制行",
-      "keys": ["Shift", "Alt", "Down"],
+      "keys": {
+        "windows": [
+          "Shift",
+          "Alt",
+          "Down"
+        ],
+        "mac": [
+          "Shift",
+          "Option",
+          "Down"
+        ]
+      },
       "category": "editing",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -319,7 +565,18 @@
       "id": "vscode-delete-line",
       "action": "Delete Line",
       "action_zh": "删除行",
-      "keys": ["Ctrl", "Shift", "K"],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "Shift",
+          "K"
+        ],
+        "mac": [
+          "Cmd",
+          "Shift",
+          "K"
+        ]
+      },
       "category": "editing",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -331,7 +588,16 @@
       "id": "vscode-insert-line-below",
       "action": "Insert Line Below",
       "action_zh": "在下方插入行",
-      "keys": ["Ctrl", "Enter"],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "Enter"
+        ],
+        "mac": [
+          "Cmd",
+          "Enter"
+        ]
+      },
       "category": "editing",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -343,7 +609,18 @@
       "id": "vscode-insert-line-above",
       "action": "Insert Line Above",
       "action_zh": "在上方插入行",
-      "keys": ["Ctrl", "Shift", "Enter"],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "Shift",
+          "Enter"
+        ],
+        "mac": [
+          "Cmd",
+          "Shift",
+          "Enter"
+        ]
+      },
       "category": "editing",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -355,7 +632,18 @@
       "id": "vscode-add-cursor-below",
       "action": "Add Cursor Below",
       "action_zh": "在下方添加光标",
-      "keys": ["Ctrl", "Alt", "Down"],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "Alt",
+          "Down"
+        ],
+        "mac": [
+          "Cmd",
+          "Option",
+          "Down"
+        ]
+      },
       "category": "editing",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -367,7 +655,18 @@
       "id": "vscode-add-cursor-above",
       "action": "Add Cursor Above",
       "action_zh": "在上方添加光标",
-      "keys": ["Ctrl", "Alt", "Up"],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "Alt",
+          "Up"
+        ],
+        "mac": [
+          "Cmd",
+          "Option",
+          "Up"
+        ]
+      },
       "category": "editing",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -379,7 +678,18 @@
       "id": "vscode-select-all-occurrences",
       "action": "Select All Occurrences of Find Match",
       "action_zh": "选中所有匹配项",
-      "keys": ["Ctrl", "Shift", "L"],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "Shift",
+          "L"
+        ],
+        "mac": [
+          "Cmd",
+          "Shift",
+          "L"
+        ]
+      },
       "category": "editing",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -391,7 +701,16 @@
       "id": "vscode-select-next-occurrence",
       "action": "Select Next Occurrence",
       "action_zh": "选中下一个匹配项",
-      "keys": ["Ctrl", "D"],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "D"
+        ],
+        "mac": [
+          "Cmd",
+          "D"
+        ]
+      },
       "category": "editing",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -403,7 +722,16 @@
       "id": "vscode-toggle-comment",
       "action": "Toggle Line Comment",
       "action_zh": "切换行注释",
-      "keys": ["Ctrl", "/"],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "/"
+        ],
+        "mac": [
+          "Cmd",
+          "/"
+        ]
+      },
       "category": "editing",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -415,7 +743,18 @@
       "id": "vscode-toggle-block-comment",
       "action": "Toggle Block Comment",
       "action_zh": "切换块注释",
-      "keys": ["Shift", "Alt", "A"],
+      "keys": {
+        "windows": [
+          "Shift",
+          "Alt",
+          "A"
+        ],
+        "mac": [
+          "Shift",
+          "Option",
+          "A"
+        ]
+      },
       "category": "editing",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -427,7 +766,18 @@
       "id": "vscode-format-document",
       "action": "Format Document",
       "action_zh": "格式化文档",
-      "keys": ["Shift", "Alt", "F"],
+      "keys": {
+        "windows": [
+          "Shift",
+          "Alt",
+          "F"
+        ],
+        "mac": [
+          "Shift",
+          "Option",
+          "F"
+        ]
+      },
       "category": "editing",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -439,7 +789,14 @@
       "id": "vscode-rename-symbol",
       "action": "Rename Symbol",
       "action_zh": "重命名符号",
-      "keys": ["F2"],
+      "keys": {
+        "windows": [
+          "F2"
+        ],
+        "mac": [
+          "F2"
+        ]
+      },
       "category": "editing",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -451,7 +808,18 @@
       "id": "vscode-fold-region",
       "action": "Fold Region",
       "action_zh": "折叠代码区域",
-      "keys": ["Ctrl", "Shift", "["],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "Shift",
+          "["
+        ],
+        "mac": [
+          "Cmd",
+          "Shift",
+          "["
+        ]
+      },
       "category": "editing",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -463,7 +831,18 @@
       "id": "vscode-unfold-region",
       "action": "Unfold Region",
       "action_zh": "展开代码区域",
-      "keys": ["Ctrl", "Shift", "]"],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "Shift",
+          "]"
+        ],
+        "mac": [
+          "Cmd",
+          "Shift",
+          "]"
+        ]
+      },
       "category": "editing",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -475,7 +854,16 @@
       "id": "vscode-toggle-sidebar",
       "action": "Toggle Sidebar Visibility",
       "action_zh": "切换侧边栏可见性",
-      "keys": ["Ctrl", "B"],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "B"
+        ],
+        "mac": [
+          "Cmd",
+          "B"
+        ]
+      },
       "category": "view",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -487,7 +875,18 @@
       "id": "vscode-toggle-explorer",
       "action": "Show Explorer",
       "action_zh": "显示资源管理器",
-      "keys": ["Ctrl", "Shift", "E"],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "Shift",
+          "E"
+        ],
+        "mac": [
+          "Cmd",
+          "Shift",
+          "E"
+        ]
+      },
       "category": "view",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -499,7 +898,18 @@
       "id": "vscode-toggle-source-control",
       "action": "Show Source Control",
       "action_zh": "显示源代码管理",
-      "keys": ["Ctrl", "Shift", "G"],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "Shift",
+          "G"
+        ],
+        "mac": [
+          "Cmd",
+          "Shift",
+          "G"
+        ]
+      },
       "category": "git",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -511,7 +921,18 @@
       "id": "vscode-toggle-extensions",
       "action": "Show Extensions",
       "action_zh": "显示扩展",
-      "keys": ["Ctrl", "Shift", "X"],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "Shift",
+          "X"
+        ],
+        "mac": [
+          "Cmd",
+          "Shift",
+          "X"
+        ]
+      },
       "category": "view",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -523,7 +944,16 @@
       "id": "vscode-zoom-in",
       "action": "Zoom In",
       "action_zh": "放大",
-      "keys": ["Ctrl", "="],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "="
+        ],
+        "mac": [
+          "Cmd",
+          "="
+        ]
+      },
       "category": "view",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -535,7 +965,16 @@
       "id": "vscode-zoom-out",
       "action": "Zoom Out",
       "action_zh": "缩小",
-      "keys": ["Ctrl", "-"],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "-"
+        ],
+        "mac": [
+          "Cmd",
+          "-"
+        ]
+      },
       "category": "view",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -547,7 +986,16 @@
       "id": "vscode-split-editor",
       "action": "Split Editor",
       "action_zh": "拆分编辑器",
-      "keys": ["Ctrl", "\\"],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "\\"
+        ],
+        "mac": [
+          "Cmd",
+          "\\"
+        ]
+      },
       "category": "view",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -559,7 +1007,16 @@
       "id": "vscode-focus-group-1",
       "action": "Focus First Editor Group",
       "action_zh": "聚焦第一编辑器组",
-      "keys": ["Ctrl", "1"],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "1"
+        ],
+        "mac": [
+          "Cmd",
+          "1"
+        ]
+      },
       "category": "view",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -571,7 +1028,18 @@
       "id": "vscode-new-terminal",
       "action": "New Terminal",
       "action_zh": "新建终端",
-      "keys": ["Ctrl", "Shift", "`"],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "Shift",
+          "`"
+        ],
+        "mac": [
+          "Cmd",
+          "Shift",
+          "`"
+        ]
+      },
       "category": "terminal",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -583,7 +1051,14 @@
       "id": "vscode-start-debugging",
       "action": "Start Debugging",
       "action_zh": "开始调试",
-      "keys": ["F5"],
+      "keys": {
+        "windows": [
+          "F5"
+        ],
+        "mac": [
+          "F5"
+        ]
+      },
       "category": "debug",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -595,7 +1070,16 @@
       "id": "vscode-run-without-debugging",
       "action": "Run Without Debugging",
       "action_zh": "不调试运行",
-      "keys": ["Ctrl", "F5"],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "F5"
+        ],
+        "mac": [
+          "Cmd",
+          "F5"
+        ]
+      },
       "category": "debug",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -607,7 +1091,16 @@
       "id": "vscode-stop-debugging",
       "action": "Stop Debugging",
       "action_zh": "停止调试",
-      "keys": ["Shift", "F5"],
+      "keys": {
+        "windows": [
+          "Shift",
+          "F5"
+        ],
+        "mac": [
+          "Shift",
+          "F5"
+        ]
+      },
       "category": "debug",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -619,7 +1112,14 @@
       "id": "vscode-step-over",
       "action": "Step Over",
       "action_zh": "单步跳过",
-      "keys": ["F10"],
+      "keys": {
+        "windows": [
+          "F10"
+        ],
+        "mac": [
+          "F10"
+        ]
+      },
       "category": "debug",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -631,7 +1131,14 @@
       "id": "vscode-step-into",
       "action": "Step Into",
       "action_zh": "单步调试进入",
-      "keys": ["F11"],
+      "keys": {
+        "windows": [
+          "F11"
+        ],
+        "mac": [
+          "F11"
+        ]
+      },
       "category": "debug",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -643,7 +1150,16 @@
       "id": "vscode-step-out",
       "action": "Step Out",
       "action_zh": "单步跳出",
-      "keys": ["Shift", "F11"],
+      "keys": {
+        "windows": [
+          "Shift",
+          "F11"
+        ],
+        "mac": [
+          "Shift",
+          "F11"
+        ]
+      },
       "category": "debug",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -655,7 +1171,14 @@
       "id": "vscode-toggle-breakpoint",
       "action": "Toggle Breakpoint",
       "action_zh": "切换断点",
-      "keys": ["F9"],
+      "keys": {
+        "windows": [
+          "F9"
+        ],
+        "mac": [
+          "F9"
+        ]
+      },
       "category": "debug",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -667,7 +1190,18 @@
       "id": "vscode-show-problems",
       "action": "Show Problems Panel",
       "action_zh": "显示问题面板",
-      "keys": ["Ctrl", "Shift", "M"],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "Shift",
+          "M"
+        ],
+        "mac": [
+          "Cmd",
+          "Shift",
+          "M"
+        ]
+      },
       "category": "view",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -679,7 +1213,16 @@
       "id": "vscode-trigger-suggest",
       "action": "Trigger Suggest",
       "action_zh": "触发建议",
-      "keys": ["Ctrl", "Space"],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "Space"
+        ],
+        "mac": [
+          "Ctrl",
+          "Space"
+        ]
+      },
       "category": "editing",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -691,7 +1234,16 @@
       "id": "vscode-quick-fix",
       "action": "Quick Fix",
       "action_zh": "快速修复",
-      "keys": ["Ctrl", "."],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "."
+        ],
+        "mac": [
+          "Cmd",
+          "."
+        ]
+      },
       "category": "editing",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -703,7 +1255,20 @@
       "id": "vscode-show-hover",
       "action": "Show Hover Info",
       "action_zh": "显示悬停信息",
-      "keys": ["Ctrl", "K", "Ctrl", "I"],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "K",
+          "Ctrl",
+          "I"
+        ],
+        "mac": [
+          "Cmd",
+          "K",
+          "Cmd",
+          "I"
+        ]
+      },
       "category": "navigation",
       "difficulty": 3,
       "mouse_equivalent": {
@@ -715,7 +1280,16 @@
       "id": "vscode-open-settings",
       "action": "Open Settings",
       "action_zh": "打开设置",
-      "keys": ["Ctrl", ","],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          ","
+        ],
+        "mac": [
+          "Cmd",
+          ","
+        ]
+      },
       "category": "navigation",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -727,7 +1301,20 @@
       "id": "vscode-open-keyboard-shortcuts",
       "action": "Open Keyboard Shortcuts",
       "action_zh": "打开键盘快捷键",
-      "keys": ["Ctrl", "K", "Ctrl", "S"],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "K",
+          "Ctrl",
+          "S"
+        ],
+        "mac": [
+          "Cmd",
+          "K",
+          "Cmd",
+          "S"
+        ]
+      },
       "category": "navigation",
       "difficulty": 2,
       "mouse_equivalent": {

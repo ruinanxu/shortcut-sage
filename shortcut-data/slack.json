@@ -1,13 +1,21 @@
 {
   "app": "slack",
-  "platform": "windows",
   "version": "1.0.0",
   "shortcuts": [
     {
       "id": "slack-quick-switcher",
       "action": "Open Quick Switcher",
       "action_zh": "打开快速切换器",
-      "keys": ["Ctrl", "K"],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "K"
+        ],
+        "mac": [
+          "Cmd",
+          "K"
+        ]
+      },
       "category": "navigation",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -19,7 +27,16 @@
       "id": "slack-search",
       "action": "Open Search",
       "action_zh": "打开搜索",
-      "keys": ["Ctrl", "F"],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "F"
+        ],
+        "mac": [
+          "Cmd",
+          "F"
+        ]
+      },
       "category": "navigation",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -31,7 +48,18 @@
       "id": "slack-next-unread",
       "action": "Move to Next Unread Channel or DM",
       "action_zh": "跳转到下一个未读频道或私信",
-      "keys": ["Alt", "Shift", "↓"],
+      "keys": {
+        "windows": [
+          "Alt",
+          "Shift",
+          "↓"
+        ],
+        "mac": [
+          "Option",
+          "Shift",
+          "↓"
+        ]
+      },
       "category": "navigation",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -43,7 +71,18 @@
       "id": "slack-prev-unread",
       "action": "Move to Previous Unread Channel or DM",
       "action_zh": "跳转到上一个未读频道或私信",
-      "keys": ["Alt", "Shift", "↑"],
+      "keys": {
+        "windows": [
+          "Alt",
+          "Shift",
+          "↑"
+        ],
+        "mac": [
+          "Option",
+          "Shift",
+          "↑"
+        ]
+      },
       "category": "navigation",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -55,7 +94,16 @@
       "id": "slack-next-channel",
       "action": "Go to Next Channel or DM",
       "action_zh": "跳转到下一个频道或私信",
-      "keys": ["Alt", "↓"],
+      "keys": {
+        "windows": [
+          "Alt",
+          "↓"
+        ],
+        "mac": [
+          "Option",
+          "↓"
+        ]
+      },
       "category": "navigation",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -67,7 +115,16 @@
       "id": "slack-prev-channel",
       "action": "Go to Previous Channel or DM",
       "action_zh": "跳转到上一个频道或私信",
-      "keys": ["Alt", "↑"],
+      "keys": {
+        "windows": [
+          "Alt",
+          "↑"
+        ],
+        "mac": [
+          "Option",
+          "↑"
+        ]
+      },
       "category": "navigation",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -79,7 +136,16 @@
       "id": "slack-go-back",
       "action": "Go Back in Navigation History",
       "action_zh": "后退导航历史",
-      "keys": ["Alt", "←"],
+      "keys": {
+        "windows": [
+          "Alt",
+          "←"
+        ],
+        "mac": [
+          "Option",
+          "←"
+        ]
+      },
       "category": "navigation",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -91,7 +157,16 @@
       "id": "slack-go-forward",
       "action": "Go Forward in Navigation History",
       "action_zh": "前进导航历史",
-      "keys": ["Alt", "→"],
+      "keys": {
+        "windows": [
+          "Alt",
+          "→"
+        ],
+        "mac": [
+          "Option",
+          "→"
+        ]
+      },
       "category": "navigation",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -103,7 +178,18 @@
       "id": "slack-open-unreads",
       "action": "Open All Unreads View",
       "action_zh": "打开所有未读视图",
-      "keys": ["Ctrl", "Shift", "A"],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "Shift",
+          "A"
+        ],
+        "mac": [
+          "Cmd",
+          "Shift",
+          "A"
+        ]
+      },
       "category": "navigation",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -115,7 +201,18 @@
       "id": "slack-open-dms",
       "action": "Open Direct Messages",
       "action_zh": "打开私信列表",
-      "keys": ["Ctrl", "Shift", "K"],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "Shift",
+          "K"
+        ],
+        "mac": [
+          "Cmd",
+          "Shift",
+          "K"
+        ]
+      },
       "category": "navigation",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -127,7 +224,18 @@
       "id": "slack-open-activity",
       "action": "Open Activity View",
       "action_zh": "打开活动视图",
-      "keys": ["Ctrl", "Shift", "3"],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "Shift",
+          "3"
+        ],
+        "mac": [
+          "Cmd",
+          "Shift",
+          "3"
+        ]
+      },
       "category": "navigation",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -139,7 +247,18 @@
       "id": "slack-open-threads",
       "action": "Open Threads View",
       "action_zh": "打开线程视图",
-      "keys": ["Ctrl", "Shift", "T"],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "Shift",
+          "T"
+        ],
+        "mac": [
+          "Cmd",
+          "Shift",
+          "T"
+        ]
+      },
       "category": "navigation",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -151,7 +270,16 @@
       "id": "slack-jump-to-unread",
       "action": "Jump to Oldest Unread Message",
       "action_zh": "跳转到最早的未读消息",
-      "keys": ["Ctrl", "J"],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "J"
+        ],
+        "mac": [
+          "Cmd",
+          "J"
+        ]
+      },
       "category": "navigation",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -163,7 +291,16 @@
       "id": "slack-keyboard-shortcuts",
       "action": "Open Keyboard Shortcuts",
       "action_zh": "打开键盘快捷键列表",
-      "keys": ["Ctrl", "/"],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "/"
+        ],
+        "mac": [
+          "Cmd",
+          "/"
+        ]
+      },
       "category": "navigation",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -175,7 +312,16 @@
       "id": "slack-open-preferences",
       "action": "Open Preferences",
       "action_zh": "打开首选项",
-      "keys": ["Ctrl", ","],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          ","
+        ],
+        "mac": [
+          "Cmd",
+          ","
+        ]
+      },
       "category": "navigation",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -187,7 +333,16 @@
       "id": "slack-mark-all-read",
       "action": "Mark All Messages as Read",
       "action_zh": "将所有消息标记为已读",
-      "keys": ["Shift", "Esc"],
+      "keys": {
+        "windows": [
+          "Shift",
+          "Esc"
+        ],
+        "mac": [
+          "Shift",
+          "Esc"
+        ]
+      },
       "category": "navigation",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -199,7 +354,14 @@
       "id": "slack-mark-channel-read",
       "action": "Mark Channel as Read",
       "action_zh": "将频道标记为已读",
-      "keys": ["Esc"],
+      "keys": {
+        "windows": [
+          "Esc"
+        ],
+        "mac": [
+          "Esc"
+        ]
+      },
       "category": "navigation",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -211,7 +373,16 @@
       "id": "slack-focus-next-section",
       "action": "Move Focus to Next Section",
       "action_zh": "将焦点移动到下一个区域",
-      "keys": ["Ctrl", "F6"],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "F6"
+        ],
+        "mac": [
+          "Cmd",
+          "F6"
+        ]
+      },
       "category": "navigation",
       "difficulty": 3,
       "mouse_equivalent": {
@@ -223,7 +394,18 @@
       "id": "slack-focus-prev-section",
       "action": "Move Focus to Previous Section",
       "action_zh": "将焦点移动到上一个区域",
-      "keys": ["Ctrl", "Shift", "F6"],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "Shift",
+          "F6"
+        ],
+        "mac": [
+          "Cmd",
+          "Shift",
+          "F6"
+        ]
+      },
       "category": "navigation",
       "difficulty": 3,
       "mouse_equivalent": {
@@ -235,7 +417,14 @@
       "id": "slack-send-message",
       "action": "Send Message",
       "action_zh": "发送消息",
-      "keys": ["Enter"],
+      "keys": {
+        "windows": [
+          "Enter"
+        ],
+        "mac": [
+          "Enter"
+        ]
+      },
       "category": "messaging",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -247,7 +436,16 @@
       "id": "slack-new-line",
       "action": "Create New Line in Message",
       "action_zh": "在消息中换行",
-      "keys": ["Shift", "Enter"],
+      "keys": {
+        "windows": [
+          "Shift",
+          "Enter"
+        ],
+        "mac": [
+          "Shift",
+          "Enter"
+        ]
+      },
       "category": "messaging",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -259,7 +457,14 @@
       "id": "slack-edit-last-message",
       "action": "Edit Your Last Message",
       "action_zh": "编辑上一条消息",
-      "keys": ["↑"],
+      "keys": {
+        "windows": [
+          "↑"
+        ],
+        "mac": [
+          "↑"
+        ]
+      },
       "category": "messaging",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -271,7 +476,18 @@
       "id": "slack-open-emoji-picker",
       "action": "Open Emoji Picker",
       "action_zh": "打开表情符号选择器",
-      "keys": ["Ctrl", "Shift", "\\"],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "Shift",
+          "\\"
+        ],
+        "mac": [
+          "Cmd",
+          "Shift",
+          "\\"
+        ]
+      },
       "category": "messaging",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -283,7 +499,18 @@
       "id": "slack-add-reaction",
       "action": "Add Emoji Reaction to Last Message",
       "action_zh": "给最后一条消息添加表情回应",
-      "keys": ["Ctrl", "Shift", "\\"],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "Shift",
+          "\\"
+        ],
+        "mac": [
+          "Cmd",
+          "Shift",
+          "\\"
+        ]
+      },
       "category": "messaging",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -295,7 +522,16 @@
       "id": "slack-upload-file",
       "action": "Upload a File",
       "action_zh": "上传文件",
-      "keys": ["Ctrl", "U"],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "U"
+        ],
+        "mac": [
+          "Cmd",
+          "U"
+        ]
+      },
       "category": "messaging",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -307,7 +543,16 @@
       "id": "slack-new-message",
       "action": "Start a New Message",
       "action_zh": "开始新消息",
-      "keys": ["Ctrl", "N"],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "N"
+        ],
+        "mac": [
+          "Cmd",
+          "N"
+        ]
+      },
       "category": "messaging",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -319,7 +564,16 @@
       "id": "slack-bold",
       "action": "Bold Text",
       "action_zh": "加粗文本",
-      "keys": ["Ctrl", "B"],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "B"
+        ],
+        "mac": [
+          "Cmd",
+          "B"
+        ]
+      },
       "category": "formatting",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -331,7 +585,16 @@
       "id": "slack-italic",
       "action": "Italic Text",
       "action_zh": "斜体文本",
-      "keys": ["Ctrl", "I"],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "I"
+        ],
+        "mac": [
+          "Cmd",
+          "I"
+        ]
+      },
       "category": "formatting",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -343,7 +606,18 @@
       "id": "slack-strikethrough",
       "action": "Strikethrough Text",
       "action_zh": "删除线文本",
-      "keys": ["Ctrl", "Shift", "X"],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "Shift",
+          "X"
+        ],
+        "mac": [
+          "Cmd",
+          "Shift",
+          "X"
+        ]
+      },
       "category": "formatting",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -355,7 +629,18 @@
       "id": "slack-code",
       "action": "Inline Code",
       "action_zh": "行内代码",
-      "keys": ["Ctrl", "Shift", "C"],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "Shift",
+          "C"
+        ],
+        "mac": [
+          "Cmd",
+          "Shift",
+          "C"
+        ]
+      },
       "category": "formatting",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -367,7 +652,20 @@
       "id": "slack-code-block",
       "action": "Code Block",
       "action_zh": "代码块",
-      "keys": ["Ctrl", "Alt", "Shift", "C"],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "Alt",
+          "Shift",
+          "C"
+        ],
+        "mac": [
+          "Cmd",
+          "Option",
+          "Shift",
+          "C"
+        ]
+      },
       "category": "formatting",
       "difficulty": 3,
       "mouse_equivalent": {
@@ -379,7 +677,18 @@
       "id": "slack-blockquote",
       "action": "Blockquote",
       "action_zh": "块引用",
-      "keys": ["Ctrl", "Shift", "9"],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "Shift",
+          "9"
+        ],
+        "mac": [
+          "Cmd",
+          "Shift",
+          "9"
+        ]
+      },
       "category": "formatting",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -391,7 +700,18 @@
       "id": "slack-ordered-list",
       "action": "Ordered List",
       "action_zh": "有序列表",
-      "keys": ["Ctrl", "Shift", "7"],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "Shift",
+          "7"
+        ],
+        "mac": [
+          "Cmd",
+          "Shift",
+          "7"
+        ]
+      },
       "category": "formatting",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -403,7 +723,18 @@
       "id": "slack-bullet-list",
       "action": "Bullet List",
       "action_zh": "无序列表",
-      "keys": ["Ctrl", "Shift", "8"],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "Shift",
+          "8"
+        ],
+        "mac": [
+          "Cmd",
+          "Shift",
+          "8"
+        ]
+      },
       "category": "formatting",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -415,7 +746,18 @@
       "id": "slack-start-call",
       "action": "Start a Huddle",
       "action_zh": "开始临时通话",
-      "keys": ["Ctrl", "Shift", "H"],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "Shift",
+          "H"
+        ],
+        "mac": [
+          "Cmd",
+          "Shift",
+          "H"
+        ]
+      },
       "category": "calls",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -427,7 +769,14 @@
       "id": "slack-mute-call",
       "action": "Toggle Mute in Huddle/Call",
       "action_zh": "切换通话静音",
-      "keys": ["M"],
+      "keys": {
+        "windows": [
+          "M"
+        ],
+        "mac": [
+          "M"
+        ]
+      },
       "category": "calls",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -439,7 +788,14 @@
       "id": "slack-toggle-video",
       "action": "Toggle Video in Call",
       "action_zh": "切换通话视频",
-      "keys": ["V"],
+      "keys": {
+        "windows": [
+          "V"
+        ],
+        "mac": [
+          "V"
+        ]
+      },
       "category": "calls",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -451,7 +807,14 @@
       "id": "slack-accept-call",
       "action": "Accept Incoming Call",
       "action_zh": "接受来电",
-      "keys": ["Y"],
+      "keys": {
+        "windows": [
+          "Y"
+        ],
+        "mac": [
+          "Y"
+        ]
+      },
       "category": "calls",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -463,7 +826,14 @@
       "id": "slack-decline-call",
       "action": "Decline Incoming Call",
       "action_zh": "拒绝来电",
-      "keys": ["N"],
+      "keys": {
+        "windows": [
+          "N"
+        ],
+        "mac": [
+          "N"
+        ]
+      },
       "category": "calls",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -475,7 +845,16 @@
       "id": "slack-search-channel",
       "action": "Search in Current Channel",
       "action_zh": "在当前频道中搜索",
-      "keys": ["Ctrl", "F"],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "F"
+        ],
+        "mac": [
+          "Cmd",
+          "F"
+        ]
+      },
       "category": "navigation",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -487,7 +866,18 @@
       "id": "slack-open-channel-details",
       "action": "Open Channel Details",
       "action_zh": "打开频道详情",
-      "keys": ["Ctrl", "Shift", "I"],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "Shift",
+          "I"
+        ],
+        "mac": [
+          "Cmd",
+          "Shift",
+          "I"
+        ]
+      },
       "category": "navigation",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -499,7 +889,18 @@
       "id": "slack-set-status",
       "action": "Set Your Status",
       "action_zh": "设置您的状态",
-      "keys": ["Ctrl", "Shift", "Y"],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "Shift",
+          "Y"
+        ],
+        "mac": [
+          "Cmd",
+          "Shift",
+          "Y"
+        ]
+      },
       "category": "navigation",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -511,7 +912,18 @@
       "id": "slack-do-not-disturb",
       "action": "Toggle Do Not Disturb",
       "action_zh": "切换免打扰模式",
-      "keys": ["Ctrl", "Shift", "D"],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "Shift",
+          "D"
+        ],
+        "mac": [
+          "Cmd",
+          "Shift",
+          "D"
+        ]
+      },
       "category": "accessibility",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -523,7 +935,16 @@
       "id": "slack-zoom-in",
       "action": "Zoom In",
       "action_zh": "放大",
-      "keys": ["Ctrl", "+"],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "+"
+        ],
+        "mac": [
+          "Cmd",
+          "+"
+        ]
+      },
       "category": "accessibility",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -535,7 +956,16 @@
       "id": "slack-zoom-out",
       "action": "Zoom Out",
       "action_zh": "缩小",
-      "keys": ["Ctrl", "-"],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "-"
+        ],
+        "mac": [
+          "Cmd",
+          "-"
+        ]
+      },
       "category": "accessibility",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -547,7 +977,16 @@
       "id": "slack-reset-zoom",
       "action": "Reset Zoom",
       "action_zh": "重置缩放",
-      "keys": ["Ctrl", "0"],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "0"
+        ],
+        "mac": [
+          "Cmd",
+          "0"
+        ]
+      },
       "category": "accessibility",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -559,7 +998,18 @@
       "id": "slack-toggle-sidebar",
       "action": "Toggle Sidebar",
       "action_zh": "切换侧边栏",
-      "keys": ["Ctrl", "Shift", "D"],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "Shift",
+          "D"
+        ],
+        "mac": [
+          "Cmd",
+          "Shift",
+          "D"
+        ]
+      },
       "category": "navigation",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -571,7 +1021,18 @@
       "id": "slack-open-channel-browser",
       "action": "Open Channel Browser",
       "action_zh": "打开频道浏览器",
-      "keys": ["Ctrl", "Shift", "L"],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "Shift",
+          "L"
+        ],
+        "mac": [
+          "Cmd",
+          "Shift",
+          "L"
+        ]
+      },
       "category": "navigation",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -583,7 +1044,18 @@
       "id": "slack-create-snippet",
       "action": "Create a Text Snippet",
       "action_zh": "创建文本片段",
-      "keys": ["Ctrl", "Shift", "Enter"],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "Shift",
+          "Enter"
+        ],
+        "mac": [
+          "Cmd",
+          "Shift",
+          "Enter"
+        ]
+      },
       "category": "messaging",
       "difficulty": 3,
       "mouse_equivalent": {

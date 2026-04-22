@@ -1,13 +1,21 @@
 {
   "app": "notion",
-  "platform": "windows",
   "version": "1.0.0",
   "shortcuts": [
     {
       "id": "notion-search-inside-page",
       "action": "Search Inside Page",
       "action_zh": "在页面内搜索",
-      "keys": ["Ctrl", "F"],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "F"
+        ],
+        "mac": [
+          "Cmd",
+          "F"
+        ]
+      },
       "category": "navigation",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -19,7 +27,16 @@
       "id": "notion-open-search",
       "action": "Open Search / Jump to Page",
       "action_zh": "打开搜索/跳转页面",
-      "keys": ["Ctrl", "P"],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "P"
+        ],
+        "mac": [
+          "Cmd",
+          "P"
+        ]
+      },
       "category": "navigation",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -31,7 +48,16 @@
       "id": "notion-copy-page-url",
       "action": "Copy Page URL",
       "action_zh": "复制页面链接",
-      "keys": ["Ctrl", "L"],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "L"
+        ],
+        "mac": [
+          "Cmd",
+          "L"
+        ]
+      },
       "category": "navigation",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -43,7 +69,16 @@
       "id": "notion-navigate-back",
       "action": "Navigate Back",
       "action_zh": "后退",
-      "keys": ["Ctrl", "["],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "["
+        ],
+        "mac": [
+          "Cmd",
+          "["
+        ]
+      },
       "category": "navigation",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -55,7 +90,16 @@
       "id": "notion-navigate-forward",
       "action": "Navigate Forward",
       "action_zh": "前进",
-      "keys": ["Ctrl", "]"],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "]"
+        ],
+        "mac": [
+          "Cmd",
+          "]"
+        ]
+      },
       "category": "navigation",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -67,7 +111,16 @@
       "id": "notion-previous-database-page",
       "action": "Previous Database Page (Peek View)",
       "action_zh": "上一个数据库页面（预览模式）",
-      "keys": ["Ctrl", "K"],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "K"
+        ],
+        "mac": [
+          "Cmd",
+          "K"
+        ]
+      },
       "category": "navigation",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -79,7 +132,16 @@
       "id": "notion-next-database-page",
       "action": "Next Database Page (Peek View)",
       "action_zh": "下一个数据库页面（预览模式）",
-      "keys": ["Ctrl", "J"],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "J"
+        ],
+        "mac": [
+          "Cmd",
+          "J"
+        ]
+      },
       "category": "navigation",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -91,7 +153,18 @@
       "id": "notion-toggle-dark-mode",
       "action": "Toggle Dark / Light Mode",
       "action_zh": "切换深色/浅色模式",
-      "keys": ["Ctrl", "Shift", "L"],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "Shift",
+          "L"
+        ],
+        "mac": [
+          "Cmd",
+          "Shift",
+          "L"
+        ]
+      },
       "category": "navigation",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -103,7 +176,16 @@
       "id": "notion-new-page",
       "action": "Create New Page",
       "action_zh": "新建页面",
-      "keys": ["Ctrl", "N"],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "N"
+        ],
+        "mac": [
+          "Cmd",
+          "N"
+        ]
+      },
       "category": "navigation",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -115,7 +197,18 @@
       "id": "notion-new-window",
       "action": "Open New Notion Window",
       "action_zh": "打开新的Notion窗口",
-      "keys": ["Ctrl", "Shift", "N"],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "Shift",
+          "N"
+        ],
+        "mac": [
+          "Cmd",
+          "Shift",
+          "N"
+        ]
+      },
       "category": "navigation",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -127,7 +220,16 @@
       "id": "notion-new-tab",
       "action": "Create New Tab",
       "action_zh": "新建标签页",
-      "keys": ["Ctrl", "T"],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "T"
+        ],
+        "mac": [
+          "Cmd",
+          "T"
+        ]
+      },
       "category": "navigation",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -139,7 +241,18 @@
       "id": "notion-go-up-hierarchy",
       "action": "Go Up One Hierarchy Level",
       "action_zh": "返回上一层级",
-      "keys": ["Ctrl", "Shift", "U"],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "Shift",
+          "U"
+        ],
+        "mac": [
+          "Cmd",
+          "Shift",
+          "U"
+        ]
+      },
       "category": "navigation",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -151,7 +264,16 @@
       "id": "notion-bold",
       "action": "Bold Selected Text",
       "action_zh": "加粗选中文本",
-      "keys": ["Ctrl", "B"],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "B"
+        ],
+        "mac": [
+          "Cmd",
+          "B"
+        ]
+      },
       "category": "formatting",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -163,7 +285,16 @@
       "id": "notion-italic",
       "action": "Italicize Selected Text",
       "action_zh": "斜体选中文本",
-      "keys": ["Ctrl", "I"],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "I"
+        ],
+        "mac": [
+          "Cmd",
+          "I"
+        ]
+      },
       "category": "formatting",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -175,7 +306,16 @@
       "id": "notion-underline",
       "action": "Underline Selected Text",
       "action_zh": "给选中文本加下划线",
-      "keys": ["Ctrl", "U"],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "U"
+        ],
+        "mac": [
+          "Cmd",
+          "U"
+        ]
+      },
       "category": "formatting",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -187,7 +327,18 @@
       "id": "notion-strikethrough",
       "action": "Strikethrough Selected Text",
       "action_zh": "给选中文本加删除线",
-      "keys": ["Ctrl", "Shift", "S"],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "Shift",
+          "S"
+        ],
+        "mac": [
+          "Cmd",
+          "Shift",
+          "S"
+        ]
+      },
       "category": "formatting",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -199,7 +350,16 @@
       "id": "notion-add-link",
       "action": "Add Link to Selected Text",
       "action_zh": "给选中文本添加链接",
-      "keys": ["Ctrl", "K"],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "K"
+        ],
+        "mac": [
+          "Cmd",
+          "K"
+        ]
+      },
       "category": "formatting",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -211,7 +371,16 @@
       "id": "notion-inline-code",
       "action": "Inline Code for Selected Text",
       "action_zh": "将选中文本设为行内代码",
-      "keys": ["Ctrl", "E"],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "E"
+        ],
+        "mac": [
+          "Cmd",
+          "E"
+        ]
+      },
       "category": "formatting",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -223,7 +392,18 @@
       "id": "notion-create-comment",
       "action": "Create Comment",
       "action_zh": "创建评论",
-      "keys": ["Ctrl", "Shift", "M"],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "Shift",
+          "M"
+        ],
+        "mac": [
+          "Cmd",
+          "Shift",
+          "M"
+        ]
+      },
       "category": "editing",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -235,7 +415,16 @@
       "id": "notion-line-break",
       "action": "Create Line Break",
       "action_zh": "创建换行",
-      "keys": ["Shift", "Enter"],
+      "keys": {
+        "windows": [
+          "Shift",
+          "Enter"
+        ],
+        "mac": [
+          "Shift",
+          "Enter"
+        ]
+      },
       "category": "editing",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -247,7 +436,14 @@
       "id": "notion-indent",
       "action": "Indent / Nest Content",
       "action_zh": "缩进/嵌套内容",
-      "keys": ["Tab"],
+      "keys": {
+        "windows": [
+          "Tab"
+        ],
+        "mac": [
+          "Tab"
+        ]
+      },
       "category": "editing",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -259,7 +455,16 @@
       "id": "notion-unindent",
       "action": "Un-nest Content",
       "action_zh": "取消缩进/嵌套",
-      "keys": ["Shift", "Tab"],
+      "keys": {
+        "windows": [
+          "Shift",
+          "Tab"
+        ],
+        "mac": [
+          "Shift",
+          "Tab"
+        ]
+      },
       "category": "editing",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -271,7 +476,18 @@
       "id": "notion-block-text",
       "action": "Create Text Block",
       "action_zh": "创建文本块",
-      "keys": ["Ctrl", "Shift", "0"],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "Shift",
+          "0"
+        ],
+        "mac": [
+          "Cmd",
+          "Option",
+          "0"
+        ]
+      },
       "category": "blocks",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -283,7 +499,18 @@
       "id": "notion-heading-1",
       "action": "Create H1 Heading",
       "action_zh": "创建一级标题",
-      "keys": ["Ctrl", "Shift", "1"],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "Shift",
+          "1"
+        ],
+        "mac": [
+          "Cmd",
+          "Option",
+          "1"
+        ]
+      },
       "category": "blocks",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -295,7 +522,18 @@
       "id": "notion-heading-2",
       "action": "Create H2 Heading",
       "action_zh": "创建二级标题",
-      "keys": ["Ctrl", "Shift", "2"],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "Shift",
+          "2"
+        ],
+        "mac": [
+          "Cmd",
+          "Option",
+          "2"
+        ]
+      },
       "category": "blocks",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -307,7 +545,18 @@
       "id": "notion-heading-3",
       "action": "Create H3 Heading",
       "action_zh": "创建三级标题",
-      "keys": ["Ctrl", "Shift", "3"],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "Shift",
+          "3"
+        ],
+        "mac": [
+          "Cmd",
+          "Option",
+          "3"
+        ]
+      },
       "category": "blocks",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -319,7 +568,18 @@
       "id": "notion-todo-checkbox",
       "action": "Create To-Do Checkbox",
       "action_zh": "创建待办事项",
-      "keys": ["Ctrl", "Shift", "4"],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "Shift",
+          "4"
+        ],
+        "mac": [
+          "Cmd",
+          "Option",
+          "4"
+        ]
+      },
       "category": "blocks",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -331,7 +591,18 @@
       "id": "notion-bulleted-list",
       "action": "Create Bulleted List",
       "action_zh": "创建无序列表",
-      "keys": ["Ctrl", "Shift", "5"],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "Shift",
+          "5"
+        ],
+        "mac": [
+          "Cmd",
+          "Option",
+          "5"
+        ]
+      },
       "category": "blocks",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -343,7 +614,18 @@
       "id": "notion-numbered-list",
       "action": "Create Numbered List",
       "action_zh": "创建有序列表",
-      "keys": ["Ctrl", "Shift", "6"],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "Shift",
+          "6"
+        ],
+        "mac": [
+          "Cmd",
+          "Option",
+          "6"
+        ]
+      },
       "category": "blocks",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -355,7 +637,18 @@
       "id": "notion-toggle-list",
       "action": "Create Toggle List",
       "action_zh": "创建折叠列表",
-      "keys": ["Ctrl", "Shift", "7"],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "Shift",
+          "7"
+        ],
+        "mac": [
+          "Cmd",
+          "Option",
+          "7"
+        ]
+      },
       "category": "blocks",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -367,7 +660,18 @@
       "id": "notion-code-block",
       "action": "Create Code Block",
       "action_zh": "创建代码块",
-      "keys": ["Ctrl", "Shift", "8"],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "Shift",
+          "8"
+        ],
+        "mac": [
+          "Cmd",
+          "Option",
+          "8"
+        ]
+      },
       "category": "blocks",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -379,7 +683,18 @@
       "id": "notion-new-subpage",
       "action": "Create New Page / Turn Line into Page",
       "action_zh": "创建新页面/将当前行转为页面",
-      "keys": ["Ctrl", "Shift", "9"],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "Shift",
+          "9"
+        ],
+        "mac": [
+          "Cmd",
+          "Option",
+          "9"
+        ]
+      },
       "category": "blocks",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -391,7 +706,16 @@
       "id": "notion-zoom-in",
       "action": "Zoom In",
       "action_zh": "放大",
-      "keys": ["Ctrl", "+"],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "+"
+        ],
+        "mac": [
+          "Cmd",
+          "+"
+        ]
+      },
       "category": "navigation",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -403,7 +727,16 @@
       "id": "notion-zoom-out",
       "action": "Zoom Out",
       "action_zh": "缩小",
-      "keys": ["Ctrl", "-"],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "-"
+        ],
+        "mac": [
+          "Cmd",
+          "-"
+        ]
+      },
       "category": "navigation",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -415,7 +748,16 @@
       "id": "notion-fill-cells-right",
       "action": "Fill Cells Right (Table)",
       "action_zh": "向右填充单元格（表格）",
-      "keys": ["Ctrl", "R"],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "R"
+        ],
+        "mac": [
+          "Cmd",
+          "R"
+        ]
+      },
       "category": "editing",
       "difficulty": 3,
       "mouse_equivalent": {
@@ -427,7 +769,16 @@
       "id": "notion-fill-cells-down",
       "action": "Fill Cells Down (Table)",
       "action_zh": "向下填充单元格（表格）",
-      "keys": ["Ctrl", "D"],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "D"
+        ],
+        "mac": [
+          "Cmd",
+          "D"
+        ]
+      },
       "category": "editing",
       "difficulty": 3,
       "mouse_equivalent": {
@@ -439,7 +790,14 @@
       "id": "notion-select-block",
       "action": "Select Current Block",
       "action_zh": "选中当前块",
-      "keys": ["Escape"],
+      "keys": {
+        "windows": [
+          "Escape"
+        ],
+        "mac": [
+          "Escape"
+        ]
+      },
       "category": "blocks",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -451,7 +809,16 @@
       "id": "notion-select-all-blocks",
       "action": "Select Block Cursor Is In",
       "action_zh": "选中光标所在的块",
-      "keys": ["Ctrl", "A"],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "A"
+        ],
+        "mac": [
+          "Cmd",
+          "A"
+        ]
+      },
       "category": "blocks",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -463,7 +830,16 @@
       "id": "notion-expand-selection-up",
       "action": "Expand Selection Up",
       "action_zh": "向上扩展选区",
-      "keys": ["Shift", "Up"],
+      "keys": {
+        "windows": [
+          "Shift",
+          "Up"
+        ],
+        "mac": [
+          "Shift",
+          "Up"
+        ]
+      },
       "category": "blocks",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -475,7 +851,16 @@
       "id": "notion-expand-selection-down",
       "action": "Expand Selection Down",
       "action_zh": "向下扩展选区",
-      "keys": ["Shift", "Down"],
+      "keys": {
+        "windows": [
+          "Shift",
+          "Down"
+        ],
+        "mac": [
+          "Shift",
+          "Down"
+        ]
+      },
       "category": "blocks",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -487,7 +872,16 @@
       "id": "notion-duplicate-blocks",
       "action": "Duplicate Selected Blocks",
       "action_zh": "复制选中的块",
-      "keys": ["Ctrl", "D"],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "D"
+        ],
+        "mac": [
+          "Cmd",
+          "D"
+        ]
+      },
       "category": "blocks",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -499,7 +893,16 @@
       "id": "notion-edit-selected-blocks",
       "action": "Edit / Change Selected Blocks",
       "action_zh": "编辑/更改选中的块",
-      "keys": ["Ctrl", "/"],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "/"
+        ],
+        "mac": [
+          "Cmd",
+          "/"
+        ]
+      },
       "category": "blocks",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -511,7 +914,18 @@
       "id": "notion-expand-all-toggles",
       "action": "Expand / Close All Toggles",
       "action_zh": "展开/折叠所有折叠块",
-      "keys": ["Ctrl", "Alt", "T"],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "Alt",
+          "T"
+        ],
+        "mac": [
+          "Cmd",
+          "Option",
+          "T"
+        ]
+      },
       "category": "blocks",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -523,7 +937,18 @@
       "id": "notion-apply-last-color",
       "action": "Apply Last Text / Highlight Color",
       "action_zh": "应用最近使用的文字/高亮颜色",
-      "keys": ["Ctrl", "Shift", "H"],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "Shift",
+          "H"
+        ],
+        "mac": [
+          "Cmd",
+          "Shift",
+          "H"
+        ]
+      },
       "category": "formatting",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -535,7 +960,16 @@
       "id": "notion-modify-block",
       "action": "Modify Current Block",
       "action_zh": "修改当前块",
-      "keys": ["Ctrl", "Enter"],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "Enter"
+        ],
+        "mac": [
+          "Cmd",
+          "Enter"
+        ]
+      },
       "category": "blocks",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -547,7 +981,18 @@
       "id": "notion-move-block-up",
       "action": "Move Selected Block Up",
       "action_zh": "向上移动选中的块",
-      "keys": ["Ctrl", "Shift", "Up"],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "Shift",
+          "Up"
+        ],
+        "mac": [
+          "Cmd",
+          "Shift",
+          "Up"
+        ]
+      },
       "category": "blocks",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -559,7 +1004,18 @@
       "id": "notion-move-block-down",
       "action": "Move Selected Block Down",
       "action_zh": "向下移动选中的块",
-      "keys": ["Ctrl", "Shift", "Down"],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "Shift",
+          "Down"
+        ],
+        "mac": [
+          "Cmd",
+          "Shift",
+          "Down"
+        ]
+      },
       "category": "blocks",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -571,7 +1027,22 @@
       "id": "notion-markdown-bold",
       "action": "Bold Text (Markdown)",
       "action_zh": "加粗文本（Markdown）",
-      "keys": ["*", "*", "text", "*", "*"],
+      "keys": {
+        "windows": [
+          "*",
+          "*",
+          "text",
+          "*",
+          "*"
+        ],
+        "mac": [
+          "*",
+          "*",
+          "text",
+          "*",
+          "*"
+        ]
+      },
       "category": "markdown",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -583,7 +1054,18 @@
       "id": "notion-markdown-italic",
       "action": "Italicize Text (Markdown)",
       "action_zh": "斜体文本（Markdown）",
-      "keys": ["*", "text", "*"],
+      "keys": {
+        "windows": [
+          "*",
+          "text",
+          "*"
+        ],
+        "mac": [
+          "*",
+          "text",
+          "*"
+        ]
+      },
       "category": "markdown",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -595,7 +1077,16 @@
       "id": "notion-markdown-h1",
       "action": "H1 Heading (Markdown)",
       "action_zh": "一级标题（Markdown）",
-      "keys": ["#", "Space"],
+      "keys": {
+        "windows": [
+          "#",
+          "Space"
+        ],
+        "mac": [
+          "#",
+          "Space"
+        ]
+      },
       "category": "markdown",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -607,7 +1098,18 @@
       "id": "notion-markdown-h2",
       "action": "H2 Heading (Markdown)",
       "action_zh": "二级标题（Markdown）",
-      "keys": ["#", "#", "Space"],
+      "keys": {
+        "windows": [
+          "#",
+          "#",
+          "Space"
+        ],
+        "mac": [
+          "#",
+          "#",
+          "Space"
+        ]
+      },
       "category": "markdown",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -619,7 +1121,20 @@
       "id": "notion-markdown-h3",
       "action": "H3 Heading (Markdown)",
       "action_zh": "三级标题（Markdown）",
-      "keys": ["#", "#", "#", "Space"],
+      "keys": {
+        "windows": [
+          "#",
+          "#",
+          "#",
+          "Space"
+        ],
+        "mac": [
+          "#",
+          "#",
+          "#",
+          "Space"
+        ]
+      },
       "category": "markdown",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -631,7 +1146,16 @@
       "id": "notion-markdown-bullet",
       "action": "Bulleted List (Markdown)",
       "action_zh": "无序列表（Markdown）",
-      "keys": ["-", "Space"],
+      "keys": {
+        "windows": [
+          "-",
+          "Space"
+        ],
+        "mac": [
+          "-",
+          "Space"
+        ]
+      },
       "category": "markdown",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -643,7 +1167,18 @@
       "id": "notion-markdown-todo",
       "action": "To-Do Checkbox (Markdown)",
       "action_zh": "待办事项（Markdown）",
-      "keys": ["[", "]", "Space"],
+      "keys": {
+        "windows": [
+          "[",
+          "]",
+          "Space"
+        ],
+        "mac": [
+          "[",
+          "]",
+          "Space"
+        ]
+      },
       "category": "markdown",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -655,7 +1190,16 @@
       "id": "notion-markdown-toggle",
       "action": "Toggle List (Markdown)",
       "action_zh": "折叠列表（Markdown）",
-      "keys": [">", "Space"],
+      "keys": {
+        "windows": [
+          ">",
+          "Space"
+        ],
+        "mac": [
+          ">",
+          "Space"
+        ]
+      },
       "category": "markdown",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -667,7 +1211,16 @@
       "id": "notion-markdown-quote",
       "action": "Quote Block (Markdown)",
       "action_zh": "引用块（Markdown）",
-      "keys": ["\"", "Space"],
+      "keys": {
+        "windows": [
+          "\"",
+          "Space"
+        ],
+        "mac": [
+          "\"",
+          "Space"
+        ]
+      },
       "category": "markdown",
       "difficulty": 1,
       "mouse_equivalent": {

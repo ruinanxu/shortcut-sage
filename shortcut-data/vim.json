@@ -1,13 +1,19 @@
 {
   "app": "vim",
-  "platform": "windows",
   "version": "1.0.0",
   "shortcuts": [
     {
       "id": "vim-insert-before",
       "action": "Insert Before Cursor",
       "action_zh": "在光标前插入",
-      "keys": ["I"],
+      "keys": {
+        "windows": [
+          "I"
+        ],
+        "mac": [
+          "I"
+        ]
+      },
       "category": "mode",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -19,7 +25,14 @@
       "id": "vim-insert-after",
       "action": "Append After Cursor",
       "action_zh": "在光标后追加",
-      "keys": ["A"],
+      "keys": {
+        "windows": [
+          "A"
+        ],
+        "mac": [
+          "A"
+        ]
+      },
       "category": "mode",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -31,7 +44,16 @@
       "id": "vim-insert-line-start",
       "action": "Insert at Line Start",
       "action_zh": "在行首插入",
-      "keys": ["Shift", "I"],
+      "keys": {
+        "windows": [
+          "Shift",
+          "I"
+        ],
+        "mac": [
+          "Shift",
+          "I"
+        ]
+      },
       "category": "mode",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -43,7 +65,16 @@
       "id": "vim-append-line-end",
       "action": "Append at Line End",
       "action_zh": "在行尾追加",
-      "keys": ["Shift", "A"],
+      "keys": {
+        "windows": [
+          "Shift",
+          "A"
+        ],
+        "mac": [
+          "Shift",
+          "A"
+        ]
+      },
       "category": "mode",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -55,7 +86,14 @@
       "id": "vim-open-line-below",
       "action": "Open New Line Below",
       "action_zh": "下方新建行",
-      "keys": ["O"],
+      "keys": {
+        "windows": [
+          "O"
+        ],
+        "mac": [
+          "O"
+        ]
+      },
       "category": "mode",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -67,7 +105,16 @@
       "id": "vim-open-line-above",
       "action": "Open New Line Above",
       "action_zh": "上方新建行",
-      "keys": ["Shift", "O"],
+      "keys": {
+        "windows": [
+          "Shift",
+          "O"
+        ],
+        "mac": [
+          "Shift",
+          "O"
+        ]
+      },
       "category": "mode",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -79,7 +126,14 @@
       "id": "vim-normal-mode",
       "action": "Exit to Normal Mode",
       "action_zh": "返回普通模式",
-      "keys": ["Esc"],
+      "keys": {
+        "windows": [
+          "Esc"
+        ],
+        "mac": [
+          "Esc"
+        ]
+      },
       "category": "mode",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -91,7 +145,14 @@
       "id": "vim-visual-char",
       "action": "Visual Mode (Character)",
       "action_zh": "可视模式（字符）",
-      "keys": ["V"],
+      "keys": {
+        "windows": [
+          "V"
+        ],
+        "mac": [
+          "V"
+        ]
+      },
       "category": "mode",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -103,7 +164,16 @@
       "id": "vim-visual-line",
       "action": "Visual Mode (Line)",
       "action_zh": "可视模式（行）",
-      "keys": ["Shift", "V"],
+      "keys": {
+        "windows": [
+          "Shift",
+          "V"
+        ],
+        "mac": [
+          "Shift",
+          "V"
+        ]
+      },
       "category": "mode",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -115,7 +185,16 @@
       "id": "vim-visual-block",
       "action": "Visual Mode (Block)",
       "action_zh": "可视模式（块）",
-      "keys": ["Ctrl", "V"],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "V"
+        ],
+        "mac": [
+          "Ctrl",
+          "V"
+        ]
+      },
       "category": "mode",
       "difficulty": 3,
       "mouse_equivalent": {
@@ -127,7 +206,14 @@
       "id": "vim-move-left",
       "action": "Move Cursor Left",
       "action_zh": "光标左移",
-      "keys": ["H"],
+      "keys": {
+        "windows": [
+          "H"
+        ],
+        "mac": [
+          "H"
+        ]
+      },
       "category": "navigation",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -139,7 +225,14 @@
       "id": "vim-move-down",
       "action": "Move Cursor Down",
       "action_zh": "光标下移",
-      "keys": ["J"],
+      "keys": {
+        "windows": [
+          "J"
+        ],
+        "mac": [
+          "J"
+        ]
+      },
       "category": "navigation",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -151,7 +244,14 @@
       "id": "vim-move-up",
       "action": "Move Cursor Up",
       "action_zh": "光标上移",
-      "keys": ["K"],
+      "keys": {
+        "windows": [
+          "K"
+        ],
+        "mac": [
+          "K"
+        ]
+      },
       "category": "navigation",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -163,7 +263,14 @@
       "id": "vim-move-right",
       "action": "Move Cursor Right",
       "action_zh": "光标右移",
-      "keys": ["L"],
+      "keys": {
+        "windows": [
+          "L"
+        ],
+        "mac": [
+          "L"
+        ]
+      },
       "category": "navigation",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -175,7 +282,14 @@
       "id": "vim-word-forward",
       "action": "Jump to Next Word",
       "action_zh": "跳到下一个单词",
-      "keys": ["W"],
+      "keys": {
+        "windows": [
+          "W"
+        ],
+        "mac": [
+          "W"
+        ]
+      },
       "category": "navigation",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -187,7 +301,14 @@
       "id": "vim-word-back",
       "action": "Jump to Previous Word",
       "action_zh": "跳到上一个单词",
-      "keys": ["B"],
+      "keys": {
+        "windows": [
+          "B"
+        ],
+        "mac": [
+          "B"
+        ]
+      },
       "category": "navigation",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -199,7 +320,14 @@
       "id": "vim-word-end",
       "action": "Jump to Word End",
       "action_zh": "跳到单词末尾",
-      "keys": ["E"],
+      "keys": {
+        "windows": [
+          "E"
+        ],
+        "mac": [
+          "E"
+        ]
+      },
       "category": "navigation",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -211,7 +339,14 @@
       "id": "vim-line-start",
       "action": "Jump to Line Start",
       "action_zh": "跳到行首",
-      "keys": ["0"],
+      "keys": {
+        "windows": [
+          "0"
+        ],
+        "mac": [
+          "0"
+        ]
+      },
       "category": "navigation",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -223,7 +358,16 @@
       "id": "vim-line-end",
       "action": "Jump to Line End",
       "action_zh": "跳到行尾",
-      "keys": ["Shift", "4"],
+      "keys": {
+        "windows": [
+          "Shift",
+          "4"
+        ],
+        "mac": [
+          "Shift",
+          "4"
+        ]
+      },
       "category": "navigation",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -235,7 +379,16 @@
       "id": "vim-line-first-non-blank",
       "action": "Jump to First Non-Blank in Line",
       "action_zh": "跳到行首非空字符",
-      "keys": ["Shift", "6"],
+      "keys": {
+        "windows": [
+          "Shift",
+          "6"
+        ],
+        "mac": [
+          "Shift",
+          "6"
+        ]
+      },
       "category": "navigation",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -247,7 +400,16 @@
       "id": "vim-file-start",
       "action": "Jump to File Start",
       "action_zh": "跳到文件开头",
-      "keys": ["G", "G"],
+      "keys": {
+        "windows": [
+          "G",
+          "G"
+        ],
+        "mac": [
+          "G",
+          "G"
+        ]
+      },
       "category": "navigation",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -259,7 +421,16 @@
       "id": "vim-file-end",
       "action": "Jump to File End",
       "action_zh": "跳到文件末尾",
-      "keys": ["Shift", "G"],
+      "keys": {
+        "windows": [
+          "Shift",
+          "G"
+        ],
+        "mac": [
+          "Shift",
+          "G"
+        ]
+      },
       "category": "navigation",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -271,7 +442,16 @@
       "id": "vim-match-bracket",
       "action": "Jump to Matching Bracket",
       "action_zh": "跳到匹配的括号",
-      "keys": ["Shift", "5"],
+      "keys": {
+        "windows": [
+          "Shift",
+          "5"
+        ],
+        "mac": [
+          "Shift",
+          "5"
+        ]
+      },
       "category": "navigation",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -283,7 +463,16 @@
       "id": "vim-half-page-down",
       "action": "Scroll Half Page Down",
       "action_zh": "向下滚动半页",
-      "keys": ["Ctrl", "D"],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "D"
+        ],
+        "mac": [
+          "Ctrl",
+          "D"
+        ]
+      },
       "category": "navigation",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -295,7 +484,16 @@
       "id": "vim-half-page-up",
       "action": "Scroll Half Page Up",
       "action_zh": "向上滚动半页",
-      "keys": ["Ctrl", "U"],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "U"
+        ],
+        "mac": [
+          "Ctrl",
+          "U"
+        ]
+      },
       "category": "navigation",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -307,7 +505,16 @@
       "id": "vim-page-down",
       "action": "Scroll Full Page Down",
       "action_zh": "向下滚动整页",
-      "keys": ["Ctrl", "F"],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "F"
+        ],
+        "mac": [
+          "Ctrl",
+          "F"
+        ]
+      },
       "category": "navigation",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -319,7 +526,16 @@
       "id": "vim-page-up",
       "action": "Scroll Full Page Up",
       "action_zh": "向上滚动整页",
-      "keys": ["Ctrl", "B"],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "B"
+        ],
+        "mac": [
+          "Ctrl",
+          "B"
+        ]
+      },
       "category": "navigation",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -331,7 +547,14 @@
       "id": "vim-delete-char",
       "action": "Delete Character",
       "action_zh": "删除字符",
-      "keys": ["X"],
+      "keys": {
+        "windows": [
+          "X"
+        ],
+        "mac": [
+          "X"
+        ]
+      },
       "category": "editing",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -343,7 +566,16 @@
       "id": "vim-delete-line",
       "action": "Delete Line",
       "action_zh": "删除整行",
-      "keys": ["D", "D"],
+      "keys": {
+        "windows": [
+          "D",
+          "D"
+        ],
+        "mac": [
+          "D",
+          "D"
+        ]
+      },
       "category": "editing",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -355,7 +587,16 @@
       "id": "vim-delete-word",
       "action": "Delete Word",
       "action_zh": "删除单词",
-      "keys": ["D", "W"],
+      "keys": {
+        "windows": [
+          "D",
+          "W"
+        ],
+        "mac": [
+          "D",
+          "W"
+        ]
+      },
       "category": "editing",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -367,7 +608,16 @@
       "id": "vim-delete-to-line-end",
       "action": "Delete to Line End",
       "action_zh": "删除到行尾",
-      "keys": ["Shift", "D"],
+      "keys": {
+        "windows": [
+          "Shift",
+          "D"
+        ],
+        "mac": [
+          "Shift",
+          "D"
+        ]
+      },
       "category": "editing",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -379,7 +629,16 @@
       "id": "vim-change-word",
       "action": "Change Word",
       "action_zh": "替换单词",
-      "keys": ["C", "W"],
+      "keys": {
+        "windows": [
+          "C",
+          "W"
+        ],
+        "mac": [
+          "C",
+          "W"
+        ]
+      },
       "category": "editing",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -391,7 +650,16 @@
       "id": "vim-change-line",
       "action": "Change Line",
       "action_zh": "替换整行",
-      "keys": ["C", "C"],
+      "keys": {
+        "windows": [
+          "C",
+          "C"
+        ],
+        "mac": [
+          "C",
+          "C"
+        ]
+      },
       "category": "editing",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -403,7 +671,16 @@
       "id": "vim-change-to-line-end",
       "action": "Change to Line End",
       "action_zh": "替换到行尾",
-      "keys": ["Shift", "C"],
+      "keys": {
+        "windows": [
+          "Shift",
+          "C"
+        ],
+        "mac": [
+          "Shift",
+          "C"
+        ]
+      },
       "category": "editing",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -415,7 +692,14 @@
       "id": "vim-replace-char",
       "action": "Replace Single Character",
       "action_zh": "替换单个字符",
-      "keys": ["R"],
+      "keys": {
+        "windows": [
+          "R"
+        ],
+        "mac": [
+          "R"
+        ]
+      },
       "category": "editing",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -427,7 +711,16 @@
       "id": "vim-yank-line",
       "action": "Yank (Copy) Line",
       "action_zh": "复制整行",
-      "keys": ["Y", "Y"],
+      "keys": {
+        "windows": [
+          "Y",
+          "Y"
+        ],
+        "mac": [
+          "Y",
+          "Y"
+        ]
+      },
       "category": "editing",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -439,7 +732,16 @@
       "id": "vim-yank-word",
       "action": "Yank Word",
       "action_zh": "复制单词",
-      "keys": ["Y", "W"],
+      "keys": {
+        "windows": [
+          "Y",
+          "W"
+        ],
+        "mac": [
+          "Y",
+          "W"
+        ]
+      },
       "category": "editing",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -451,7 +753,14 @@
       "id": "vim-paste-after",
       "action": "Paste After Cursor",
       "action_zh": "光标后粘贴",
-      "keys": ["P"],
+      "keys": {
+        "windows": [
+          "P"
+        ],
+        "mac": [
+          "P"
+        ]
+      },
       "category": "editing",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -463,7 +772,16 @@
       "id": "vim-paste-before",
       "action": "Paste Before Cursor",
       "action_zh": "光标前粘贴",
-      "keys": ["Shift", "P"],
+      "keys": {
+        "windows": [
+          "Shift",
+          "P"
+        ],
+        "mac": [
+          "Shift",
+          "P"
+        ]
+      },
       "category": "editing",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -475,7 +793,14 @@
       "id": "vim-undo",
       "action": "Undo",
       "action_zh": "撤销",
-      "keys": ["U"],
+      "keys": {
+        "windows": [
+          "U"
+        ],
+        "mac": [
+          "U"
+        ]
+      },
       "category": "editing",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -487,7 +812,16 @@
       "id": "vim-redo",
       "action": "Redo",
       "action_zh": "重做",
-      "keys": ["Ctrl", "R"],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "R"
+        ],
+        "mac": [
+          "Ctrl",
+          "R"
+        ]
+      },
       "category": "editing",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -499,7 +833,14 @@
       "id": "vim-repeat",
       "action": "Repeat Last Command",
       "action_zh": "重复上一条命令",
-      "keys": ["Period"],
+      "keys": {
+        "windows": [
+          "Period"
+        ],
+        "mac": [
+          "Period"
+        ]
+      },
       "category": "editing",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -511,7 +852,16 @@
       "id": "vim-join-line",
       "action": "Join Lines",
       "action_zh": "合并行",
-      "keys": ["Shift", "J"],
+      "keys": {
+        "windows": [
+          "Shift",
+          "J"
+        ],
+        "mac": [
+          "Shift",
+          "J"
+        ]
+      },
       "category": "editing",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -523,7 +873,16 @@
       "id": "vim-indent-right",
       "action": "Indent Right",
       "action_zh": "右缩进",
-      "keys": ["Shift", "Period"],
+      "keys": {
+        "windows": [
+          "Shift",
+          "Period"
+        ],
+        "mac": [
+          "Shift",
+          "Period"
+        ]
+      },
       "category": "editing",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -535,7 +894,16 @@
       "id": "vim-indent-left",
       "action": "Indent Left",
       "action_zh": "左缩进",
-      "keys": ["Shift", "Comma"],
+      "keys": {
+        "windows": [
+          "Shift",
+          "Comma"
+        ],
+        "mac": [
+          "Shift",
+          "Comma"
+        ]
+      },
       "category": "editing",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -547,7 +915,14 @@
       "id": "vim-search-forward",
       "action": "Search Forward",
       "action_zh": "向后搜索",
-      "keys": ["Slash"],
+      "keys": {
+        "windows": [
+          "Slash"
+        ],
+        "mac": [
+          "Slash"
+        ]
+      },
       "category": "search",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -559,7 +934,16 @@
       "id": "vim-search-backward",
       "action": "Search Backward",
       "action_zh": "向前搜索",
-      "keys": ["Shift", "Slash"],
+      "keys": {
+        "windows": [
+          "Shift",
+          "Slash"
+        ],
+        "mac": [
+          "Shift",
+          "Slash"
+        ]
+      },
       "category": "search",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -571,7 +955,14 @@
       "id": "vim-search-next",
       "action": "Next Match",
       "action_zh": "下一个匹配",
-      "keys": ["N"],
+      "keys": {
+        "windows": [
+          "N"
+        ],
+        "mac": [
+          "N"
+        ]
+      },
       "category": "search",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -583,7 +974,16 @@
       "id": "vim-search-prev",
       "action": "Previous Match",
       "action_zh": "上一个匹配",
-      "keys": ["Shift", "N"],
+      "keys": {
+        "windows": [
+          "Shift",
+          "N"
+        ],
+        "mac": [
+          "Shift",
+          "N"
+        ]
+      },
       "category": "search",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -595,7 +995,16 @@
       "id": "vim-search-word-under-cursor",
       "action": "Search Word Under Cursor",
       "action_zh": "搜索光标下单词",
-      "keys": ["Shift", "8"],
+      "keys": {
+        "windows": [
+          "Shift",
+          "8"
+        ],
+        "mac": [
+          "Shift",
+          "8"
+        ]
+      },
       "category": "search",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -607,7 +1016,18 @@
       "id": "vim-substitute-line",
       "action": "Substitute in Current Line",
       "action_zh": "当前行替换",
-      "keys": ["Shift", "Semicolon", "S"],
+      "keys": {
+        "windows": [
+          "Shift",
+          "Semicolon",
+          "S"
+        ],
+        "mac": [
+          "Shift",
+          "Semicolon",
+          "S"
+        ]
+      },
       "category": "search",
       "difficulty": 3,
       "mouse_equivalent": {
@@ -619,7 +1039,22 @@
       "id": "vim-substitute-all",
       "action": "Substitute All Occurrences",
       "action_zh": "全文替换",
-      "keys": ["Shift", "Semicolon", "Shift", "5", "S"],
+      "keys": {
+        "windows": [
+          "Shift",
+          "Semicolon",
+          "Shift",
+          "5",
+          "S"
+        ],
+        "mac": [
+          "Shift",
+          "Semicolon",
+          "Shift",
+          "5",
+          "S"
+        ]
+      },
       "category": "search",
       "difficulty": 3,
       "mouse_equivalent": {
@@ -631,7 +1066,18 @@
       "id": "vim-save",
       "action": "Save File",
       "action_zh": "保存文件",
-      "keys": ["Shift", "Semicolon", "W"],
+      "keys": {
+        "windows": [
+          "Shift",
+          "Semicolon",
+          "W"
+        ],
+        "mac": [
+          "Shift",
+          "Semicolon",
+          "W"
+        ]
+      },
       "category": "file",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -643,7 +1089,18 @@
       "id": "vim-quit",
       "action": "Quit",
       "action_zh": "退出",
-      "keys": ["Shift", "Semicolon", "Q"],
+      "keys": {
+        "windows": [
+          "Shift",
+          "Semicolon",
+          "Q"
+        ],
+        "mac": [
+          "Shift",
+          "Semicolon",
+          "Q"
+        ]
+      },
       "category": "file",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -655,7 +1112,20 @@
       "id": "vim-save-quit",
       "action": "Save and Quit",
       "action_zh": "保存并退出",
-      "keys": ["Shift", "Semicolon", "W", "Q"],
+      "keys": {
+        "windows": [
+          "Shift",
+          "Semicolon",
+          "W",
+          "Q"
+        ],
+        "mac": [
+          "Shift",
+          "Semicolon",
+          "W",
+          "Q"
+        ]
+      },
       "category": "file",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -667,7 +1137,22 @@
       "id": "vim-quit-force",
       "action": "Quit Without Saving",
       "action_zh": "强制退出不保存",
-      "keys": ["Shift", "Semicolon", "Q", "Shift", "1"],
+      "keys": {
+        "windows": [
+          "Shift",
+          "Semicolon",
+          "Q",
+          "Shift",
+          "1"
+        ],
+        "mac": [
+          "Shift",
+          "Semicolon",
+          "Q",
+          "Shift",
+          "1"
+        ]
+      },
       "category": "file",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -679,7 +1164,20 @@
       "id": "vim-split-horizontal",
       "action": "Horizontal Split",
       "action_zh": "水平分屏",
-      "keys": ["Shift", "Semicolon", "S", "P"],
+      "keys": {
+        "windows": [
+          "Shift",
+          "Semicolon",
+          "S",
+          "P"
+        ],
+        "mac": [
+          "Shift",
+          "Semicolon",
+          "S",
+          "P"
+        ]
+      },
       "category": "window",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -691,7 +1189,20 @@
       "id": "vim-split-vertical",
       "action": "Vertical Split",
       "action_zh": "垂直分屏",
-      "keys": ["Shift", "Semicolon", "V", "S"],
+      "keys": {
+        "windows": [
+          "Shift",
+          "Semicolon",
+          "V",
+          "S"
+        ],
+        "mac": [
+          "Shift",
+          "Semicolon",
+          "V",
+          "S"
+        ]
+      },
       "category": "window",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -703,7 +1214,18 @@
       "id": "vim-window-switch",
       "action": "Switch Window",
       "action_zh": "切换分屏窗口",
-      "keys": ["Ctrl", "W", "W"],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "W",
+          "W"
+        ],
+        "mac": [
+          "Ctrl",
+          "W",
+          "W"
+        ]
+      },
       "category": "window",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -715,7 +1237,18 @@
       "id": "vim-window-close",
       "action": "Close Window",
       "action_zh": "关闭分屏窗口",
-      "keys": ["Ctrl", "W", "Q"],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "W",
+          "Q"
+        ],
+        "mac": [
+          "Ctrl",
+          "W",
+          "Q"
+        ]
+      },
       "category": "window",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -727,7 +1260,28 @@
       "id": "vim-tab-new",
       "action": "New Tab",
       "action_zh": "新建标签",
-      "keys": ["Shift", "Semicolon", "T", "A", "B", "N", "E", "W"],
+      "keys": {
+        "windows": [
+          "Shift",
+          "Semicolon",
+          "T",
+          "A",
+          "B",
+          "N",
+          "E",
+          "W"
+        ],
+        "mac": [
+          "Shift",
+          "Semicolon",
+          "T",
+          "A",
+          "B",
+          "N",
+          "E",
+          "W"
+        ]
+      },
       "category": "window",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -739,7 +1293,16 @@
       "id": "vim-tab-next",
       "action": "Next Tab",
       "action_zh": "下一个标签",
-      "keys": ["G", "T"],
+      "keys": {
+        "windows": [
+          "G",
+          "T"
+        ],
+        "mac": [
+          "G",
+          "T"
+        ]
+      },
       "category": "window",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -751,7 +1314,18 @@
       "id": "vim-tab-prev",
       "action": "Previous Tab",
       "action_zh": "上一个标签",
-      "keys": ["G", "Shift", "T"],
+      "keys": {
+        "windows": [
+          "G",
+          "Shift",
+          "T"
+        ],
+        "mac": [
+          "G",
+          "Shift",
+          "T"
+        ]
+      },
       "category": "window",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -763,7 +1337,14 @@
       "id": "vim-mark-set",
       "action": "Set Mark",
       "action_zh": "设置标记",
-      "keys": ["M"],
+      "keys": {
+        "windows": [
+          "M"
+        ],
+        "mac": [
+          "M"
+        ]
+      },
       "category": "marks",
       "difficulty": 3,
       "mouse_equivalent": {
@@ -775,7 +1356,16 @@
       "id": "vim-jump-back",
       "action": "Jump Back",
       "action_zh": "跳回上一位置",
-      "keys": ["Ctrl", "O"],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "O"
+        ],
+        "mac": [
+          "Ctrl",
+          "O"
+        ]
+      },
       "category": "marks",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -787,7 +1377,16 @@
       "id": "vim-jump-forward",
       "action": "Jump Forward",
       "action_zh": "跳到下一位置",
-      "keys": ["Ctrl", "I"],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "I"
+        ],
+        "mac": [
+          "Ctrl",
+          "I"
+        ]
+      },
       "category": "marks",
       "difficulty": 2,
       "mouse_equivalent": {
