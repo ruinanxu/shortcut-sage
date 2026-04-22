@@ -1,4 +1,4 @@
-import { useEffect, useState, useCallback } from 'react';
+import { useEffect, useState, useCallback, useRef } from 'react';
 import { invoke } from '@tauri-apps/api/core';
 import { listen } from '@tauri-apps/api/event';
 import { getCurrentWindow } from '@tauri-apps/api/window';
@@ -36,17 +36,34 @@ export default function PillApp() {
   const [busy, setBusy] = useState<Set<number>>(new Set());
   const [loadError, setLoadError] = useState<string | null>(null);
 
+  const lastMouseDownRef = useRef<number>(0);
+
   const handleContextMenu = useCallback((e: React.MouseEvent) => {
     e.preventDefault();
     invoke('show_pill_menu').catch((err) => console.error('[pill] show_pill_menu failed:', err));
   }, []);
 
+  const handleOpenApp = useCallback(async () => {
+    try { await invoke('show_main_window'); } catch (e) { console.error(e); }
+  }, []);
+
   const handlePillMouseDown = useCallback((e: React.MouseEvent) => {
     if (e.buttons !== 1) return;
-    // Don't drag when clicking interactive elements
+    // Don't drag or trigger open when clicking interactive elements
     if ((e.target as HTMLElement).closest('button, select, a')) return;
+
+    // Detect double-click manually: native startDragging() consumes mousedowns,
+    // so React's synthetic onDoubleClick never fires reliably on the pill.
+    const now = Date.now();
+    if (now - lastMouseDownRef.current < 350) {
+      lastMouseDownRef.current = 0;
+      handleOpenApp();
+      return;
+    }
+    lastMouseDownRef.current = now;
+
     getCurrentWindow().startDragging().catch(() => { /* ignore */ });
-  }, []);
+  }, [handleOpenApp]);
 
   const reloadStatus = async () => {
     try {
@@ -132,9 +149,6 @@ export default function PillApp() {
     }
   };
 
-  const handleOpenApp = async () => {
-    try { await invoke('show_main_window'); } catch (e) { console.error(e); }
-  };
 
   // 0-slot empty state
   if (status && status.slots.length === 0) {
