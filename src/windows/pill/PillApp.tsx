@@ -49,7 +49,6 @@ export default function PillApp() {
 
   const handlePillMouseDown = useCallback((e: React.MouseEvent) => {
     if (e.buttons !== 1) return;
-    // Don't drag or trigger open when clicking interactive elements
     if ((e.target as HTMLElement).closest('button, select, a')) return;
 
     // Detect double-click manually: native startDragging() consumes mousedowns,
@@ -149,84 +148,139 @@ export default function PillApp() {
     }
   };
 
+  const dragProps = {
+    onMouseDown: handlePillMouseDown,
+  };
 
-  // 0-slot empty state
+  // Cold start (no targets)
   if (status && status.slots.length === 0) {
     return (
-      <div className="pill" onMouseDown={handlePillMouseDown} onContextMenu={handleContextMenu} onDoubleClick={handleOpenApp}>
-        <span className="pill-empty" onClick={handleOpenApp}>{t('pill.setTarget')}</span>
+      <div className="pill pill-card pill-coldstart" {...dragProps} onContextMenu={handleContextMenu} onDoubleClick={handleOpenApp}>
+        <div className="pill-header">
+          <span className="status-dot" />
+          <span className="brand">{t('pill.brand')}</span>
+          <span className="header-meta">· day 0</span>
+        </div>
+        <div className="pill-body coldstart-body">
+          <div className="coldstart-text">
+            <div className="coldstart-title">{t('pill.coldStartTitle')}</div>
+            <div className="coldstart-sub">{t('pill.coldStartSubtitle')}</div>
+          </div>
+          <button className="coldstart-cta" onClick={handleOpenApp}>
+            {t('pill.coldStartCta')}
+          </button>
+        </div>
       </div>
     );
   }
 
-  // Completion state
+  // Completion
   if (status?.is_complete) {
     return (
-      <div className="pill pill-complete" onMouseDown={handlePillMouseDown} onContextMenu={handleContextMenu} onDoubleClick={handleOpenApp}>
-        <span>🎉 {t('pill.completedToday')}</span>
-        <span style={{ color: '#fbbf24' }}>· {t('pill.streakDays', { count: status.streak })}</span>
+      <div className="pill pill-card pill-complete" {...dragProps} onContextMenu={handleContextMenu} onDoubleClick={handleOpenApp}>
+        <div className="pill-header">
+          <span className="status-dot status-dot-done" />
+          <span className="brand">{t('pill.completedToday')}</span>
+          <span className="header-meta header-meta-streak">
+            🔥 {t('pill.streakDays', { count: status.streak })}
+          </span>
+        </div>
+        <div className="pill-body complete-body">
+          <div className="complete-glyph">✓</div>
+          <div className="complete-sub">{t('pill.footerHint')}</div>
+        </div>
       </div>
     );
   }
 
+  // Hard error
   if (loadError) {
     return (
-      <div className="pill pill-error" onMouseDown={handlePillMouseDown} onContextMenu={handleContextMenu} onDoubleClick={handleOpenApp}>
-        <span className="pill-error-text">{t('pill.loadFailed')}</span>
-        <button className="checkin-mini" onClick={(e) => { e.stopPropagation(); reloadStatus(); loadShortcuts(); }}>
-          {t('common.retry')}
-        </button>
+      <div className="pill pill-card pill-error" {...dragProps} onContextMenu={handleContextMenu} onDoubleClick={handleOpenApp}>
+        <div className="pill-header">
+          <span className="status-dot status-dot-error" />
+          <span className="brand">{t('pill.brand')}</span>
+        </div>
+        <div className="pill-body error-body">
+          <span className="pill-error-text">{t('pill.loadFailed')}</span>
+          <button
+            className="checkin-mini"
+            onClick={(e) => { e.stopPropagation(); reloadStatus(); loadShortcuts(); }}
+          >
+            {t('common.retry')}
+          </button>
+        </div>
       </div>
     );
   }
 
+  // Loading
   if (!status) {
     return (
-      <div className="pill" onMouseDown={handlePillMouseDown} onContextMenu={handleContextMenu} onDoubleClick={handleOpenApp}>
-        <span className="pill-empty">{t('common.loading')}</span>
+      <div className="pill pill-card pill-loading" {...dragProps} onContextMenu={handleContextMenu} onDoubleClick={handleOpenApp}>
+        <div className="pill-header">
+          <span className="status-dot" />
+          <span className="brand">{t('pill.brand')}</span>
+        </div>
+        <div className="pill-body loading-body">
+          <span>{t('common.loading')}</span>
+        </div>
       </div>
     );
   }
 
+  // Active: 1-3 slots
+  const total = status.slots.length;
+  const done = status.slots.filter((s) => s.checkin_count > 0).length;
+
   return (
-    <div className="pill pill-multi" onMouseDown={handlePillMouseDown} onContextMenu={handleContextMenu} onDoubleClick={handleOpenApp}>
-      {status.slots.map((slot) => {
-        const sc = shortcuts.find((s) => s.id === slot.shortcut_id);
-        const checked = slot.checkin_count > 0;
-        const slotBusy = busy.has(slot.slot);
-        return (
-          <div key={slot.slot} className="pill-row">
-            {sc && <span className="app-tag">{appDisplayName(sc.app)}</span>}
-            <span className="key-badge" onClick={handleOpenApp}>
-              {sc ? renderKeyCombo(sc.keys) : slot.shortcut_id}
-            </span>
-            <span className="row-action-name">
-              {sc ? (sc.action_zh ?? sc.action) : ''}
-            </span>
-            {checked ? (
-              <span className="checked-mini">✓</span>
-            ) : (
-              <button
-                className="checkin-mini"
-                onClick={() => handleCheckin(slot.slot, slot.shortcut_id)}
-                disabled={slotBusy}
-              >
-                {t('pill.checkIn')}
-              </button>
-            )}
-            {!checked && (
-              <button
-                className="replace-btn"
-                onClick={() => handleReplace(slot.slot)}
-                disabled={slotBusy}
-                title={t('pill.replace')}
-              >
-                ↻
-              </button>
-            )}
-          </div>
-        );
-      })}
+    <div className="pill pill-card pill-multi" {...dragProps} onContextMenu={handleContextMenu} onDoubleClick={handleOpenApp}>
+      <div className="pill-header">
+        <span className={`status-dot${done === total ? ' status-dot-done' : ''}`} />
+        <span className="brand">{t('pill.todayProgress', { done, total })}</span>
+        <span className="header-meta header-meta-streak">
+          🔥 {t('pill.streakDays', { count: status.streak })}
+        </span>
+      </div>
+      <div className="pill-body multi-body">
+        {status.slots.map((slot) => {
+          const sc = shortcuts.find((s) => s.id === slot.shortcut_id);
+          const checked = slot.checkin_count > 0;
+          const slotBusy = busy.has(slot.slot);
+          return (
+            <div key={slot.slot} className="pill-row">
+              {sc && <span className="app-tag">{appDisplayName(sc.app)}</span>}
+              <span className="key-badge" onClick={handleOpenApp}>
+                {sc ? renderKeyCombo(sc.keys) : slot.shortcut_id}
+              </span>
+              <span className="row-action-name">
+                {sc ? (sc.action_zh ?? sc.action) : ''}
+              </span>
+              {checked ? (
+                <span className="checked-mini">✓</span>
+              ) : (
+                <button
+                  className="checkin-mini"
+                  onClick={() => handleCheckin(slot.slot, slot.shortcut_id)}
+                  disabled={slotBusy}
+                >
+                  {t('pill.checkIn')}
+                </button>
+              )}
+              {!checked && (
+                <button
+                  className="replace-btn"
+                  onClick={() => handleReplace(slot.slot)}
+                  disabled={slotBusy}
+                  title={t('pill.replace')}
+                >
+                  ↻
+                </button>
+              )}
+            </div>
+          );
+        })}
+      </div>
     </div>
   );
 }

@@ -12,162 +12,164 @@ html, body, #root {
   height: 100%;
 }
 
-.pill {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  height: 38px;
-  border-radius: 19px;
+/* ─── Card shell (replaces capsule) ─────────────────────────── */
+.pill.pill-card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
   background: #16161a;
   border: 1px solid rgba(255, 255, 255, 0.08);
-  padding: 0 6px 0 14px;
-  gap: 8px;
+  border-radius: 14px;
+  overflow: hidden;
   cursor: grab;
   white-space: nowrap;
+  padding: 0;
+  gap: 0;
 }
 
-.pill-shortcut {
-  position: relative;
-  z-index: 1;
+.pill-header {
   display: flex;
   align-items: center;
-  gap: 6px;
-  cursor: pointer;
-}
-
-.key-badge {
-  position: relative;
-  z-index: 1;
-  display: inline-flex;
-  align-items: center;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 6px;
-  padding: 3px 8px;
-  font-size: 13px;
-  font-weight: 600;
-  color: #e4e4e7;
-  letter-spacing: 0.02em;
-}
-
-.pill-multi .key-badge {
-  background: #23232a;
-  border-color: rgba(255, 255, 255, 0.1);
-  font-family: 'SF Mono', 'Cascadia Code', 'Fira Mono', monospace;
-}
-
-.key-token {
-  font-family: 'SF Mono', 'Cascadia Code', 'Fira Mono', monospace;
-  font-size: 13px;
-  font-weight: 700;
-}
-
-.key-sep {
-  font-size: 10px;
-  opacity: 0.6;
-  margin: 0 1px;
-  color: white;
-}
-
-.pill-divider {
-  position: relative;
-  z-index: 1;
-  width: 1px;
-  height: 18px;
-  background: rgba(255, 255, 255, 0.3);
-}
-
-.checkin-btn {
-  position: relative;
-  z-index: 1;
-  background: #3b82f6;
-  border: none;
-  border-radius: 14px;
-  color: white;
-  font-size: 12px;
-  font-weight: 600;
-  padding: 5px 12px;
-  cursor: pointer;
-  transition: background 0.15s ease, transform 0.1s ease;
-  box-shadow: 0 1px 4px rgba(59, 130, 246, 0.3);
-}
-
-.checkin-btn:hover {
-  background: #2563eb;
-}
-
-.checkin-btn.checked {
-  background: #22c55e;
-  transform: scale(0.97);
-}
-
-.checkin-btn:not(.checked) {
-  transition: background 0.6s ease-out, transform 0.1s;
-}
-
-.pill-name {
-  position: relative;
-  z-index: 1;
-  color: rgba(255, 255, 255, 0.7);
-  font-size: 12px;
-  font-weight: 500;
-}
-
-.pill-empty-icon {
-  font-size: 16px;
-}
-
-.pill-empty {
-  position: relative;
-  z-index: 1;
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  color: rgba(255, 255, 255, 0.78);
-  font-size: 13px;
-  font-weight: 500;
-  cursor: pointer;
-}
-
-.pill-empty::before {
-  content: "";
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.35);
+  gap: 8px;
+  padding: 10px 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
   flex-shrink: 0;
 }
 
-.pill-empty:hover {
-  color: rgba(255, 255, 255, 0.95);
-}
-.pill-empty:hover::before {
-  background: rgba(255, 255, 255, 0.55);
+.pill-body {
+  flex: 1;
+  display: flex;
+  min-height: 0;
+  padding: 8px 10px;
 }
 
-/* Multi-row pill layout */
-.pill.pill-multi {
+/* Header bits */
+.status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.4);
+  flex-shrink: 0;
+}
+.status-dot-done {
+  background: #4ade80;
+  box-shadow: 0 0 6px rgba(74, 222, 128, 0.5);
+}
+.status-dot-error {
+  background: #f87171;
+}
+
+.brand {
+  font-size: 12px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.85);
+  letter-spacing: -0.01em;
+}
+
+.header-meta {
+  margin-left: auto;
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.4);
+  font-weight: 500;
+}
+.header-meta-streak {
+  color: #fbbf24;
+}
+
+/* ─── Cold start body ───────────────────────────────────────── */
+.coldstart-body {
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 16px 16px;
+}
+.coldstart-text {
   display: flex;
   flex-direction: column;
-  align-items: stretch;
+  gap: 2px;
+}
+.coldstart-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.92);
+  letter-spacing: -0.02em;
+}
+.coldstart-sub {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.5);
+  font-weight: 400;
+}
+.coldstart-cta {
+  margin-top: 4px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.95);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 150ms ease, border-color 150ms ease;
+}
+.coldstart-cta:hover {
+  background: rgba(255, 255, 255, 0.13);
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+/* ─── Complete body ────────────────────────────────────────── */
+.complete-body {
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 12px;
+}
+.complete-glyph {
+  font-size: 32px;
+  line-height: 1;
+  color: #4ade80;
+  font-weight: 600;
+}
+.complete-sub {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.4);
+}
+
+/* ─── Error body ───────────────────────────────────────────── */
+.error-body {
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+}
+.pill-error-text {
+  font-size: 12px;
+  color: #f87171;
+  font-weight: 500;
+}
+
+/* ─── Loading body ─────────────────────────────────────────── */
+.loading-body {
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+/* ─── Multi-row body (1-3 active slots) ────────────────────── */
+.multi-body {
+  flex-direction: column;
   gap: 0;
-  padding: 6px 10px;
-  height: auto;
-  border-radius: 12px;
-  min-width: 320px;
+  padding: 4px 8px 6px;
+  justify-content: center;
 }
 
 .pill-row {
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 8px 4px;
-}
-
-.pill-row + .pill-row {
-  border-top: none;
-  padding-top: 8px;
-  margin-top: 0;
+  padding: 5px 4px;
 }
 
 .app-tag {
@@ -182,6 +184,33 @@ html, body, #root {
   text-transform: lowercase;
   flex-shrink: 0;
   min-width: 36px;
+}
+
+.key-badge {
+  display: inline-flex;
+  align-items: center;
+  background: #23232a;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 6px;
+  padding: 2px 7px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #e4e4e7;
+  letter-spacing: 0.02em;
+  font-family: 'SF Mono', 'Cascadia Code', 'Fira Mono', monospace;
+}
+
+.key-token {
+  font-family: 'SF Mono', 'Cascadia Code', 'Fira Mono', monospace;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.key-sep {
+  font-size: 10px;
+  opacity: 0.5;
+  margin: 0 2px;
+  color: white;
 }
 
 .row-action-name {
@@ -200,12 +229,11 @@ html, body, #root {
   color: white;
   font-size: 11px;
   font-weight: 600;
-  padding: 4px 10px;
+  padding: 3px 10px;
   cursor: pointer;
   transition: background 150ms ease;
   flex-shrink: 0;
 }
-
 .checkin-mini:hover { background: #2f74ea; }
 .checkin-mini:disabled { opacity: 0.5; cursor: not-allowed; }
 
@@ -213,8 +241,7 @@ html, body, #root {
   background: transparent;
   color: #4ade80;
   border: none;
-  border-radius: 0;
-  padding: 4px 6px;
+  padding: 3px 6px;
   font-size: 13px;
   font-weight: 600;
   flex-shrink: 0;
@@ -223,37 +250,12 @@ html, body, #root {
 .replace-btn {
   background: transparent;
   border: none;
-  color: rgba(255, 255, 255, 0.45);
-  font-size: 14px;
-  padding: 2px 6px;
+  color: rgba(255, 255, 255, 0.4);
+  font-size: 13px;
+  padding: 2px 4px;
   cursor: pointer;
   flex-shrink: 0;
   transition: color 150ms ease;
 }
-
-.replace-btn:hover { color: rgba(255, 255, 255, 0.9); }
+.replace-btn:hover { color: rgba(255, 255, 255, 0.85); }
 .replace-btn:disabled { opacity: 0.3; cursor: not-allowed; }
-
-.pill-complete {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 13px;
-  color: #4ade80;
-  padding: 0 14px;
-  height: 38px;
-}
-
-.pill-error {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 0 8px 0 14px;
-  height: 38px;
-}
-
-.pill-error-text {
-  font-size: 12px;
-  color: #f87171;
-  font-weight: 500;
-}

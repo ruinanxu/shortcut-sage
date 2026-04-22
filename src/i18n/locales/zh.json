@@ -77,7 +77,13 @@
     "streakDays": "连续 {{count}} 天",
     "openApp": "打开应用",
     "quit": "退出",
-    "loadFailed": "加载失败"
+    "loadFailed": "加载失败",
+    "brand": "ShortcutSage",
+    "todayProgress": "今日 {{done}}/{{total}}",
+    "coldStartTitle": "选 3 个快捷键",
+    "coldStartSubtitle": "开始今天的练习",
+    "coldStartCta": "选择目标 →",
+    "footerHint": "双击展开 · 右键菜单"
   },
   "category": {
     "navigation": "导航",
