@@ -23,8 +23,8 @@ src-tauri/gen/
 .claude/
 .playwright-cli/
 .superpowers/
-docs/superpowers/code-review/
-docs/superpowers/ui-ux-review/
+docs/internal/code-review/
+docs/internal/ui-ux-review/
 
 # Test artifacts
 test-results/

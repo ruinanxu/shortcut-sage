@@ -2,6 +2,17 @@
   "name": "shortcut-sage",
   "private": true,
   "version": "0.0.0",
+  "description": "A desktop coach that helps you learn keyboard shortcuts for the apps you actually use — local-first, no telemetry.",
+  "license": "MIT",
+  "author": "ruinanxu",
+  "homepage": "https://github.com/ruinanxu/shortcut-sage#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ruinanxu/shortcut-sage.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ruinanxu/shortcut-sage/issues"
+  },
   "type": "module",
   "scripts": {
     "dev": "vite",
