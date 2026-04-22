@@ -441,6 +441,25 @@ fn quit_app(app: tauri::AppHandle) {
     app.exit(0);
 }
 
+#[tauri::command]
+fn show_pill_menu(window: tauri::WebviewWindow) -> Result<(), String> {
+    use tauri::menu::{MenuBuilder, MenuItemBuilder, PredefinedMenuItem};
+    let app_handle = window.app_handle();
+    let open = MenuItemBuilder::with_id("pill_open_app", "Open ShortcutSage")
+        .build(app_handle)
+        .map_err(|e| e.to_string())?;
+    let sep = PredefinedMenuItem::separator(app_handle).map_err(|e| e.to_string())?;
+    let quit = MenuItemBuilder::with_id("pill_quit", "Quit")
+        .build(app_handle)
+        .map_err(|e| e.to_string())?;
+    let menu = MenuBuilder::new(app_handle)
+        .items(&[&open, &sep, &quit])
+        .build()
+        .map_err(|e| e.to_string())?;
+    window.popup_menu(&menu).map_err(|e| e.to_string())?;
+    Ok(())
+}
+
 // ---------------------------------------------------------------------------
 // Entry point
 // ---------------------------------------------------------------------------
@@ -527,11 +546,8 @@ pub fn run() {
                 })
                 .build(app)?;
 
-            // Position pill window and set WebView2 background to transparent
+            // Position pill window
             if let Some(pill) = app.get_webview_window("pill") {
-                // Fix WebView2 opaque background on Windows
-                let _ = pill.set_background_color(Some(tauri::webview::Color(0, 0, 0, 0)));
-
                 if let Ok(Some(monitor)) = pill.current_monitor() {
                     let size = monitor.size();
                     let scale = monitor.scale_factor();
@@ -598,7 +614,20 @@ pub fn run() {
             get_checkin_calendar_cmd,
             show_main_window,
             quit_app,
+            show_pill_menu,
         ])
+        .on_menu_event(|app, event| {
+            match event.id().0.as_str() {
+                "pill_open_app" => {
+                    if let Some(window) = app.get_webview_window("main") {
+                        let _ = window.show();
+                        let _ = window.set_focus();
+                    }
+                }
+                "pill_quit" => app.exit(0),
+                _ => {}
+            }
+        })
         .on_window_event(|window, event| {
             // Hide main window on close instead of destroying it
             if let tauri::WindowEvent::CloseRequested { api, .. } = event {
