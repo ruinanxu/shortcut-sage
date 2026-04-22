@@ -38,15 +38,14 @@ CI / pre-commit 应同时运行这三条。任一失败即对应一条 BUG 重�
 
 ---
 
-## RISK-B：Pill 窗口拖拽 / 右键 / 双击的相互冲突
+## RISK-B：Pill 窗口拖拽 / 双击冲突
 
-Pill 三个交互（拖、右键菜单、双击打开主窗）极易互相干扰。守则：
+Pill 的拖拽和"双击打开主窗"在同一个 div 上，CSS 一改容易互相干扰。守则：
 
 1. **拖拽必须用 JS** `getCurrentWindow().startDragging()`，**禁止** CSS `-webkit-app-region: drag`（已有 grep 守卫）
 2. **每个 `<div className="pill ...">` 渲染分支**都要带 `onContextMenu={handleContextMenu}` + `onDoubleClick={handleOpenApp}`（已有 grep + vitest 双重守卫）
-3. **`#root` 必须 `overflow: visible`**，否则右键菜单超出 pill 时会被裁切。窗口高度 ≥ 400px
-
-**残余风险**：CSS 改动可能加回 `overflow: hidden` 到 `#root`。建议手动验证：右键菜单完全显示、双击有响应、可以拖动。
+3. **右键菜单是原生 Tauri Menu**（`show_pill_menu` command），**不要**改回 React 自绘菜单 —— 自绘菜单会再次踩"窗口边界裁切 / 失焦不关闭"系列 bug
+4. **窗口必须保持不透明** (`transparent: false` in tauri.conf.json) —— 透明窗口的隐藏区域会拦截下方 app 的点击事件
 
 ---
 

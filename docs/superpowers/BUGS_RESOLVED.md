@@ -21,15 +21,14 @@
 
 ### BUG-003: Pill 右键菜单被裁切
 - **现象**：多行 Pill 右键菜单显示不全
-- **根因**：`#root` 设了 `overflow: hidden`
-- **修复**：`#root` 改 `overflow: visible`，窗口高度 200→400px
-- **守护**：见 `BUGS.md` RISK-B（手测）
+- **根因**：`#root` 设了 `overflow: hidden`，React 自绘菜单超出窗口被裁切
+- **彻底解决**：右键菜单换成原生 Tauri Menu（2026-04-22），不再受窗口边界约束
+- **守护**：见 `BUGS.md` RISK-B 第 3 条（不要改回 React 自绘菜单）
 
 ### BUG-004: Pill 右键菜单失焦不消失
 - **现象**：点击 Pill 窗口外部菜单不关闭
-- **根因**：`position: fixed; inset: 0` 遮罩在小窗口中无法覆盖窗口外
-- **修复**：`window.blur` + `document.mousedown` + `Escape` 三种方式关闭
-- **守护**：`PillApp.tsx` 内固化逻辑，回归概率低
+- **根因**：React 自绘菜单的失焦逻辑在小窗口里失效
+- **彻底解决**：右键菜单换成原生 Tauri Menu（2026-04-22），由 OS 管理生命周期
 
 ### BUG-005: Pill 只显示一个目标
 - **现象**：添加 3 个目标但 Pill 只显示 1 行
@@ -125,3 +124,9 @@
 ### BUG-019: E2E mock TodayStatus 结构过时
 - **修复**：mock 返回新结构 `{ slots, streak, is_complete }`
 - **守护**：见 `BUGS.md` RISK-F
+
+### BUG-020: 透明 pill 窗口拦截下方 app 点击
+- **现象**：点击 pill 旁边其他 app 的按钮不生效
+- **根因**：pill 窗口 `transparent: true` + 高度 400px，但实际可见的胶囊只有 38px。透明区仍接收鼠标事件，把下面 app 的点击吃掉
+- **彻底解决**（2026-04-22）：改 `transparent: false`，窗口高度收到 200，背景 off-black `#0e0e10` 实色。同时右键菜单换原生 Tauri Menu，不再需要预留多余高度
+- **守护**：见 `BUGS.md` RISK-B 第 4 条（不要再开 transparent）

@@ -68,6 +68,16 @@ if ! grep -qE 'html,\s*body[^{]*\{[^}]*overflow:\s*hidden' src/styles.css; then
 Removing it brings back the Windows default scrollbar."
 fi
 
+# ---------------------------------------------------------------------------
+# BUG-020: pill window must stay opaque. Transparent windows let mouse events
+# fall through hidden regions and intercept clicks on apps below the pill.
+# ---------------------------------------------------------------------------
+if grep -qE '"transparent"\s*:\s*true' src-tauri/tauri.conf.json && \
+   grep -A 20 '"label":\s*"pill"' src-tauri/tauri.conf.json | grep -qE '"transparent"\s*:\s*true'; then
+  fail "BUG-020 — pill window has 'transparent: true' in tauri.conf.json. \
+Transparent regions intercept clicks on apps below the pill. Keep it opaque."
+fi
+
 if [ "$failed" = "0" ]; then
   echo "OK — no regressions detected."
   exit 0
