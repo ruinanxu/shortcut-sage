@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>ShortcutSage · Logo explorations</title>
+<style>
+  :root{
+    --bg:#0e0e10;
+    --surface:#16161a;
+    --surface-2:#23232a;
+    --border:rgba(255,255,255,.08);
+    --border-strong:rgba(255,255,255,.14);
+    --text:#ededef;
+    --text-dim:#8a8a92;
+    --accent:#3b82f6;
+    --accent-2:#2f74ea;
+    --warm:#f97316;
+    --warm-2:#fbbf24;
+    --ok:#4ade80;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:var(--bg);color:var(--text);font-family:'Geist','Inter',ui-sans-serif,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased}
+  body{padding:48px 32px 96px;min-height:100vh}
+  .wrap{max-width:1280px;margin:0 auto}
+  header{margin-bottom:48px}
+  .eyebrow{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--text-dim);margin-bottom:8px}
+  h1{font-size:28px;font-weight:600;letter-spacing:-.02em;margin-bottom:8px}
+  .sub{color:var(--text-dim);font-size:14px;line-height:1.6;max-width:640px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px;margin-top:32px}
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:0;overflow:hidden;transition:border-color .2s ease,transform .15s ease}
+  .card:hover{border-color:var(--border-strong)}
+  .stage{background:var(--bg);height:200px;display:flex;align-items:center;justify-content:center;border-bottom:1px solid var(--border)}
+  .stage--light{background:#fafafa}
+  .meta{padding:14px 16px}
+  .name{font-size:13px;font-weight:600;letter-spacing:-.01em}
+  .desc{font-size:11.5px;color:var(--text-dim);margin-top:4px;line-height:1.5}
+  .row{display:flex;align-items:center;gap:8px;margin-top:10px}
+  .pill{font-size:10px;color:var(--text-dim);background:var(--surface-2);border:1px solid var(--border);padding:2px 8px;border-radius:999px;letter-spacing:.04em}
+  .section{margin-top:64px}
+  .section h2{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--text-dim);margin-bottom:16px;font-weight:600}
+  .miniGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
+  .miniCard{background:var(--surface);border:1px solid var(--border);border-radius:10px;display:flex;align-items:center;gap:12px;padding:12px 14px}
+  .miniCard small{color:var(--text-dim);font-size:11px}
+  .miniIcon{width:32px;height:32px;flex-shrink:0;border-radius:7px;display:flex;align-items:center;justify-content:center;background:var(--bg);border:1px solid var(--border)}
+  .footer{margin-top:80px;color:var(--text-dim);font-size:12px;border-top:1px solid var(--border);padding-top:24px;line-height:1.7}
+  code{font-family:'JetBrains Mono','SF Mono',Consolas,monospace;font-size:11.5px;color:#c4c4cc}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">brand · logo explorations</div>
+    <h1>ShortcutSage · 8 个方向</h1>
+    <p class="sub">每个方向都试图把 <em>keycap</em> 作为母题，但语义切角不同：从字母游戏（S 键），到留白雕刻（命令符），到禅意（叶/苔），到信息密度（堆叠键）。挑你最想看进一步打磨的 1–2 个，我会出延伸：白底反色 / 单色 / 32×32 favicon / wordmark 组合。</p>
+  </header>
+
+  <!-- ============== 主方向：8 张 ============== -->
+  <div class="grid">
+
+    <!-- 01 · S-keycap -->
+    <div class="card">
+      <div class="stage">
+        <svg width="120" height="120" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="g1" x1="0" x2="0" y1="0" y2="1">
+              <stop offset="0" stop-color="#2a2a32"/>
+              <stop offset="1" stop-color="#18181c"/>
+            </linearGradient>
+          </defs>
+          <rect x="14" y="14" width="92" height="92" rx="20" fill="url(#g1)" stroke="rgba(255,255,255,.10)"/>
+          <rect x="14" y="14" width="92" height="3" rx="1.5" fill="rgba(255,255,255,.10)"/>
+          <text x="60" y="78" text-anchor="middle" font-family="JetBrains Mono, SF Mono, monospace" font-weight="700" font-size="56" fill="#ededef" letter-spacing="-2">S</text>
+        </svg>
+      </div>
+      <div class="meta">
+        <div class="name">01 · S-Keycap</div>
+        <div class="desc">最直白：一个有质感的键帽，刻一个 S。安全、可读、32px 友好。</div>
+        <div class="row"><span class="pill">最稳</span><span class="pill">favicon-friendly</span></div>
+      </div>
+    </div>
+
+    <!-- 02 · Sage leaf on key -->
+    <div class="card">
+      <div class="stage">
+        <svg width="120" height="120" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="g2" x1="0" x2="0" y1="0" y2="1">
+              <stop offset="0" stop-color="#2a2a32"/>
+              <stop offset="1" stop-color="#18181c"/>
+            </linearGradient>
+          </defs>
+          <rect x="14" y="14" width="92" height="92" rx="20" fill="url(#g2)" stroke="rgba(255,255,255,.10)"/>
+          <rect x="14" y="14" width="92" height="3" rx="1.5" fill="rgba(255,255,255,.10)"/>
+          <!-- abstract sage leaf -->
+          <path d="M60 38 C44 50 42 70 60 86 C78 70 76 50 60 38 Z" fill="#4ade80" opacity=".92"/>
+          <path d="M60 42 L60 84" stroke="rgba(0,0,0,.25)" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="meta">
+        <div class="name">02 · Sage Leaf · 鼠尾草叶</div>
+        <div class="desc">把 "Sage" 字面化但内敛：键帽上的一片叶。温度 + 沉静。</div>
+        <div class="row"><span class="pill">叙事强</span><span class="pill">绿色破灰</span></div>
+      </div>
+    </div>
+
+    <!-- 03 · Stacked keys "S" path -->
+    <div class="card">
+      <div class="stage">
+        <svg width="160" height="120" viewBox="0 0 160 120" xmlns="http://www.w3.org/2000/svg">
+          <g>
+            <rect x="20" y="20" width="48" height="32" rx="6" fill="#23232a" stroke="rgba(255,255,255,.10)"/>
+            <rect x="20" y="20" width="48" height="2" rx="1" fill="rgba(255,255,255,.08)"/>
+            <rect x="76" y="44" width="48" height="32" rx="6" fill="#23232a" stroke="rgba(255,255,255,.10)"/>
+            <rect x="76" y="44" width="48" height="2" rx="1" fill="rgba(255,255,255,.08)"/>
+            <rect x="20" y="68" width="48" height="32" rx="6" fill="#3b82f6" stroke="rgba(255,255,255,.14)"/>
+            <rect x="20" y="68" width="48" height="2" rx="1" fill="rgba(255,255,255,.18)"/>
+          </g>
+        </svg>
+      </div>
+      <div class="meta">
+        <div class="name">03 · Stacked S</div>
+        <div class="desc">三个键摆成 S 形路径 —— 暗示 "三个快捷键 / 每天三个"。蓝色键 = 今日待练。</div>
+        <div class="row"><span class="pill">叙事 + 数字</span><span class="pill">需要横版</span></div>
+      </div>
+    </div>
+
+    <!-- 04 · Cmd glyph negative space -->
+    <div class="card">
+      <div class="stage">
+        <svg width="120" height="120" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+          <rect x="14" y="14" width="92" height="92" rx="22" fill="#3b82f6"/>
+          <rect x="14" y="14" width="92" height="3" rx="1.5" fill="rgba(255,255,255,.18)"/>
+          <!-- ⌘ glyph (4 lobes) -->
+          <g stroke="#ededef" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M44 76 H60 V60 H44 a8 8 0 1 1 8 -8 V76"/>
+            <path d="M76 44 H60 V60 H76 a8 8 0 1 0 -8 8 V44"/>
+          </g>
+        </svg>
+      </div>
+      <div class="meta">
+        <div class="name">04 · Cmd Mark</div>
+        <div class="desc">⌘ 命令符在蓝键上 —— 直击 "shortcut" 语义。Mac/键盘世界的通用符号。</div>
+        <div class="row"><span class="pill">Bold</span><span class="pill">需考虑 Win 用户认知</span></div>
+      </div>
+    </div>
+
+    <!-- 05 · Three dots streak + key -->
+    <div class="card">
+      <div class="stage">
+        <svg width="160" height="120" viewBox="0 0 160 120" xmlns="http://www.w3.org/2000/svg">
+          <rect x="34" y="28" width="58" height="58" rx="13" fill="#23232a" stroke="rgba(255,255,255,.10)"/>
+          <rect x="34" y="28" width="58" height="2" rx="1" fill="rgba(255,255,255,.08)"/>
+          <text x="63" y="68" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="700" font-size="28" fill="#ededef">⌘</text>
+          <!-- streak dots to right -->
+          <circle cx="108" cy="48" r="4" fill="#4ade80"/>
+          <circle cx="118" cy="58" r="4" fill="#4ade80"/>
+          <circle cx="128" cy="68" r="4" fill="rgba(255,255,255,.18)"/>
+          <circle cx="138" cy="78" r="4" fill="rgba(255,255,255,.18)"/>
+        </svg>
+      </div>
+      <div class="meta">
+        <div class="name">05 · Streak Tail</div>
+        <div class="desc">键帽 + 一串往上爬的点（习惯连续度可视化）。比火焰更克制、更工程感。</div>
+        <div class="row"><span class="pill">独特</span><span class="pill">需要横版</span></div>
+      </div>
+    </div>
+
+    <!-- 06 · Wireframe key (line art) -->
+    <div class="card">
+      <div class="stage">
+        <svg width="120" height="120" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+          <rect x="18" y="18" width="84" height="84" rx="18" fill="none" stroke="#ededef" stroke-width="2.5"/>
+          <rect x="30" y="30" width="60" height="60" rx="10" fill="none" stroke="#ededef" stroke-width="1.2" opacity=".4"/>
+          <text x="60" y="74" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="600" font-size="34" fill="#ededef">S</text>
+        </svg>
+      </div>
+      <div class="meta">
+        <div class="name">06 · Wireframe</div>
+        <div class="desc">纯线稿，最 founder-coded。开源仓库 README 看着会很舒服。</div>
+        <div class="row"><span class="pill">极简</span><span class="pill">README hero 友好</span></div>
+      </div>
+    </div>
+
+    <!-- 07 · Sprout + key (zen) -->
+    <div class="card">
+      <div class="stage">
+        <svg width="120" height="120" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+          <rect x="14" y="14" width="92" height="92" rx="20" fill="#16161a" stroke="rgba(255,255,255,.10)"/>
+          <rect x="14" y="14" width="92" height="3" rx="1.5" fill="rgba(255,255,255,.10)"/>
+          <!-- two leaves sprout -->
+          <path d="M60 80 V62" stroke="#4ade80" stroke-width="3" stroke-linecap="round"/>
+          <path d="M60 62 C50 58 46 50 50 42 C58 46 62 54 60 62 Z" fill="#4ade80" opacity=".95"/>
+          <path d="M60 62 C70 58 74 50 70 42 C62 46 58 54 60 62 Z" fill="#4ade80" opacity=".75"/>
+        </svg>
+      </div>
+      <div class="meta">
+        <div class="name">07 · Sprout</div>
+        <div class="desc">芽。比叶更能传达 "成长 / 习惯养成"。键帽变成土壤。</div>
+        <div class="row"><span class="pill">成长隐喻</span><span class="pill">最 "Sage"</span></div>
+      </div>
+    </div>
+
+    <!-- 08 · Half key + arrow (motion) -->
+    <div class="card">
+      <div class="stage">
+        <svg width="160" height="120" viewBox="0 0 160 120" xmlns="http://www.w3.org/2000/svg">
+          <rect x="22" y="34" width="58" height="58" rx="13" fill="#23232a" stroke="rgba(255,255,255,.10)"/>
+          <rect x="22" y="34" width="58" height="2" rx="1" fill="rgba(255,255,255,.10)"/>
+          <text x="51" y="74" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="700" font-size="28" fill="#ededef">S</text>
+          <!-- speed arrow -->
+          <path d="M92 63 L132 63" stroke="#3b82f6" stroke-width="4" stroke-linecap="round"/>
+          <path d="M122 53 L132 63 L122 73" stroke="#3b82f6" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        </svg>
+      </div>
+      <div class="meta">
+        <div class="name">08 · Forward</div>
+        <div class="desc">键 + 一个动量箭头。"打这个键 → 飞出去"。最有动作感的方向。</div>
+        <div class="row"><span class="pill">动感</span><span class="pill">需要横版</span></div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ============== 32px 真实尺寸预览 ============== -->
+  <section class="section">
+    <h2>32 × 32 favicon 真实尺寸预览（任务栏 / 浏览器 tab 实测）</h2>
+    <div class="miniGrid">
+      <div class="miniCard">
+        <div class="miniIcon">
+          <svg width="22" height="22" viewBox="0 0 120 120"><rect x="14" y="14" width="92" height="92" rx="20" fill="#23232a" stroke="rgba(255,255,255,.10)"/><text x="60" y="80" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="700" font-size="64" fill="#ededef">S</text></svg>
+        </div>
+        <div><div class="name">01</div><small>S-Keycap</small></div>
+      </div>
+      <div class="miniCard">
+        <div class="miniIcon">
+          <svg width="22" height="22" viewBox="0 0 120 120"><rect x="14" y="14" width="92" height="92" rx="20" fill="#23232a"/><path d="M60 38 C44 50 42 70 60 86 C78 70 76 50 60 38 Z" fill="#4ade80"/></svg>
+        </div>
+        <div><div class="name">02</div><small>Sage Leaf</small></div>
+      </div>
+      <div class="miniCard">
+        <div class="miniIcon">
+          <svg width="22" height="22" viewBox="0 0 160 120"><rect x="20" y="20" width="48" height="32" rx="6" fill="#23232a"/><rect x="76" y="44" width="48" height="32" rx="6" fill="#23232a"/><rect x="20" y="68" width="48" height="32" rx="6" fill="#3b82f6"/></svg>
+        </div>
+        <div><div class="name">03</div><small>Stacked S</small></div>
+      </div>
+      <div class="miniCard">
+        <div class="miniIcon">
+          <svg width="22" height="22" viewBox="0 0 120 120"><rect x="14" y="14" width="92" height="92" rx="22" fill="#3b82f6"/><g stroke="#ededef" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M44 76 H60 V60 H44 a8 8 0 1 1 8 -8 V76"/><path d="M76 44 H60 V60 H76 a8 8 0 1 0 -8 8 V44"/></g></svg>
+        </div>
+        <div><div class="name">04</div><small>Cmd Mark</small></div>
+      </div>
+      <div class="miniCard">
+        <div class="miniIcon">
+          <svg width="22" height="22" viewBox="0 0 160 120"><rect x="34" y="28" width="58" height="58" rx="13" fill="#23232a"/><text x="63" y="70" text-anchor="middle" font-family="monospace" font-weight="700" font-size="32" fill="#ededef">⌘</text><circle cx="108" cy="48" r="4" fill="#4ade80"/><circle cx="118" cy="58" r="4" fill="#4ade80"/></svg>
+        </div>
+        <div><div class="name">05</div><small>Streak Tail</small></div>
+      </div>
+      <div class="miniCard">
+        <div class="miniIcon">
+          <svg width="22" height="22" viewBox="0 0 120 120"><rect x="18" y="18" width="84" height="84" rx="18" fill="none" stroke="#ededef" stroke-width="3"/><text x="60" y="78" text-anchor="middle" font-family="monospace" font-weight="600" font-size="48" fill="#ededef">S</text></svg>
+        </div>
+        <div><div class="name">06</div><small>Wireframe</small></div>
+      </div>
+      <div class="miniCard">
+        <div class="miniIcon">
+          <svg width="22" height="22" viewBox="0 0 120 120"><rect x="14" y="14" width="92" height="92" rx="20" fill="#16161a" stroke="rgba(255,255,255,.10)"/><path d="M60 80 V62" stroke="#4ade80" stroke-width="5" stroke-linecap="round"/><path d="M60 62 C50 58 46 50 50 42 C58 46 62 54 60 62 Z" fill="#4ade80"/><path d="M60 62 C70 58 74 50 70 42 C62 46 58 54 60 62 Z" fill="#4ade80" opacity=".7"/></svg>
+        </div>
+        <div><div class="name">07</div><small>Sprout</small></div>
+      </div>
+      <div class="miniCard">
+        <div class="miniIcon">
+          <svg width="22" height="22" viewBox="0 0 160 120"><rect x="22" y="34" width="58" height="58" rx="13" fill="#23232a"/><text x="51" y="76" text-anchor="middle" font-family="monospace" font-weight="700" font-size="32" fill="#ededef">S</text><path d="M92 63 L132 63" stroke="#3b82f6" stroke-width="6" stroke-linecap="round"/><path d="M122 53 L132 63 L122 73" stroke="#3b82f6" stroke-width="6" stroke-linecap="round" fill="none"/></svg>
+        </div>
+        <div><div class="name">08</div><small>Forward</small></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============== 浅色背景预览（README 上不少 repo 是白底） ============== -->
+  <section class="section">
+    <h2>浅色背景预览（GitHub README hero / 白底网页）</h2>
+    <div class="grid">
+      <div class="card">
+        <div class="stage stage--light">
+          <svg width="120" height="120" viewBox="0 0 120 120">
+            <rect x="14" y="14" width="92" height="92" rx="20" fill="#0e0e10"/>
+            <rect x="14" y="14" width="92" height="3" rx="1.5" fill="rgba(255,255,255,.10)"/>
+            <text x="60" y="78" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="700" font-size="56" fill="#fafafa">S</text>
+          </svg>
+        </div>
+        <div class="meta"><div class="name">01 on light</div><div class="desc">键帽变全黑，对比强。</div></div>
+      </div>
+      <div class="card">
+        <div class="stage stage--light">
+          <svg width="120" height="120" viewBox="0 0 120 120">
+            <rect x="14" y="14" width="92" height="92" rx="20" fill="#0e0e10"/>
+            <path d="M60 38 C44 50 42 70 60 86 C78 70 76 50 60 38 Z" fill="#4ade80"/>
+          </svg>
+        </div>
+        <div class="meta"><div class="name">02 on light</div><div class="desc">绿叶 + 黑键，调性最 inviting。</div></div>
+      </div>
+      <div class="card">
+        <div class="stage stage--light">
+          <svg width="120" height="120" viewBox="0 0 120 120">
+            <rect x="14" y="14" width="92" height="92" rx="22" fill="#3b82f6"/>
+            <g stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M44 76 H60 V60 H44 a8 8 0 1 1 8 -8 V76"/>
+              <path d="M76 44 H60 V60 H76 a8 8 0 1 0 -8 8 V44"/>
+            </g>
+          </svg>
+        </div>
+        <div class="meta"><div class="name">04 on light</div><div class="desc">蓝色 ⌘ 在白底最显眼，最适合营销页。</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============== Wordmark 组合（每个方向 + 文字） ============== -->
+  <section class="section">
+    <h2>Wordmark 组合（横版，用于 README banner / 网页 header）</h2>
+    <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(360px,1fr))">
+      <div class="card">
+        <div class="stage">
+          <div style="display:flex;align-items:center;gap:14px">
+            <svg width="44" height="44" viewBox="0 0 120 120"><rect x="14" y="14" width="92" height="92" rx="20" fill="#23232a" stroke="rgba(255,255,255,.10)"/><rect x="14" y="14" width="92" height="3" rx="1.5" fill="rgba(255,255,255,.10)"/><text x="60" y="78" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="700" font-size="56" fill="#ededef">S</text></svg>
+            <div style="font-size:22px;font-weight:600;letter-spacing:-.02em">ShortcutSage</div>
+          </div>
+        </div>
+        <div class="meta"><div class="name">Wordmark · 01</div><div class="desc">键帽 + 文字。最稳。</div></div>
+      </div>
+      <div class="card">
+        <div class="stage">
+          <div style="display:flex;align-items:center;gap:14px">
+            <svg width="44" height="44" viewBox="0 0 120 120"><rect x="14" y="14" width="92" height="92" rx="20" fill="#16161a" stroke="rgba(255,255,255,.10)"/><path d="M60 80 V62" stroke="#4ade80" stroke-width="3" stroke-linecap="round"/><path d="M60 62 C50 58 46 50 50 42 C58 46 62 54 60 62 Z" fill="#4ade80"/><path d="M60 62 C70 58 74 50 70 42 C62 46 58 54 60 62 Z" fill="#4ade80" opacity=".75"/></svg>
+            <div style="font-size:22px;font-weight:600;letter-spacing:-.02em">Shortcut<span style="color:#4ade80">Sage</span></div>
+          </div>
+        </div>
+        <div class="meta"><div class="name">Wordmark · 07</div><div class="desc">芽 + "Sage" 着绿。最有产品故事的版本。</div></div>
+      </div>
+      <div class="card">
+        <div class="stage">
+          <div style="display:flex;align-items:center;gap:14px">
+            <svg width="44" height="44" viewBox="0 0 120 120"><rect x="14" y="14" width="92" height="92" rx="22" fill="#3b82f6"/><g stroke="#ededef" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M44 76 H60 V60 H44 a8 8 0 1 1 8 -8 V76"/><path d="M76 44 H60 V60 H76 a8 8 0 1 0 -8 8 V44"/></g></svg>
+            <div style="font-size:22px;font-weight:600;letter-spacing:-.02em">ShortcutSage</div>
+          </div>
+        </div>
+        <div class="meta"><div class="name">Wordmark · 04</div><div class="desc">蓝 ⌘ 块 + 文字。最有 "工具" 感。</div></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="footer">
+    告诉我哪一个（或哪几个）你想看进一步打磨。下一轮可以出：<br/>
+    · 选定方向的 White / Mono / Inverse 三色版本<br/>
+    · macOS 圆角 app icon（含轻微 bevel）<br/>
+    · 1200×630 GitHub social card（hero + tagline）<br/>
+    · 真正的 PNG / ICO / ICNS 文件，替换 <code>src-tauri/icons/</code> 下的 Tauri 默认图标
+  </div>
+</div>
+</body>
+</html>

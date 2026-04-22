@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>ShortcutSage · Sprout · Brand kit</title>
+<style>
+  :root{
+    --bg:#0e0e10;
+    --surface:#16161a;
+    --surface-2:#23232a;
+    --border:rgba(255,255,255,.08);
+    --border-strong:rgba(255,255,255,.14);
+    --text:#ededef;
+    --text-dim:#8a8a92;
+    --accent:#3b82f6;
+    --sprout:#4ade80;
+    --sprout-dim:#22c55e;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:var(--bg);color:var(--text);font-family:'Geist','Inter',ui-sans-serif,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased}
+  body{padding:48px 32px 96px}
+  .wrap{max-width:1280px;margin:0 auto}
+  header{margin-bottom:48px}
+  .eyebrow{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--text-dim);margin-bottom:8px}
+  h1{font-size:28px;font-weight:600;letter-spacing:-.02em;margin-bottom:8px}
+  .sub{color:var(--text-dim);font-size:14px;line-height:1.6;max-width:680px}
+  .section{margin-top:64px}
+  .section h2{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--text-dim);margin-bottom:18px;font-weight:600}
+  .grid{display:grid;gap:20px}
+  .grid-3{grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
+  .grid-2{grid-template-columns:repeat(auto-fill,minmax(440px,1fr))}
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:0;overflow:hidden}
+  .stage{height:240px;display:flex;align-items:center;justify-content:center;border-bottom:1px solid var(--border);background:var(--bg)}
+  .stage--light{background:#fafafa}
+  .stage--mid{background:#1a1a1f}
+  .meta{padding:14px 16px}
+  .name{font-size:13px;font-weight:600;letter-spacing:-.01em}
+  .desc{font-size:11.5px;color:var(--text-dim);margin-top:4px;line-height:1.5;font-family:'JetBrains Mono','SF Mono',monospace}
+  .scaleRow{display:flex;align-items:flex-end;gap:24px;flex-wrap:wrap;padding:24px;background:var(--bg);border:1px solid var(--border);border-radius:14px}
+  .scaleItem{display:flex;flex-direction:column;align-items:center;gap:8px}
+  .scaleItem small{color:var(--text-dim);font-size:10px;letter-spacing:.08em}
+  .footer{margin-top:80px;color:var(--text-dim);font-size:12px;border-top:1px solid var(--border);padding-top:24px;line-height:1.7}
+  code{font-family:'JetBrains Mono','SF Mono',Consolas,monospace;font-size:11.5px;color:#c4c4cc}
+  .wordmark{display:flex;align-items:center;gap:14px}
+  .wordmark .name{font-size:24px;font-weight:600;letter-spacing:-.02em}
+</style>
+
+<!-- ============================================================
+     Reusable SVG symbols
+============================================================ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- Master keycap gradient (dark theme) -->
+    <linearGradient id="keycapDark" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#2c2c34"/>
+      <stop offset="1" stop-color="#16161a"/>
+    </linearGradient>
+
+    <!-- Sprout master symbol (1024 grid) -->
+    <symbol id="sprout-mark" viewBox="0 0 1024 1024">
+      <!-- Keycap -->
+      <rect x="120" y="120" width="784" height="784" rx="172" fill="url(#keycapDark)" stroke="rgba(255,255,255,.10)" stroke-width="2"/>
+      <!-- inner key surface (subtle inset to suggest a switch cap) -->
+      <rect x="172" y="172" width="680" height="680" rx="132" fill="none" stroke="rgba(255,255,255,.04)" stroke-width="1"/>
+
+      <!-- Sprout -->
+      <!-- soil mound suggestion: very subtle horizon line -->
+      <path d="M348 720 Q512 700 676 720" stroke="rgba(255,255,255,.05)" stroke-width="2" fill="none"/>
+
+      <!-- stem (slight S-curve, organic) -->
+      <path d="M512 720 C 512 660 520 600 510 540 C 500 480 504 440 512 400"
+            stroke="#4ade80" stroke-width="22" stroke-linecap="round" fill="none"/>
+
+      <!-- right leaf (fore) -->
+      <path d="M512 540
+               C 580 530 632 480 644 408
+               C 588 396 532 432 510 510 Z"
+            fill="#4ade80"/>
+      <!-- right leaf vein -->
+      <path d="M518 524 C 560 502 600 470 624 430"
+            stroke="rgba(0,0,0,.18)" stroke-width="6" stroke-linecap="round" fill="none"/>
+
+      <!-- left leaf (back, slightly lower & dimmer) -->
+      <path d="M510 580
+               C 444 568 396 524 388 460
+               C 440 446 488 478 512 552 Z"
+            fill="#22c55e" opacity="0.92"/>
+      <path d="M504 568 C 466 548 432 520 410 482"
+            stroke="rgba(0,0,0,.18)" stroke-width="6" stroke-linecap="round" fill="none"/>
+
+      <!-- tip bud (top of stem) -->
+      <circle cx="512" cy="402" r="14" fill="#4ade80"/>
+    </symbol>
+
+    <!-- Simplified sprout for tiny sizes (16/32 px) — no veins, no inset, no soil -->
+    <symbol id="sprout-mark-mini" viewBox="0 0 1024 1024">
+      <rect x="80" y="80" width="864" height="864" rx="180" fill="#1a1a1f" stroke="rgba(255,255,255,.14)" stroke-width="6"/>
+      <!-- single bold sprout silhouette -->
+      <path d="M512 760 V 460" stroke="#4ade80" stroke-width="56" stroke-linecap="round"/>
+      <path d="M512 460 C 620 440 700 360 720 240 C 600 240 520 320 506 444 Z" fill="#4ade80"/>
+      <path d="M512 540 C 404 520 324 440 304 320 C 424 320 504 400 518 524 Z" fill="#4ade80" opacity=".82"/>
+    </symbol>
+
+    <!-- Monochrome sprout (single color, fillable via currentColor) -->
+    <symbol id="sprout-mono" viewBox="0 0 1024 1024">
+      <rect x="120" y="120" width="784" height="784" rx="172" fill="none" stroke="currentColor" stroke-width="40"/>
+      <path d="M512 720 C 512 600 504 480 512 400" stroke="currentColor" stroke-width="40" stroke-linecap="round" fill="none"/>
+      <path d="M512 540 C 580 530 632 480 644 408 C 588 396 532 432 510 510 Z" fill="currentColor"/>
+      <path d="M510 580 C 444 568 396 524 388 460 C 440 446 488 478 512 552 Z" fill="currentColor" opacity=".7"/>
+    </symbol>
+  </defs>
+</svg>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="eyebrow">brand kit · sprout direction</div>
+    <h1>ShortcutSage · Sprout</h1>
+    <p class="sub">键帽 = 土壤 / 根基。每天 3 个快捷键 = 阳光 + 水。<strong>芽</strong>是日复一日积累出来的肌肉记忆 —— 这就是 "Sage"。下面是这套标识的全套变体：master logo、macOS / Windows app icon、favicon 多尺寸、wordmark、单色、social card。</p>
+  </header>
+
+  <!-- ============================================================
+       1. MASTER MARK
+  ============================================================ -->
+  <section class="section">
+    <h2>01 · Master mark · 1024 × 1024</h2>
+    <div class="grid grid-2">
+      <div class="card">
+        <div class="stage" style="height:340px">
+          <svg width="240" height="240"><use href="#sprout-mark"/></svg>
+        </div>
+        <div class="meta">
+          <div class="name">Primary · on off-black</div>
+          <div class="desc">brand/master.svg</div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="stage stage--light" style="height:340px">
+          <svg width="240" height="240"><use href="#sprout-mark"/></svg>
+        </div>
+        <div class="meta">
+          <div class="name">Primary · on light</div>
+          <div class="desc">同一份 SVG，浅底自带反差</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       2. APP ICON — macOS / Windows
+  ============================================================ -->
+  <section class="section">
+    <h2>02 · App icon</h2>
+    <div class="grid grid-3">
+      <div class="card">
+        <div class="stage">
+          <!-- macOS uses Squircle ~22.37% radius. Our master rect already has 172/784 ≈ 22%. -->
+          <svg width="180" height="180"><use href="#sprout-mark"/></svg>
+        </div>
+        <div class="meta">
+          <div class="name">macOS · Squircle</div>
+          <div class="desc">icon.icns · 圆角已贴合 macOS 规范</div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="stage">
+          <!-- Windows: same square, used as .ico — Windows itself doesn't crop, just shows. -->
+          <svg width="180" height="180" viewBox="0 0 1024 1024">
+            <rect x="0" y="0" width="1024" height="1024" rx="120" fill="url(#keycapDark)" stroke="rgba(255,255,255,.10)" stroke-width="2"/>
+            <g transform="translate(0,0)"><use href="#sprout-mark"/></g>
+          </svg>
+        </div>
+        <div class="meta">
+          <div class="name">Windows · 全填充版</div>
+          <div class="desc">icon.ico · 没有外边距，最大化任务栏可见性</div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="stage stage--mid">
+          <!-- Apple touch icon style with subtle bevel -->
+          <svg width="180" height="180" viewBox="0 0 1024 1024">
+            <defs>
+              <linearGradient id="ios-bg" x1="0" x2="0" y1="0" y2="1">
+                <stop offset="0" stop-color="#1d1d22"/>
+                <stop offset="1" stop-color="#0e0e10"/>
+              </linearGradient>
+            </defs>
+            <rect x="0" y="0" width="1024" height="1024" rx="232" fill="url(#ios-bg)"/>
+            <g transform="translate(40,40) scale(0.92)"><use href="#sprout-mark"/></g>
+          </svg>
+        </div>
+        <div class="meta">
+          <div class="name">Apple touch · 180 × 180</div>
+          <div class="desc">apple-touch-icon.png · iOS 主屏 / Safari pinned</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       3. FAVICON — 真实尺寸预览
+  ============================================================ -->
+  <section class="section">
+    <h2>03 · Favicon · 真实尺寸（1:1）</h2>
+    <div class="scaleRow">
+      <div class="scaleItem">
+        <svg width="16" height="16"><use href="#sprout-mark-mini"/></svg>
+        <small>16</small>
+      </div>
+      <div class="scaleItem">
+        <svg width="24" height="24"><use href="#sprout-mark-mini"/></svg>
+        <small>24</small>
+      </div>
+      <div class="scaleItem">
+        <svg width="32" height="32"><use href="#sprout-mark-mini"/></svg>
+        <small>32</small>
+      </div>
+      <div class="scaleItem">
+        <svg width="48" height="48"><use href="#sprout-mark"/></svg>
+        <small>48</small>
+      </div>
+      <div class="scaleItem">
+        <svg width="64" height="64"><use href="#sprout-mark"/></svg>
+        <small>64</small>
+      </div>
+      <div class="scaleItem">
+        <svg width="96" height="96"><use href="#sprout-mark"/></svg>
+        <small>96</small>
+      </div>
+      <div class="scaleItem">
+        <svg width="128" height="128"><use href="#sprout-mark"/></svg>
+        <small>128</small>
+      </div>
+    </div>
+    <div class="meta" style="background:var(--surface);margin-top:12px;border:1px solid var(--border);border-radius:10px;padding:12px 16px">
+      <div class="desc">≤ 32 px 用 <code>sprout-mark-mini</code>（去掉叶脉、去土壤、加粗描边、单色芽）。≥ 48 px 用 master 版。Browser 选 <code>sizes="..."</code> 自动切换。</div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       4. WORDMARK
+  ============================================================ -->
+  <section class="section">
+    <h2>04 · Wordmark</h2>
+    <div class="grid grid-2">
+      <div class="card">
+        <div class="stage">
+          <div class="wordmark">
+            <svg width="56" height="56"><use href="#sprout-mark"/></svg>
+            <div class="name">Shortcut<span style="color:var(--sprout)">Sage</span></div>
+          </div>
+        </div>
+        <div class="meta">
+          <div class="name">Horizontal · "Sage" 着绿</div>
+          <div class="desc">主用版本 · README banner / 网页 header</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="stage stage--light">
+          <div class="wordmark">
+            <svg width="56" height="56"><use href="#sprout-mark"/></svg>
+            <div class="name" style="color:#0e0e10">Shortcut<span style="color:var(--sprout-dim)">Sage</span></div>
+          </div>
+        </div>
+        <div class="meta">
+          <div class="name">Horizontal · 浅色背景版</div>
+          <div class="desc">"Sage" 用 #22c55e 保持对比度</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="stage">
+          <div style="display:flex;flex-direction:column;align-items:center;gap:14px">
+            <svg width="80" height="80"><use href="#sprout-mark"/></svg>
+            <div class="name" style="font-size:20px">ShortcutSage</div>
+            <div style="color:var(--text-dim);font-size:11px;letter-spacing:.18em;text-transform:uppercase">Daily shortcut practice</div>
+          </div>
+        </div>
+        <div class="meta">
+          <div class="name">Stacked · 含 tagline</div>
+          <div class="desc">App About 页 / 启动画面</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="stage">
+          <div class="wordmark">
+            <svg width="56" height="56" style="color:#ededef"><use href="#sprout-mono"/></svg>
+            <div class="name">ShortcutSage</div>
+          </div>
+        </div>
+        <div class="meta">
+          <div class="name">Mono · white</div>
+          <div class="desc">单色版 · 用于深色 banner / 印刷</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       5. MONO LOCKUPS
+  ============================================================ -->
+  <section class="section">
+    <h2>05 · Monochrome 单色版</h2>
+    <div class="grid grid-3">
+      <div class="card">
+        <div class="stage">
+          <svg width="160" height="160" style="color:#ededef"><use href="#sprout-mono"/></svg>
+        </div>
+        <div class="meta"><div class="name">White on dark</div><div class="desc">color: #ededef</div></div>
+      </div>
+      <div class="card">
+        <div class="stage stage--light">
+          <svg width="160" height="160" style="color:#0e0e10"><use href="#sprout-mono"/></svg>
+        </div>
+        <div class="meta"><div class="name">Black on light</div><div class="desc">color: #0e0e10</div></div>
+      </div>
+      <div class="card">
+        <div class="stage">
+          <svg width="160" height="160" style="color:#4ade80"><use href="#sprout-mono"/></svg>
+        </div>
+        <div class="meta"><div class="name">Sprout green</div><div class="desc">color: #4ade80</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       6. SOCIAL CARD
+  ============================================================ -->
+  <section class="section">
+    <h2>06 · GitHub social card · 1200 × 630</h2>
+    <div class="card">
+      <div class="stage" style="height:auto;padding:24px;background:#0a0a0b">
+        <svg width="100%" viewBox="0 0 1200 630" style="max-width:920px;border-radius:8px">
+          <!-- background -->
+          <rect width="1200" height="630" fill="#0a0a0b"/>
+          <!-- grid (very faint) -->
+          <g stroke="rgba(255,255,255,.025)" stroke-width="1">
+            <line x1="0" y1="158" x2="1200" y2="158"/>
+            <line x1="0" y1="316" x2="1200" y2="316"/>
+            <line x1="0" y1="474" x2="1200" y2="474"/>
+            <line x1="300" y1="0" x2="300" y2="630"/>
+            <line x1="600" y1="0" x2="600" y2="630"/>
+            <line x1="900" y1="0" x2="900" y2="630"/>
+          </g>
+
+          <!-- Mark (left) -->
+          <g transform="translate(80, 195) scale(0.234)"><use href="#sprout-mark"/></g>
+
+          <!-- Wordmark + tagline -->
+          <text x="380" y="280" font-family="Geist, Inter, sans-serif" font-size="68" font-weight="600" letter-spacing="-2" fill="#ededef">Shortcut<tspan fill="#4ade80">Sage</tspan></text>
+          <text x="380" y="332" font-family="Geist, Inter, sans-serif" font-size="22" font-weight="400" fill="#8a8a92">Daily keyboard shortcut practice</text>
+
+          <!-- Three keys decoration -->
+          <g transform="translate(380, 386)">
+            <rect x="0" y="0" width="78" height="78" rx="14" fill="#23232a" stroke="rgba(255,255,255,.10)"/>
+            <rect x="0" y="0" width="78" height="3" rx="1.5" fill="rgba(255,255,255,.08)"/>
+            <text x="39" y="52" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="700" font-size="28" fill="#ededef">⌘</text>
+
+            <rect x="98" y="0" width="78" height="78" rx="14" fill="#23232a" stroke="rgba(255,255,255,.10)"/>
+            <rect x="98" y="0" width="78" height="3" rx="1.5" fill="rgba(255,255,255,.08)"/>
+            <text x="137" y="52" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="700" font-size="28" fill="#ededef">⇧</text>
+
+            <rect x="196" y="0" width="78" height="78" rx="14" fill="#3b82f6"/>
+            <rect x="196" y="0" width="78" height="3" rx="1.5" fill="rgba(255,255,255,.18)"/>
+            <text x="235" y="52" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="700" font-size="28" fill="#ffffff">P</text>
+          </g>
+
+          <!-- Footer line -->
+          <text x="80" y="580" font-family="JetBrains Mono, monospace" font-size="14" fill="#3a3a44" letter-spacing="2">3 KEYS A DAY · ONE WEEK TO MUSCLE MEMORY</text>
+        </svg>
+      </div>
+      <div class="meta">
+        <div class="name">social-card.png · 1200 × 630</div>
+        <div class="desc">设到 GitHub repo Settings → Social preview，也可作 Open Graph</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       7. README HERO
+  ============================================================ -->
+  <section class="section">
+    <h2>07 · README hero · 横版长 banner</h2>
+    <div class="card">
+      <div class="stage" style="height:auto;padding:24px;background:#0a0a0b">
+        <svg width="100%" viewBox="0 0 1600 360" style="max-width:1100px;border-radius:8px">
+          <rect width="1600" height="360" fill="#0a0a0b"/>
+          <g transform="translate(120, 100) scale(0.156)"><use href="#sprout-mark"/></g>
+          <text x="320" y="170" font-family="Geist, Inter, sans-serif" font-size="64" font-weight="600" letter-spacing="-2" fill="#ededef">Shortcut<tspan fill="#4ade80">Sage</tspan></text>
+          <text x="322" y="218" font-family="Geist, Inter, sans-serif" font-size="20" fill="#8a8a92">Daily keyboard shortcut practice for power users whose brain outruns their fingers.</text>
+          <line x1="320" y1="252" x2="380" y2="252" stroke="#4ade80" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="meta">
+        <div class="name">readme-hero.png · 1600 × 360</div>
+        <div class="desc">置于 README 顶部，居中显示效果最好</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       8. SAFE AREA / CONSTRUCTION
+  ============================================================ -->
+  <section class="section">
+    <h2>08 · Construction · 安全区与比例</h2>
+    <div class="card">
+      <div class="stage" style="height:auto;padding:32px">
+        <svg width="320" height="320" viewBox="0 0 1024 1024">
+          <!-- safe area guides -->
+          <rect x="120" y="120" width="784" height="784" rx="172" fill="none" stroke="#3b82f6" stroke-width="2" stroke-dasharray="8 8" opacity=".4"/>
+          <rect x="172" y="172" width="680" height="680" rx="132" fill="none" stroke="#f97316" stroke-width="2" stroke-dasharray="6 6" opacity=".5"/>
+          <line x1="512" y1="0" x2="512" y2="1024" stroke="#fbbf24" stroke-width="1" opacity=".25"/>
+          <line x1="0" y1="512" x2="1024" y2="512" stroke="#fbbf24" stroke-width="1" opacity=".25"/>
+          <use href="#sprout-mark" opacity=".96"/>
+        </svg>
+      </div>
+      <div class="meta">
+        <div class="name">规格</div>
+        <div class="desc">外圆角 172/1024 ≈ 16.8% · 内安全区 680/1024 ≈ 66% · 标识居中、垂直对齐<br/>蓝虚线 = 键帽外缘 · 橙虚线 = 内安全区，所有图形元素都在内</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="footer">
+    要把这套真正落地成文件（替换 <code>src-tauri/icons/</code>，加 favicon），下一步：<br/>
+    1. 我把上面所有 SVG 抽成独立文件 <code>brand/master.svg</code>、<code>brand/sprout-mini.svg</code>、<code>brand/wordmark.svg</code>、<code>brand/social-card.svg</code> 等<br/>
+    2. 写一个 <code>scripts/build-icons.mjs</code>（基于 <code>sharp</code>）从 SVG 生成 16 / 32 / 48 / 64 / 128 / 256 / 512 / 1024 PNG，再合成 <code>icon.ico</code> 和 <code>icon.icns</code><br/>
+    3. <code>pnpm tauri build</code> 后图标自动用上<br/>
+    告诉我"开干"，我就执行。中间有任何不喜欢的元素（叶子角度 / 颜色饱和度 / 茎的弧度等）也可以先在这一步说。
+  </div>
+
+</div>
+</body>
+</html>
