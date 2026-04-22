@@ -294,6 +294,9 @@ export async function injectTauriMock(page: Page): Promise<void> {
           case "show_main_window":
             return null;
 
+          case "show_hud_menu":
+            return null;
+
           case "quit_app":
             return null;
 

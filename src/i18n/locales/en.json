@@ -16,8 +16,8 @@
     "title": "Today's Practice",
     "streak": "Day streak",
     "viewHistory": "View history",
-    "checkin": "Check in ✓",
-    "checkedIn": "✓ Checked in!",
+    "checkin": "Check in",
+    "checkedIn": "Checked in",
     "emptyTitle": "Welcome to ShortcutSage",
     "emptyDesc": "Practice a few shortcuts daily to build muscle memory",
     "emptyAction": "Browse Shortcut Library →",
@@ -64,8 +64,8 @@
     "languageLabel": "UI Language:"
   },
   "target": {
-    "mastered": "✓ Mastered",
-    "archive": "Archive",
+    "mastered": "Mastered",
+    "archive": "Remove",
     "last7days": "Last 7 days: {{count}} times",
     "progress": "{{pct}}% progress (50 / week = 100%)"
   },

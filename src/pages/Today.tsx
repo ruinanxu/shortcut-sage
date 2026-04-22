@@ -11,18 +11,33 @@ interface TodayProps {
   onNavigate: (tab: string) => void;
 }
 
-function KeyCombo({ keys }: { keys: string[] }) {
+/* ── SVG icons (replacing emoji per taste ANTI-EMOJI policy) ── */
+
+function FlameIcon() {
   return (
-    <div className="key-display">
-      {keys.map((k, i) => (
-        <span key={i}>
-          {i > 0 && <span className="key-sep">+</span>}
-          <span className="key-token">{k}</span>
-        </span>
-      ))}
-    </div>
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" className="flame-icon">
+      <path
+        d="M8 1C8 1 3 6 3 9.5C3 12.5 5.2 14.5 8 14.5C10.8 14.5 13 12.5 13 9.5C13 6 8 1 8 1Z"
+        fill="#f97316"
+        opacity="0.9"
+      />
+      <path
+        d="M8 6C8 6 5.5 8.5 5.5 10.2C5.5 11.8 6.6 12.8 8 12.8C9.4 12.8 10.5 11.8 10.5 10.2C10.5 8.5 8 6 8 6Z"
+        fill="#fbbf24"
+      />
+    </svg>
   );
 }
+
+function CheckIcon() {
+  return (
+    <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+      <path d="M3 7.5L5.5 10L11 4" stroke="#4ade80" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+    </svg>
+  );
+}
+
+/* ── Onboarding (cold start) ── */
 
 function OnboardingCard({ onNavigate, t }: {
   onNavigate: (tab: string) => void;
@@ -78,11 +93,10 @@ function OnboardingCard({ onNavigate, t }: {
                   </span>
                 </div>
                 {added ? (
-                  <span style={{ color: "#4ade80", fontSize: 12, fontWeight: 600 }}>Added</span>
+                  <span className="onboarding-added"><CheckIcon /> Added</span>
                 ) : (
                   <button
-                    className="btn"
-                    style={{ fontSize: 12, padding: "4px 12px" }}
+                    className="btn btn-sm"
                     onClick={() => handleQuickAdd(rec)}
                     disabled={loading}
                   >
@@ -104,6 +118,8 @@ function OnboardingCard({ onNavigate, t }: {
     </div>
   );
 }
+
+/* ── Main Today component ── */
 
 export function Today({ onNavigate }: TodayProps) {
   const { t } = useTranslation();
@@ -142,7 +158,6 @@ export function Today({ onNavigate }: TodayProps) {
 
     loadAll();
 
-    // Refresh when window becomes visible (e.g. opened from HUD/tray)
     const handleFocus = () => { if (!cancelled) loadAll(); };
     window.addEventListener("focus", handleFocus);
 
@@ -213,9 +228,8 @@ export function Today({ onNavigate }: TodayProps) {
     if (!target) return;
     try {
       await invoke("archive_target_cmd", { targetId: target.id });
-      // Refresh handled by targets:changed event
     } catch (e) {
-      console.error("archive failed:", e);
+      console.error("remove failed:", e);
     }
   };
 
@@ -231,69 +245,107 @@ export function Today({ onNavigate }: TodayProps) {
     );
   }
 
-  // No active targets — onboarding experience
+  // No active targets — onboarding
   if (targets.length === 0 || !status || status.slots.length === 0) {
     return (
-      <div className="today-page">
+      <div className="page">
         <h2>{t("today.title")}</h2>
-        <OnboardingCard
-          onNavigate={onNavigate}
-          t={t}
-        />
+        <OnboardingCard onNavigate={onNavigate} t={t} />
       </div>
     );
   }
 
+  const doneCount = status.slots.filter((s) => s.checkin_count > 0).length;
+  const totalCount = status.slots.length;
+  const progressPct = totalCount > 0 ? (doneCount / totalCount) * 100 : 0;
+
   return (
-    <div className="today-page">
+    <div className="page">
       <h2>{t("today.title")}</h2>
+
+      {/* ── Header: streak + progress ── */}
+      <header className="today-header">
+        <div className="today-header-left">
+          <div className="streak-badge">
+            <FlameIcon />
+            <span className="streak-num">{status.streak}</span>
+            <span className="streak-label">{t("today.streak")}</span>
+          </div>
+        </div>
+        <div className="today-header-right">
+          <span className="progress-text">{doneCount}/{totalCount}</span>
+          <div className="progress-track">
+            <div className="progress-fill" style={{ width: `${progressPct}%` }} />
+          </div>
+        </div>
+      </header>
 
       {status.is_complete && (
         <div className="today-complete-banner">
-          {t("today.completedToday")}
+          <CheckIcon />
+          <span>{t("today.completedToday")}</span>
         </div>
       )}
 
-      <div className="slot-list">
-        {status.slots.map((slot) => {
+      {/* ── Slot list ── */}
+      <div className="slot-list" role="list">
+        {status.slots.map((slot, idx) => {
           const sc = shortcuts.find((s) => s.id === slot.shortcut_id);
           const checked = slot.checkin_count > 0;
           const isBusy = busy.has(slot.slot);
           return (
-            <div key={slot.slot} className={`slot-card${checked ? ' slot-card--done' : ''}`}>
-              <div className="slot-meta">
-                {sc && <span className="app-tag">{appDisplayName(sc.app)}</span>}
-                {sc && <KeyCombo keys={sc.keys} />}
+            <div
+              key={slot.slot}
+              className={`slot-row${checked ? " slot-row--done" : ""}`}
+              style={{ "--index": idx } as React.CSSProperties}
+              role="listitem"
+            >
+              {/* Left indicator */}
+              <div className={`slot-indicator${checked ? " slot-indicator--checked" : ""}`} />
+
+              {/* Content */}
+              <div className="slot-content">
+                <div className="slot-top-line">
+                  {sc && <span className={`app-tag app-tag--${sc.app}`}>{appDisplayName(sc.app)}</span>}
+                  {sc && <KeyBadge keys={sc.keys} />}
+                </div>
+                <div className="slot-action-name">
+                  {sc ? (sc.action_zh ?? sc.action) : slot.shortcut_id}
+                </div>
               </div>
-              <div className="slot-name">
-                {sc ? (sc.action_zh ?? sc.action) : slot.shortcut_id}
-              </div>
+
+              {/* Actions */}
               <div className="slot-actions">
                 {checked ? (
-                  <span className="slot-done">✓ {t("today.checkedIn")} ({slot.checkin_count})</span>
+                  <span className="slot-done-badge">
+                    <CheckIcon />
+                    <span>{t("today.checkedIn")}</span>
+                    {slot.checkin_count > 1 && (
+                      <span className="slot-done-count">{slot.checkin_count}</span>
+                    )}
+                  </span>
                 ) : (
                   <>
                     <button
-                      className="btn"
+                      className="btn btn-sm"
                       onClick={() => handleCheckin(slot.slot, slot.shortcut_id)}
                       disabled={isBusy}
                     >
                       {t("today.checkin")}
                     </button>
                     <button
-                      className="btn ghost"
+                      className="btn ghost btn-sm"
                       onClick={() => handleReplace(slot.slot)}
                       disabled={isBusy}
                     >
-                      ↻ {t("today.replace")}
+                      {t("today.replace")}
                     </button>
                     <button
-                      className="btn ghost"
+                      className="btn ghost btn-sm slot-remove-btn"
                       onClick={() => handleRemoveTarget(slot.shortcut_id)}
                       disabled={isBusy}
-                      style={{ color: "var(--warn)" }}
                     >
-                      ✕ {t("target.archive")}
+                      {t("target.archive")}
                     </button>
                   </>
                 )}
@@ -303,24 +355,17 @@ export function Today({ onNavigate }: TodayProps) {
         })}
       </div>
 
-      <div className="streak-row">
-        <div className="stat-item">
-          <span className="stat-value">🔥 {status.streak}</span>
-          <span className="stat-label">{t("today.streak")}</span>
+      {/* ── Footer ── */}
+      <div className="today-footer">
+        <div className="today-footer-actions">
+          <button className="btn ghost btn-sm" onClick={() => onNavigate("library")}>
+            {t("today.emptyAction")}
+          </button>
+          <button className="btn ghost btn-sm" onClick={() => onNavigate("history")}>
+            {t("today.viewHistory")}
+          </button>
         </div>
-        <div className="streak-sep" />
-        <div className="stat-item">
-          <span className="stat-value">
-            {status.slots.filter((s) => s.checkin_count > 0).length}/{status.slots.length}
-          </span>
-          <span className="stat-label">{t("today.todayProgress")}</span>
-        </div>
-      </div>
-
-      <div className="action-buttons">
-        <button className="btn ghost" onClick={() => onNavigate("history")}>
-          {t("today.viewHistory")}
-        </button>
+        <p className="today-tip">{t("today.emptyTip")}</p>
       </div>
     </div>
   );

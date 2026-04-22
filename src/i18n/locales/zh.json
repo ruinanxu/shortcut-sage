@@ -16,8 +16,8 @@
     "title": "今日练习",
     "streak": "连续天",
     "viewHistory": "查看历史",
-    "checkin": "打卡 ✓",
-    "checkedIn": "✓ 已打卡！",
+    "checkin": "打卡",
+    "checkedIn": "已打卡",
     "emptyTitle": "欢迎使用 ShortcutSage",
     "emptyDesc": "每天练习几个快捷键，打造背过身的操作效率",
     "emptyAction": "浏览快捷键库 →",
@@ -64,8 +64,8 @@
     "languageLabel": "界面语言:"
   },
   "target": {
-    "mastered": "✓ 已掌握",
-    "archive": "归档",
+    "mastered": "已掌握",
+    "archive": "移除",
     "last7days": "过去 7 天：{{count}} 次",
     "progress": "{{pct}}% 进度（50 次 / 周 = 100%）"
   },

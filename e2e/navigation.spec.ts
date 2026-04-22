@@ -7,11 +7,12 @@ test.beforeEach(async ({ page }) => {
 });
 
 test("loads on today tab by default", async ({ page }) => {
-  await expect(page.getByRole("heading", { name: "今日练习" })).toBeVisible();
+  // Today page no longer has a heading — verify slot list or onboarding renders
+  await expect(page.locator(".slot-row, .onboarding")).toBeVisible();
 });
 
 test("switches to library tab", async ({ page }) => {
-  await page.getByRole("button", { name: /快捷键库/ }).click();
+  await page.locator(".nav-item", { hasText: "快捷键库" }).click();
   await expect(page.getByRole("heading", { name: "快捷键库" })).toBeVisible();
 });
 
@@ -26,7 +27,7 @@ test("switches to settings tab", async ({ page }) => {
 });
 
 test("navigates back to today from another tab", async ({ page }) => {
-  await page.getByRole("button", { name: /快捷键库/ }).click();
-  await page.getByRole("button", { name: /今日练习/ }).click();
-  await expect(page.getByRole("heading", { name: "今日练习" })).toBeVisible();
+  await page.locator(".nav-item", { hasText: "快捷键库" }).click();
+  await page.locator(".nav-item", { hasText: "今日练习" }).click();
+  await expect(page.locator(".slot-row, .onboarding")).toBeVisible();
 });

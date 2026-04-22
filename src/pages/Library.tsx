@@ -110,9 +110,9 @@ export function Library() {
   if (loading || targetsLoading) return <div className="page dim">{t("common.loading")}</div>;
 
   return (
-    <div className="page" style={{ padding: 0 }}>
+    <div className="page">
       {/* Search */}
-      <div style={{ padding: "12px 16px 8px", position: "relative" }}>
+      <div style={{ position: "relative" }}>
         <h2 style={{ margin: "0 0 8px" }}>{t("library.title")}</h2>
         <div style={{ position: "relative" }}>
           <input
@@ -160,7 +160,8 @@ export function Library() {
         style={{
           display: "flex",
           gap: 4,
-          padding: "0 16px 10px",
+          paddingTop: 12,
+          paddingBottom: 10,
           overflowX: "auto",
           flexWrap: "nowrap",
           borderBottom: "1px solid var(--surface2)",
@@ -189,7 +190,7 @@ export function Library() {
 
       {/* Category chips */}
       {categories.length > 0 && (
-        <div style={{ display: "flex", gap: 6, padding: "10px 16px 8px", flexWrap: "wrap" }}>
+        <div style={{ display: "flex", gap: 6, paddingTop: 10, paddingBottom: 8, flexWrap: "wrap" }}>
           <button
             onClick={() => setActiveCategories(new Set())}
             style={{
@@ -230,7 +231,7 @@ export function Library() {
       )}
 
       {/* Count + Sort */}
-      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "0 16px 8px" }}>
+      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", paddingBottom: 8 }}>
         {isFiltered ? (
           <span className="dim" style={{ fontSize: 12 }}>
             {t("library.showCount", { shown: filtered.length, total: shortcuts.length })}
@@ -259,7 +260,7 @@ export function Library() {
       </div>
 
       {/* Shortcut list */}
-      <div style={{ padding: "0 16px 16px" }}>
+      <div>
         {filtered.map((s) => (
           <ShortcutRow
             key={s.id}
