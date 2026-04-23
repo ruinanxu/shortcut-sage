@@ -1,9 +1,23 @@
-# ShortcutSage 🌱
+<p align="center">
+  <img src="brand/png/readme-hero-1600x360.png" alt="Shortcut Sage — daily keyboard shortcut practice for power users whose brain outruns their fingers." width="100%" />
+</p>
 
-A desktop coach that helps you actually learn the keyboard shortcuts of the
-apps you use every day — instead of just bookmarking another cheat sheet.
+<h1 align="center">Shortcut Sage</h1>
 
-ShortcutSage runs in the background, listens for the shortcuts you press,
+<p align="center">
+  A desktop coach that helps you actually learn the keyboard shortcuts of the apps you use every day —
+  instead of just bookmarking another cheat sheet.
+</p>
+
+<p align="center">
+  <a href="../../releases"><img alt="Release" src="https://img.shields.io/github/v/release/ruinanxu/shortcut-sage?include_prereleases&label=release"></a>
+  <a href="../../actions/workflows/checks.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/ruinanxu/shortcut-sage/checks.yml?branch=master&label=CI"></a>
+  <a href="LICENSE"><img alt="License" src="https://img.shields.io/badge/license-MIT-blue.svg"></a>
+</p>
+
+---
+
+Shortcut Sage runs in the background, listens for the shortcuts you press,
 and gives you a tiny daily practice goal. Local-first, no telemetry, no
 account.
 
@@ -25,10 +39,24 @@ account.
 - **Local-first** — everything stays in a SQLite file on your machine.
   No network calls. No analytics. No "anonymous usage data."
 
+<p align="center">
+  <img src="brand/png/social-card-1200x630.png" alt="Shortcut Sage social card" width="640" />
+</p>
+
 ## Install
 
-> Pre-built installers will land in [Releases](../../releases) once the
-> CI release pipeline is set up. For now, build from source:
+Pre-built installers are published to [Releases](../../releases) — pick the file for your OS:
+
+| OS | File |
+|---|---|
+| Windows | `Shortcut.Sage_x.y.z_x64-setup.exe` or `.msi` |
+| macOS | `Shortcut.Sage_x.y.z_universal.dmg` |
+| Linux | `.AppImage` or `.deb` |
+
+> Binaries are **unsigned**. On Windows click *More info → Run anyway* past SmartScreen.
+> On macOS run `xattr -cr "/Applications/Shortcut Sage.app"` after first install.
+
+### Build from source
 
 ```bash
 # Prerequisites: Rust toolchain, Node 20+, pnpm 9
@@ -44,7 +72,7 @@ pnpm tauri build    # produce a native installer
 
 ## Privacy
 
-ShortcutSage installs a global keyboard hook to detect when you use a
+Shortcut Sage installs a global keyboard hook to detect when you use a
 shortcut. **It only matches against the shortcuts you've added as practice
 targets** — it does not log keystrokes, transmit anything, or persist raw
 key data. The hook code lives in [`src-tauri/src/hook/`](src-tauri/src/hook/);
@@ -68,6 +96,13 @@ meantime:
   the official vendor docs and link the source in your PR.
 - **Bug reports** — please include OS, version, and what you were doing
   when it broke.
+
+## Brand
+
+The full Sprout brand kit lives in [`brand/`](brand/) — sources in `brand/svg/`,
+generated PNG/ICO/ICNS in `brand/png/` and `brand/icons/`.
+Open `brand/sprout-kit.html` in a browser to preview every variant.
+Regenerate binaries with `pnpm build:brand`.
 
 ## License
 
