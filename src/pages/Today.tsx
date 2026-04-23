@@ -353,13 +353,22 @@ export function Today({ onNavigate }: TodayProps) {
               {/* Actions */}
               <div className="slot-actions">
                 {checked ? (
-                  <span className="slot-done-badge">
-                    <CheckIcon />
-                    <span>{t("today.checkedIn")}</span>
-                    {slot.checkin_count > 1 && (
-                      <span className="slot-done-count">{slot.checkin_count}</span>
-                    )}
-                  </span>
+                  <>
+                    <span className="slot-done-badge">
+                      <CheckIcon />
+                      <span>{t("today.checkedIn")}</span>
+                      {slot.checkin_count > 1 && (
+                        <span className="slot-done-count">{slot.checkin_count}</span>
+                      )}
+                    </span>
+                    <button
+                      className="btn ghost btn-sm slot-remove-btn"
+                      onClick={() => handleRemoveTarget(slot.shortcut_id)}
+                      disabled={isBusy}
+                    >
+                      {t("target.archive")}
+                    </button>
+                  </>
                 ) : (
                   <>
                     <button
