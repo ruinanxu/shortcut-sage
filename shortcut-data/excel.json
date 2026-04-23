@@ -1,13 +1,17 @@
 {
   "app": "excel",
-  "platform": "windows",
   "version": "1.0.0",
   "shortcuts": [
     {
       "id": "excel-close-workbook",
       "action": "Close Workbook",
       "action_zh": "关闭工作簿",
-      "keys": ["Ctrl", "W"],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "W"
+        ]
+      },
       "category": "file",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -19,7 +23,12 @@
       "id": "excel-open-workbook",
       "action": "Open Workbook",
       "action_zh": "打开工作簿",
-      "keys": ["Ctrl", "O"],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "O"
+        ]
+      },
       "category": "file",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -31,7 +40,12 @@
       "id": "excel-save-workbook",
       "action": "Save Workbook",
       "action_zh": "保存工作簿",
-      "keys": ["Ctrl", "S"],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "S"
+        ]
+      },
       "category": "file",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -43,7 +57,11 @@
       "id": "excel-save-as",
       "action": "Open Save As Dialog",
       "action_zh": "另存为",
-      "keys": ["F12"],
+      "keys": {
+        "windows": [
+          "F12"
+        ]
+      },
       "category": "file",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -55,7 +73,12 @@
       "id": "excel-new-workbook",
       "action": "Create New Workbook",
       "action_zh": "新建工作簿",
-      "keys": ["Ctrl", "N"],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "N"
+        ]
+      },
       "category": "file",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -67,7 +90,12 @@
       "id": "excel-print",
       "action": "Print",
       "action_zh": "打印",
-      "keys": ["Ctrl", "P"],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "P"
+        ]
+      },
       "category": "file",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -79,7 +107,12 @@
       "id": "excel-move-to-beginning",
       "action": "Move to Beginning of Worksheet",
       "action_zh": "移到工作表开头",
-      "keys": ["Ctrl", "Home"],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "Home"
+        ]
+      },
       "category": "navigation",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -91,7 +124,12 @@
       "id": "excel-move-to-last-cell",
       "action": "Move to Last Used Cell",
       "action_zh": "移到最后使用的单元格",
-      "keys": ["Ctrl", "End"],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "End"
+        ]
+      },
       "category": "navigation",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -103,7 +141,12 @@
       "id": "excel-move-to-edge",
       "action": "Move to Edge of Data Region",
       "action_zh": "移到数据区域边缘",
-      "keys": ["Ctrl", "Arrow"],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "Arrow"
+        ]
+      },
       "category": "navigation",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -115,7 +158,11 @@
       "id": "excel-move-down-screen",
       "action": "Move Down One Screen",
       "action_zh": "向下翻页",
-      "keys": ["Page Down"],
+      "keys": {
+        "windows": [
+          "Page Down"
+        ]
+      },
       "category": "navigation",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -127,7 +174,11 @@
       "id": "excel-move-up-screen",
       "action": "Move Up One Screen",
       "action_zh": "向上翻页",
-      "keys": ["Page Up"],
+      "keys": {
+        "windows": [
+          "Page Up"
+        ]
+      },
       "category": "navigation",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -139,7 +190,12 @@
       "id": "excel-next-sheet",
       "action": "Move to Next Sheet",
       "action_zh": "移到下一个工作表",
-      "keys": ["Ctrl", "Page Down"],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "Page Down"
+        ]
+      },
       "category": "navigation",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -151,7 +207,12 @@
       "id": "excel-previous-sheet",
       "action": "Move to Previous Sheet",
       "action_zh": "移到上一个工作表",
-      "keys": ["Ctrl", "Page Up"],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "Page Up"
+        ]
+      },
       "category": "navigation",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -163,7 +224,12 @@
       "id": "excel-go-to",
       "action": "Open Go To Dialog",
       "action_zh": "打开定位对话框",
-      "keys": ["Ctrl", "G"],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "G"
+        ]
+      },
       "category": "navigation",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -175,7 +241,12 @@
       "id": "excel-find",
       "action": "Find",
       "action_zh": "查找",
-      "keys": ["Ctrl", "F"],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "F"
+        ]
+      },
       "category": "navigation",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -187,7 +258,11 @@
       "id": "excel-edit-cell",
       "action": "Edit Active Cell",
       "action_zh": "编辑当前单元格",
-      "keys": ["F2"],
+      "keys": {
+        "windows": [
+          "F2"
+        ]
+      },
       "category": "editing",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -199,7 +274,11 @@
       "id": "excel-delete-contents",
       "action": "Delete Cell Contents",
       "action_zh": "删除单元格内容",
-      "keys": ["Delete"],
+      "keys": {
+        "windows": [
+          "Delete"
+        ]
+      },
       "category": "editing",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -211,7 +290,12 @@
       "id": "excel-new-line-in-cell",
       "action": "Start New Line in Cell",
       "action_zh": "在单元格内换行",
-      "keys": ["Alt", "Enter"],
+      "keys": {
+        "windows": [
+          "Alt",
+          "Enter"
+        ]
+      },
       "category": "editing",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -223,7 +307,12 @@
       "id": "excel-fill-down",
       "action": "Fill Down",
       "action_zh": "向下填充",
-      "keys": ["Ctrl", "D"],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "D"
+        ]
+      },
       "category": "editing",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -235,7 +324,12 @@
       "id": "excel-fill-right",
       "action": "Fill Right",
       "action_zh": "向右填充",
-      "keys": ["Ctrl", "R"],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "R"
+        ]
+      },
       "category": "editing",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -247,7 +341,12 @@
       "id": "excel-undo",
       "action": "Undo",
       "action_zh": "撤销",
-      "keys": ["Ctrl", "Z"],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "Z"
+        ]
+      },
       "category": "editing",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -259,7 +358,12 @@
       "id": "excel-redo",
       "action": "Redo",
       "action_zh": "重做",
-      "keys": ["Ctrl", "Y"],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "Y"
+        ]
+      },
       "category": "editing",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -271,7 +375,12 @@
       "id": "excel-copy",
       "action": "Copy",
       "action_zh": "复制",
-      "keys": ["Ctrl", "C"],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "C"
+        ]
+      },
       "category": "editing",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -283,7 +392,12 @@
       "id": "excel-cut",
       "action": "Cut",
       "action_zh": "剪切",
-      "keys": ["Ctrl", "X"],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "X"
+        ]
+      },
       "category": "editing",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -295,7 +409,12 @@
       "id": "excel-paste",
       "action": "Paste",
       "action_zh": "粘贴",
-      "keys": ["Ctrl", "V"],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "V"
+        ]
+      },
       "category": "editing",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -307,7 +426,13 @@
       "id": "excel-paste-special",
       "action": "Paste Special",
       "action_zh": "选择性粘贴",
-      "keys": ["Ctrl", "Alt", "V"],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "Alt",
+          "V"
+        ]
+      },
       "category": "editing",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -319,7 +444,13 @@
       "id": "excel-insert-cells",
       "action": "Insert Cells Dialog",
       "action_zh": "插入单元格对话框",
-      "keys": ["Ctrl", "Shift", "+"],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "Shift",
+          "+"
+        ]
+      },
       "category": "editing",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -331,7 +462,12 @@
       "id": "excel-delete-cells",
       "action": "Delete Cells Dialog",
       "action_zh": "删除单元格对话框",
-      "keys": ["Ctrl", "-"],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "-"
+        ]
+      },
       "category": "editing",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -343,7 +479,12 @@
       "id": "excel-flash-fill",
       "action": "Flash Fill",
       "action_zh": "快速填充",
-      "keys": ["Ctrl", "E"],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "E"
+        ]
+      },
       "category": "editing",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -355,7 +496,12 @@
       "id": "excel-find-replace",
       "action": "Find and Replace",
       "action_zh": "查找和替换",
-      "keys": ["Ctrl", "H"],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "H"
+        ]
+      },
       "category": "editing",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -367,7 +513,12 @@
       "id": "excel-bold",
       "action": "Apply Bold",
       "action_zh": "加粗",
-      "keys": ["Ctrl", "B"],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "B"
+        ]
+      },
       "category": "formatting",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -379,7 +530,12 @@
       "id": "excel-italic",
       "action": "Apply Italic",
       "action_zh": "斜体",
-      "keys": ["Ctrl", "I"],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "I"
+        ]
+      },
       "category": "formatting",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -391,7 +547,12 @@
       "id": "excel-underline",
       "action": "Apply Underline",
       "action_zh": "下划线",
-      "keys": ["Ctrl", "U"],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "U"
+        ]
+      },
       "category": "formatting",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -403,7 +564,12 @@
       "id": "excel-strikethrough",
       "action": "Apply Strikethrough",
       "action_zh": "删除线",
-      "keys": ["Ctrl", "5"],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "5"
+        ]
+      },
       "category": "formatting",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -415,7 +581,12 @@
       "id": "excel-format-cells",
       "action": "Open Format Cells Dialog",
       "action_zh": "打开设置单元格格式对话框",
-      "keys": ["Ctrl", "1"],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "1"
+        ]
+      },
       "category": "formatting",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -427,7 +598,13 @@
       "id": "excel-format-currency",
       "action": "Apply Currency Format",
       "action_zh": "应用货币格式",
-      "keys": ["Ctrl", "Shift", "$"],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "Shift",
+          "$"
+        ]
+      },
       "category": "formatting",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -439,7 +616,13 @@
       "id": "excel-format-percentage",
       "action": "Apply Percentage Format",
       "action_zh": "应用百分比格式",
-      "keys": ["Ctrl", "Shift", "%"],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "Shift",
+          "%"
+        ]
+      },
       "category": "formatting",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -451,7 +634,13 @@
       "id": "excel-format-date",
       "action": "Apply Date Format",
       "action_zh": "应用日期格式",
-      "keys": ["Ctrl", "Shift", "#"],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "Shift",
+          "#"
+        ]
+      },
       "category": "formatting",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -463,7 +652,13 @@
       "id": "excel-format-time",
       "action": "Apply Time Format",
       "action_zh": "应用时间格式",
-      "keys": ["Ctrl", "Shift", "@"],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "Shift",
+          "@"
+        ]
+      },
       "category": "formatting",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -475,7 +670,13 @@
       "id": "excel-format-general",
       "action": "Apply General Number Format",
       "action_zh": "应用常规数字格式",
-      "keys": ["Ctrl", "Shift", "~"],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "Shift",
+          "~"
+        ]
+      },
       "category": "formatting",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -487,7 +688,13 @@
       "id": "excel-format-scientific",
       "action": "Apply Scientific Format",
       "action_zh": "应用科学计数格式",
-      "keys": ["Ctrl", "Shift", "^"],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "Shift",
+          "^"
+        ]
+      },
       "category": "formatting",
       "difficulty": 3,
       "mouse_equivalent": {
@@ -499,7 +706,13 @@
       "id": "excel-add-outline-border",
       "action": "Add Outline Border",
       "action_zh": "添加外框线",
-      "keys": ["Ctrl", "Shift", "&"],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "Shift",
+          "&"
+        ]
+      },
       "category": "formatting",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -511,7 +724,13 @@
       "id": "excel-remove-border",
       "action": "Remove Outline Border",
       "action_zh": "删除外框线",
-      "keys": ["Ctrl", "Shift", "_"],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "Shift",
+          "_"
+        ]
+      },
       "category": "formatting",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -523,7 +742,12 @@
       "id": "excel-hide-rows",
       "action": "Hide Selected Rows",
       "action_zh": "隐藏选定行",
-      "keys": ["Ctrl", "9"],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "9"
+        ]
+      },
       "category": "formatting",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -535,7 +759,12 @@
       "id": "excel-hide-columns",
       "action": "Hide Selected Columns",
       "action_zh": "隐藏选定列",
-      "keys": ["Ctrl", "0"],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "0"
+        ]
+      },
       "category": "formatting",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -547,7 +776,12 @@
       "id": "excel-autosum",
       "action": "Insert AutoSum Formula",
       "action_zh": "插入自动求和公式",
-      "keys": ["Alt", "="],
+      "keys": {
+        "windows": [
+          "Alt",
+          "="
+        ]
+      },
       "category": "formula",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -559,7 +793,12 @@
       "id": "excel-insert-function",
       "action": "Insert Function",
       "action_zh": "插入函数",
-      "keys": ["Shift", "F3"],
+      "keys": {
+        "windows": [
+          "Shift",
+          "F3"
+        ]
+      },
       "category": "formula",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -571,7 +810,11 @@
       "id": "excel-toggle-reference",
       "action": "Toggle Absolute/Relative Reference",
       "action_zh": "切换绝对/相对引用",
-      "keys": ["F4"],
+      "keys": {
+        "windows": [
+          "F4"
+        ]
+      },
       "category": "formula",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -583,7 +826,13 @@
       "id": "excel-array-formula",
       "action": "Enter Array Formula",
       "action_zh": "输入数组公式",
-      "keys": ["Ctrl", "Shift", "Enter"],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "Shift",
+          "Enter"
+        ]
+      },
       "category": "formula",
       "difficulty": 3,
       "mouse_equivalent": {
@@ -595,7 +844,12 @@
       "id": "excel-show-formulas",
       "action": "Toggle Show Formulas",
       "action_zh": "显示/隐藏公式",
-      "keys": ["Ctrl", "`"],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "`"
+        ]
+      },
       "category": "formula",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -607,7 +861,11 @@
       "id": "excel-calculate-all",
       "action": "Calculate All Worksheets",
       "action_zh": "计算所有工作表",
-      "keys": ["F9"],
+      "keys": {
+        "windows": [
+          "F9"
+        ]
+      },
       "category": "formula",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -619,7 +877,12 @@
       "id": "excel-calculate-active-sheet",
       "action": "Calculate Active Worksheet",
       "action_zh": "计算当前工作表",
-      "keys": ["Shift", "F9"],
+      "keys": {
+        "windows": [
+          "Shift",
+          "F9"
+        ]
+      },
       "category": "formula",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -631,7 +894,13 @@
       "id": "excel-expand-formula-bar",
       "action": "Expand/Collapse Formula Bar",
       "action_zh": "展开/折叠编辑栏",
-      "keys": ["Ctrl", "Shift", "U"],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "Shift",
+          "U"
+        ]
+      },
       "category": "formula",
       "difficulty": 3,
       "mouse_equivalent": {
@@ -643,7 +912,12 @@
       "id": "excel-select-all",
       "action": "Select Entire Worksheet",
       "action_zh": "选择整个工作表",
-      "keys": ["Ctrl", "A"],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "A"
+        ]
+      },
       "category": "selection",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -655,7 +929,12 @@
       "id": "excel-select-column",
       "action": "Select Entire Column",
       "action_zh": "选择整列",
-      "keys": ["Ctrl", "Space"],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "Space"
+        ]
+      },
       "category": "selection",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -667,7 +946,12 @@
       "id": "excel-select-row",
       "action": "Select Entire Row",
       "action_zh": "选择整行",
-      "keys": ["Shift", "Space"],
+      "keys": {
+        "windows": [
+          "Shift",
+          "Space"
+        ]
+      },
       "category": "selection",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -679,7 +963,12 @@
       "id": "excel-extend-selection",
       "action": "Extend Selection by One Cell",
       "action_zh": "将选区扩展一个单元格",
-      "keys": ["Shift", "Arrow"],
+      "keys": {
+        "windows": [
+          "Shift",
+          "Arrow"
+        ]
+      },
       "category": "selection",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -691,7 +980,13 @@
       "id": "excel-extend-to-last-nonblank",
       "action": "Extend Selection to Last Nonblank Cell",
       "action_zh": "将选区扩展到最后一个非空白单元格",
-      "keys": ["Ctrl", "Shift", "Arrow"],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "Shift",
+          "Arrow"
+        ]
+      },
       "category": "selection",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -703,7 +998,13 @@
       "id": "excel-extend-to-beginning",
       "action": "Extend Selection to Beginning of Worksheet",
       "action_zh": "将选区扩展到工作表开头",
-      "keys": ["Ctrl", "Shift", "Home"],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "Shift",
+          "Home"
+        ]
+      },
       "category": "selection",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -715,7 +1016,13 @@
       "id": "excel-extend-to-end",
       "action": "Extend Selection to Last Used Cell",
       "action_zh": "将选区扩展到最后使用的单元格",
-      "keys": ["Ctrl", "Shift", "End"],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "Shift",
+          "End"
+        ]
+      },
       "category": "selection",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -727,7 +1034,12 @@
       "id": "excel-toggle-ribbon",
       "action": "Toggle Ribbon Display",
       "action_zh": "显示/隐藏功能区",
-      "keys": ["Ctrl", "F1"],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "F1"
+        ]
+      },
       "category": "view",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -739,7 +1051,13 @@
       "id": "excel-zoom-in",
       "action": "Zoom In",
       "action_zh": "放大",
-      "keys": ["Ctrl", "Alt", "+"],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "Alt",
+          "+"
+        ]
+      },
       "category": "view",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -751,7 +1069,13 @@
       "id": "excel-full-screen",
       "action": "Toggle Full Screen View",
       "action_zh": "切换全屏视图",
-      "keys": ["Ctrl", "Shift", "F1"],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "Shift",
+          "F1"
+        ]
+      },
       "category": "view",
       "difficulty": 3,
       "mouse_equivalent": {
@@ -763,7 +1087,14 @@
       "id": "excel-freeze-panes",
       "action": "Freeze/Unfreeze Panes",
       "action_zh": "冻结/取消冻结窗格",
-      "keys": ["Alt", "W", "F", "F"],
+      "keys": {
+        "windows": [
+          "Alt",
+          "W",
+          "F",
+          "F"
+        ]
+      },
       "category": "view",
       "difficulty": 3,
       "mouse_equivalent": {
@@ -775,7 +1106,13 @@
       "id": "excel-split-window",
       "action": "Split Window",
       "action_zh": "拆分窗口",
-      "keys": ["Alt", "W", "S"],
+      "keys": {
+        "windows": [
+          "Alt",
+          "W",
+          "S"
+        ]
+      },
       "category": "view",
       "difficulty": 3,
       "mouse_equivalent": {
@@ -787,7 +1124,12 @@
       "id": "excel-insert-hyperlink",
       "action": "Insert Hyperlink",
       "action_zh": "插入超链接",
-      "keys": ["Ctrl", "K"],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "K"
+        ]
+      },
       "category": "editing",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -799,7 +1141,12 @@
       "id": "excel-create-table",
       "action": "Create Table",
       "action_zh": "创建表格",
-      "keys": ["Ctrl", "T"],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "T"
+        ]
+      },
       "category": "editing",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -811,7 +1158,11 @@
       "id": "excel-spelling",
       "action": "Check Spelling",
       "action_zh": "拼写检查",
-      "keys": ["F7"],
+      "keys": {
+        "windows": [
+          "F7"
+        ]
+      },
       "category": "editing",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -823,7 +1174,12 @@
       "id": "excel-context-menu",
       "action": "Open Context Menu",
       "action_zh": "打开上下文菜单",
-      "keys": ["Shift", "F10"],
+      "keys": {
+        "windows": [
+          "Shift",
+          "F10"
+        ]
+      },
       "category": "editing",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -835,7 +1191,12 @@
       "id": "excel-quick-analysis",
       "action": "Display Quick Analysis",
       "action_zh": "显示快速分析",
-      "keys": ["Ctrl", "Q"],
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "Q"
+        ]
+      },
       "category": "view",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -847,7 +1208,11 @@
       "id": "excel-enter-move-down",
       "action": "Complete Entry and Move Down",
       "action_zh": "确认输入并向下移动",
-      "keys": ["Enter"],
+      "keys": {
+        "windows": [
+          "Enter"
+        ]
+      },
       "category": "editing",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -859,7 +1224,11 @@
       "id": "excel-cancel-entry",
       "action": "Cancel Entry",
       "action_zh": "取消输入",
-      "keys": ["Escape"],
+      "keys": {
+        "windows": [
+          "Escape"
+        ]
+      },
       "category": "editing",
       "difficulty": 1,
       "mouse_equivalent": {
