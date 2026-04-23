@@ -41,9 +41,27 @@ function CheckIcon() {
 function TargetIcon() {
   return (
     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <circle cx="12" cy="12" r="10" fill="#ef4444" />
-      <circle cx="12" cy="12" r="6.5" fill="#fff" />
-      <circle cx="12" cy="12" r="3" fill="#ef4444" />
+      {/* Target: 4 concentric rings */}
+      <circle cx="11" cy="13" r="9" fill="#ef4444" />
+      <circle cx="11" cy="13" r="6.5" fill="#fff" />
+      <circle cx="11" cy="13" r="4" fill="#ef4444" />
+      <circle cx="11" cy="13" r="1.5" fill="#fff" />
+      {/* Arrow shaft (from upper-right into bullseye) */}
+      <path
+        d="M11 13 L21 3"
+        stroke="#374151"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+      />
+      {/* Arrow fletching (orange tail) */}
+      <path
+        d="M21 3 L18.5 3 L20 4.5 Z"
+        fill="#f97316"
+      />
+      <path
+        d="M21 3 L21 5.5 L19.5 4 Z"
+        fill="#fbbf24"
+      />
     </svg>
   );
 }
