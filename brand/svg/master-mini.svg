@@ -1,7 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
   <!-- Simplified for ≤32px favicon use: bolder strokes, no veins, no soil -->
   <rect x="80" y="80" width="864" height="864" rx="180" fill="#1a1a1f" stroke="rgba(255,255,255,0.14)" stroke-width="6"/>
-  <path d="M512 760 V 460" stroke="#4ade80" stroke-width="56" stroke-linecap="round"/>
+  <path d="M512 760 V 420" stroke="#4ade80" stroke-width="56" stroke-linecap="round"/>
   <path d="M512 460 C 620 440 700 360 720 240 C 600 240 520 320 506 444 Z" fill="#4ade80"/>
   <path d="M512 540 C 404 520 324 440 304 320 C 424 320 504 400 518 524 Z" fill="#4ade80" opacity="0.82"/>
+  <circle cx="512" cy="420" r="34" fill="#4ade80"/>
 </svg>
