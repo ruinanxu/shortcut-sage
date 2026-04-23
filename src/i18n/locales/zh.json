@@ -26,6 +26,7 @@
     "emptyTip": "每天只需 3 个快捷键，坚持一周就能形成肌肉记忆",
     "loadFailed": "加载失败",
     "replace": "换一个",
+    "replaceNoCandidate": "没有可替换的快捷键 —— 你的默认应用快捷键太少了。",
     "completedToday": "今日全部完成",
     "todayProgress": "今日进度"
   },
