@@ -240,12 +240,17 @@ export function Today({ onNavigate }: TodayProps) {
     setBusy((prev) => new Set(prev).add(slot));
     try {
       const usedIds = (status?.slots ?? []).map((s) => s.shortcut_id);
-      const newId = await pickReplacementShortcutId(usedIds);
-      if (!newId) {
+      const pick = await pickReplacementShortcutId(usedIds);
+      if (!pick) {
         setError(t("today.replaceNoCandidate"));
         return;
       }
-      const s = await invoke<TodayStatus>("replace_today_slot_cmd", { slot, shortcutId: newId });
+      const s = await invoke<TodayStatus>("replace_today_slot_cmd", {
+        slot,
+        shortcutId: pick.id,
+        app: pick.app,
+        platform: currentPlatform(),
+      });
       setStatus(s);
     } catch (e: unknown) {
       const msg = e instanceof Error ? e.message : String(e);

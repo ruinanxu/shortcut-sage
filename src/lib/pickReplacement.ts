@@ -6,8 +6,13 @@ interface AppEntry {
   id: string;
 }
 
+export interface ReplacementPick {
+  id: string;
+  app: string;
+}
+
 /**
- * Pick a random shortcut id from the user's preferred app library that is not
+ * Pick a random shortcut from the user's preferred app library that is not
  * currently used by today's slots. Returns null if the candidate pool is empty
  * (e.g. the chosen app has fewer shortcuts than today's slot count).
  *
@@ -16,7 +21,7 @@ interface AppEntry {
  */
 export async function pickReplacementShortcutId(
   excludeIds: Iterable<string>
-): Promise<string | null> {
+): Promise<ReplacementPick | null> {
   let appId = getLibraryDefaultApp();
   if (!appId) {
     const apps = await invoke<AppEntry[]>("list_apps_cmd");
@@ -29,5 +34,6 @@ export async function pickReplacementShortcutId(
   const pool = shortcuts.filter((s) => !exclude.has(s.id));
   if (pool.length === 0) return null;
   const idx = Math.floor(Math.random() * pool.length);
-  return pool[idx].id;
+  const picked = pool[idx];
+  return { id: picked.id, app: picked.app };
 }
