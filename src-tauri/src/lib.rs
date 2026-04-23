@@ -390,10 +390,38 @@ fn replace_today_slot_cmd(
     app_handle: tauri::AppHandle,
     slot: u8,
     shortcut_id: String,
+    app: String,
+    platform: String,
 ) -> Result<TodayStatus, String> {
     let conn = state.lock().map_err(|e| e.to_string())?;
+
+    // Swap targets so the Library view stays in sync with what the user is
+    // actually practicing today. Find the target currently at this slot
+    // (if any) and archive it; then add the new shortcut as a target.
+    let active = db::targets::get_active_targets(&conn).map_err(|e| e.to_string())?;
+    let current_slot = db::schedule::get_today_slots(&conn)
+        .map_err(|e| e.to_string())?
+        .into_iter()
+        .find(|s| s.slot == slot);
+
+    if let Some(cur) = &current_slot {
+        if let Some(old_target) = active.iter().find(|t| t.shortcut_id == cur.shortcut_id) {
+            // Archive only if we're actually changing shortcut id (Replace into
+            // the same id should be a no-op for targets).
+            if old_target.shortcut_id != shortcut_id {
+                db::targets::archive_target(&conn, &old_target.id).map_err(|e| e.to_string())?;
+            }
+        }
+    }
+
+    // Idempotent: no-op when the shortcut is already an active target.
+    db::targets::add_target(&conn, &shortcut_id, &app, &platform)
+        .map_err(|e| e.to_string())?;
+
     db::schedule::set_today_slot(&conn, slot, &shortcut_id).map_err(|e| e.to_string())?;
+
     let status = build_today_status(&conn)?;
+    let _ = app_handle.emit("targets:changed", ());
     let _ = app_handle.emit("schedule:updated", ());
     Ok(status)
 }

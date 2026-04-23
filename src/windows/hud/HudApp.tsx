@@ -6,6 +6,7 @@ import { useTranslation } from 'react-i18next';
 import i18n from '../../i18n';
 import { appDisplayName } from '../../lib/appNames';
 import { pickReplacementShortcutId } from '../../lib/pickReplacement';
+import { currentPlatform } from '../../lib/platform';
 import type { TodayStatus, ShortcutInfo } from '../../types';
 
 const HUD_WIDTH = 360;
@@ -234,12 +235,17 @@ export default function HudApp() {
     setBusy((prev) => new Set(prev).add(slot));
     try {
       const usedIds = (status?.slots ?? []).map((s) => s.shortcut_id);
-      const newId = await pickReplacementShortcutId(usedIds);
-      if (!newId) {
+      const pick = await pickReplacementShortcutId(usedIds);
+      if (!pick) {
         console.warn('[hud] no candidate available for replacement');
         return;
       }
-      const s = await invoke<TodayStatus>('replace_today_slot_cmd', { slot, shortcutId: newId });
+      const s = await invoke<TodayStatus>('replace_today_slot_cmd', {
+        slot,
+        shortcutId: pick.id,
+        app: pick.app,
+        platform: currentPlatform(),
+      });
       setStatus(s);
     } catch (e) {
       console.error(e);
