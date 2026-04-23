@@ -1,8 +1,24 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
-  <!-- Simplified for ≤32px favicon use: bolder strokes, no veins, no soil -->
-  <rect x="80" y="80" width="864" height="864" rx="180" fill="#1a1a1f" stroke="rgba(255,255,255,0.14)" stroke-width="6"/>
-  <path d="M512 760 V 420" stroke="#4ade80" stroke-width="56" stroke-linecap="round"/>
-  <path d="M512 460 C 620 440 700 360 720 240 C 600 240 520 320 506 444 Z" fill="#4ade80"/>
-  <path d="M512 540 C 404 520 324 440 304 320 C 424 320 504 400 518 524 Z" fill="#4ade80" opacity="0.82"/>
-  <circle cx="512" cy="420" r="34" fill="#4ade80"/>
+  <!-- Simplified for ≤32px favicon use:
+       - Same sprout silhouette + two-tone greens + bud proportion as master.svg
+       - Solid keycap fill (gradients alias at tiny sizes)
+       - No leaf veins, no soil line, no inner inset rect
+       - Slightly bolder stem (28 vs 22) so it survives downscale -->
+  <rect x="80" y="80" width="864" height="864" rx="190"
+        fill="#1a1a1f" stroke="rgba(255,255,255,0.14)" stroke-width="6"/>
+
+  <g transform="translate(512 540) scale(1.6) translate(-512 -540)">
+    <!-- Stem (canonical S-curve, slightly bolder) -->
+    <path d="M512 720 C 512 660 520 600 510 540 C 500 480 504 440 512 400"
+          stroke="#4ade80" stroke-width="28" stroke-linecap="round" fill="none"/>
+
+    <!-- Right leaf (foreground) -->
+    <path d="M512 540 C 580 530 632 480 644 408 C 588 396 532 432 510 510 Z" fill="#4ade80"/>
+
+    <!-- Left leaf (background, two-tone) -->
+    <path d="M510 580 C 444 568 396 524 388 460 C 440 446 488 478 512 552 Z" fill="#22c55e" opacity="0.92"/>
+
+    <!-- Tip bud -->
+    <circle cx="512" cy="402" r="14" fill="#4ade80"/>
+  </g>
 </svg>
