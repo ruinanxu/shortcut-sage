@@ -51,14 +51,20 @@ fn add_target_cmd(
     let existing_slots = db::schedule::get_today_slots(&conn).map_err(|e| e.to_string())?;
     let scheduled_ids: Vec<String> = existing_slots.iter().map(|s| s.shortcut_id.clone()).collect();
 
-    // If the new shortcut isn't already scheduled and there's room, add a slot
+    // If the new shortcut isn't already scheduled and there's room, add a slot.
+    // Find the first free slot index in [0, MAX_SLOTS) — using existing_slots.len()
+    // as the index breaks when archive left a hole (PK collision on (date, slot)).
     if !scheduled_ids.contains(&shortcut_id) && existing_slots.len() < db::schedule::MAX_SLOTS as usize {
+        let used_slots: std::collections::HashSet<u8> = existing_slots.iter().map(|s| s.slot).collect();
+        let next_slot = (0..db::schedule::MAX_SLOTS)
+            .find(|i| !used_slots.contains(i))
+            .ok_or_else(|| "no free schedule slot".to_string())?;
         let today = chrono::Local::now().format("%Y-%m-%d").to_string();
-        let next_slot = existing_slots.len() as i64;
-        let _ = conn.execute(
+        conn.execute(
             "INSERT INTO daily_schedule (date, slot, shortcut_id, strategy) VALUES (?1, ?2, ?3, ?4)",
-            rusqlite::params![today, next_slot, shortcut_id, strategy],
-        );
+            rusqlite::params![today, next_slot as i64, shortcut_id, strategy],
+        )
+        .map_err(|e| e.to_string())?;
     }
 
     // Notify all windows to refresh
@@ -80,13 +86,19 @@ fn archive_target_cmd(
     };
     db::targets::archive_target(&conn, &target_id).map_err(|e| e.to_string())?;
 
-    // Remove the archived target's slot from today's schedule
+    // Remove the archived target's slot from today's schedule, but only if it
+    // hasn't been checked in yet — preserve done slots so today's completion
+    // history and streak stay intact.
     if let Some(sid) = &shortcut_id {
         let today = chrono::Local::now().format("%Y-%m-%d").to_string();
-        let _ = conn.execute(
-            "DELETE FROM daily_schedule WHERE date = ?1 AND shortcut_id = ?2",
-            rusqlite::params![today, sid],
-        );
+        let count = db::schedule::today_checkin_count(&conn, sid).map_err(|e| e.to_string())?;
+        if count == 0 {
+            conn.execute(
+                "DELETE FROM daily_schedule WHERE date = ?1 AND shortcut_id = ?2",
+                rusqlite::params![today, sid],
+            )
+            .map_err(|e| e.to_string())?;
+        }
     }
 
     let _ = app_handle.emit("targets:changed", ());
