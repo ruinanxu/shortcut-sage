@@ -3,9 +3,9 @@ import { invoke } from "@tauri-apps/api/core";
 import { emit } from "@tauri-apps/api/event";
 import { useTranslation } from "react-i18next";
 import { ScheduleStrategy } from "../types";
-
-const APPS = ["vscode", "chrome", "figma", "system"] as const;
-const PLATFORMS = ["windows", "macos", "linux"] as const;
+import { appDisplayName } from "../lib/appNames";
+import { getLibraryDefaultApp, setLibraryDefaultApp } from "../hooks/useDefaultTarget";
+import type { AppInfo } from "../hooks/useLibrary";
 
 function Toggle({ on, onToggle }: { on: boolean; onToggle: () => void }) {
   return (
@@ -43,16 +43,25 @@ function Toggle({ on, onToggle }: { on: boolean; onToggle: () => void }) {
 
 export function Settings() {
   const { t, i18n } = useTranslation();
-  const [defaultApp, setDefaultApp] = useState(
-    () => localStorage.getItem("default_app") ?? "vscode"
-  );
-  const [defaultPlatform, setDefaultPlatform] = useState(
-    () => localStorage.getItem("default_platform") ?? "windows"
+  const [apps, setApps] = useState<AppInfo[]>([]);
+  const [defaultApp, setDefaultApp] = useState<string>(
+    () => getLibraryDefaultApp() ?? ""
   );
   const [notifyEnabled, setNotifyEnabled] = useState(false);
   const [strategy, setStrategy] = useState<ScheduleStrategy>("sequential");
 
   useEffect(() => {
+    localStorage.removeItem("default_platform");
+    invoke<AppInfo[]>("list_apps_cmd")
+      .then((list) => {
+        setApps(list);
+        // If user hasn't picked, or the picked app no longer exists, fall back to first.
+        setDefaultApp((current) => {
+          if (current && list.some((a) => a.id === current)) return current;
+          return list[0]?.id ?? "";
+        });
+      })
+      .catch((e) => console.error("list_apps_cmd failed:", e));
     invoke<boolean>("get_notification_enabled")
       .then(setNotifyEnabled)
       .catch(e => console.error("get_notification_enabled failed:", e));
@@ -62,12 +71,8 @@ export function Settings() {
   }, []);
 
   useEffect(() => {
-    localStorage.setItem("default_app", defaultApp);
+    if (defaultApp) setLibraryDefaultApp(defaultApp);
   }, [defaultApp]);
-
-  useEffect(() => {
-    localStorage.setItem("default_platform", defaultPlatform);
-  }, [defaultPlatform]);
 
   function handleToggle() {
     const next = !notifyEnabled;
@@ -84,13 +89,17 @@ export function Settings() {
     <div className="page">
       <h2>{t("settings.title")}</h2>
       <div className="card">
-        <h3>{t("settings.defaultAppPlatform")}</h3>
+        <h3>{t("settings.libraryDefaultApp")}</h3>
+        <p className="dim" style={{ marginTop: 4, fontSize: 13 }}>
+          {t("settings.libraryDefaultAppDesc")}
+        </p>
         <div style={{ display: "flex", gap: 16, marginTop: 12, alignItems: "center", flexWrap: "wrap" }}>
           <label style={{ display: "flex", alignItems: "center", gap: 8 }}>
             <span style={{ fontSize: 14 }}>{t("settings.defaultApp")}</span>
             <select
               value={defaultApp}
               onChange={(e) => setDefaultApp(e.target.value)}
+              disabled={apps.length === 0}
               style={{
                 padding: "4px 8px",
                 borderRadius: "var(--radius)",
@@ -100,27 +109,8 @@ export function Settings() {
                 fontSize: 14,
               }}
             >
-              {APPS.map((a) => (
-                <option key={a} value={a}>{a}</option>
-              ))}
-            </select>
-          </label>
-          <label style={{ display: "flex", alignItems: "center", gap: 8 }}>
-            <span style={{ fontSize: 14 }}>{t("settings.defaultPlatform")}</span>
-            <select
-              value={defaultPlatform}
-              onChange={(e) => setDefaultPlatform(e.target.value)}
-              style={{
-                padding: "4px 8px",
-                borderRadius: "var(--radius)",
-                border: "1px solid var(--surface2)",
-                background: "var(--surface)",
-                color: "var(--text)",
-                fontSize: 14,
-              }}
-            >
-              {PLATFORMS.map((p) => (
-                <option key={p} value={p}>{p}</option>
+              {apps.map((a) => (
+                <option key={a.id} value={a.id}>{appDisplayName(a.id)}</option>
               ))}
             </select>
           </label>

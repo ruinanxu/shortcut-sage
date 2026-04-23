@@ -278,10 +278,21 @@ fn get_recommendations_cmd(
     let total_records = db::usage::total_usage_count(&conn).map_err(|e| e.to_string())?;
     let dir = resolve_shortcut_dir(&app)?;
     let mut shortcuts_list: Vec<shortcuts::schema::Shortcut> = Vec::new();
+    let mut id_to_app: std::collections::HashMap<String, String> = std::collections::HashMap::new();
     for_each_library(&dir, |_path, lib| {
+        let app_name = lib.app.clone();
+        for s in &lib.shortcuts {
+            id_to_app.insert(s.id.clone(), app_name.clone());
+        }
         shortcuts_list.extend(lib.shortcuts);
     })?;
-    Ok(recommendation::recommend(&shortcuts_list, &active, &all_usage, total_records))
+    let mut recs = recommendation::recommend(&shortcuts_list, &active, &all_usage, total_records);
+    for r in &mut recs {
+        if let Some(app_name) = id_to_app.get(&r.shortcut_id) {
+            r.app = app_name.clone();
+        }
+    }
+    Ok(recs)
 }
 
 // ---------------------------------------------------------------------------

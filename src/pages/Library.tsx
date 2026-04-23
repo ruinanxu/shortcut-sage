@@ -2,7 +2,6 @@ import { useState, useMemo, useCallback } from "react";
 import { useTranslation } from "react-i18next";
 import { useLibrary } from "../hooks/useLibrary";
 import { useTargets } from "../hooks/useTargets";
-import { useDefaultTarget } from "../hooks/useDefaultTarget";
 import { ShortcutRow } from "../components/ShortcutRow";
 import "./Library.css";
 
@@ -12,7 +11,6 @@ export function Library() {
   const { t } = useTranslation();
   const { apps, selectedAppId, setSelectedAppId, shortcuts, loading } = useLibrary();
   const { targets, addTarget, archiveTarget, loading: targetsLoading } = useTargets();
-  const { defaultApp, defaultPlatform } = useDefaultTarget();
   const [search, setSearch] = useState("");
   const [activeCategories, setActiveCategories] = useState<Set<string>>(new Set());
   const [sortBy, setSortBy] = useState<SortKey>("difficulty");
@@ -79,10 +77,12 @@ export function Library() {
 
   const handleAdd = useCallback(
     async (id: string) => {
+      const sc = shortcuts.find((s) => s.id === id);
+      if (!sc) return;
       setAdding(id);
       setAddError(null);
       try {
-        await addTarget(id, defaultApp, defaultPlatform);
+        await addTarget(sc);
       } catch {
         setAddError(id);
         setTimeout(() => setAddError(null), 3000);
@@ -90,7 +90,7 @@ export function Library() {
         setAdding(null);
       }
     },
-    [addTarget, defaultApp, defaultPlatform]
+    [addTarget, shortcuts]
   );
 
   const handleRemove = useCallback(

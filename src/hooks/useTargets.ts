@@ -1,7 +1,8 @@
 import { useState, useEffect, useCallback } from "react";
 import { invoke } from "@tauri-apps/api/core";
 import { listen } from "@tauri-apps/api/event";
-import type { ShortcutTarget } from "../types";
+import type { ShortcutTarget, ShortcutInfo } from "../types";
+import { currentPlatform } from "../lib/platform";
 
 export function useTargets() {
   const [targets, setTargets] = useState<ShortcutTarget[]>([]);
@@ -48,9 +49,13 @@ export function useTargets() {
   }, [refresh]);
 
   const addTarget = useCallback(
-    async (shortcut_id: string, app: string, platform: string) => {
+    async (shortcut: ShortcutInfo) => {
       try {
-        await invoke("add_target_cmd", { shortcutId: shortcut_id, app, platform });
+        await invoke("add_target_cmd", {
+          shortcutId: shortcut.id,
+          app: shortcut.app,
+          platform: currentPlatform(),
+        });
         await refresh();
       } catch (e) {
         console.error("add_target_cmd failed:", e);

@@ -32,6 +32,7 @@ export interface Recommendation {
   category: string;
   difficulty: number;
   reason: "new_user" | "low_usage";
+  app: string;
 }
 
 export interface CheckinRecord {

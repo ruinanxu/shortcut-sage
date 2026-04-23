@@ -1,8 +1,10 @@
 import { describe, it, expect, beforeEach, vi } from "vitest";
-import { renderHook } from "@testing-library/react";
-import { useDefaultTarget } from "../useDefaultTarget";
+import {
+  getLibraryDefaultApp,
+  setLibraryDefaultApp,
+} from "../useDefaultTarget";
 
-describe("useDefaultTarget", () => {
+describe("useDefaultTarget (library default app)", () => {
   let store: Record<string, string>;
 
   beforeEach(() => {
@@ -14,17 +16,18 @@ describe("useDefaultTarget", () => {
     });
   });
 
-  it("returns defaults when localStorage is empty", () => {
-    const { result } = renderHook(() => useDefaultTarget());
-    expect(result.current.defaultApp).toBe("vscode");
-    expect(result.current.defaultPlatform).toBe("windows");
+  it("returns null when localStorage is empty", () => {
+    expect(getLibraryDefaultApp()).toBeNull();
   });
 
-  it("reads values from localStorage", () => {
+  it("reads previously stored value", () => {
     store["default_app"] = "chrome";
-    store["default_platform"] = "macos";
-    const { result } = renderHook(() => useDefaultTarget());
-    expect(result.current.defaultApp).toBe("chrome");
-    expect(result.current.defaultPlatform).toBe("macos");
+    expect(getLibraryDefaultApp()).toBe("chrome");
+  });
+
+  it("writes through setLibraryDefaultApp", () => {
+    setLibraryDefaultApp("vim");
+    expect(store["default_app"]).toBe("vim");
+    expect(getLibraryDefaultApp()).toBe("vim");
   });
 });

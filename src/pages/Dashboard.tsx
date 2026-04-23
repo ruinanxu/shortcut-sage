@@ -1,7 +1,6 @@
 import { useState, useCallback } from "react";
 import { useTargets } from "../hooks/useTargets";
 import { useShortcuts } from "../hooks/useShortcuts";
-import { useDefaultTarget } from "../hooks/useDefaultTarget";
 import { TargetCard } from "../components/TargetCard";
 import type { ShortcutInfo } from "../types";
 
@@ -12,7 +11,6 @@ interface Props {
 export function Dashboard({ onChange }: Props) {
   const { targets, loading, addTarget, archiveTarget } = useTargets();
   const { shortcuts, recommendations } = useShortcuts();
-  const { defaultApp, defaultPlatform } = useDefaultTarget();
   const [toast, setToast] = useState(false);
 
   const handleArchive = useCallback((id: string) => {
@@ -63,7 +61,15 @@ export function Dashboard({ onChange }: Props) {
               </div>
               <button
                 className="btn"
-                onClick={() => addTarget(r.shortcut_id, defaultApp, defaultPlatform)}
+                onClick={() => addTarget({
+                  id: r.shortcut_id,
+                  action: r.action,
+                  action_zh: r.action_zh,
+                  keys: r.keys,
+                  category: r.category,
+                  difficulty: r.difficulty,
+                  app: r.app,
+                })}
               >
                 添加目标
               </button>

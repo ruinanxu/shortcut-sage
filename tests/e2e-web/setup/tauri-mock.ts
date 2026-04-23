@@ -52,6 +52,7 @@ const recommendations = [
     category: "navigation",
     difficulty: 1,
     reason: "new_user",
+    app: "vscode",
   },
 ];
 

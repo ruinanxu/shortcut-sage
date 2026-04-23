@@ -11,6 +11,8 @@ pub struct Recommendation {
     pub category: String,
     pub difficulty: u8,
     pub reason: String, // "new_user" | "low_usage"
+    #[serde(default)]
+    pub app: String,
 }
 
 /// 返回推荐列表（最多 3 条）。
@@ -65,6 +67,7 @@ pub fn recommend(
             } else {
                 "low_usage".to_string()
             },
+            app: String::new(),
         })
         .collect()
 }

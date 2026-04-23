@@ -27,6 +27,7 @@ const stubRecs: Recommendation[] = [
     category: "editing",
     difficulty: 1,
     reason: "new_user",
+    app: "vscode",
   },
 ];
 

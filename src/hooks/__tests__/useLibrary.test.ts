@@ -24,8 +24,17 @@ const stubShortcuts: ShortcutInfo[] = [
 ];
 
 describe("useLibrary", () => {
+  let storage: Record<string, string>;
+
   beforeEach(() => {
     vi.clearAllMocks();
+    storage = {};
+    vi.stubGlobal("localStorage", {
+      getItem: (k: string) => storage[k] ?? null,
+      setItem: (k: string, v: string) => { storage[k] = v; },
+      removeItem: (k: string) => { delete storage[k]; },
+      clear: () => { storage = {}; },
+    });
     mockInvoke.mockImplementation(async (cmd: string) => {
       if (cmd === "list_apps_cmd") return stubApps;
       if (cmd === "list_shortcuts_by_app_cmd") return stubShortcuts;
@@ -33,10 +42,24 @@ describe("useLibrary", () => {
     });
   });
 
-  it("loads apps and selects the first one", async () => {
+  it("loads apps and selects the first one when no preference", async () => {
     const { result } = renderHook(() => useLibrary());
     await waitFor(() => expect(result.current.loading).toBe(false));
     expect(result.current.apps).toEqual(stubApps);
+    expect(result.current.selectedAppId).toBe("vscode");
+  });
+
+  it("respects stored library default app when present", async () => {
+    storage["default_app"] = "chrome";
+    const { result } = renderHook(() => useLibrary());
+    await waitFor(() => expect(result.current.loading).toBe(false));
+    expect(result.current.selectedAppId).toBe("chrome");
+  });
+
+  it("falls back to first app when stored preference is unknown", async () => {
+    storage["default_app"] = "ghost-app";
+    const { result } = renderHook(() => useLibrary());
+    await waitFor(() => expect(result.current.loading).toBe(false));
     expect(result.current.selectedAppId).toBe("vscode");
   });
 

@@ -4,6 +4,7 @@ import { listen } from "@tauri-apps/api/event";
 import { useTranslation } from "react-i18next";
 import type { TodayStatus, ShortcutInfo, ShortcutTarget, Recommendation } from "../types";
 import { appDisplayName } from "../lib/appNames";
+import { currentPlatform } from "../lib/platform";
 import { KeyBadge } from "../components/KeyBadge";
 import "./Today.css";
 
@@ -56,12 +57,10 @@ function OnboardingCard({ onNavigate, t }: {
   const handleQuickAdd = useCallback(async (rec: Recommendation) => {
     setAddingId(rec.shortcut_id);
     try {
-      const defaultApp = localStorage.getItem("default_app") ?? "vscode";
-      const defaultPlatform = localStorage.getItem("default_platform") ?? "windows";
       await invoke("add_target_cmd", {
         shortcutId: rec.shortcut_id,
-        app: defaultApp,
-        platform: defaultPlatform,
+        app: rec.app,
+        platform: currentPlatform(),
       });
       setAddedIds((prev) => new Set(prev).add(rec.shortcut_id));
     } catch (e) {

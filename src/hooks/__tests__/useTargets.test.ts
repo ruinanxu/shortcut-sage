@@ -34,19 +34,28 @@ describe("useTargets", () => {
     expect(mockInvoke).toHaveBeenCalledWith("get_active_targets");
   });
 
-  it("addTarget calls invoke and refreshes", async () => {
+  it("addTarget derives app from the shortcut and uses current platform", async () => {
     const { result } = renderHook(() => useTargets());
     await waitFor(() => expect(result.current.loading).toBe(false));
 
     await act(async () => {
-      await result.current.addTarget("vscode-paste", "vscode", "windows");
+      await result.current.addTarget({
+        id: "vscode-paste",
+        action: "Paste",
+        action_zh: null,
+        keys: ["Ctrl", "V"],
+        category: "editing",
+        difficulty: 1,
+        app: "vscode",
+      });
     });
 
-    expect(mockInvoke).toHaveBeenCalledWith("add_target_cmd", {
-      shortcutId: "vscode-paste",
-      app: "vscode",
-      platform: "windows",
-    });
+    const call = mockInvoke.mock.calls.find(([cmd]) => cmd === "add_target_cmd");
+    expect(call).toBeDefined();
+    const args = call![1] as { shortcutId: string; app: string; platform: string };
+    expect(args.shortcutId).toBe("vscode-paste");
+    expect(args.app).toBe("vscode");
+    expect(["windows", "mac"]).toContain(args.platform);
   });
 
   it("archiveTarget calls invoke and refreshes", async () => {

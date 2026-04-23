@@ -8,9 +8,9 @@ test.beforeEach(async ({ page }) => {
   await expect(page.getByRole("heading", { name: "设置" })).toBeVisible();
 });
 
-test("shows default app and platform selects", async ({ page }) => {
+test("shows library default app select (no platform)", async ({ page }) => {
   await expect(page.getByText("默认应用:")).toBeVisible();
-  await expect(page.getByText("默认平台:")).toBeVisible();
+  await expect(page.getByText("默认平台:")).toHaveCount(0);
 });
 
 test("shows notification toggle", async ({ page }) => {
@@ -25,8 +25,10 @@ test("shows version info", async ({ page }) => {
   await expect(page.getByText("ShortcutSage v0.1")).toBeVisible();
 });
 
-test("can change default app", async ({ page }) => {
+test("default app select reflects available apps", async ({ page }) => {
   const select = page.locator("select").first();
-  await select.selectOption("chrome");
-  await expect(select).toHaveValue("chrome");
+  // Mock provides only vscode; the select should be populated from list_apps_cmd.
+  await expect(select).toHaveValue("vscode");
+  const options = await select.locator("option").allTextContents();
+  expect(options.length).toBeGreaterThan(0);
 });

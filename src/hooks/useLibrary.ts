@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { invoke } from "@tauri-apps/api/core";
 import type { ShortcutInfo } from "../types";
+import { getLibraryDefaultApp } from "./useDefaultTarget";
 
 export interface AppInfo {
   id: string;
@@ -19,7 +20,11 @@ export function useLibrary() {
     invoke<AppInfo[]>("list_apps_cmd")
       .then((list) => {
         setApps(list);
-        if (list.length > 0) setSelectedAppId(list[0].id);
+        if (list.length === 0) return;
+        const preferred = getLibraryDefaultApp();
+        const initial =
+          (preferred && list.find((a) => a.id === preferred)?.id) ?? list[0].id;
+        setSelectedAppId(initial);
       })
       .catch((e) => console.error("list_apps_cmd failed:", e))
       .finally(() => setAppsLoading(false));
