@@ -185,9 +185,6 @@ export function Today({ onNavigate }: TodayProps) {
 
     loadAll();
 
-    const handleFocus = () => { if (!cancelled) loadAll(); };
-    window.addEventListener("focus", handleFocus);
-
     listen("checkin:recorded", () => {
       if (!cancelled) {
         invoke<TodayStatus>("get_today_status").then(setStatus).catch(console.error);
@@ -206,7 +203,6 @@ export function Today({ onNavigate }: TodayProps) {
 
     return () => {
       cancelled = true;
-      window.removeEventListener("focus", handleFocus);
       unlistenCheckin?.();
       unlistenTargets?.();
       unlistenSchedule?.();
