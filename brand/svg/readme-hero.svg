@@ -10,11 +10,13 @@
 
   <g transform="translate(120, 100) scale(0.156)">
     <rect x="120" y="120" width="784" height="784" rx="172" fill="url(#keycap)" stroke="rgba(255,255,255,0.10)" stroke-width="2"/>
-    <path d="M512 720 C 512 660 520 600 510 540 C 500 480 504 440 512 400"
-          stroke="#4ade80" stroke-width="22" stroke-linecap="round" fill="none"/>
-    <path d="M512 540 C 580 530 632 480 644 408 C 588 396 532 432 510 510 Z" fill="#4ade80"/>
-    <path d="M510 580 C 444 568 396 524 388 460 C 440 446 488 478 512 552 Z" fill="#22c55e" opacity="0.92"/>
-    <circle cx="512" cy="402" r="14" fill="#4ade80"/>
+    <g transform="translate(512 540) scale(1.6) translate(-512 -540)">
+      <path d="M512 720 C 512 660 520 600 510 540 C 500 480 504 440 512 400"
+            stroke="#4ade80" stroke-width="22" stroke-linecap="round" fill="none"/>
+      <path d="M512 540 C 580 530 632 480 644 408 C 588 396 532 432 510 510 Z" fill="#4ade80"/>
+      <path d="M510 580 C 444 568 396 524 388 460 C 440 446 488 478 512 552 Z" fill="#22c55e" opacity="0.92"/>
+      <circle cx="512" cy="402" r="14" fill="#4ade80"/>
+    </g>
   </g>
 
   <text x="320" y="170" font-family="Geist, Inter, sans-serif" font-size="64" font-weight="600" letter-spacing="-2" fill="#ededef">Shortcut<tspan fill="#4ade80">Sage</tspan></text>

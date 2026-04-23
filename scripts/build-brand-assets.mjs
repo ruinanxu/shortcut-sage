@@ -9,7 +9,7 @@
  * Usage: pnpm build:brand
  */
 
-import { readFile, writeFile, mkdir } from "node:fs/promises";
+import { readFile, writeFile, mkdir, copyFile } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import sharp from "sharp";
@@ -21,6 +21,8 @@ const ROOT = resolve(__dirname, "..");
 const SVG_DIR = join(ROOT, "brand", "svg");
 const PNG_DIR = join(ROOT, "brand", "png");
 const ICONS_DIR = join(ROOT, "brand", "icons");
+const TAURI_ICONS_DIR = join(ROOT, "src-tauri", "icons");
+const PUBLIC_ICONS_DIR = join(ROOT, "public", "icons");
 
 async function ensureDir(p) {
   await mkdir(p, { recursive: true });
@@ -131,6 +133,33 @@ async function buildMarketing() {
   );
 }
 
+async function syncToConsumers() {
+  console.log("\n[sync] copying generated assets to consumer dirs");
+  await ensureDir(TAURI_ICONS_DIR);
+  await ensureDir(PUBLIC_ICONS_DIR);
+
+  // Tauri bundle icons (referenced in src-tauri/tauri.conf.json)
+  const tauriCopies = [
+    [join(PNG_DIR, "macos-32.png"), join(TAURI_ICONS_DIR, "32x32.png")],
+    [join(PNG_DIR, "macos-128.png"), join(TAURI_ICONS_DIR, "128x128.png")],
+    [join(PNG_DIR, "macos-256.png"), join(TAURI_ICONS_DIR, "128x128@2x.png")],
+    [join(ICONS_DIR, "icon.ico"), join(TAURI_ICONS_DIR, "icon.ico")],
+    [join(ICONS_DIR, "icon.icns"), join(TAURI_ICONS_DIR, "icon.icns")],
+  ];
+
+  // Web favicons (referenced in index.html)
+  const publicCopies = [
+    [join(PNG_DIR, "favicon-16.png"), join(PUBLIC_ICONS_DIR, "16x16.png")],
+    [join(PNG_DIR, "favicon-32.png"), join(PUBLIC_ICONS_DIR, "32x32.png")],
+    [join(PNG_DIR, "apple-touch-180.png"), join(PUBLIC_ICONS_DIR, "apple-touch-icon.png")],
+  ];
+
+  for (const [src, dest] of [...tauriCopies, ...publicCopies]) {
+    await copyFile(src, dest);
+    console.log(`  ${dest.replace(ROOT + "\\", "").replace(ROOT + "/", "")}`);
+  }
+}
+
 async function main() {
   await ensureDir(PNG_DIR);
   await ensureDir(ICONS_DIR);
@@ -141,8 +170,9 @@ async function main() {
   await buildMarketing();
   await buildIco();
   await buildIcns();
+  await syncToConsumers();
 
-  console.log("\nDone. Outputs in brand/png/ and brand/icons/");
+  console.log("\nDone. Outputs in brand/png/, brand/icons/, src-tauri/icons/, public/icons/");
 }
 
 main().catch((e) => {

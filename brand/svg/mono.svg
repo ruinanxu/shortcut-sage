@@ -2,7 +2,9 @@
   <!-- Single-color version. Set CSS color: to recolor. Default = white. -->
   <style>svg{color:#ededef}</style>
   <rect x="120" y="120" width="784" height="784" rx="172" fill="none" stroke="currentColor" stroke-width="40"/>
-  <path d="M512 720 C 512 600 504 480 512 400" stroke="currentColor" stroke-width="40" stroke-linecap="round" fill="none"/>
-  <path d="M512 540 C 580 530 632 480 644 408 C 588 396 532 432 510 510 Z" fill="currentColor"/>
-  <path d="M510 580 C 444 568 396 524 388 460 C 440 446 488 478 512 552 Z" fill="currentColor" opacity="0.7"/>
+  <g transform="translate(512 540) scale(1.6) translate(-512 -540)">
+    <path d="M512 720 C 512 600 504 480 512 400" stroke="currentColor" stroke-width="40" stroke-linecap="round" fill="none"/>
+    <path d="M512 540 C 580 530 632 480 644 408 C 588 396 532 432 510 510 Z" fill="currentColor"/>
+    <path d="M510 580 C 444 568 396 524 388 460 C 440 446 488 478 512 552 Z" fill="currentColor" opacity="0.7"/>
+  </g>
 </svg>
