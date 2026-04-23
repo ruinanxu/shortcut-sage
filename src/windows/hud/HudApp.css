@@ -86,6 +86,57 @@ html, body, #root {
   color: #fbbf24;
 }
 
+/* ─── Pin button ──────────────────────────────────────────── */
+
+.hud-pin-btn {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  color: rgba(255, 255, 255, 0.35);
+  cursor: pointer;
+  transition: color 150ms cubic-bezier(0.16, 1, 0.3, 1),
+              background 150ms cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 150ms cubic-bezier(0.16, 1, 0.3, 1),
+              transform 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.header-meta + .hud-pin-btn {
+  margin-left: 4px;
+}
+
+.hud-pin-btn:hover {
+  color: rgba(255, 255, 255, 0.9);
+  background: rgba(255, 255, 255, 0.06);
+  transform: scale(1.08);
+}
+
+.hud-pin-btn:active {
+  transform: scale(0.92);
+}
+
+.hud-pin-btn--active {
+  color: #4ade80;
+  background: rgba(74, 222, 128, 0.1);
+  border-color: rgba(74, 222, 128, 0.25);
+}
+
+.hud-pin-btn--active:hover {
+  color: #86efac;
+  background: rgba(74, 222, 128, 0.16);
+}
+
+.hud-card[data-pinned="true"] {
+  cursor: default;
+  border-left: 2px solid rgba(74, 222, 128, 0.7);
+}
+
 /* ─── Body (shared) ───────────────────────────────────────── */
 
 .hud-body {

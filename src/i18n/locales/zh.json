@@ -82,7 +82,9 @@
     "coldStartTitle": "选 3 个快捷键",
     "coldStartSubtitle": "开始今天的练习",
     "coldStartCta": "选择目标 →",
-    "footerHint": "双击展开 · 右键菜单"
+    "footerHint": "双击展开 · 右键菜单",
+    "pinWindow": "固定窗口",
+    "unpinWindow": "取消固定"
   },
   "category": {
     "navigation": "导航",

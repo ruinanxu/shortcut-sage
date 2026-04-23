@@ -494,6 +494,33 @@ fn set_notification_enabled(
     Ok(())
 }
 
+#[tauri::command]
+fn get_hud_pinned(
+    state: tauri::State<Arc<Mutex<Connection>>>,
+) -> Result<bool, String> {
+    let conn = state.lock().map_err(|e| e.to_string())?;
+    let val: Option<String> = conn.query_row(
+        "SELECT value FROM settings WHERE key = 'hud_pinned'",
+        [],
+        |row| row.get(0),
+    ).ok();
+    Ok(val.as_deref() == Some("true"))
+}
+
+#[tauri::command]
+fn set_hud_pinned(
+    state: tauri::State<Arc<Mutex<Connection>>>,
+    pinned: bool,
+) -> Result<(), String> {
+    let conn = state.lock().map_err(|e| e.to_string())?;
+    conn.execute(
+        "INSERT INTO settings (key, value) VALUES ('hud_pinned', ?1)
+         ON CONFLICT(key) DO UPDATE SET value = ?1",
+        rusqlite::params![if pinned { "true" } else { "false" }],
+    ).map_err(|e| e.to_string())?;
+    Ok(())
+}
+
 // ---------------------------------------------------------------------------
 // Entry point
 // ---------------------------------------------------------------------------
@@ -656,6 +683,8 @@ pub fn run() {
             show_hud_menu,
             get_notification_enabled,
             set_notification_enabled,
+            get_hud_pinned,
+            set_hud_pinned,
         ])
         .on_menu_event(|app, event| {
             match event.id().0.as_str() {

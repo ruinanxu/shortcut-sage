@@ -23,6 +23,8 @@ const defaultResponses: Record<string, unknown> = {
   set_schedule_strategy: null,
   get_checkin_calendar_cmd: [],
   show_main_window: null,
+  get_hud_pinned: false,
+  set_hud_pinned: null,
 };
 
 // Mock @tauri-apps/api/core
