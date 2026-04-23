@@ -284,6 +284,9 @@
   letter-spacing: -0.025em;
   margin: 0;
   line-height: 1.2;
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 
 .onboarding-desc {

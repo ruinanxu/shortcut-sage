@@ -38,6 +38,16 @@ function CheckIcon() {
   );
 }
 
+function TargetIcon() {
+  return (
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <circle cx="12" cy="12" r="10" fill="#ef4444" />
+      <circle cx="12" cy="12" r="6.5" fill="#fff" />
+      <circle cx="12" cy="12" r="3" fill="#ef4444" />
+    </svg>
+  );
+}
+
 /* ── Onboarding (cold start) ── */
 
 function OnboardingCard({ onNavigate, t }: {
@@ -73,7 +83,7 @@ function OnboardingCard({ onNavigate, t }: {
   return (
     <div className="onboarding">
       <div className="onboarding-hero">
-        <h3 className="onboarding-title">{t("today.emptyTitle")}</h3>
+        <h3 className="onboarding-title"><TargetIcon /> {t("today.emptyTitle")}</h3>
         <p className="onboarding-desc">{t("today.emptyDesc")}</p>
       </div>
 
