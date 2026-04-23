@@ -51,7 +51,6 @@ export function Settings() {
   const [strategy, setStrategy] = useState<ScheduleStrategy>("sequential");
 
   useEffect(() => {
-    localStorage.removeItem("default_platform");
     invoke<AppInfo[]>("list_apps_cmd")
       .then((list) => {
         setApps(list);
