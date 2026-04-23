@@ -52,7 +52,6 @@
   "settings": {
     "title": "Settings",
     "libraryDefaultApp": "Library Default App",
-    "libraryDefaultAppDesc": "Which app the Shortcut Library opens to by default. Doesn't affect what's tracked — that comes from each shortcut.",
     "defaultApp": "Default app:",
     "notification": "Daily Summary Notification",
     "notificationDesc": "Automatically send a daily shortcut usage summary at 20:00 (Beijing time).",

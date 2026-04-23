@@ -90,9 +90,6 @@ export function Settings() {
       <h2>{t("settings.title")}</h2>
       <div className="card">
         <h3>{t("settings.libraryDefaultApp")}</h3>
-        <p className="dim" style={{ marginTop: 4, fontSize: 13 }}>
-          {t("settings.libraryDefaultAppDesc")}
-        </p>
         <div style={{ display: "flex", gap: 16, marginTop: 12, alignItems: "center", flexWrap: "wrap" }}>
           <label style={{ display: "flex", alignItems: "center", gap: 8 }}>
             <span style={{ fontSize: 14 }}>{t("settings.defaultApp")}</span>
