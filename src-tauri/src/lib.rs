@@ -377,11 +377,10 @@ fn replace_today_slot_cmd(
     state: tauri::State<Arc<Mutex<Connection>>>,
     app_handle: tauri::AppHandle,
     slot: u8,
+    shortcut_id: String,
 ) -> Result<TodayStatus, String> {
     let conn = state.lock().map_err(|e| e.to_string())?;
-    let targets = db::targets::get_active_targets(&conn).map_err(|e| e.to_string())?;
-    let ids: Vec<String> = targets.into_iter().map(|t| t.shortcut_id).collect();
-    db::schedule::replace_today_slot(&conn, slot, &ids).map_err(|e| e.to_string())?;
+    db::schedule::set_today_slot(&conn, slot, &shortcut_id).map_err(|e| e.to_string())?;
     let status = build_today_status(&conn)?;
     let _ = app_handle.emit("schedule:updated", ());
     Ok(status)

@@ -26,6 +26,7 @@
     "emptyTip": "Just 3 shortcuts a day — one week to build muscle memory",
     "loadFailed": "Failed to load",
     "replace": "Replace",
+    "replaceNoCandidate": "No replacement available — your default app has too few shortcuts.",
     "completedToday": "All done today",
     "todayProgress": "Today's progress"
   },

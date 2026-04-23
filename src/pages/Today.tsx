@@ -5,6 +5,7 @@ import { useTranslation } from "react-i18next";
 import type { TodayStatus, ShortcutInfo, ShortcutTarget, Recommendation } from "../types";
 import { appDisplayName } from "../lib/appNames";
 import { currentPlatform } from "../lib/platform";
+import { pickReplacementShortcutId } from "../lib/pickReplacement";
 import { KeyBadge } from "../components/KeyBadge";
 import "./Today.css";
 
@@ -238,7 +239,13 @@ export function Today({ onNavigate }: TodayProps) {
     if (busy.has(slot)) return;
     setBusy((prev) => new Set(prev).add(slot));
     try {
-      const s = await invoke<TodayStatus>("replace_today_slot_cmd", { slot });
+      const usedIds = (status?.slots ?? []).map((s) => s.shortcut_id);
+      const newId = await pickReplacementShortcutId(usedIds);
+      if (!newId) {
+        setError(t("today.replaceNoCandidate"));
+        return;
+      }
+      const s = await invoke<TodayStatus>("replace_today_slot_cmd", { slot, shortcutId: newId });
       setStatus(s);
     } catch (e: unknown) {
       const msg = e instanceof Error ? e.message : String(e);

@@ -138,33 +138,28 @@ pub fn clear_today_unchecked_slots(conn: &Connection) -> Result<usize> {
     Ok(removed)
 }
 
-/// Replace the shortcut at the given slot with the next available one (not already in today's list).
-/// Returns the updated slot. Errors if the slot doesn't exist or has check-ins today.
-pub fn replace_today_slot(
+/// Sets the shortcut at the given slot to a new shortcut id, marking the slot
+/// as user-replaced (`strategy = 'manual'`). Errors if the slot doesn't exist
+/// or has already been checked in today. Caller is responsible for picking the
+/// new shortcut id (e.g. randomly from the user's preferred app library).
+pub fn set_today_slot(
     conn: &Connection,
     slot: u8,
-    active_ids: &[String],
+    new_shortcut_id: &str,
 ) -> Result<DailyScheduleSlot> {
     let today = Local::now().format("%Y-%m-%d").to_string();
     let slots = get_today_slots(conn)?;
     let target_slot = slots.iter().find(|s| s.slot == slot)
         .ok_or_else(|| schedule_err(format!("slot {} not found", slot)))?;
 
-    // Disallow replacing a slot that's already been checked in today.
     let count = today_checkin_count(conn, &target_slot.shortcut_id)?;
     if count > 0 {
         return Err(schedule_err(format!("slot {} already checked in today", slot)));
     }
 
-    let mut used: Vec<String> = slots.iter().filter(|s| s.slot != slot).map(|s| s.shortcut_id.clone()).collect();
-    // Also exclude the current slot's shortcut so we don't "replace" it with itself.
-    used.push(target_slot.shortcut_id.clone());
-    let next_id = pick_sequential(active_ids, &used, Some(&target_slot.shortcut_id))
-        .ok_or_else(|| schedule_err("no available shortcut to replace with"))?;
-
     conn.execute(
         "UPDATE daily_schedule SET shortcut_id = ?1, strategy = 'manual' WHERE date = ?2 AND slot = ?3",
-        rusqlite::params![next_id, today, slot as i64],
+        rusqlite::params![new_shortcut_id, today, slot as i64],
     )?;
 
     let updated = get_today_slots(conn)?.into_iter().find(|s| s.slot == slot)
@@ -362,33 +357,32 @@ mod tests {
     }
 
     #[test]
-    fn replace_today_slot_swaps_to_unused_active_id() {
+    fn set_today_slot_replaces_with_given_id() {
         let c = conn();
-        let ids = vec!["a".into(), "b".into(), "c".into(), "d".into()];
+        let ids = vec!["a".into(), "b".into(), "c".into()];
         ensure_today_slots(&c, &ids, "sequential").unwrap();
-        // slot 0 is "a"; replace it → should become "d" (next not in {b, c})
-        let updated = replace_today_slot(&c, 0, &ids).unwrap();
-        assert_eq!(updated.shortcut_id, "d");
+        // slot 0 = "a"; replace with arbitrary external id "z"
+        let updated = set_today_slot(&c, 0, "z").unwrap();
+        assert_eq!(updated.shortcut_id, "z");
         assert_eq!(updated.strategy, "manual");
     }
 
     #[test]
-    fn replace_today_slot_errors_if_already_checked_in() {
+    fn set_today_slot_errors_if_already_checked_in() {
         let c = conn();
-        let ids = vec!["a".into(), "b".into(), "c".into(), "d".into()];
+        let ids = vec!["a".into(), "b".into(), "c".into()];
         ensure_today_slots(&c, &ids, "sequential").unwrap();
         record_checkin(&c, "a").unwrap();
-        let result = replace_today_slot(&c, 0, &ids);
+        let result = set_today_slot(&c, 0, "z");
         assert!(result.is_err());
     }
 
     #[test]
-    fn replace_today_slot_errors_if_no_unused_id_available() {
+    fn set_today_slot_errors_if_slot_not_found() {
         let c = conn();
         let ids = vec!["a".into(), "b".into(), "c".into()];
         ensure_today_slots(&c, &ids, "sequential").unwrap();
-        // slot 0 = a, slot 1 = b, slot 2 = c; only 3 ids — no replacement possible
-        let result = replace_today_slot(&c, 0, &ids);
+        let result = set_today_slot(&c, 99, "z");
         assert!(result.is_err());
     }
 
