@@ -10,7 +10,7 @@ export const config: WebdriverIO.Config = {
   // ============
   // Specs
   // ============
-  specs: ["./desktop-e2e/**/*.spec.ts"],
+  specs: ["./tests/e2e-desktop/**/*.spec.ts"],
 
   // ============
   // Capabilities
