@@ -8,7 +8,7 @@
   </defs>
   <rect x="0" y="0" width="1024" height="1024" rx="120" fill="url(#keycap)" stroke="rgba(255,255,255,0.10)" stroke-width="2"/>
   <path d="M348 720 Q512 700 676 720" stroke="rgba(255,255,255,0.05)" stroke-width="2" fill="none"/>
-  <g transform="translate(512 540) scale(1.6) translate(-512 -540)">
+  <g transform="translate(512 540) scale(2.09) translate(-512 -540)">
     <path d="M512 720 C 512 660 520 600 510 540 C 500 480 504 440 512 400"
           stroke="#4ade80" stroke-width="22" stroke-linecap="round" fill="none"/>
     <path d="M512 540 C 580 530 632 480 644 408 C 588 396 532 432 510 510 Z" fill="#4ade80"/>
