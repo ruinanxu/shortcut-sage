@@ -41,26 +41,32 @@ function CheckIcon() {
 function TargetIcon() {
   return (
     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      {/* Target: 4 concentric rings */}
-      <circle cx="11" cy="13" r="9" fill="#ef4444" />
-      <circle cx="11" cy="13" r="6.5" fill="#fff" />
-      <circle cx="11" cy="13" r="4" fill="#ef4444" />
-      <circle cx="11" cy="13" r="1.5" fill="#fff" />
-      {/* Arrow shaft (from upper-right into bullseye) */}
+      {/* Target: 5 alternating rings (emoji 🎯 style) */}
+      <circle cx="11" cy="13" r="9.5" fill="#ef4444" />
+      <circle cx="11" cy="13" r="7.5" fill="#fff" />
+      <circle cx="11" cy="13" r="5.5" fill="#ef4444" />
+      <circle cx="11" cy="13" r="3.5" fill="#fff" />
+      <circle cx="11" cy="13" r="1.5" fill="#ef4444" />
+      {/* Arrow shaft (blue, from upper-right into bullseye) */}
       <path
-        d="M11 13 L21 3"
-        stroke="#374151"
-        strokeWidth="1.5"
+        d="M11 13 L21.5 2.5"
+        stroke="#3b82f6"
+        strokeWidth="1.6"
         strokeLinecap="round"
       />
-      {/* Arrow fletching (orange tail) */}
+      {/* Arrow head (darker blue tip at bullseye) */}
       <path
-        d="M21 3 L18.5 3 L20 4.5 Z"
-        fill="#f97316"
+        d="M11 13 L13.2 11.8 L12.2 10.8 Z"
+        fill="#1d4ed8"
+      />
+      {/* Arrow fletching (blue tail, two vanes) */}
+      <path
+        d="M21.5 2.5 L19 3 L19.5 5 Z"
+        fill="#2563eb"
       />
       <path
-        d="M21 3 L21 5.5 L19.5 4 Z"
-        fill="#fbbf24"
+        d="M21.5 2.5 L21 5 L19 4.5 Z"
+        fill="#60a5fa"
       />
     </svg>
   );
