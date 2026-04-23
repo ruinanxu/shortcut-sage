@@ -23,8 +23,9 @@ src-tauri/gen/
 .claude/
 .playwright-cli/
 .superpowers/
-docs/internal/code-review/
-docs/internal/ui-ux-review/
+
+# Internal docs (design notes, code reviews, plans — not for public consumption)
+docs/
 
 # Test artifacts
 test-results/

@@ -68,8 +68,6 @@ meantime:
   the official vendor docs and link the source in your PR.
 - **Bug reports** — please include OS, version, and what you were doing
   when it broke.
-- **Internal design notes** are in [`docs/internal/`](docs/internal/) for
-  context on past decisions; they may be out of date.
 
 ## License
 
