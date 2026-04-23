@@ -82,7 +82,9 @@
     "coldStartTitle": "Pick 3 shortcuts",
     "coldStartSubtitle": "to start practicing today",
     "coldStartCta": "Choose targets →",
-    "footerHint": "Double-click to expand · right-click for menu"
+    "footerHint": "Double-click to expand · right-click for menu",
+    "pinWindow": "Pin window",
+    "unpinWindow": "Unpin window"
   },
   "category": {
     "navigation": "Navigation",

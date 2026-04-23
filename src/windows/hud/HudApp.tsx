@@ -50,6 +50,27 @@ function CheckMini() {
   );
 }
 
+function PinIcon({ active }: { active: boolean }) {
+  return (
+    <svg
+      width="14"
+      height="14"
+      viewBox="0 0 16 16"
+      fill="none"
+      style={{ flexShrink: 0, transform: active ? 'rotate(-20deg)' : 'none', transition: 'transform 200ms cubic-bezier(0.16, 1, 0.3, 1)' }}
+    >
+      <path
+        d="M10.5 1.5L14.5 5.5L12 8L13 12L4 12L5 8L2.5 5.5L6.5 1.5M8 12L8 14.5"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        fill={active ? 'currentColor' : 'none'}
+      />
+    </svg>
+  );
+}
+
 function renderKeyCombo(keys: string[]) {
   return (
     <>
@@ -76,6 +97,7 @@ export default function HudApp() {
   const [shortcuts, setShortcuts] = useState<ShortcutInfo[]>([]);
   const [busy, setBusy] = useState<Set<number>>(new Set());
   const [loadError, setLoadError] = useState<string | null>(null);
+  const [pinned, setPinned] = useState(false);
 
   const lastMouseDownRef = useRef<number>(0);
 
@@ -100,8 +122,33 @@ export default function HudApp() {
     }
     lastMouseDownRef.current = now;
 
+    if (pinned) return;
     getCurrentWindow().startDragging().catch(() => {});
-  }, [handleOpenApp]);
+  }, [handleOpenApp, pinned]);
+
+  const handleTogglePin = useCallback(async () => {
+    const next = !pinned;
+    setPinned(next);
+    try {
+      await invoke('set_hud_pinned', { pinned: next });
+    } catch (e) {
+      console.error('[hud] set_hud_pinned failed:', e);
+      setPinned(!next);
+    }
+  }, [pinned]);
+
+  const pinButton = (
+    <button
+      type="button"
+      className={`hud-pin-btn${pinned ? ' hud-pin-btn--active' : ''}`}
+      onClick={(e) => { e.stopPropagation(); handleTogglePin(); }}
+      title={t(pinned ? 'hud.unpinWindow' : 'hud.pinWindow')}
+      aria-label={t(pinned ? 'hud.unpinWindow' : 'hud.pinWindow')}
+      aria-pressed={pinned}
+    >
+      <PinIcon active={pinned} />
+    </button>
+  );
 
   const reloadStatus = async () => {
     try {
@@ -126,6 +173,9 @@ export default function HudApp() {
   useEffect(() => {
     reloadStatus();
     loadShortcuts();
+    invoke<boolean>('get_hud_pinned')
+      .then((v) => setPinned(v))
+      .catch((e) => console.error('[hud] get_hud_pinned failed:', e));
 
     let cancelled = false;
     let unlistenCheckin: (() => void) | null = null;
@@ -192,14 +242,16 @@ export default function HudApp() {
   };
 
   const dragProps = { onMouseDown: handleHudMouseDown };
+  const pinnedProps = pinned ? { 'data-pinned': 'true' } : {};
 
   // ── Cold start (no targets) ──
   if (status && status.slots.length === 0) {
     return (
-      <div className="hud hud-card hud-coldstart" {...dragProps} onContextMenu={handleContextMenu} onDoubleClick={handleOpenApp}>
+      <div className="hud hud-card hud-coldstart" {...pinnedProps} {...dragProps} onContextMenu={handleContextMenu} onDoubleClick={handleOpenApp}>
         <div className="hud-header">
           <span className="status-dot" />
           <span className="brand">{t('hud.brand')}</span>
+          {pinButton}
         </div>
         <div className="hud-body coldstart-body">
           <div className="coldstart-text">
@@ -217,7 +269,7 @@ export default function HudApp() {
   // ── Completion ──
   if (status?.is_complete) {
     return (
-      <div className="hud hud-card hud-complete" {...dragProps} onContextMenu={handleContextMenu} onDoubleClick={handleOpenApp}>
+      <div className="hud hud-card hud-complete" {...pinnedProps} {...dragProps} onContextMenu={handleContextMenu} onDoubleClick={handleOpenApp}>
         <div className="hud-header">
           <span className="status-dot status-dot-done" />
           <span className="brand">{t('hud.completedToday')}</span>
@@ -225,6 +277,7 @@ export default function HudApp() {
             <FlameIcon size={11} />
             <span>{t('hud.streakDays', { count: status.streak })}</span>
           </span>
+          {pinButton}
         </div>
         <div className="hud-body complete-body">
           <CheckCircleIcon />
@@ -237,10 +290,11 @@ export default function HudApp() {
   // ── Error ──
   if (loadError) {
     return (
-      <div className="hud hud-card hud-error" {...dragProps} onContextMenu={handleContextMenu} onDoubleClick={handleOpenApp}>
+      <div className="hud hud-card hud-error" {...pinnedProps} {...dragProps} onContextMenu={handleContextMenu} onDoubleClick={handleOpenApp}>
         <div className="hud-header">
           <span className="status-dot status-dot-error" />
           <span className="brand">{t('hud.brand')}</span>
+          {pinButton}
         </div>
         <div className="hud-body error-body">
           <span className="hud-error-text">{t('hud.loadFailed')}</span>
@@ -258,10 +312,11 @@ export default function HudApp() {
   // ── Loading ──
   if (!status) {
     return (
-      <div className="hud hud-card hud-loading" {...dragProps} onContextMenu={handleContextMenu} onDoubleClick={handleOpenApp}>
+      <div className="hud hud-card hud-loading" {...pinnedProps} {...dragProps} onContextMenu={handleContextMenu} onDoubleClick={handleOpenApp}>
         <div className="hud-header">
           <span className="status-dot" />
           <span className="brand">{t('hud.brand')}</span>
+          {pinButton}
         </div>
         <div className="hud-body loading-body">
           <span>{t('common.loading')}</span>
@@ -275,7 +330,7 @@ export default function HudApp() {
   const done = status.slots.filter((s) => s.checkin_count > 0).length;
 
   return (
-    <div className="hud hud-card hud-multi" {...dragProps} onContextMenu={handleContextMenu} onDoubleClick={handleOpenApp}>
+    <div className="hud hud-card hud-multi" {...pinnedProps} {...dragProps} onContextMenu={handleContextMenu} onDoubleClick={handleOpenApp}>
       <div className="hud-header">
         <span className={`status-dot${done === total ? ' status-dot-done' : ''}`} />
         <span className="brand">{t('hud.todayProgress', { done, total })}</span>
@@ -283,6 +338,7 @@ export default function HudApp() {
           <FlameIcon size={11} />
           <span>{t('hud.streakDays', { count: status.streak })}</span>
         </span>
+        {pinButton}
       </div>
       <div className="hud-body multi-body">
         {status.slots.map((slot) => {
