@@ -6,7 +6,12 @@ export const APP_DISPLAY_NAMES: Record<string, string> = {
   notion: "Notion",
   slack: "Slack",
   word: "Word",
+  vim: "Vim",
+  powershell: "PowerShell",
+  terminal: "Terminal",
   "windows-system": "Windows",
+  "windows-terminal": "Windows Terminal",
+  "mac-system": "macOS",
 };
 
 export function appDisplayName(appId: string): string {

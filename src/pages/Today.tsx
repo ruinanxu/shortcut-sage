@@ -92,7 +92,7 @@ function OnboardingCard({ onNavigate, t }: {
                   </span>
                 </div>
                 {added ? (
-                  <span className="onboarding-added"><CheckIcon /> Added</span>
+                  <span className="onboarding-added"><CheckIcon /> {t("library.added")}</span>
                 ) : (
                   <button
                     className="btn btn-sm"
