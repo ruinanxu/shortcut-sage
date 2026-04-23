@@ -27,6 +27,12 @@ src-tauri/gen/
 # Internal docs (design notes, code reviews, plans — not for public consumption)
 docs/
 
+# Local-only dev artifacts
+ux-screenshots/
+ux-walkthrough.py
+brand/logo-mockups.html
+brand/sprout-kit.html
+
 # Test artifacts
 test-results/
 playwright-report/
