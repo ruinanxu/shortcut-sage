@@ -9,7 +9,7 @@ use std::sync::Mutex;
 
 use crate::clock::Clock;
 
-/// Inspect the clock; if `today != *last_rolled`, update `last_rolled` and
+/// Inspect the clock; if `today > *last_rolled`, update `last_rolled` and
 /// return `Some(new_date)` so the caller can emit `day:rolled`. Otherwise
 /// return `None`.
 ///
@@ -20,8 +20,14 @@ pub fn check_rollover(
     last_rolled: &Mutex<NaiveDate>,
 ) -> Option<NaiveDate> {
     let today = clock.today();
-    let mut guard = last_rolled.lock().ok()?;
-    if today != *guard {
+    let mut guard = match last_rolled.lock() {
+        Ok(g) => g,
+        Err(e) => {
+            eprintln!("[day_rollover] last_rolled mutex poisoned: {e}");
+            return None;
+        }
+    };
+    if today > *guard {
         *guard = today;
         Some(today)
     } else {
@@ -80,5 +86,16 @@ mod tests {
         assert_eq!(check_rollover(&clock, &last), Some(d(2026, 4, 25)));
         clock.set(d(2026, 4, 26));
         assert_eq!(check_rollover(&clock, &last), Some(d(2026, 4, 26)));
+    }
+
+    #[test]
+    fn clock_going_backwards_returns_none() {
+        // Edge: if the clock somehow reports an earlier date than last_rolled
+        // (e.g. user manually adjusts system time backward), do not re-emit.
+        let clock = MockClock::new(d(2026, 4, 24));
+        let last = Mutex::new(d(2026, 4, 25));
+        assert_eq!(check_rollover(&clock, &last), None);
+        // last_rolled stays unchanged
+        assert_eq!(*last.lock().unwrap(), d(2026, 4, 25));
     }
 }
