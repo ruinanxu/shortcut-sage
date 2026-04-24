@@ -6,15 +6,21 @@
 /* HUD is a separate window/webview with its own document. It does NOT import
    styles.css and does NOT call initTheme(), so [data-theme] is never set on
    <html> here. Tokens below are always-dark on purpose — HUD floats over
-   arbitrary OS content and a light translucent panel would visually disappear
-   over light backgrounds. Do not couple HUD to the main-window light/dark
+   arbitrary OS content (light desktops, dark IDEs, browsers). The Tauri
+   window itself is opaque (transparent:false) — making it transparent on
+   Windows breaks dragging and exposes unblurred desktop pixels (CSS
+   backdrop-filter only blurs elements inside the webview, not OS content
+   behind a transparent window). So the "glass" effect is achieved by
+   pitching the dark surface + soft shadow to read as a frosted overlay
+   instead of a black slab. Do not couple HUD to the main-window light/dark
    theme system. */
 :root {
-  --bg: #0a0a0b;
-  --surface: #161618;
-  --surface2: #232327;
-  --border: rgba(255, 255, 255, 0.07);
-  --border-strong: rgba(255, 255, 255, 0.12);
+  --bg: #18181b;
+  --surface: #1c1c20;
+  --surface-solid: #1c1c20;
+  --surface2: #2a2a2f;
+  --border: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.14);
   --text: #ededef;
   --text-dim: #8a8a92;
   --accent: #3b82f6;
@@ -61,10 +67,10 @@ html, body, #root {
   overflow: hidden;
   cursor: grab;
   white-space: nowrap;
-  /* Liquid glass refraction (taste Section 4) */
+  /* Soft elevation reads as overlay rather than slab (see top comment) */
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.06),
-    0 4px 16px rgba(0, 0, 0, 0.4);
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 12px 32px rgba(0, 0, 0, 0.32);
 }
 
 /* ─── Header ──────────────────────────────────────────────── */

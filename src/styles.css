@@ -22,9 +22,9 @@
   --text-muted: #a1a1aa;
 
   /* Accent */
-  --accent: #2563eb;
-  --accent-hover: #1d4ed8;
-  --accent-soft-bg: rgba(37, 99, 235, 0.08);
+  --accent: #1e4fb8;
+  --accent-hover: #163d96;
+  --accent-soft-bg: rgba(30, 79, 184, 0.09);
 
   /* Semantic */
   --success: #16a34a;
