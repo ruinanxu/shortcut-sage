@@ -1,46 +1,82 @@
 /* ═══════════════════════════════════════════════════════════════
-   History page — simplified streak hero + calendar
-   DESIGN_VARIANCE: 8 | MOTION_INTENSITY: 6 | VISUAL_DENSITY: 4
+   History page — no-scroll layout (Layout A)
+   DESIGN_VARIANCE: 8 | MOTION_INTENSITY: 6 | VISUAL_DENSITY: 5
+   Target viewport: 800×520 (default Tauri window minus 52px nav)
    ═══════════════════════════════════════════════════════════════ */
 
 @keyframes history-enter {
-  from {
-    opacity: 0;
-    transform: translateY(6px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0); }
 }
 
-/* ── Streak Hero — 3 stats, left-aligned (anti-center) ── */
+@keyframes drill-row-enter {
+  from { opacity: 0; transform: translateX(6px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes drill-shimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* ── Page override (History only) ─────────────────────────────── */
+
+.page.history-page {
+  max-width: 100%;
+  padding: 16px 20px 18px;
+  height: 100%;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.history-page .history-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-dim);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* ── Streak Hero (one row, compact) ───────────────────────────── */
 
 .streak-hero {
   display: flex;
-  align-items: flex-end;
-  gap: 40px;
-  padding: 8px 0 24px;
+  align-items: center;
+  gap: 0;
+  padding-bottom: 12px;
   border-bottom: 1px solid var(--border);
-  margin-bottom: 28px;
 }
 
 .streak-stat {
   display: flex;
-  flex-direction: column;
-  gap: 6px;
+  align-items: baseline;
+  gap: 8px;
+  padding: 0 18px;
+  position: relative;
   animation: history-enter 360ms cubic-bezier(0.16, 1, 0.3, 1) both;
-  animation-delay: calc(var(--index, 0) * 80ms);
+  animation-delay: calc(var(--index, 0) * 60ms);
 }
 
-.streak-stat-row {
-  display: flex;
-  align-items: baseline;
-  gap: 6px;
+.streak-stat:first-child {
+  padding-left: 0;
+}
+
+.streak-stat + .streak-stat::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 1px;
+  height: 18px;
+  background: var(--border);
 }
 
 .streak-stat-value {
-  font-size: 32px;
+  font-size: 22px;
   font-weight: 700;
   color: var(--text);
   font-variant-numeric: tabular-nums;
@@ -49,57 +85,94 @@
   line-height: 1;
 }
 
-.streak-stat-unit {
-  font-size: 13px;
-  color: var(--text-dim);
-  font-weight: 500;
-}
-
 .streak-stat-label {
   font-size: 11px;
   font-weight: 600;
   color: var(--text-dim);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
 }
 
-/* ── Calendar ── */
+.streak-hero-spacer {
+  flex: 1;
+}
+
+/* ── Body grid (calendar + rail) ──────────────────────────────── */
+
+.history-body {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(310px, 1fr) 320px;
+  gap: 24px;
+  align-items: stretch;
+}
+
+@media (min-width: 1100px) {
+  .history-body {
+    grid-template-columns: minmax(310px, 1fr) 380px;
+  }
+}
+
+@media (max-width: 720px) {
+  .page.history-page {
+    overflow-y: auto;
+  }
+  .history-body {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}
+
+/* ── Calendar (6 cols × 5 rows, 44px cells) ───────────────────── */
 
 .history-calendar {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  justify-content: flex-start;
   animation: history-enter 360ms cubic-bezier(0.16, 1, 0.3, 1) both;
-  animation-delay: 240ms;
-}
-
-.history-calendar-label {
-  font-size: 11px;
-  font-weight: 600;
-  color: var(--text-dim);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
+  animation-delay: 120ms;
 }
 
 .history-calendar-grid {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
   gap: 6px;
+  max-width: 320px;
 }
 
 .history-cell {
-  width: 28px;
-  height: 28px;
-  border-radius: 6px;
+  aspect-ratio: 1 / 1;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 11px;
+  font-size: 12px;
+  font-weight: 500;
   font-variant-numeric: tabular-nums;
   font-family: 'JetBrains Mono', 'SF Mono', 'Cascadia Code', monospace;
   background: var(--surface2);
   color: var(--text-dim);
-  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: pointer;
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1),
+              background 150ms cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.history-cell:hover {
+  transform: translateY(-1px);
+}
+
+.history-cell:active {
+  transform: translateY(0);
+}
+
+.history-cell:focus-visible {
+  outline: 1.5px solid var(--accent);
+  outline-offset: 2px;
 }
 
 .history-cell--partial {
@@ -119,31 +192,33 @@
   outline-offset: 1px;
 }
 
-.history-cell:hover {
-  transform: translateY(-1px);
+.history-cell--selected {
+  background: color-mix(in srgb, var(--accent) 18%, var(--surface2));
+  outline: 1.5px solid var(--accent);
+  outline-offset: 1px;
+  color: var(--text);
 }
 
-/* ── Legend ── */
+/* ── Legend (inline, in hero row) ─────────────────────────────── */
 
 .history-legend {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 16px;
-  margin-top: 4px;
-  font-size: 11px;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 10px;
   color: var(--text-dim);
 }
 
 .history-legend-item {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 4px;
 }
 
 .history-legend-swatch {
-  width: 10px;
-  height: 10px;
-  border-radius: var(--radius-sm);
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
   flex-shrink: 0;
 }
 
@@ -161,92 +236,29 @@
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--success) 45%, transparent);
 }
 
-/* ── Empty hint ── */
+/* ── Empty hint ───────────────────────────────────────────────── */
 
 .history-empty-hint {
-  margin-top: 24px;
-  font-size: 13px;
+  margin-top: 8px;
+  font-size: 12px;
   color: var(--text-dim);
   line-height: 1.5;
 }
 
-/* ── Page layout: main + drill rail ── */
-
-.history-page {
-  /* Tighten default page padding so the side rail has room */
-}
-
-.history-layout {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 296px;
-  gap: 32px;
-  align-items: start;
-  margin-top: 8px;
-}
-
-/* Asymmetric collapse: under 960px the rail drops below as a full row.
-   Calendar still owns the left column at full width. */
-@media (max-width: 960px) {
-  .history-layout {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 24px;
-  }
-}
-
-.history-main {
-  min-width: 0;
-}
-
-/* ── Calendar cells become buttons ── */
-
-.history-cell {
-  border: 0;
-  padding: 0;
-  cursor: pointer;
-  font-family: 'JetBrains Mono', 'SF Mono', 'Cascadia Code', monospace;
-}
-
-.history-cell:focus-visible {
-  outline: 1.5px solid var(--accent);
-  outline-offset: 2px;
-}
-
-.history-cell--selected {
-  outline: 1.5px solid var(--accent);
-  outline-offset: 1px;
-  transform: translateY(-1px);
-}
-
-.history-cell:active {
-  transform: translateY(0);
-}
-
-/* ── Drill Rail ── */
-
-@keyframes drill-rail-enter {
-  from { opacity: 0; transform: translateY(4px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes drill-row-enter {
-  from { opacity: 0; transform: translateX(6px); }
-  to   { opacity: 1; transform: translateX(0); }
-}
+/* ── Drill Rail ───────────────────────────────────────────────── */
 
 .drill-rail {
-  position: sticky;
-  top: 16px;
-  align-self: start;
   display: flex;
   flex-direction: column;
-  gap: 16px;
-  padding: 18px 18px 20px;
-  border-radius: var(--radius-lg);
+  gap: 12px;
+  padding: 14px 14px 12px;
+  border-radius: 12px;
   background: var(--surface);
-  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text) 6%, transparent);
   border: 1px solid var(--border);
-  min-height: 280px;
-  animation: drill-rail-enter 280ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text) 5%, transparent);
+  min-height: 0;
+  animation: history-enter 280ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: 200ms;
 }
 
 .drill-rail--empty {
@@ -254,29 +266,30 @@
   justify-content: center;
   text-align: left;
   color: var(--text-dim);
-  gap: 12px;
+  gap: 10px;
+  padding: 24px 18px;
 }
 
 .drill-empty-icon {
-  width: 40px;
-  height: 40px;
+  width: 36px;
+  height: 36px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border-radius: var(--radius-md);
+  border-radius: 9px;
   color: var(--text-dim);
   background: color-mix(in srgb, var(--text) 4%, transparent);
 }
 
 .drill-empty-title {
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 600;
   color: var(--text);
 }
 
 .drill-empty-hint {
-  font-size: 12px;
-  line-height: 1.55;
+  font-size: 11px;
+  line-height: 1.5;
   color: var(--text-dim);
   max-width: 28ch;
 }
@@ -286,97 +299,66 @@
 .drill-header {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  padding-bottom: 14px;
+  gap: 4px;
+  padding-bottom: 10px;
   border-bottom: 1px solid var(--border);
 }
 
-.drill-eyebrow {
-  font-size: 10px;
-  font-weight: 600;
-  color: var(--text-dim);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
+.drill-header-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
 }
 
 .drill-title {
-  font-size: 16px;
+  font-size: 13px;
   font-weight: 700;
   color: var(--text);
   letter-spacing: -0.01em;
   margin: 0;
-  line-height: 1.25;
+  line-height: 1.2;
 }
 
 .drill-summary {
   display: inline-flex;
   align-items: baseline;
-  gap: 10px;
-  margin-top: 4px;
+  gap: 8px;
   font-family: 'JetBrains Mono', 'SF Mono', 'Cascadia Code', monospace;
+  font-variant-numeric: tabular-nums;
 }
 
 .drill-metric {
   display: inline-flex;
   align-items: baseline;
-  gap: 2px;
+  gap: 1px;
 }
 
 .drill-metric-value {
-  font-size: 18px;
+  font-size: 13px;
   font-weight: 700;
   color: var(--text);
-  font-variant-numeric: tabular-nums;
-  letter-spacing: -0.02em;
 }
 
 .drill-metric-label {
-  font-size: 11px;
+  font-size: 10px;
   color: var(--text-dim);
 }
 
-.drill-divider {
-  width: 1px;
-  height: 12px;
-  background: var(--border);
-  align-self: center;
+/* Scroll container — only the list scrolls, not the page */
+
+.drill-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  margin: 0 -8px;
+  padding: 0 8px;
 }
-
-/* Back button */
-
-.drill-back {
-  align-self: flex-start;
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  padding: 4px 8px 4px 4px;
-  margin-bottom: 4px;
-  border: 0;
-  border-radius: 6px;
-  background: transparent;
-  color: var(--text-dim);
-  font-size: 11px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: color 150ms cubic-bezier(0.16, 1, 0.3, 1),
-              background 150ms cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.drill-back:hover {
-  color: var(--text);
-  background: color-mix(in srgb, var(--text) 5%, transparent);
-}
-
-.drill-back svg {
-  flex-shrink: 0;
-}
-
-/* List */
 
 .drill-nothing {
   font-size: 12px;
   color: var(--text-dim);
-  padding: 24px 4px;
+  padding: 16px 4px;
 }
 
 .drill-list {
@@ -387,83 +369,82 @@
   flex-direction: column;
 }
 
-.drill-list > li {
+.drill-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 4px;
   border-bottom: 1px solid var(--border);
   animation: drill-row-enter 320ms cubic-bezier(0.16, 1, 0.3, 1) both;
-  animation-delay: calc(var(--index, 0) * 50ms);
+  animation-delay: calc(var(--index, 0) * 40ms);
 }
 
-.drill-list > li:last-child {
+.drill-row:last-child {
   border-bottom: 0;
-}
-
-.drill-row {
-  width: 100%;
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 12px 4px;
-  border: 0;
-  background: transparent;
-  text-align: left;
-  cursor: pointer;
-  border-radius: 6px;
-  transition: background 160ms cubic-bezier(0.16, 1, 0.3, 1),
-              transform 160ms cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.drill-row:hover {
-  background: color-mix(in srgb, var(--text) 4%, transparent);
-}
-
-.drill-row:active {
-  transform: translateY(1px);
-}
-
-.drill-row:focus-visible {
-  outline: 1.5px solid var(--accent);
-  outline-offset: 2px;
 }
 
 .drill-row-main {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 2px;
   min-width: 0;
   flex: 1;
 }
 
+.drill-row-line {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.drill-row-line--sub {
+  gap: 6px;
+}
+
 .drill-row-action {
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 600;
   color: var(--text);
   line-height: 1.3;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-}
-
-.drill-row-meta {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex-wrap: wrap;
+  min-width: 0;
 }
 
 .drill-row-app {
-  font-size: 10px;
+  font-size: 9px;
   color: var(--text-dim);
   text-transform: uppercase;
   letter-spacing: 0.06em;
   font-weight: 600;
 }
 
+.drill-row-tag {
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 1px 5px;
+  border-radius: 3px;
+}
+
+.drill-row-tag--missed {
+  color: var(--text-dim);
+  background: color-mix(in srgb, var(--text) 6%, transparent);
+}
+
+.drill-row-tag--offplan {
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+}
+
 .drill-row-side {
   display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 4px;
+  align-items: center;
+  gap: 8px;
   flex-shrink: 0;
 }
 
@@ -474,24 +455,27 @@
   font-family: 'JetBrains Mono', 'SF Mono', 'Cascadia Code', monospace;
   font-variant-numeric: tabular-nums;
   color: var(--success);
+  min-width: 26px;
+  justify-content: flex-end;
 }
 
 .drill-count-value {
-  font-size: 16px;
+  font-size: 13px;
   font-weight: 700;
   letter-spacing: -0.02em;
 }
 
 .drill-count-unit {
-  font-size: 10px;
+  font-size: 9px;
   color: color-mix(in srgb, var(--success) 70%, var(--text-dim));
 }
 
 .drill-count--zero {
   color: var(--text-dim);
-  font-size: 14px;
-  font-weight: 600;
-  font-family: 'JetBrains Mono', 'SF Mono', 'Cascadia Code', monospace;
+}
+
+.drill-count--zero .drill-count-unit {
+  color: var(--text-dim);
 }
 
 .drill-count--offplan {
@@ -502,83 +486,37 @@
   color: color-mix(in srgb, var(--accent) 70%, var(--text-dim));
 }
 
-.drill-row-status {
-  font-size: 10px;
-  color: var(--text-dim);
-  text-align: right;
-  max-width: 11ch;
-  line-height: 1.3;
-}
+/* Inline mini-bars sparkline (30 bars × 2px wide × 1px gap = 89px) */
 
-/* Key chips */
-
-.drill-keys {
+.drill-bars {
   display: inline-flex;
-  align-items: center;
-  gap: 3px;
-  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 1px;
+  height: 14px;
+  width: 89px;
+  flex-shrink: 0;
 }
 
-.drill-keycap {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 16px;
-  height: 18px;
-  padding: 0 5px;
-  font-family: 'JetBrains Mono', 'SF Mono', 'Cascadia Code', monospace;
-  font-size: 10px;
-  font-weight: 600;
-  color: var(--text);
-  background: color-mix(in srgb, var(--text) 6%, transparent);
-  border-radius: 4px;
-  box-shadow: inset 0 0 0 1px var(--border);
-  letter-spacing: 0;
+.drill-bar {
+  width: 2px;
+  background: var(--success);
+  border-radius: 1px;
+  transition: background 150ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* Trend (sparkline) */
-
-.drill-trend {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  padding-top: 4px;
+.drill-bar--empty {
+  background: color-mix(in srgb, var(--text) 8%, transparent);
 }
 
-.drill-trend-label {
-  font-size: 10px;
-  font-weight: 600;
-  color: var(--text-dim);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
+.drill-row:hover .drill-bar {
+  background: var(--success-bright, var(--success));
 }
 
-.drill-sparkline {
-  width: 100%;
-  height: 56px;
-  display: block;
-}
-
-.drill-sparkline-area {
-  fill: color-mix(in srgb, var(--success) 14%, transparent);
-}
-
-.drill-sparkline-line {
-  fill: none;
-  stroke: var(--success);
-  stroke-width: 1.5;
-  stroke-linejoin: round;
-  stroke-linecap: round;
-  vector-effect: non-scaling-stroke;
-}
-
-.drill-sparkline-dot {
-  fill: var(--success);
-}
-
-.drill-sparkline-skeleton {
-  height: 56px;
-  border-radius: 6px;
+.drill-bars-skeleton {
+  display: inline-block;
+  height: 14px;
+  width: 89px;
+  border-radius: 3px;
   background: linear-gradient(
     90deg,
     color-mix(in srgb, var(--text) 4%, transparent) 0%,
@@ -589,16 +527,29 @@
   animation: drill-shimmer 1400ms linear infinite;
 }
 
-.drill-trend-total {
-  font-size: 11px;
-  color: var(--text-dim);
-  font-variant-numeric: tabular-nums;
+/* Key chips */
+
+.drill-keys {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  flex-wrap: wrap;
 }
 
-.drill-trend-empty {
-  font-size: 12px;
-  color: var(--text-dim);
-  padding: 12px 0;
+.drill-keycap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 14px;
+  height: 16px;
+  padding: 0 4px;
+  font-family: 'JetBrains Mono', 'SF Mono', 'Cascadia Code', monospace;
+  font-size: 9px;
+  font-weight: 600;
+  color: var(--text);
+  background: color-mix(in srgb, var(--text) 6%, transparent);
+  border-radius: 3px;
+  box-shadow: inset 0 0 0 1px var(--border);
 }
 
 /* Skeleton list */
@@ -607,10 +558,11 @@
   display: flex;
   flex-direction: column;
   gap: 4px;
+  padding-top: 4px;
 }
 
 .drill-skeleton-row {
-  height: 44px;
+  height: 36px;
   border-radius: 6px;
   background: linear-gradient(
     90deg,
@@ -623,21 +575,17 @@
   animation-delay: calc(var(--index, 0) * 120ms);
 }
 
-@keyframes drill-shimmer {
-  0%   { background-position: 200% 0; }
-  100% { background-position: -200% 0; }
-}
-
 @media (prefers-reduced-motion: reduce) {
+  .streak-stat,
+  .history-calendar,
   .drill-rail,
-  .drill-list > li,
+  .drill-row,
   .drill-skeleton-row,
-  .drill-sparkline-skeleton {
+  .drill-bars-skeleton {
     animation: none !important;
   }
   .history-cell,
-  .drill-row,
-  .drill-back {
+  .drill-bar {
     transition: none !important;
   }
 }
