@@ -4,7 +4,25 @@ import type { Page } from "@playwright/test";
 // Stub data — shapes match src/types.ts
 // ---------------------------------------------------------------------------
 
-// Mutable active targets list so add_target_cmd / archive_target_cmd are stateful
+export type CelebrationKind = "None" | "AllDone" | "DoneAfterTrim";
+
+export interface DayDetailEntryFixture {
+  shortcut_id: string;
+  action: string;
+  action_zh: string | null;
+  keys: string[][];
+  app: string;
+  scheduled: boolean;
+  checkin_count: number;
+  pattern: "chord" | "sequence" | "double_tap" | "hold";
+}
+
+export interface MockOverrides {
+  celebrationKind?: CelebrationKind;
+  hudPinned?: boolean;
+  dayDetail?: DayDetailEntryFixture[];
+}
+
 const activeTargets = [
   {
     id: "target-1",
@@ -24,6 +42,8 @@ const allShortcuts = [
     keys: [["Ctrl", "P"]],
     category: "navigation",
     difficulty: 1,
+    app: "vscode",
+    pattern: "chord" as const,
   },
   {
     id: "vscode-command-palette",
@@ -32,6 +52,8 @@ const allShortcuts = [
     keys: [["Ctrl", "Shift", "P"]],
     category: "navigation",
     difficulty: 1,
+    app: "vscode",
+    pattern: "chord" as const,
   },
   {
     id: "vscode-toggle-terminal",
@@ -40,6 +62,8 @@ const allShortcuts = [
     keys: [["Ctrl", "`"]],
     category: "navigation",
     difficulty: 2,
+    app: "vscode",
+    pattern: "chord" as const,
   },
 ];
 
@@ -53,10 +77,10 @@ const recommendations = [
     difficulty: 1,
     reason: "new_user",
     app: "vscode",
+    pattern: "chord" as const,
   },
 ];
 
-// Daily schedule + checkin stub data
 const todayDate = new Date().toISOString().slice(0, 10);
 const initialSchedule = {
   date: todayDate,
@@ -66,22 +90,21 @@ const initialSchedule = {
 
 const checkinCalendar = [todayDate];
 
-const apps = [
-  { id: "vscode", name: "VS Code", platform: "windows" },
-];
+const apps = [{ id: "vscode", name: "VS Code", platform: "windows" }];
 
-// ---------------------------------------------------------------------------
-// Inject mock before page load
 // ---------------------------------------------------------------------------
 
 /**
- * Call before `page.goto()`.
+ * Inject `window.__TAURI_INTERNALS__` and `window.__TAURI_EVENT_PLUGIN_INTERNALS__`
+ * before page load so `invoke()` and `listen()` work without a real Tauri backend.
  *
- * Injects `window.__TAURI_INTERNALS__` and `window.__TAURI_EVENT_PLUGIN_INTERNALS__`
- * so that `invoke()` and `listen()` from `@tauri-apps/api` work without a
- * real Tauri backend.
+ * Optional `overrides` lets specs tweak mock behavior (celebration variant,
+ * HUD pin default, day-detail payload) without forking the whole mock.
  */
-export async function injectTauriMock(page: Page): Promise<void> {
+export async function injectTauriMock(
+  page: Page,
+  overrides: MockOverrides = {}
+): Promise<void> {
   await page.addInitScript(
     ({
       shortcuts,
@@ -90,6 +113,9 @@ export async function injectTauriMock(page: Page): Promise<void> {
       schedule,
       checkinDates,
       appList,
+      celebrationKind,
+      hudPinnedInitial,
+      dayDetailInitial,
     }: {
       shortcuts: typeof allShortcuts;
       recs: typeof recommendations;
@@ -97,16 +123,17 @@ export async function injectTauriMock(page: Page): Promise<void> {
       schedule: typeof initialSchedule;
       checkinDates: typeof checkinCalendar;
       appList: typeof apps;
+      celebrationKind: CelebrationKind;
+      hudPinnedInitial: boolean;
+      dayDetailInitial: DayDetailEntryFixture[];
     }) => {
       // Pin UI language so locator text stays deterministic in CI.
-      // App's i18n reads localStorage("language") at boot; default fallback is zh.
       try {
         window.localStorage.setItem("language", "en");
       } catch {
-        // Ignore — some contexts deny localStorage; tests fall back to zh default.
+        // ignore
       }
 
-      // ---- callbacks registry (needed by transformCallback / runCallback) ----
       const callbacks = new Map<number, (data: unknown) => void>();
 
       function registerCallback(
@@ -129,8 +156,10 @@ export async function injectTauriMock(page: Page): Promise<void> {
         callbacks.get(id)?.(data);
       }
 
-      // ---- event listeners (used by plugin:event|listen / unlisten) ----------
-      const eventListeners = new Map<string, Array<{ id: number; once: boolean }>>();
+      const eventListeners = new Map<
+        string,
+        Array<{ id: number; once: boolean }>
+      >();
 
       function handleEventPlugin(
         cmd: string,
@@ -176,14 +205,60 @@ export async function injectTauriMock(page: Page): Promise<void> {
         }
       }
 
-      // Mutable active targets list (stateful mock)
+      // Mutable state
+      type Slot = {
+        slot: number;
+        shortcut_id: string;
+        is_archived: boolean;
+      };
+      let slots: Slot[] = initialTargets.map((t, i) => ({
+        slot: i,
+        shortcut_id: t.shortcut_id,
+        is_archived: false,
+      }));
+      let nextSlotIndex = slots.length;
       const mutableTargets = initialTargets.map((t) => ({ ...t }));
       let nextTargetId = 2;
-      let mutableSchedule = { ...schedule };
       let checkinCount = 0;
       let currentStrategy = "sequential";
+      let celebrationPending = false;
+      let hudPinned = hudPinnedInitial;
+      let notificationEnabled = false;
 
-      // ---- core invoke mock --------------------------------------------------
+      function buildTodayStatus() {
+        const activeSlots = slots.filter((s) => !s.is_archived);
+        const allCheckedIn = activeSlots.length > 0 && checkinCount >= activeSlots.length;
+        return {
+          slots: slots.map((s) => ({
+            slot: s.slot,
+            shortcut_id: s.shortcut_id,
+            strategy: currentStrategy,
+            checkin_count: !s.is_archived && allCheckedIn ? 1 : 0,
+            is_archived: s.is_archived,
+          })),
+          streak: checkinCount > 0 ? 1 : 0,
+          is_complete: allCheckedIn,
+          should_celebrate: celebrationPending ? celebrationKind : "None",
+        };
+      }
+
+      // Track most recent swap per slot so undo can restore.
+      // Keyed by swap-in slot index → original {slot, shortcut_id}.
+      const swapHistory = new Map<
+        number,
+        { originalSlot: number; originalShortcutId: string }
+      >();
+
+      function pickSwapCandidate(currentId: string): string | null {
+        const activeIds = new Set(
+          slots.filter((s) => !s.is_archived).map((s) => s.shortcut_id)
+        );
+        const candidate = shortcuts.find(
+          (s) => s.id !== currentId && !activeIds.has(s.id)
+        );
+        return candidate ? candidate.id : null;
+      }
+
       async function invoke(
         cmd: string,
         args?: Record<string, unknown>
@@ -219,59 +294,141 @@ export async function injectTauriMock(page: Page): Promise<void> {
                 added_at: new Date().toISOString(),
                 status: "active",
               });
+              slots.push({
+                slot: nextSlotIndex++,
+                shortcut_id: shortcutId,
+                is_archived: false,
+              });
             }
-            handleEventPlugin("plugin:event|emit", { event: "targets:changed", payload: null });
-            handleEventPlugin("plugin:event|emit", { event: "schedule:updated", payload: null });
+            handleEventPlugin("plugin:event|emit", {
+              event: "targets:changed",
+              payload: null,
+            });
+            handleEventPlugin("plugin:event|emit", {
+              event: "schedule:updated",
+              payload: null,
+            });
             return null;
           }
 
           case "archive_target_cmd": {
             const targetId = args?.["targetId"] as string | undefined;
             const idx = mutableTargets.findIndex((t) => t.id === targetId);
-            if (idx !== -1) mutableTargets.splice(idx, 1);
-            handleEventPlugin("plugin:event|emit", { event: "targets:changed", payload: null });
-            handleEventPlugin("plugin:event|emit", { event: "schedule:updated", payload: null });
+            if (idx !== -1) {
+              const removed = mutableTargets.splice(idx, 1)[0];
+              const sIdx = slots.findIndex(
+                (s) => s.shortcut_id === removed.shortcut_id && !s.is_archived
+              );
+              if (sIdx !== -1) slots[sIdx].is_archived = true;
+            }
+            handleEventPlugin("plugin:event|emit", {
+              event: "targets:changed",
+              payload: null,
+            });
+            handleEventPlugin("plugin:event|emit", {
+              event: "schedule:updated",
+              payload: null,
+            });
             return null;
           }
 
           case "ensure_today_schedule":
           case "get_today_status":
-            return {
-              slots: mutableTargets.map((t, i) => ({
-                slot: i,
-                shortcut_id: t.shortcut_id,
-                strategy: currentStrategy,
-                checkin_count: checkinCount > 0 ? 1 : 0,
-              })),
-              streak: checkinCount > 0 ? 1 : 0,
-              is_complete: checkinCount > 0 && mutableTargets.length > 0,
-            };
+            return buildTodayStatus();
 
           case "record_checkin_cmd": {
-            checkinCount++;
-            return {
-              slots: mutableTargets.map((t, i) => ({
-                slot: i,
-                shortcut_id: t.shortcut_id,
-                strategy: currentStrategy,
-                checkin_count: 1,
-              })),
-              streak: 1,
-              is_complete: true,
-            };
+            const activeSlots = slots.filter((s) => !s.is_archived);
+            checkinCount = Math.min(checkinCount + 1, activeSlots.length);
+            if (activeSlots.length > 0 && checkinCount >= activeSlots.length) {
+              celebrationPending = celebrationKind !== "None";
+            }
+            return buildTodayStatus();
+          }
+
+          case "swap_today_slot_cmd": {
+            const slotIdx = args?.["slot"] as number;
+            const target = slots.find(
+              (s) => s.slot === slotIdx && !s.is_archived
+            );
+            if (!target) throw `slot ${slotIdx} not found`;
+            const candidate = pickSwapCandidate(target.shortcut_id);
+            if (!candidate) throw "no_candidates";
+            // Soft-delete original, insert swap-in at MAX(slot)+1
+            const originalShortcutId = target.shortcut_id;
+            const originalSlot = target.slot;
+            target.is_archived = true;
+            const newSlotIdx = nextSlotIndex++;
+            slots.push({
+              slot: newSlotIdx,
+              shortcut_id: candidate,
+              is_archived: false,
+            });
+            swapHistory.set(newSlotIdx, {
+              originalSlot,
+              originalShortcutId,
+            });
+            handleEventPlugin("plugin:event|emit", {
+              event: "schedule:updated",
+              payload: null,
+            });
+            return buildTodayStatus();
+          }
+
+          case "undo_swap_cmd": {
+            const slotIdx = args?.["slot"] as number;
+            const originalShortcutId = args?.[
+              "originalShortcutId"
+            ] as string;
+            const history = swapHistory.get(slotIdx);
+            if (!history || history.originalShortcutId !== originalShortcutId) {
+              throw `no removed slot found for ${originalShortcutId}`;
+            }
+            // Restore original
+            const original = slots.find(
+              (s) => s.slot === history.originalSlot && s.is_archived
+            );
+            if (original) original.is_archived = false;
+            // Soft-delete the swap-in
+            const swapIn = slots.find((s) => s.slot === slotIdx);
+            if (swapIn) swapIn.is_archived = true;
+            swapHistory.delete(slotIdx);
+            handleEventPlugin("plugin:event|emit", {
+              event: "schedule:updated",
+              payload: null,
+            });
+            return buildTodayStatus();
+          }
+
+          case "remove_today_slot_cmd": {
+            const slotIdx = args?.["slot"] as number;
+            const target = slots.find(
+              (s) => s.slot === slotIdx && !s.is_archived
+            );
+            if (!target) throw `slot ${slotIdx} not found`;
+            target.is_archived = true;
+            // Removing the last active slot triggers DoneAfterTrim if no checkins yet
+            const activeSlots = slots.filter((s) => !s.is_archived);
+            if (
+              activeSlots.length === 0 &&
+              checkinCount === 0 &&
+              celebrationKind !== "None"
+            ) {
+              celebrationPending = true;
+            }
+            handleEventPlugin("plugin:event|emit", {
+              event: "schedule:updated",
+              payload: null,
+            });
+            return buildTodayStatus();
+          }
+
+          case "mark_celebrated_cmd": {
+            celebrationPending = false;
+            return null;
           }
 
           case "replace_today_slot_cmd":
-            return {
-              slots: mutableTargets.map((t, i) => ({
-                slot: i,
-                shortcut_id: t.shortcut_id,
-                strategy: currentStrategy,
-                checkin_count: 0,
-              })),
-              streak: 0,
-              is_complete: false,
-            };
+            return buildTodayStatus();
 
           case "get_schedule_strategy":
             return currentStrategy;
@@ -291,7 +448,7 @@ export async function injectTauriMock(page: Page): Promise<void> {
             return { current: 0, longest: 0, total_days: 0 };
 
           case "get_day_detail_cmd":
-            return [];
+            return dayDetailInitial;
 
           case "get_shortcut_history_cmd":
             return [];
@@ -309,10 +466,20 @@ export async function injectTauriMock(page: Page): Promise<void> {
             return null;
 
           case "get_notification_enabled":
-            return false;
+            return notificationEnabled;
 
-          case "set_notification_enabled":
+          case "set_notification_enabled": {
+            notificationEnabled = args?.["enabled"] as boolean;
             return null;
+          }
+
+          case "get_hud_pinned":
+            return hudPinned;
+
+          case "set_hud_pinned": {
+            hudPinned = args?.["pinned"] as boolean;
+            return null;
+          }
 
           case "quit_app":
             return null;
@@ -323,7 +490,6 @@ export async function injectTauriMock(page: Page): Promise<void> {
         }
       }
 
-      // ---- wire up internals -------------------------------------------------
       (window as unknown as Record<string, unknown>)["__TAURI_INTERNALS__"] = {
         invoke,
         transformCallback: registerCallback,
@@ -350,6 +516,9 @@ export async function injectTauriMock(page: Page): Promise<void> {
       schedule: initialSchedule,
       checkinDates: checkinCalendar,
       appList: apps,
+      celebrationKind: overrides.celebrationKind ?? "None",
+      hudPinnedInitial: overrides.hudPinned ?? false,
+      dayDetailInitial: overrides.dayDetail ?? [],
     }
   );
 }
