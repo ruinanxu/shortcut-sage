@@ -65,3 +65,19 @@ export interface StreakStats {
   longest: number;
   total_days: number;
 }
+
+export interface DayDetailEntry {
+  shortcut_id: string;
+  action: string;
+  action_zh: string | null;
+  keys: string[];
+  app: string;
+  scheduled: boolean;
+  checkin_count: number;
+}
+
+export interface ShortcutHistoryDay {
+  date: string;
+  scheduled: boolean;
+  checkin_count: number;
+}

@@ -430,6 +430,145 @@ pub fn get_complete_days(conn: &Connection) -> Result<Vec<String>> {
     Ok(out)
 }
 
+/// One row in a single day's drill-down view: each shortcut that either was
+/// scheduled or got a check-in on that date, with its checkin count. Used by
+/// the History page side rail.
+#[derive(Debug, serde::Serialize, serde::Deserialize)]
+pub struct DayDetailItem {
+    pub shortcut_id: String,
+    pub scheduled: bool,
+    pub checkin_count: i64,
+}
+
+/// Returns every shortcut that appeared on `date` — either as a scheduled slot
+/// (active or soft-deleted) or as a check-in — with its check-in count. Items
+/// stay in the order they were first scheduled (slot ASC); pure-checkin items
+/// (no schedule row) get appended last by shortcut_id.
+pub fn get_day_detail(conn: &Connection, date: &str) -> Result<Vec<DayDetailItem>> {
+    let mut scheduled_ids: Vec<String> = Vec::new();
+    {
+        let mut stmt = conn.prepare(
+            "SELECT shortcut_id FROM daily_schedule WHERE date = ?1 ORDER BY slot ASC",
+        )?;
+        let rows = stmt.query_map(rusqlite::params![date], |r| r.get::<_, String>(0))?;
+        for r in rows {
+            let id = r?;
+            if !scheduled_ids.contains(&id) {
+                scheduled_ids.push(id);
+            }
+        }
+    }
+
+    let mut counts: std::collections::HashMap<String, i64> = std::collections::HashMap::new();
+    {
+        let mut stmt = conn.prepare(
+            "SELECT shortcut_id, COUNT(*) FROM checkins \
+             WHERE date(checked_at) = ?1 GROUP BY shortcut_id",
+        )?;
+        let rows = stmt.query_map(rusqlite::params![date], |r| {
+            Ok((r.get::<_, String>(0)?, r.get::<_, i64>(1)?))
+        })?;
+        for r in rows {
+            let (id, c) = r?;
+            counts.insert(id, c);
+        }
+    }
+
+    let mut out: Vec<DayDetailItem> = Vec::new();
+    for id in &scheduled_ids {
+        out.push(DayDetailItem {
+            shortcut_id: id.clone(),
+            scheduled: true,
+            checkin_count: counts.get(id).copied().unwrap_or(0),
+        });
+    }
+    let mut leftover: Vec<String> = counts
+        .keys()
+        .filter(|k| !scheduled_ids.contains(*k))
+        .cloned()
+        .collect();
+    leftover.sort();
+    for id in leftover {
+        let c = counts.get(&id).copied().unwrap_or(0);
+        out.push(DayDetailItem {
+            shortcut_id: id,
+            scheduled: false,
+            checkin_count: c,
+        });
+    }
+    Ok(out)
+}
+
+/// One day in a per-shortcut trend view.
+#[derive(Debug, serde::Serialize, serde::Deserialize)]
+pub struct ShortcutHistoryDay {
+    pub date: String,
+    pub scheduled: bool,
+    pub checkin_count: i64,
+}
+
+/// Returns the last `days` days for the given shortcut, oldest → newest, with
+/// per-day scheduled flag and check-in count. Days with neither schedule nor
+/// check-in are still emitted (count=0, scheduled=false) so the caller can
+/// render a continuous sparkline. Hard-capped at 90 days.
+pub fn get_shortcut_history(
+    conn: &Connection,
+    clock: &dyn Clock,
+    shortcut_id: &str,
+    days: i64,
+) -> Result<Vec<ShortcutHistoryDay>> {
+    let n = days.clamp(1, 90);
+    let today = clock.today();
+    // Compute the window from the Clock so the SQL filter and the rendered
+    // day list agree on local time. Using SQLite's `date('now', ...)` here
+    // would mix UTC into a Clock-driven window and drift ±1 day in non-UTC
+    // timezones.
+    let min_date = (today - chrono::Duration::days(n - 1))
+        .format("%Y-%m-%d")
+        .to_string();
+
+    let mut sched: std::collections::HashSet<String> = std::collections::HashSet::new();
+    {
+        let mut stmt = conn.prepare(
+            "SELECT DISTINCT date FROM daily_schedule \
+             WHERE shortcut_id = ?1 AND date >= ?2",
+        )?;
+        let rows = stmt.query_map(rusqlite::params![shortcut_id, min_date], |r| {
+            r.get::<_, String>(0)
+        })?;
+        for r in rows {
+            sched.insert(r?);
+        }
+    }
+
+    let mut counts: std::collections::HashMap<String, i64> = std::collections::HashMap::new();
+    {
+        let mut stmt = conn.prepare(
+            "SELECT date(checked_at) as d, COUNT(*) FROM checkins \
+             WHERE shortcut_id = ?1 AND date(checked_at) >= ?2 GROUP BY d",
+        )?;
+        let rows = stmt.query_map(rusqlite::params![shortcut_id, min_date], |r| {
+            Ok((r.get::<_, String>(0)?, r.get::<_, i64>(1)?))
+        })?;
+        for r in rows {
+            let (d, c) = r?;
+            counts.insert(d, c);
+        }
+    }
+
+    let mut out: Vec<ShortcutHistoryDay> = Vec::with_capacity(n as usize);
+    for offset in (0..n).rev() {
+        let d = today - chrono::Duration::days(offset);
+        let key = d.format("%Y-%m-%d").to_string();
+        out.push(ShortcutHistoryDay {
+            date: key.clone(),
+            scheduled: sched.contains(&key),
+            checkin_count: counts.get(&key).copied().unwrap_or(0),
+        });
+    }
+    Ok(out)
+}
+
 pub fn get_strategy(conn: &Connection) -> Result<String> {
     let val: Option<String> = conn
         .query_row(
@@ -782,6 +921,85 @@ mod tests {
 
         let days = get_complete_days(&c).unwrap();
         assert_eq!(days, vec![d2]);
+    }
+
+    #[test]
+    fn get_day_detail_empty_when_no_data() {
+        let c = conn();
+        let items = get_day_detail(&c, "2026-01-01").unwrap();
+        assert!(items.is_empty());
+    }
+
+    #[test]
+    fn get_day_detail_orders_scheduled_by_slot_then_checkin_only() {
+        let c = conn();
+        let d = "2026-01-15";
+        // Slots (slot ASC): b, a (slot 0, 1)
+        c.execute(
+            "INSERT INTO daily_schedule (date, slot, shortcut_id, strategy) VALUES (?1, 0, 'b', 'sequential')",
+            rusqlite::params![d],
+        ).unwrap();
+        c.execute(
+            "INSERT INTO daily_schedule (date, slot, shortcut_id, strategy) VALUES (?1, 1, 'a', 'sequential')",
+            rusqlite::params![d],
+        ).unwrap();
+        // Check-ins: b ×2, a ×1, c ×1 (c not scheduled)
+        for _ in 0..2 {
+            c.execute("INSERT INTO checkins (shortcut_id, checked_at) VALUES ('b', ?1)", rusqlite::params![format!("{d}T10:00:00")]).unwrap();
+        }
+        c.execute("INSERT INTO checkins (shortcut_id, checked_at) VALUES ('a', ?1)", rusqlite::params![format!("{d}T11:00:00")]).unwrap();
+        c.execute("INSERT INTO checkins (shortcut_id, checked_at) VALUES ('c', ?1)", rusqlite::params![format!("{d}T12:00:00")]).unwrap();
+
+        let items = get_day_detail(&c, d).unwrap();
+        assert_eq!(items.len(), 3);
+        assert_eq!(items[0].shortcut_id, "b");
+        assert!(items[0].scheduled);
+        assert_eq!(items[0].checkin_count, 2);
+        assert_eq!(items[1].shortcut_id, "a");
+        assert!(items[1].scheduled);
+        assert_eq!(items[1].checkin_count, 1);
+        assert_eq!(items[2].shortcut_id, "c");
+        assert!(!items[2].scheduled);
+        assert_eq!(items[2].checkin_count, 1);
+    }
+
+    #[test]
+    fn get_shortcut_history_returns_continuous_window() {
+        let c = conn();
+        let today = chrono::Local::now().date_naive();
+        let d_today = today.format("%Y-%m-%d").to_string();
+        let d_yest = today.pred_opt().unwrap().format("%Y-%m-%d").to_string();
+        // Yesterday: scheduled + 2 checkins
+        c.execute(
+            "INSERT INTO daily_schedule (date, slot, shortcut_id, strategy) VALUES (?1, 0, 'a', 'sequential')",
+            rusqlite::params![d_yest],
+        ).unwrap();
+        for _ in 0..2 {
+            c.execute("INSERT INTO checkins (shortcut_id, checked_at) VALUES ('a', ?1)", rusqlite::params![format!("{d_yest}T10:00:00")]).unwrap();
+        }
+        // Today: only checkin, no schedule
+        c.execute("INSERT INTO checkins (shortcut_id, checked_at) VALUES ('a', ?1)", rusqlite::params![format!("{d_today}T10:00:00")]).unwrap();
+
+        let hist = get_shortcut_history(&c, clk(), "a", 7).unwrap();
+        assert_eq!(hist.len(), 7);
+        // Last entry = today
+        assert_eq!(hist[6].date, d_today);
+        assert_eq!(hist[6].checkin_count, 1);
+        assert!(!hist[6].scheduled);
+        // Second-to-last = yesterday
+        assert_eq!(hist[5].date, d_yest);
+        assert_eq!(hist[5].checkin_count, 2);
+        assert!(hist[5].scheduled);
+        // Older days exist with zeros
+        assert_eq!(hist[0].checkin_count, 0);
+        assert!(!hist[0].scheduled);
+    }
+
+    #[test]
+    fn get_shortcut_history_clamps_days_to_90() {
+        let c = conn();
+        let hist = get_shortcut_history(&c, clk(), "x", 9999).unwrap();
+        assert_eq!(hist.len(), 90);
     }
 
     #[test]
