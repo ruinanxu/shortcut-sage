@@ -35,7 +35,7 @@ pub fn start(shortcuts: Vec<crate::shortcuts::schema::Shortcut>, tx: std::sync::
                         // Issue #1: only clear last_fired when a key from that shortcut
                         // is released, not on every KeyRelease.
                         if let Some(ref id) = last_fired {
-                            if shortcuts.iter().any(|sc| sc.id == *id && sc.keys.contains(&s)) {
+                            if shortcuts.iter().any(|sc| sc.id == *id && sc.keys.iter().any(|g| g.contains(&s))) {
                                 last_fired = None;
                             }
                         }

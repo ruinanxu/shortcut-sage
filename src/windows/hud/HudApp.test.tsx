@@ -131,7 +131,7 @@ describe("HudApp — BUG-007 regression: every render branch must be double-clic
         streak: 0, is_complete: false,
       };
       if (cmd === "list_all_shortcuts_cmd") return [
-        { id: "x", action: "Test", action_zh: null, keys: ["Ctrl", "X"], category: "general", difficulty: 1, app: "vscode" },
+        { id: "x", action: "Test", action_zh: null, keys: [["Ctrl", "X"]], category: "general", difficulty: 1, app: "vscode" },
       ];
       if (cmd === "show_main_window") return null;
       return null;

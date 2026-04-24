@@ -1,6 +1,6 @@
 {
   "app": "terminal",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "shortcuts": [
     {
       "id": "term-mac-new-window",
@@ -8,8 +8,7 @@
       "action_zh": "新建窗口",
       "keys": {
         "mac": [
-          "Cmd",
-          "N"
+          ["Cmd", "N"]
         ]
       },
       "category": "window",
@@ -25,8 +24,7 @@
       "action_zh": "新建标签页",
       "keys": {
         "mac": [
-          "Cmd",
-          "T"
+          ["Cmd", "T"]
         ]
       },
       "category": "tab",
@@ -42,8 +40,7 @@
       "action_zh": "关闭标签页",
       "keys": {
         "mac": [
-          "Cmd",
-          "W"
+          ["Cmd", "W"]
         ]
       },
       "category": "tab",
@@ -59,9 +56,7 @@
       "action_zh": "关闭窗口",
       "keys": {
         "mac": [
-          "Cmd",
-          "Shift",
-          "W"
+          ["Cmd", "Shift", "W"]
         ]
       },
       "category": "window",
@@ -77,9 +72,7 @@
       "action_zh": "下一个标签页",
       "keys": {
         "mac": [
-          "Cmd",
-          "Shift",
-          "Right"
+          ["Cmd", "Shift", "Right"]
         ]
       },
       "category": "tab",
@@ -95,9 +88,7 @@
       "action_zh": "上一个标签页",
       "keys": {
         "mac": [
-          "Cmd",
-          "Shift",
-          "Left"
+          ["Cmd", "Shift", "Left"]
         ]
       },
       "category": "tab",
@@ -113,8 +104,7 @@
       "action_zh": "分屏",
       "keys": {
         "mac": [
-          "Cmd",
-          "D"
+          ["Cmd", "D"]
         ]
       },
       "category": "pane",
@@ -130,9 +120,7 @@
       "action_zh": "关闭分屏",
       "keys": {
         "mac": [
-          "Cmd",
-          "Shift",
-          "D"
+          ["Cmd", "Shift", "D"]
         ]
       },
       "category": "pane",
@@ -148,8 +136,7 @@
       "action_zh": "复制",
       "keys": {
         "mac": [
-          "Cmd",
-          "C"
+          ["Cmd", "C"]
         ]
       },
       "category": "editing",
@@ -165,8 +152,7 @@
       "action_zh": "粘贴",
       "keys": {
         "mac": [
-          "Cmd",
-          "V"
+          ["Cmd", "V"]
         ]
       },
       "category": "editing",
@@ -182,10 +168,7 @@
       "action_zh": "粘贴转义文本",
       "keys": {
         "mac": [
-          "Cmd",
-          "Shift",
-          "Option",
-          "V"
+          ["Cmd", "Shift", "Option", "V"]
         ]
       },
       "category": "editing",
@@ -201,8 +184,7 @@
       "action_zh": "清屏",
       "keys": {
         "mac": [
-          "Cmd",
-          "K"
+          ["Cmd", "K"]
         ]
       },
       "category": "screen",
@@ -218,8 +200,7 @@
       "action_zh": "清到开头",
       "keys": {
         "mac": [
-          "Cmd",
-          "L"
+          ["Cmd", "L"]
         ]
       },
       "category": "screen",
@@ -235,8 +216,7 @@
       "action_zh": "查找",
       "keys": {
         "mac": [
-          "Cmd",
-          "F"
+          ["Cmd", "F"]
         ]
       },
       "category": "editing",
@@ -252,8 +232,7 @@
       "action_zh": "查找下一个",
       "keys": {
         "mac": [
-          "Cmd",
-          "G"
+          ["Cmd", "G"]
         ]
       },
       "category": "editing",
@@ -269,9 +248,7 @@
       "action_zh": "查找上一个",
       "keys": {
         "mac": [
-          "Cmd",
-          "Shift",
-          "G"
+          ["Cmd", "Shift", "G"]
         ]
       },
       "category": "editing",
@@ -287,8 +264,7 @@
       "action_zh": "增大字号",
       "keys": {
         "mac": [
-          "Cmd",
-          "Plus"
+          ["Cmd", "Plus"]
         ]
       },
       "category": "view",
@@ -304,8 +280,7 @@
       "action_zh": "减小字号",
       "keys": {
         "mac": [
-          "Cmd",
-          "Minus"
+          ["Cmd", "Minus"]
         ]
       },
       "category": "view",
@@ -321,9 +296,7 @@
       "action_zh": "切换全屏",
       "keys": {
         "mac": [
-          "Cmd",
-          "Ctrl",
-          "F"
+          ["Cmd", "Ctrl", "F"]
         ]
       },
       "category": "view",
@@ -339,8 +312,7 @@
       "action_zh": "光标移到行首",
       "keys": {
         "mac": [
-          "Ctrl",
-          "A"
+          ["Ctrl", "A"]
         ]
       },
       "category": "cursor",
@@ -356,8 +328,7 @@
       "action_zh": "光标移到行尾",
       "keys": {
         "mac": [
-          "Ctrl",
-          "E"
+          ["Ctrl", "E"]
         ]
       },
       "category": "cursor",
@@ -373,8 +344,7 @@
       "action_zh": "光标按词向左",
       "keys": {
         "mac": [
-          "Option",
-          "Left"
+          ["Option", "Left"]
         ]
       },
       "category": "cursor",
@@ -390,8 +360,7 @@
       "action_zh": "光标按词向右",
       "keys": {
         "mac": [
-          "Option",
-          "Right"
+          ["Option", "Right"]
         ]
       },
       "category": "cursor",
@@ -407,8 +376,7 @@
       "action_zh": "向后删除单词",
       "keys": {
         "mac": [
-          "Option",
-          "Delete"
+          ["Option", "Delete"]
         ]
       },
       "category": "editing",
@@ -424,8 +392,7 @@
       "action_zh": "剪切到行尾",
       "keys": {
         "mac": [
-          "Ctrl",
-          "K"
+          ["Ctrl", "K"]
         ]
       },
       "category": "editing",
@@ -441,8 +408,7 @@
       "action_zh": "剪切到行首",
       "keys": {
         "mac": [
-          "Ctrl",
-          "U"
+          ["Ctrl", "U"]
         ]
       },
       "category": "editing",
@@ -458,8 +424,7 @@
       "action_zh": "剪切前一个单词",
       "keys": {
         "mac": [
-          "Ctrl",
-          "W"
+          ["Ctrl", "W"]
         ]
       },
       "category": "editing",
@@ -475,8 +440,7 @@
       "action_zh": "粘贴剪切环内容",
       "keys": {
         "mac": [
-          "Ctrl",
-          "Y"
+          ["Ctrl", "Y"]
         ]
       },
       "category": "editing",
@@ -492,8 +456,7 @@
       "action_zh": "取消/中断",
       "keys": {
         "mac": [
-          "Ctrl",
-          "C"
+          ["Ctrl", "C"]
         ]
       },
       "category": "execution",
@@ -509,8 +472,7 @@
       "action_zh": "发送 EOF / 退出",
       "keys": {
         "mac": [
-          "Ctrl",
-          "D"
+          ["Ctrl", "D"]
         ]
       },
       "category": "execution",
@@ -526,8 +488,7 @@
       "action_zh": "挂起进程",
       "keys": {
         "mac": [
-          "Ctrl",
-          "Z"
+          ["Ctrl", "Z"]
         ]
       },
       "category": "execution",
@@ -543,8 +504,7 @@
       "action_zh": "反向搜索历史",
       "keys": {
         "mac": [
-          "Ctrl",
-          "R"
+          ["Ctrl", "R"]
         ]
       },
       "category": "history",
@@ -560,7 +520,7 @@
       "action_zh": "上一条历史命令",
       "keys": {
         "mac": [
-          "Up"
+          ["Up"]
         ]
       },
       "category": "history",
@@ -576,7 +536,7 @@
       "action_zh": "下一条历史命令",
       "keys": {
         "mac": [
-          "Down"
+          ["Down"]
         ]
       },
       "category": "history",

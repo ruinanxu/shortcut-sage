@@ -1,7 +1,8 @@
 use serde::{Deserialize, Serialize};
 
-/// Public, post-flatten representation. Downstream consumers (hook matcher,
-/// Tauri commands, frontend) see a single `keys: Vec<String>` per shortcut.
+/// Public, post-flatten representation. Downstream consumers (Tauri commands,
+/// frontend) see `keys: Vec<Vec<String>>` per shortcut — an outer list of
+/// chord groups (length 1 for a plain chord, >1 for a sequence / leader).
 #[derive(Debug, Serialize, Deserialize, Clone)]
 pub struct ShortcutLibrary {
     pub app: String,
@@ -15,10 +16,27 @@ pub struct Shortcut {
     pub id: String,
     pub action: String,
     pub action_zh: Option<String>,
-    pub keys: Vec<String>,
+    /// Outer list = chord groups (sequence / leader steps). Inner list = the
+    /// keys pressed simultaneously in that group. Length 1 = single chord.
+    pub keys: Vec<Vec<String>>,
     pub category: String,
     pub difficulty: u8,
+    /// Input pattern. Defaults to `Chord` for single-group, `Sequence` for
+    /// multi-group when not explicitly specified on disk.
+    #[serde(default = "default_pattern")]
+    pub pattern: Pattern,
     pub mouse_equivalent: Option<MouseEquivalent>,
+}
+
+fn default_pattern() -> Pattern { Pattern::Chord }
+
+#[derive(Debug, Serialize, Deserialize, Clone, PartialEq, Eq)]
+#[serde(rename_all = "snake_case")]
+pub enum Pattern {
+    Chord,
+    Sequence,
+    DoubleTap,
+    Hold,
 }
 
 #[derive(Debug, Serialize, Deserialize, Clone)]
@@ -28,36 +46,64 @@ pub struct MouseEquivalent {
 }
 
 // ---------------------------------------------------------------------------
-// Raw on-disk representation. Supports both the legacy single-platform format
-// (`keys: ["Ctrl", "T"]`) and the new per-platform format
-// (`keys: { "windows": [...], "mac": [...] }`). Use `load_library` to flatten
-// to the public `ShortcutLibrary`/`Shortcut` types above.
+// Raw on-disk representation. Supports three historical shapes for each
+// platform's keys:
+//   1. Flat single chord:  ["Ctrl", "C"]
+//   2. Grouped sequence:   [["Ctrl", "K"], ["Ctrl", "S"]]
+//   3. Per-platform map:   { "windows": <flat|grouped>, "mac": <flat|grouped> }
+// `RawKeys::resolve` always returns the grouped form; flat shapes are
+// auto-wrapped into a one-group list.
 // ---------------------------------------------------------------------------
+
+/// Either a flat key list (legacy) or an already-grouped key list (new).
+/// `serde(untagged)` disambiguates by JSON shape:
+///   - `[["a","b"]]` -> Grouped (inner items are arrays)
+///   - `["a","b"]`   -> Flat   (inner items are strings)
+/// Grouped is listed first so that an empty array `[]` deserializes as an
+/// empty grouped list (semantically equivalent to no chord).
+#[derive(Debug, Deserialize, Clone)]
+#[serde(untagged)]
+pub enum KeyList {
+    Grouped(Vec<Vec<String>>),
+    Flat(Vec<String>),
+}
+
+impl KeyList {
+    fn into_groups(self) -> Vec<Vec<String>> {
+        match self {
+            KeyList::Grouped(g) => g,
+            KeyList::Flat(f) => vec![f],
+        }
+    }
+}
 
 #[derive(Debug, Deserialize, Clone)]
 #[serde(untagged)]
 pub enum RawKeys {
-    Single(Vec<String>),
+    /// Legacy single-platform shortcut whose key list applies to both OSes.
+    Single(KeyList),
+    /// Per-platform shortcut.
     PerPlatform(PlatformKeys),
 }
 
 #[derive(Debug, Deserialize, Clone, Default)]
 pub struct PlatformKeys {
     #[serde(default)]
-    pub windows: Option<Vec<String>>,
+    pub windows: Option<KeyList>,
     #[serde(default)]
-    pub mac: Option<Vec<String>>,
+    pub mac: Option<KeyList>,
 }
 
 impl RawKeys {
-    /// Resolve to a key list for the given platform (`"windows"` or `"mac"`).
-    /// Returns `None` if this shortcut isn't defined for that platform.
-    pub fn resolve(&self, platform: &str) -> Option<Vec<String>> {
+    /// Resolve to a grouped key list for the given platform (`"windows"` or
+    /// `"mac"`). Returns `None` if this shortcut isn't defined for that
+    /// platform. Flat legacy shapes auto-wrap to a single-group list.
+    pub fn resolve(&self, platform: &str) -> Option<Vec<Vec<String>>> {
         match self {
-            RawKeys::Single(keys) => Some(keys.clone()),
+            RawKeys::Single(kl) => Some(kl.clone().into_groups()),
             RawKeys::PerPlatform(pk) => match platform {
-                "windows" => pk.windows.clone(),
-                "mac" => pk.mac.clone(),
+                "windows" => pk.windows.clone().map(KeyList::into_groups),
+                "mac" => pk.mac.clone().map(KeyList::into_groups),
                 _ => None,
             },
         }
@@ -73,6 +119,10 @@ pub struct RawShortcut {
     pub keys: RawKeys,
     pub category: String,
     pub difficulty: u8,
+    /// Optional explicit pattern. When omitted, the loader infers `Sequence`
+    /// for multi-group key lists and `Chord` otherwise.
+    #[serde(default)]
+    pub pattern: Option<Pattern>,
     #[serde(default)]
     pub mouse_equivalent: Option<MouseEquivalent>,
 }
@@ -114,7 +164,7 @@ pub struct Recommendation {
     pub shortcut_id: String,
     pub action: String,
     pub action_zh: Option<String>,
-    pub keys: Vec<String>,
+    pub keys: Vec<Vec<String>>,
     pub category: String,
     pub difficulty: u8,
     /// `"new_user"` or `"low_usage"`

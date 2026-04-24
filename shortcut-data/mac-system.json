@@ -1,13 +1,15 @@
 {
   "app": "mac-system",
   "platform": "mac",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "shortcuts": [
     {
       "id": "mac-copy",
       "action": "Copy",
       "action_zh": "复制",
-      "keys": ["Cmd", "C"],
+      "keys": [
+        ["Cmd", "C"]
+      ],
       "category": "editing",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -19,7 +21,9 @@
       "id": "mac-paste",
       "action": "Paste",
       "action_zh": "粘贴",
-      "keys": ["Cmd", "V"],
+      "keys": [
+        ["Cmd", "V"]
+      ],
       "category": "editing",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -31,7 +35,9 @@
       "id": "mac-paste-match-style",
       "action": "Paste and Match Style",
       "action_zh": "粘贴并匹配样式",
-      "keys": ["Cmd", "Option", "Shift", "V"],
+      "keys": [
+        ["Cmd", "Option", "Shift", "V"]
+      ],
       "category": "editing",
       "difficulty": 3,
       "mouse_equivalent": {
@@ -43,7 +49,9 @@
       "id": "mac-cut",
       "action": "Cut",
       "action_zh": "剪切",
-      "keys": ["Cmd", "X"],
+      "keys": [
+        ["Cmd", "X"]
+      ],
       "category": "editing",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -55,7 +63,9 @@
       "id": "mac-undo",
       "action": "Undo",
       "action_zh": "撤销",
-      "keys": ["Cmd", "Z"],
+      "keys": [
+        ["Cmd", "Z"]
+      ],
       "category": "editing",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -67,7 +77,9 @@
       "id": "mac-redo",
       "action": "Redo",
       "action_zh": "重做",
-      "keys": ["Cmd", "Shift", "Z"],
+      "keys": [
+        ["Cmd", "Shift", "Z"]
+      ],
       "category": "editing",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -79,7 +91,9 @@
       "id": "mac-select-all",
       "action": "Select All",
       "action_zh": "全选",
-      "keys": ["Cmd", "A"],
+      "keys": [
+        ["Cmd", "A"]
+      ],
       "category": "editing",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -91,7 +105,9 @@
       "id": "mac-save",
       "action": "Save",
       "action_zh": "保存",
-      "keys": ["Cmd", "S"],
+      "keys": [
+        ["Cmd", "S"]
+      ],
       "category": "editing",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -103,7 +119,9 @@
       "id": "mac-find",
       "action": "Find",
       "action_zh": "查找",
-      "keys": ["Cmd", "F"],
+      "keys": [
+        ["Cmd", "F"]
+      ],
       "category": "editing",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -115,7 +133,9 @@
       "id": "mac-find-next",
       "action": "Find Next",
       "action_zh": "查找下一个",
-      "keys": ["Cmd", "G"],
+      "keys": [
+        ["Cmd", "G"]
+      ],
       "category": "editing",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -127,7 +147,9 @@
       "id": "mac-find-previous",
       "action": "Find Previous",
       "action_zh": "查找上一个",
-      "keys": ["Cmd", "Shift", "G"],
+      "keys": [
+        ["Cmd", "Shift", "G"]
+      ],
       "category": "editing",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -139,7 +161,9 @@
       "id": "mac-print",
       "action": "Print",
       "action_zh": "打印",
-      "keys": ["Cmd", "P"],
+      "keys": [
+        ["Cmd", "P"]
+      ],
       "category": "editing",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -151,7 +175,9 @@
       "id": "mac-bold",
       "action": "Bold",
       "action_zh": "加粗",
-      "keys": ["Cmd", "B"],
+      "keys": [
+        ["Cmd", "B"]
+      ],
       "category": "editing",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -163,7 +189,9 @@
       "id": "mac-italic",
       "action": "Italic",
       "action_zh": "斜体",
-      "keys": ["Cmd", "I"],
+      "keys": [
+        ["Cmd", "I"]
+      ],
       "category": "editing",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -175,7 +203,9 @@
       "id": "mac-underline",
       "action": "Underline",
       "action_zh": "下划线",
-      "keys": ["Cmd", "U"],
+      "keys": [
+        ["Cmd", "U"]
+      ],
       "category": "editing",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -187,7 +217,9 @@
       "id": "mac-emoji-picker",
       "action": "Open Emoji & Symbol Viewer",
       "action_zh": "打开表情与符号选择器",
-      "keys": ["Cmd", "Ctrl", "Space"],
+      "keys": [
+        ["Cmd", "Ctrl", "Space"]
+      ],
       "category": "editing",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -199,7 +231,9 @@
       "id": "mac-delete-word-left",
       "action": "Delete Word to the Left",
       "action_zh": "删除左侧单词",
-      "keys": ["Option", "Delete"],
+      "keys": [
+        ["Option", "Delete"]
+      ],
       "category": "editing",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -211,7 +245,9 @@
       "id": "mac-forward-delete",
       "action": "Forward Delete",
       "action_zh": "向后删除",
-      "keys": ["Fn", "Delete"],
+      "keys": [
+        ["Fn", "Delete"]
+      ],
       "category": "editing",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -223,7 +259,9 @@
       "id": "mac-screenshot-full",
       "action": "Screenshot Full Screen",
       "action_zh": "截取全屏截图",
-      "keys": ["Cmd", "Shift", "3"],
+      "keys": [
+        ["Cmd", "Shift", "3"]
+      ],
       "category": "screenshot",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -235,7 +273,9 @@
       "id": "mac-screenshot-region",
       "action": "Screenshot Region",
       "action_zh": "截取区域截图",
-      "keys": ["Cmd", "Shift", "4"],
+      "keys": [
+        ["Cmd", "Shift", "4"]
+      ],
       "category": "screenshot",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -247,7 +287,9 @@
       "id": "mac-screenshot-window",
       "action": "Screenshot Window",
       "action_zh": "截取窗口截图",
-      "keys": ["Cmd", "Shift", "4", "Space"],
+      "keys": [
+        ["Cmd", "Shift", "4", "Space"]
+      ],
       "category": "screenshot",
       "difficulty": 3,
       "mouse_equivalent": {
@@ -259,7 +301,9 @@
       "id": "mac-screenshot-toolbar",
       "action": "Open Screenshot Toolbar",
       "action_zh": "打开截图工具栏",
-      "keys": ["Cmd", "Shift", "5"],
+      "keys": [
+        ["Cmd", "Shift", "5"]
+      ],
       "category": "screenshot",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -271,7 +315,9 @@
       "id": "mac-close-window",
       "action": "Close Window",
       "action_zh": "关闭窗口",
-      "keys": ["Cmd", "W"],
+      "keys": [
+        ["Cmd", "W"]
+      ],
       "category": "window",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -283,7 +329,9 @@
       "id": "mac-close-all-windows",
       "action": "Close All Windows",
       "action_zh": "关闭所有窗口",
-      "keys": ["Cmd", "Option", "W"],
+      "keys": [
+        ["Cmd", "Option", "W"]
+      ],
       "category": "window",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -295,7 +343,9 @@
       "id": "mac-minimize-window",
       "action": "Minimize Window",
       "action_zh": "最小化窗口",
-      "keys": ["Cmd", "M"],
+      "keys": [
+        ["Cmd", "M"]
+      ],
       "category": "window",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -307,7 +357,9 @@
       "id": "mac-minimize-all-windows",
       "action": "Minimize All Windows",
       "action_zh": "最小化所有窗口",
-      "keys": ["Cmd", "Option", "M"],
+      "keys": [
+        ["Cmd", "Option", "M"]
+      ],
       "category": "window",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -319,7 +371,9 @@
       "id": "mac-fullscreen",
       "action": "Toggle Full Screen",
       "action_zh": "切换全屏",
-      "keys": ["Cmd", "Ctrl", "F"],
+      "keys": [
+        ["Cmd", "Ctrl", "F"]
+      ],
       "category": "window",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -331,7 +385,9 @@
       "id": "mac-hide-app",
       "action": "Hide Front App",
       "action_zh": "隐藏当前应用",
-      "keys": ["Cmd", "H"],
+      "keys": [
+        ["Cmd", "H"]
+      ],
       "category": "window",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -343,7 +399,9 @@
       "id": "mac-hide-others",
       "action": "Hide Other Apps",
       "action_zh": "隐藏其他应用",
-      "keys": ["Cmd", "Option", "H"],
+      "keys": [
+        ["Cmd", "Option", "H"]
+      ],
       "category": "window",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -355,7 +413,9 @@
       "id": "mac-quit-app",
       "action": "Quit App",
       "action_zh": "退出应用",
-      "keys": ["Cmd", "Q"],
+      "keys": [
+        ["Cmd", "Q"]
+      ],
       "category": "app",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -367,7 +427,9 @@
       "id": "mac-force-quit",
       "action": "Force Quit App",
       "action_zh": "强制退出应用",
-      "keys": ["Cmd", "Option", "Esc"],
+      "keys": [
+        ["Cmd", "Option", "Esc"]
+      ],
       "category": "app",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -379,7 +441,9 @@
       "id": "mac-switch-app",
       "action": "Switch Application",
       "action_zh": "切换应用",
-      "keys": ["Cmd", "Tab"],
+      "keys": [
+        ["Cmd", "Tab"]
+      ],
       "category": "app",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -391,7 +455,9 @@
       "id": "mac-switch-app-reverse",
       "action": "Switch Application (Reverse)",
       "action_zh": "反向切换应用",
-      "keys": ["Cmd", "Shift", "Tab"],
+      "keys": [
+        ["Cmd", "Shift", "Tab"]
+      ],
       "category": "app",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -403,7 +469,9 @@
       "id": "mac-switch-window",
       "action": "Switch Window in Current App",
       "action_zh": "在当前应用窗口间切换",
-      "keys": ["Cmd", "Backtick"],
+      "keys": [
+        ["Cmd", "Backtick"]
+      ],
       "category": "app",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -415,7 +483,9 @@
       "id": "mac-new-tab",
       "action": "New Tab",
       "action_zh": "新建标签页",
-      "keys": ["Cmd", "T"],
+      "keys": [
+        ["Cmd", "T"]
+      ],
       "category": "app",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -427,7 +497,9 @@
       "id": "mac-new-window",
       "action": "New Window",
       "action_zh": "新建窗口",
-      "keys": ["Cmd", "N"],
+      "keys": [
+        ["Cmd", "N"]
+      ],
       "category": "app",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -439,7 +511,9 @@
       "id": "mac-app-preferences",
       "action": "Open App Preferences",
       "action_zh": "打开应用偏好设置",
-      "keys": ["Cmd", "Comma"],
+      "keys": [
+        ["Cmd", "Comma"]
+      ],
       "category": "app",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -451,7 +525,9 @@
       "id": "mac-spotlight",
       "action": "Open Spotlight Search",
       "action_zh": "打开聚焦搜索",
-      "keys": ["Cmd", "Space"],
+      "keys": [
+        ["Cmd", "Space"]
+      ],
       "category": "system",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -463,7 +539,9 @@
       "id": "mac-mission-control",
       "action": "Open Mission Control",
       "action_zh": "打开调度中心",
-      "keys": ["Ctrl", "Up"],
+      "keys": [
+        ["Ctrl", "Up"]
+      ],
       "category": "mission-control",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -475,7 +553,9 @@
       "id": "mac-app-expose",
       "action": "Show All Front App Windows",
       "action_zh": "显示当前应用所有窗口",
-      "keys": ["Ctrl", "Down"],
+      "keys": [
+        ["Ctrl", "Down"]
+      ],
       "category": "mission-control",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -487,7 +567,9 @@
       "id": "mac-show-desktop",
       "action": "Show Desktop",
       "action_zh": "显示桌面",
-      "keys": ["Cmd", "F3"],
+      "keys": [
+        ["Cmd", "F3"]
+      ],
       "category": "mission-control",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -499,7 +581,9 @@
       "id": "mac-switch-space-right",
       "action": "Switch to Next Space",
       "action_zh": "切换到下一个桌面",
-      "keys": ["Ctrl", "Right"],
+      "keys": [
+        ["Ctrl", "Right"]
+      ],
       "category": "mission-control",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -511,7 +595,9 @@
       "id": "mac-switch-space-left",
       "action": "Switch to Previous Space",
       "action_zh": "切换到上一个桌面",
-      "keys": ["Ctrl", "Left"],
+      "keys": [
+        ["Ctrl", "Left"]
+      ],
       "category": "mission-control",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -523,7 +609,9 @@
       "id": "mac-launchpad",
       "action": "Open Launchpad",
       "action_zh": "打开启动台",
-      "keys": ["Fn", "Shift", "A"],
+      "keys": [
+        ["Fn", "Shift", "A"]
+      ],
       "category": "system",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -535,7 +623,9 @@
       "id": "mac-notification-center",
       "action": "Open Notification Center",
       "action_zh": "打开通知中心",
-      "keys": ["Fn", "N"],
+      "keys": [
+        ["Fn", "N"]
+      ],
       "category": "system",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -547,7 +637,9 @@
       "id": "mac-control-center",
       "action": "Open Control Center",
       "action_zh": "打开控制中心",
-      "keys": ["Fn", "C"],
+      "keys": [
+        ["Fn", "C"]
+      ],
       "category": "system",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -559,7 +651,9 @@
       "id": "mac-show-hide-dock",
       "action": "Show/Hide Dock",
       "action_zh": "显示/隐藏程序坞",
-      "keys": ["Cmd", "Option", "D"],
+      "keys": [
+        ["Cmd", "Option", "D"]
+      ],
       "category": "system",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -571,7 +665,9 @@
       "id": "mac-quick-look",
       "action": "Quick Look",
       "action_zh": "快速查看",
-      "keys": ["Space"],
+      "keys": [
+        ["Space"]
+      ],
       "category": "system",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -583,7 +679,9 @@
       "id": "mac-lock-screen",
       "action": "Lock Screen",
       "action_zh": "锁定屏幕",
-      "keys": ["Cmd", "Ctrl", "Q"],
+      "keys": [
+        ["Cmd", "Ctrl", "Q"]
+      ],
       "category": "system",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -595,7 +693,9 @@
       "id": "mac-sleep",
       "action": "Sleep",
       "action_zh": "睡眠",
-      "keys": ["Cmd", "Option", "Power"],
+      "keys": [
+        ["Cmd", "Option", "Power"]
+      ],
       "category": "system",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -607,7 +707,9 @@
       "id": "mac-displays-sleep",
       "action": "Put Displays to Sleep",
       "action_zh": "使显示器进入睡眠",
-      "keys": ["Ctrl", "Shift", "Power"],
+      "keys": [
+        ["Ctrl", "Shift", "Power"]
+      ],
       "category": "system",
       "difficulty": 3,
       "mouse_equivalent": {
@@ -619,7 +721,9 @@
       "id": "mac-restart-shutdown-dialog",
       "action": "Show Restart/Sleep/Shutdown Dialog",
       "action_zh": "显示重启/睡眠/关机对话框",
-      "keys": ["Ctrl", "Power"],
+      "keys": [
+        ["Ctrl", "Power"]
+      ],
       "category": "system",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -631,7 +735,9 @@
       "id": "mac-logout",
       "action": "Log Out",
       "action_zh": "注销",
-      "keys": ["Cmd", "Shift", "Q"],
+      "keys": [
+        ["Cmd", "Shift", "Q"]
+      ],
       "category": "system",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -643,7 +749,9 @@
       "id": "mac-finder-new-window",
       "action": "New Finder Window",
       "action_zh": "新建访达窗口",
-      "keys": ["Cmd", "N"],
+      "keys": [
+        ["Cmd", "N"]
+      ],
       "category": "finder",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -655,7 +763,9 @@
       "id": "mac-finder-new-folder",
       "action": "New Folder",
       "action_zh": "新建文件夹",
-      "keys": ["Cmd", "Shift", "N"],
+      "keys": [
+        ["Cmd", "Shift", "N"]
+      ],
       "category": "finder",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -667,7 +777,9 @@
       "id": "mac-finder-get-info",
       "action": "Show Get Info",
       "action_zh": "显示简介",
-      "keys": ["Cmd", "I"],
+      "keys": [
+        ["Cmd", "I"]
+      ],
       "category": "finder",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -679,7 +791,9 @@
       "id": "mac-finder-duplicate",
       "action": "Duplicate Files",
       "action_zh": "复制文件",
-      "keys": ["Cmd", "D"],
+      "keys": [
+        ["Cmd", "D"]
+      ],
       "category": "finder",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -691,7 +805,9 @@
       "id": "mac-finder-move-to-trash",
       "action": "Move to Trash",
       "action_zh": "移到废纸篓",
-      "keys": ["Cmd", "Delete"],
+      "keys": [
+        ["Cmd", "Delete"]
+      ],
       "category": "finder",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -703,7 +819,9 @@
       "id": "mac-finder-empty-trash",
       "action": "Empty Trash",
       "action_zh": "清倒废纸篓",
-      "keys": ["Cmd", "Shift", "Delete"],
+      "keys": [
+        ["Cmd", "Shift", "Delete"]
+      ],
       "category": "finder",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -715,7 +833,9 @@
       "id": "mac-finder-go-to-folder",
       "action": "Go to Folder",
       "action_zh": "前往文件夹",
-      "keys": ["Cmd", "Shift", "G"],
+      "keys": [
+        ["Cmd", "Shift", "G"]
+      ],
       "category": "finder",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -727,7 +847,9 @@
       "id": "mac-finder-home",
       "action": "Open Home Folder",
       "action_zh": "打开个人文件夹",
-      "keys": ["Cmd", "Shift", "H"],
+      "keys": [
+        ["Cmd", "Shift", "H"]
+      ],
       "category": "finder",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -739,7 +861,9 @@
       "id": "mac-finder-desktop",
       "action": "Open Desktop Folder",
       "action_zh": "打开桌面文件夹",
-      "keys": ["Cmd", "Shift", "D"],
+      "keys": [
+        ["Cmd", "Shift", "D"]
+      ],
       "category": "finder",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -751,7 +875,9 @@
       "id": "mac-finder-downloads",
       "action": "Open Downloads Folder",
       "action_zh": "打开下载文件夹",
-      "keys": ["Cmd", "Option", "L"],
+      "keys": [
+        ["Cmd", "Option", "L"]
+      ],
       "category": "finder",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -763,7 +889,9 @@
       "id": "mac-finder-applications",
       "action": "Open Applications Folder",
       "action_zh": "打开应用程序文件夹",
-      "keys": ["Cmd", "Shift", "A"],
+      "keys": [
+        ["Cmd", "Shift", "A"]
+      ],
       "category": "finder",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -775,7 +903,9 @@
       "id": "mac-finder-airdrop",
       "action": "Open AirDrop",
       "action_zh": "打开隔空投送",
-      "keys": ["Cmd", "Shift", "R"],
+      "keys": [
+        ["Cmd", "Shift", "R"]
+      ],
       "category": "finder",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -787,7 +917,9 @@
       "id": "mac-finder-eject",
       "action": "Eject Disk",
       "action_zh": "推出磁盘",
-      "keys": ["Cmd", "E"],
+      "keys": [
+        ["Cmd", "E"]
+      ],
       "category": "finder",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -799,7 +931,9 @@
       "id": "mac-invert-colors",
       "action": "Invert Colors",
       "action_zh": "反转颜色",
-      "keys": ["Cmd", "Ctrl", "Option", "8"],
+      "keys": [
+        ["Cmd", "Ctrl", "Option", "8"]
+      ],
       "category": "accessibility",
       "difficulty": 3,
       "mouse_equivalent": {
@@ -811,7 +945,9 @@
       "id": "mac-accessibility-shortcuts",
       "action": "Show Accessibility Shortcuts Panel",
       "action_zh": "显示辅助功能快捷键面板",
-      "keys": ["Cmd", "Option", "F5"],
+      "keys": [
+        ["Cmd", "Option", "F5"]
+      ],
       "category": "accessibility",
       "difficulty": 3,
       "mouse_equivalent": {

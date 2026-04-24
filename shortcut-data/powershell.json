@@ -1,6 +1,6 @@
 {
   "app": "powershell",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "shortcuts": [
     {
       "id": "ps-history-prev",
@@ -8,7 +8,7 @@
       "action_zh": "上一条历史命令",
       "keys": {
         "windows": [
-          "Up"
+          ["Up"]
         ]
       },
       "category": "history",
@@ -24,7 +24,7 @@
       "action_zh": "下一条历史命令",
       "keys": {
         "windows": [
-          "Down"
+          ["Down"]
         ]
       },
       "category": "history",
@@ -40,8 +40,7 @@
       "action_zh": "反向搜索历史",
       "keys": {
         "windows": [
-          "Ctrl",
-          "R"
+          ["Ctrl", "R"]
         ]
       },
       "category": "history",
@@ -57,8 +56,7 @@
       "action_zh": "正向搜索历史",
       "keys": {
         "windows": [
-          "Ctrl",
-          "S"
+          ["Ctrl", "S"]
         ]
       },
       "category": "history",
@@ -74,7 +72,7 @@
       "action_zh": "按前缀向后搜索历史",
       "keys": {
         "windows": [
-          "F8"
+          ["F8"]
         ]
       },
       "category": "history",
@@ -90,8 +88,7 @@
       "action_zh": "按前缀向前搜索历史",
       "keys": {
         "windows": [
-          "Shift",
-          "F8"
+          ["Shift", "F8"]
         ]
       },
       "category": "history",
@@ -107,7 +104,7 @@
       "action_zh": "光标移到行首",
       "keys": {
         "windows": [
-          "Home"
+          ["Home"]
         ]
       },
       "category": "cursor",
@@ -123,7 +120,7 @@
       "action_zh": "光标移到行尾",
       "keys": {
         "windows": [
-          "End"
+          ["End"]
         ]
       },
       "category": "cursor",
@@ -139,8 +136,7 @@
       "action_zh": "光标按词向左",
       "keys": {
         "windows": [
-          "Ctrl",
-          "Left"
+          ["Ctrl", "Left"]
         ]
       },
       "category": "cursor",
@@ -156,8 +152,7 @@
       "action_zh": "光标按词向右",
       "keys": {
         "windows": [
-          "Ctrl",
-          "Right"
+          ["Ctrl", "Right"]
         ]
       },
       "category": "cursor",
@@ -173,7 +168,7 @@
       "action_zh": "删除光标处字符",
       "keys": {
         "windows": [
-          "Delete"
+          ["Delete"]
         ]
       },
       "category": "editing",
@@ -189,7 +184,7 @@
       "action_zh": "向后删除字符",
       "keys": {
         "windows": [
-          "Backspace"
+          ["Backspace"]
         ]
       },
       "category": "editing",
@@ -205,8 +200,7 @@
       "action_zh": "向后删除单词",
       "keys": {
         "windows": [
-          "Ctrl",
-          "Backspace"
+          ["Ctrl", "Backspace"]
         ]
       },
       "category": "editing",
@@ -222,8 +216,7 @@
       "action_zh": "向前删除单词",
       "keys": {
         "windows": [
-          "Ctrl",
-          "Delete"
+          ["Ctrl", "Delete"]
         ]
       },
       "category": "editing",
@@ -239,8 +232,7 @@
       "action_zh": "剪切到行尾",
       "keys": {
         "windows": [
-          "Ctrl",
-          "K"
+          ["Ctrl", "K"]
         ]
       },
       "category": "editing",
@@ -256,8 +248,7 @@
       "action_zh": "撤销",
       "keys": {
         "windows": [
-          "Ctrl",
-          "Z"
+          ["Ctrl", "Z"]
         ]
       },
       "category": "editing",
@@ -273,8 +264,7 @@
       "action_zh": "重做",
       "keys": {
         "windows": [
-          "Ctrl",
-          "Y"
+          ["Ctrl", "Y"]
         ]
       },
       "category": "editing",
@@ -290,8 +280,7 @@
       "action_zh": "取消当前行",
       "keys": {
         "windows": [
-          "Ctrl",
-          "C"
+          ["Ctrl", "C"]
         ]
       },
       "category": "editing",
@@ -307,7 +296,7 @@
       "action_zh": "还原当前行",
       "keys": {
         "windows": [
-          "Esc"
+          ["Esc"]
         ]
       },
       "category": "editing",
@@ -323,8 +312,7 @@
       "action_zh": "粘贴",
       "keys": {
         "windows": [
-          "Ctrl",
-          "V"
+          ["Ctrl", "V"]
         ]
       },
       "category": "editing",
@@ -340,7 +328,7 @@
       "action_zh": "Tab 补全",
       "keys": {
         "windows": [
-          "Tab"
+          ["Tab"]
         ]
       },
       "category": "completion",
@@ -356,8 +344,7 @@
       "action_zh": "上一个补全候选",
       "keys": {
         "windows": [
-          "Shift",
-          "Tab"
+          ["Shift", "Tab"]
         ]
       },
       "category": "completion",
@@ -373,8 +360,7 @@
       "action_zh": "菜单补全",
       "keys": {
         "windows": [
-          "Ctrl",
-          "Space"
+          ["Ctrl", "Space"]
         ]
       },
       "category": "completion",
@@ -390,7 +376,7 @@
       "action_zh": "显示命令帮助",
       "keys": {
         "windows": [
-          "F1"
+          ["F1"]
         ]
       },
       "category": "completion",
@@ -406,7 +392,7 @@
       "action_zh": "执行命令",
       "keys": {
         "windows": [
-          "Enter"
+          ["Enter"]
         ]
       },
       "category": "execution",
@@ -422,7 +408,7 @@
       "action_zh": "接受 IntelliSense 建议",
       "keys": {
         "windows": [
-          "Right"
+          ["Right"]
         ]
       },
       "category": "execution",
@@ -438,8 +424,7 @@
       "action_zh": "接受建议中的下一个单词",
       "keys": {
         "windows": [
-          "Ctrl",
-          "F"
+          ["Ctrl", "F"]
         ]
       },
       "category": "execution",
@@ -455,8 +440,7 @@
       "action_zh": "清屏",
       "keys": {
         "windows": [
-          "Ctrl",
-          "L"
+          ["Ctrl", "L"]
         ]
       },
       "category": "screen",
@@ -472,10 +456,7 @@
       "action_zh": "显示所有按键绑定",
       "keys": {
         "windows": [
-          "Ctrl",
-          "Alt",
-          "Shift",
-          "?"
+          ["Ctrl", "Alt", "Shift", "?"]
         ]
       },
       "category": "screen",

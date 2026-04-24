@@ -1,6 +1,6 @@
 {
   "app": "word",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "shortcuts": [
     {
       "id": "word-new",
@@ -8,8 +8,7 @@
       "action_zh": "新建文档",
       "keys": {
         "windows": [
-          "Ctrl",
-          "N"
+          ["Ctrl", "N"]
         ]
       },
       "category": "file",
@@ -25,8 +24,7 @@
       "action_zh": "打开文档",
       "keys": {
         "windows": [
-          "Ctrl",
-          "O"
+          ["Ctrl", "O"]
         ]
       },
       "category": "file",
@@ -42,8 +40,7 @@
       "action_zh": "保存",
       "keys": {
         "windows": [
-          "Ctrl",
-          "S"
+          ["Ctrl", "S"]
         ]
       },
       "category": "file",
@@ -59,7 +56,7 @@
       "action_zh": "另存为",
       "keys": {
         "windows": [
-          "F12"
+          ["F12"]
         ]
       },
       "category": "file",
@@ -75,8 +72,7 @@
       "action_zh": "关闭文档",
       "keys": {
         "windows": [
-          "Ctrl",
-          "W"
+          ["Ctrl", "W"]
         ]
       },
       "category": "file",
@@ -92,8 +88,7 @@
       "action_zh": "打印",
       "keys": {
         "windows": [
-          "Ctrl",
-          "P"
+          ["Ctrl", "P"]
         ]
       },
       "category": "file",
@@ -109,8 +104,7 @@
       "action_zh": "加粗",
       "keys": {
         "windows": [
-          "Ctrl",
-          "B"
+          ["Ctrl", "B"]
         ]
       },
       "category": "formatting",
@@ -126,8 +120,7 @@
       "action_zh": "斜体",
       "keys": {
         "windows": [
-          "Ctrl",
-          "I"
+          ["Ctrl", "I"]
         ]
       },
       "category": "formatting",
@@ -143,8 +136,7 @@
       "action_zh": "下划线",
       "keys": {
         "windows": [
-          "Ctrl",
-          "U"
+          ["Ctrl", "U"]
         ]
       },
       "category": "formatting",
@@ -160,9 +152,7 @@
       "action_zh": "删除线",
       "keys": {
         "windows": [
-          "Alt",
-          "H",
-          "4"
+          ["Alt", "H", "4"]
         ]
       },
       "category": "formatting",
@@ -178,8 +168,7 @@
       "action_zh": "居中对齐",
       "keys": {
         "windows": [
-          "Ctrl",
-          "E"
+          ["Ctrl", "E"]
         ]
       },
       "category": "formatting",
@@ -195,8 +184,7 @@
       "action_zh": "左对齐",
       "keys": {
         "windows": [
-          "Ctrl",
-          "L"
+          ["Ctrl", "L"]
         ]
       },
       "category": "formatting",
@@ -212,8 +200,7 @@
       "action_zh": "右对齐",
       "keys": {
         "windows": [
-          "Ctrl",
-          "R"
+          ["Ctrl", "R"]
         ]
       },
       "category": "formatting",
@@ -229,8 +216,7 @@
       "action_zh": "两端对齐",
       "keys": {
         "windows": [
-          "Ctrl",
-          "J"
+          ["Ctrl", "J"]
         ]
       },
       "category": "formatting",
@@ -246,8 +232,7 @@
       "action_zh": "增大字号1磅",
       "keys": {
         "windows": [
-          "Ctrl",
-          "]"
+          ["Ctrl", "]"]
         ]
       },
       "category": "formatting",
@@ -263,8 +248,7 @@
       "action_zh": "减小字号1磅",
       "keys": {
         "windows": [
-          "Ctrl",
-          "["
+          ["Ctrl", "["]
         ]
       },
       "category": "formatting",
@@ -280,9 +264,7 @@
       "action_zh": "增大字号",
       "keys": {
         "windows": [
-          "Ctrl",
-          "Shift",
-          ">"
+          ["Ctrl", "Shift", ">"]
         ]
       },
       "category": "formatting",
@@ -298,9 +280,7 @@
       "action_zh": "减小字号",
       "keys": {
         "windows": [
-          "Ctrl",
-          "Shift",
-          "<"
+          ["Ctrl", "Shift", "<"]
         ]
       },
       "category": "formatting",
@@ -316,8 +296,7 @@
       "action_zh": "清除格式",
       "keys": {
         "windows": [
-          "Ctrl",
-          "Space"
+          ["Ctrl", "Space"]
         ]
       },
       "category": "formatting",
@@ -333,8 +312,7 @@
       "action_zh": "下标",
       "keys": {
         "windows": [
-          "Ctrl",
-          "="
+          ["Ctrl", "="]
         ]
       },
       "category": "formatting",
@@ -350,9 +328,7 @@
       "action_zh": "上标",
       "keys": {
         "windows": [
-          "Ctrl",
-          "Shift",
-          "+"
+          ["Ctrl", "Shift", "+"]
         ]
       },
       "category": "formatting",
@@ -368,9 +344,7 @@
       "action_zh": "应用标题1样式",
       "keys": {
         "windows": [
-          "Ctrl",
-          "Alt",
-          "1"
+          ["Ctrl", "Alt", "1"]
         ]
       },
       "category": "styles",
@@ -386,9 +360,7 @@
       "action_zh": "应用标题2样式",
       "keys": {
         "windows": [
-          "Ctrl",
-          "Alt",
-          "2"
+          ["Ctrl", "Alt", "2"]
         ]
       },
       "category": "styles",
@@ -404,9 +376,7 @@
       "action_zh": "应用标题3样式",
       "keys": {
         "windows": [
-          "Ctrl",
-          "Alt",
-          "3"
+          ["Ctrl", "Alt", "3"]
         ]
       },
       "category": "styles",
@@ -422,9 +392,7 @@
       "action_zh": "应用正文样式",
       "keys": {
         "windows": [
-          "Ctrl",
-          "Shift",
-          "N"
+          ["Ctrl", "Shift", "N"]
         ]
       },
       "category": "styles",
@@ -440,8 +408,7 @@
       "action_zh": "剪切",
       "keys": {
         "windows": [
-          "Ctrl",
-          "X"
+          ["Ctrl", "X"]
         ]
       },
       "category": "editing",
@@ -457,8 +424,7 @@
       "action_zh": "复制",
       "keys": {
         "windows": [
-          "Ctrl",
-          "C"
+          ["Ctrl", "C"]
         ]
       },
       "category": "editing",
@@ -474,8 +440,7 @@
       "action_zh": "粘贴",
       "keys": {
         "windows": [
-          "Ctrl",
-          "V"
+          ["Ctrl", "V"]
         ]
       },
       "category": "editing",
@@ -491,9 +456,7 @@
       "action_zh": "只粘贴文字",
       "keys": {
         "windows": [
-          "Ctrl",
-          "Shift",
-          "V"
+          ["Ctrl", "Shift", "V"]
         ]
       },
       "category": "editing",
@@ -509,8 +472,7 @@
       "action_zh": "撤销",
       "keys": {
         "windows": [
-          "Ctrl",
-          "Z"
+          ["Ctrl", "Z"]
         ]
       },
       "category": "editing",
@@ -526,8 +488,7 @@
       "action_zh": "重做",
       "keys": {
         "windows": [
-          "Ctrl",
-          "Y"
+          ["Ctrl", "Y"]
         ]
       },
       "category": "editing",
@@ -543,8 +504,7 @@
       "action_zh": "全选",
       "keys": {
         "windows": [
-          "Ctrl",
-          "A"
+          ["Ctrl", "A"]
         ]
       },
       "category": "editing",
@@ -560,8 +520,7 @@
       "action_zh": "查找",
       "keys": {
         "windows": [
-          "Ctrl",
-          "F"
+          ["Ctrl", "F"]
         ]
       },
       "category": "editing",
@@ -577,8 +536,7 @@
       "action_zh": "替换",
       "keys": {
         "windows": [
-          "Ctrl",
-          "H"
+          ["Ctrl", "H"]
         ]
       },
       "category": "editing",
@@ -594,8 +552,7 @@
       "action_zh": "插入超链接",
       "keys": {
         "windows": [
-          "Ctrl",
-          "K"
+          ["Ctrl", "K"]
         ]
       },
       "category": "editing",
@@ -611,8 +568,7 @@
       "action_zh": "向左删除一个单词",
       "keys": {
         "windows": [
-          "Ctrl",
-          "Backspace"
+          ["Ctrl", "Backspace"]
         ]
       },
       "category": "editing",
@@ -628,8 +584,7 @@
       "action_zh": "向右删除一个单词",
       "keys": {
         "windows": [
-          "Ctrl",
-          "Delete"
+          ["Ctrl", "Delete"]
         ]
       },
       "category": "editing",
@@ -645,8 +600,7 @@
       "action_zh": "跳转到文档开头",
       "keys": {
         "windows": [
-          "Ctrl",
-          "Home"
+          ["Ctrl", "Home"]
         ]
       },
       "category": "navigation",
@@ -662,8 +616,7 @@
       "action_zh": "跳转到文档末尾",
       "keys": {
         "windows": [
-          "Ctrl",
-          "End"
+          ["Ctrl", "End"]
         ]
       },
       "category": "navigation",
@@ -679,8 +632,7 @@
       "action_zh": "向左移动一个单词",
       "keys": {
         "windows": [
-          "Ctrl",
-          "Left"
+          ["Ctrl", "Left"]
         ]
       },
       "category": "navigation",
@@ -696,8 +648,7 @@
       "action_zh": "向右移动一个单词",
       "keys": {
         "windows": [
-          "Ctrl",
-          "Right"
+          ["Ctrl", "Right"]
         ]
       },
       "category": "navigation",
@@ -713,7 +664,7 @@
       "action_zh": "跳转到行首",
       "keys": {
         "windows": [
-          "Home"
+          ["Home"]
         ]
       },
       "category": "navigation",
@@ -729,7 +680,7 @@
       "action_zh": "跳转到行尾",
       "keys": {
         "windows": [
-          "End"
+          ["End"]
         ]
       },
       "category": "navigation",
@@ -745,7 +696,7 @@
       "action_zh": "向上滚动一屏",
       "keys": {
         "windows": [
-          "Page Up"
+          ["Page Up"]
         ]
       },
       "category": "navigation",
@@ -761,7 +712,7 @@
       "action_zh": "向下滚动一屏",
       "keys": {
         "windows": [
-          "Page Down"
+          ["Page Down"]
         ]
       },
       "category": "navigation",
@@ -777,8 +728,7 @@
       "action_zh": "定位（页码、行号等）",
       "keys": {
         "windows": [
-          "Ctrl",
-          "G"
+          ["Ctrl", "G"]
         ]
       },
       "category": "navigation",
@@ -794,9 +744,7 @@
       "action_zh": "向左选择一个单词",
       "keys": {
         "windows": [
-          "Ctrl",
-          "Shift",
-          "Left"
+          ["Ctrl", "Shift", "Left"]
         ]
       },
       "category": "navigation",
@@ -812,9 +760,7 @@
       "action_zh": "向右选择一个单词",
       "keys": {
         "windows": [
-          "Ctrl",
-          "Shift",
-          "Right"
+          ["Ctrl", "Shift", "Right"]
         ]
       },
       "category": "navigation",
@@ -830,9 +776,7 @@
       "action_zh": "选择到文档开头",
       "keys": {
         "windows": [
-          "Ctrl",
-          "Shift",
-          "Home"
+          ["Ctrl", "Shift", "Home"]
         ]
       },
       "category": "navigation",
@@ -848,9 +792,7 @@
       "action_zh": "选择到文档末尾",
       "keys": {
         "windows": [
-          "Ctrl",
-          "Shift",
-          "End"
+          ["Ctrl", "Shift", "End"]
         ]
       },
       "category": "navigation",
@@ -866,9 +808,7 @@
       "action_zh": "插入批注",
       "keys": {
         "windows": [
-          "Ctrl",
-          "Alt",
-          "M"
+          ["Ctrl", "Alt", "M"]
         ]
       },
       "category": "review",
@@ -884,9 +824,7 @@
       "action_zh": "切换修订追踪",
       "keys": {
         "windows": [
-          "Ctrl",
-          "Shift",
-          "E"
+          ["Ctrl", "Shift", "E"]
         ]
       },
       "category": "review",
@@ -902,7 +840,7 @@
       "action_zh": "拼写和语法检查",
       "keys": {
         "windows": [
-          "F7"
+          ["F7"]
         ]
       },
       "category": "review",
@@ -918,8 +856,7 @@
       "action_zh": "打开同义词库",
       "keys": {
         "windows": [
-          "Shift",
-          "F7"
+          ["Shift", "F7"]
         ]
       },
       "category": "review",
@@ -935,9 +872,7 @@
       "action_zh": "字数统计",
       "keys": {
         "windows": [
-          "Ctrl",
-          "Shift",
-          "G"
+          ["Ctrl", "Shift", "G"]
         ]
       },
       "category": "review",
@@ -953,9 +888,7 @@
       "action_zh": "切换到页面视图",
       "keys": {
         "windows": [
-          "Ctrl",
-          "Alt",
-          "P"
+          ["Ctrl", "Alt", "P"]
         ]
       },
       "category": "view",
@@ -971,9 +904,7 @@
       "action_zh": "切换到大纲视图",
       "keys": {
         "windows": [
-          "Ctrl",
-          "Alt",
-          "O"
+          ["Ctrl", "Alt", "O"]
         ]
       },
       "category": "view",
@@ -989,9 +920,7 @@
       "action_zh": "切换到草稿视图",
       "keys": {
         "windows": [
-          "Ctrl",
-          "Alt",
-          "N"
+          ["Ctrl", "Alt", "N"]
         ]
       },
       "category": "view",
@@ -1007,9 +936,7 @@
       "action_zh": "显示/隐藏格式标记",
       "keys": {
         "windows": [
-          "Ctrl",
-          "Shift",
-          "8"
+          ["Ctrl", "Shift", "8"]
         ]
       },
       "category": "view",
@@ -1025,9 +952,7 @@
       "action_zh": "全屏阅读视图",
       "keys": {
         "windows": [
-          "Alt",
-          "W",
-          "F"
+          ["Alt", "W", "F"]
         ]
       },
       "category": "view",
@@ -1043,8 +968,7 @@
       "action_zh": "放大",
       "keys": {
         "windows": [
-          "Ctrl",
-          "+"
+          ["Ctrl", "+"]
         ]
       },
       "category": "view",
@@ -1060,8 +984,7 @@
       "action_zh": "缩小",
       "keys": {
         "windows": [
-          "Ctrl",
-          "-"
+          ["Ctrl", "-"]
         ]
       },
       "category": "view",
@@ -1077,8 +1000,7 @@
       "action_zh": "重置缩放为100%",
       "keys": {
         "windows": [
-          "Ctrl",
-          "0"
+          ["Ctrl", "0"]
         ]
       },
       "category": "view",
@@ -1094,8 +1016,7 @@
       "action_zh": "插入分页符",
       "keys": {
         "windows": [
-          "Ctrl",
-          "Enter"
+          ["Ctrl", "Enter"]
         ]
       },
       "category": "editing",
@@ -1111,8 +1032,7 @@
       "action_zh": "插入换行符",
       "keys": {
         "windows": [
-          "Shift",
-          "Enter"
+          ["Shift", "Enter"]
         ]
       },
       "category": "editing",
@@ -1128,7 +1048,7 @@
       "action_zh": "增加缩进",
       "keys": {
         "windows": [
-          "Tab"
+          ["Tab"]
         ]
       },
       "category": "formatting",
@@ -1144,8 +1064,7 @@
       "action_zh": "减少缩进",
       "keys": {
         "windows": [
-          "Shift",
-          "Tab"
+          ["Shift", "Tab"]
         ]
       },
       "category": "formatting",
@@ -1161,8 +1080,7 @@
       "action_zh": "单倍行距",
       "keys": {
         "windows": [
-          "Ctrl",
-          "1"
+          ["Ctrl", "1"]
         ]
       },
       "category": "formatting",
@@ -1178,8 +1096,7 @@
       "action_zh": "双倍行距",
       "keys": {
         "windows": [
-          "Ctrl",
-          "2"
+          ["Ctrl", "2"]
         ]
       },
       "category": "formatting",
@@ -1195,8 +1112,7 @@
       "action_zh": "1.5倍行距",
       "keys": {
         "windows": [
-          "Ctrl",
-          "5"
+          ["Ctrl", "5"]
         ]
       },
       "category": "formatting",
@@ -1212,8 +1128,7 @@
       "action_zh": "打开字体对话框",
       "keys": {
         "windows": [
-          "Ctrl",
-          "D"
+          ["Ctrl", "D"]
         ]
       },
       "category": "formatting",
@@ -1229,9 +1144,7 @@
       "action_zh": "打开段落对话框",
       "keys": {
         "windows": [
-          "Alt",
-          "O",
-          "P"
+          ["Alt", "O", "P"]
         ]
       },
       "category": "formatting",
@@ -1247,7 +1160,7 @@
       "action_zh": "重复上一操作",
       "keys": {
         "windows": [
-          "F4"
+          ["F4"]
         ]
       },
       "category": "editing",
@@ -1263,8 +1176,7 @@
       "action_zh": "跳转到下一处拼写错误",
       "keys": {
         "windows": [
-          "Alt",
-          "F7"
+          ["Alt", "F7"]
         ]
       },
       "category": "review",

@@ -1,6 +1,6 @@
 {
   "app": "slack",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "shortcuts": [
     {
       "id": "slack-quick-switcher",
@@ -8,12 +8,10 @@
       "action_zh": "打开快速切换器",
       "keys": {
         "windows": [
-          "Ctrl",
-          "K"
+          ["Ctrl", "K"]
         ],
         "mac": [
-          "Cmd",
-          "K"
+          ["Cmd", "K"]
         ]
       },
       "category": "navigation",
@@ -29,12 +27,10 @@
       "action_zh": "打开搜索",
       "keys": {
         "windows": [
-          "Ctrl",
-          "F"
+          ["Ctrl", "F"]
         ],
         "mac": [
-          "Cmd",
-          "F"
+          ["Cmd", "F"]
         ]
       },
       "category": "navigation",
@@ -50,14 +46,10 @@
       "action_zh": "跳转到下一个未读频道或私信",
       "keys": {
         "windows": [
-          "Alt",
-          "Shift",
-          "↓"
+          ["Alt", "Shift", "↓"]
         ],
         "mac": [
-          "Option",
-          "Shift",
-          "↓"
+          ["Option", "Shift", "↓"]
         ]
       },
       "category": "navigation",
@@ -73,14 +65,10 @@
       "action_zh": "跳转到上一个未读频道或私信",
       "keys": {
         "windows": [
-          "Alt",
-          "Shift",
-          "↑"
+          ["Alt", "Shift", "↑"]
         ],
         "mac": [
-          "Option",
-          "Shift",
-          "↑"
+          ["Option", "Shift", "↑"]
         ]
       },
       "category": "navigation",
@@ -96,12 +84,10 @@
       "action_zh": "跳转到下一个频道或私信",
       "keys": {
         "windows": [
-          "Alt",
-          "↓"
+          ["Alt", "↓"]
         ],
         "mac": [
-          "Option",
-          "↓"
+          ["Option", "↓"]
         ]
       },
       "category": "navigation",
@@ -117,12 +103,10 @@
       "action_zh": "跳转到上一个频道或私信",
       "keys": {
         "windows": [
-          "Alt",
-          "↑"
+          ["Alt", "↑"]
         ],
         "mac": [
-          "Option",
-          "↑"
+          ["Option", "↑"]
         ]
       },
       "category": "navigation",
@@ -138,12 +122,10 @@
       "action_zh": "后退导航历史",
       "keys": {
         "windows": [
-          "Alt",
-          "←"
+          ["Alt", "←"]
         ],
         "mac": [
-          "Option",
-          "←"
+          ["Option", "←"]
         ]
       },
       "category": "navigation",
@@ -159,12 +141,10 @@
       "action_zh": "前进导航历史",
       "keys": {
         "windows": [
-          "Alt",
-          "→"
+          ["Alt", "→"]
         ],
         "mac": [
-          "Option",
-          "→"
+          ["Option", "→"]
         ]
       },
       "category": "navigation",
@@ -180,14 +160,10 @@
       "action_zh": "打开所有未读视图",
       "keys": {
         "windows": [
-          "Ctrl",
-          "Shift",
-          "A"
+          ["Ctrl", "Shift", "A"]
         ],
         "mac": [
-          "Cmd",
-          "Shift",
-          "A"
+          ["Cmd", "Shift", "A"]
         ]
       },
       "category": "navigation",
@@ -203,14 +179,10 @@
       "action_zh": "打开私信列表",
       "keys": {
         "windows": [
-          "Ctrl",
-          "Shift",
-          "K"
+          ["Ctrl", "Shift", "K"]
         ],
         "mac": [
-          "Cmd",
-          "Shift",
-          "K"
+          ["Cmd", "Shift", "K"]
         ]
       },
       "category": "navigation",
@@ -226,14 +198,10 @@
       "action_zh": "打开活动视图",
       "keys": {
         "windows": [
-          "Ctrl",
-          "Shift",
-          "3"
+          ["Ctrl", "Shift", "3"]
         ],
         "mac": [
-          "Cmd",
-          "Shift",
-          "3"
+          ["Cmd", "Shift", "3"]
         ]
       },
       "category": "navigation",
@@ -249,14 +217,10 @@
       "action_zh": "打开线程视图",
       "keys": {
         "windows": [
-          "Ctrl",
-          "Shift",
-          "T"
+          ["Ctrl", "Shift", "T"]
         ],
         "mac": [
-          "Cmd",
-          "Shift",
-          "T"
+          ["Cmd", "Shift", "T"]
         ]
       },
       "category": "navigation",
@@ -272,12 +236,10 @@
       "action_zh": "跳转到最早的未读消息",
       "keys": {
         "windows": [
-          "Ctrl",
-          "J"
+          ["Ctrl", "J"]
         ],
         "mac": [
-          "Cmd",
-          "J"
+          ["Cmd", "J"]
         ]
       },
       "category": "navigation",
@@ -293,12 +255,10 @@
       "action_zh": "打开键盘快捷键列表",
       "keys": {
         "windows": [
-          "Ctrl",
-          "/"
+          ["Ctrl", "/"]
         ],
         "mac": [
-          "Cmd",
-          "/"
+          ["Cmd", "/"]
         ]
       },
       "category": "navigation",
@@ -314,12 +274,10 @@
       "action_zh": "打开首选项",
       "keys": {
         "windows": [
-          "Ctrl",
-          ","
+          ["Ctrl", ", "]
         ],
         "mac": [
-          "Cmd",
-          ","
+          ["Cmd", ", "]
         ]
       },
       "category": "navigation",
@@ -335,12 +293,10 @@
       "action_zh": "将所有消息标记为已读",
       "keys": {
         "windows": [
-          "Shift",
-          "Esc"
+          ["Shift", "Esc"]
         ],
         "mac": [
-          "Shift",
-          "Esc"
+          ["Shift", "Esc"]
         ]
       },
       "category": "navigation",
@@ -356,10 +312,10 @@
       "action_zh": "将频道标记为已读",
       "keys": {
         "windows": [
-          "Esc"
+          ["Esc"]
         ],
         "mac": [
-          "Esc"
+          ["Esc"]
         ]
       },
       "category": "navigation",
@@ -375,12 +331,10 @@
       "action_zh": "将焦点移动到下一个区域",
       "keys": {
         "windows": [
-          "Ctrl",
-          "F6"
+          ["Ctrl", "F6"]
         ],
         "mac": [
-          "Cmd",
-          "F6"
+          ["Cmd", "F6"]
         ]
       },
       "category": "navigation",
@@ -396,14 +350,10 @@
       "action_zh": "将焦点移动到上一个区域",
       "keys": {
         "windows": [
-          "Ctrl",
-          "Shift",
-          "F6"
+          ["Ctrl", "Shift", "F6"]
         ],
         "mac": [
-          "Cmd",
-          "Shift",
-          "F6"
+          ["Cmd", "Shift", "F6"]
         ]
       },
       "category": "navigation",
@@ -419,10 +369,10 @@
       "action_zh": "发送消息",
       "keys": {
         "windows": [
-          "Enter"
+          ["Enter"]
         ],
         "mac": [
-          "Enter"
+          ["Enter"]
         ]
       },
       "category": "messaging",
@@ -438,12 +388,10 @@
       "action_zh": "在消息中换行",
       "keys": {
         "windows": [
-          "Shift",
-          "Enter"
+          ["Shift", "Enter"]
         ],
         "mac": [
-          "Shift",
-          "Enter"
+          ["Shift", "Enter"]
         ]
       },
       "category": "messaging",
@@ -459,10 +407,10 @@
       "action_zh": "编辑上一条消息",
       "keys": {
         "windows": [
-          "↑"
+          ["↑"]
         ],
         "mac": [
-          "↑"
+          ["↑"]
         ]
       },
       "category": "messaging",
@@ -478,14 +426,10 @@
       "action_zh": "打开表情符号选择器",
       "keys": {
         "windows": [
-          "Ctrl",
-          "Shift",
-          "\\"
+          ["Ctrl", "Shift", "\\"]
         ],
         "mac": [
-          "Cmd",
-          "Shift",
-          "\\"
+          ["Cmd", "Shift", "\\"]
         ]
       },
       "category": "messaging",
@@ -501,14 +445,10 @@
       "action_zh": "给最后一条消息添加表情回应",
       "keys": {
         "windows": [
-          "Ctrl",
-          "Shift",
-          "\\"
+          ["Ctrl", "Shift", "\\"]
         ],
         "mac": [
-          "Cmd",
-          "Shift",
-          "\\"
+          ["Cmd", "Shift", "\\"]
         ]
       },
       "category": "messaging",
@@ -524,12 +464,10 @@
       "action_zh": "上传文件",
       "keys": {
         "windows": [
-          "Ctrl",
-          "U"
+          ["Ctrl", "U"]
         ],
         "mac": [
-          "Cmd",
-          "U"
+          ["Cmd", "U"]
         ]
       },
       "category": "messaging",
@@ -545,12 +483,10 @@
       "action_zh": "开始新消息",
       "keys": {
         "windows": [
-          "Ctrl",
-          "N"
+          ["Ctrl", "N"]
         ],
         "mac": [
-          "Cmd",
-          "N"
+          ["Cmd", "N"]
         ]
       },
       "category": "messaging",
@@ -566,12 +502,10 @@
       "action_zh": "加粗文本",
       "keys": {
         "windows": [
-          "Ctrl",
-          "B"
+          ["Ctrl", "B"]
         ],
         "mac": [
-          "Cmd",
-          "B"
+          ["Cmd", "B"]
         ]
       },
       "category": "formatting",
@@ -587,12 +521,10 @@
       "action_zh": "斜体文本",
       "keys": {
         "windows": [
-          "Ctrl",
-          "I"
+          ["Ctrl", "I"]
         ],
         "mac": [
-          "Cmd",
-          "I"
+          ["Cmd", "I"]
         ]
       },
       "category": "formatting",
@@ -608,14 +540,10 @@
       "action_zh": "删除线文本",
       "keys": {
         "windows": [
-          "Ctrl",
-          "Shift",
-          "X"
+          ["Ctrl", "Shift", "X"]
         ],
         "mac": [
-          "Cmd",
-          "Shift",
-          "X"
+          ["Cmd", "Shift", "X"]
         ]
       },
       "category": "formatting",
@@ -631,14 +559,10 @@
       "action_zh": "行内代码",
       "keys": {
         "windows": [
-          "Ctrl",
-          "Shift",
-          "C"
+          ["Ctrl", "Shift", "C"]
         ],
         "mac": [
-          "Cmd",
-          "Shift",
-          "C"
+          ["Cmd", "Shift", "C"]
         ]
       },
       "category": "formatting",
@@ -654,16 +578,10 @@
       "action_zh": "代码块",
       "keys": {
         "windows": [
-          "Ctrl",
-          "Alt",
-          "Shift",
-          "C"
+          ["Ctrl", "Alt", "Shift", "C"]
         ],
         "mac": [
-          "Cmd",
-          "Option",
-          "Shift",
-          "C"
+          ["Cmd", "Option", "Shift", "C"]
         ]
       },
       "category": "formatting",
@@ -679,14 +597,10 @@
       "action_zh": "块引用",
       "keys": {
         "windows": [
-          "Ctrl",
-          "Shift",
-          "9"
+          ["Ctrl", "Shift", "9"]
         ],
         "mac": [
-          "Cmd",
-          "Shift",
-          "9"
+          ["Cmd", "Shift", "9"]
         ]
       },
       "category": "formatting",
@@ -702,14 +616,10 @@
       "action_zh": "有序列表",
       "keys": {
         "windows": [
-          "Ctrl",
-          "Shift",
-          "7"
+          ["Ctrl", "Shift", "7"]
         ],
         "mac": [
-          "Cmd",
-          "Shift",
-          "7"
+          ["Cmd", "Shift", "7"]
         ]
       },
       "category": "formatting",
@@ -725,14 +635,10 @@
       "action_zh": "无序列表",
       "keys": {
         "windows": [
-          "Ctrl",
-          "Shift",
-          "8"
+          ["Ctrl", "Shift", "8"]
         ],
         "mac": [
-          "Cmd",
-          "Shift",
-          "8"
+          ["Cmd", "Shift", "8"]
         ]
       },
       "category": "formatting",
@@ -748,14 +654,10 @@
       "action_zh": "开始临时通话",
       "keys": {
         "windows": [
-          "Ctrl",
-          "Shift",
-          "H"
+          ["Ctrl", "Shift", "H"]
         ],
         "mac": [
-          "Cmd",
-          "Shift",
-          "H"
+          ["Cmd", "Shift", "H"]
         ]
       },
       "category": "calls",
@@ -771,10 +673,10 @@
       "action_zh": "切换通话静音",
       "keys": {
         "windows": [
-          "M"
+          ["M"]
         ],
         "mac": [
-          "M"
+          ["M"]
         ]
       },
       "category": "calls",
@@ -790,10 +692,10 @@
       "action_zh": "切换通话视频",
       "keys": {
         "windows": [
-          "V"
+          ["V"]
         ],
         "mac": [
-          "V"
+          ["V"]
         ]
       },
       "category": "calls",
@@ -809,10 +711,10 @@
       "action_zh": "接受来电",
       "keys": {
         "windows": [
-          "Y"
+          ["Y"]
         ],
         "mac": [
-          "Y"
+          ["Y"]
         ]
       },
       "category": "calls",
@@ -828,10 +730,10 @@
       "action_zh": "拒绝来电",
       "keys": {
         "windows": [
-          "N"
+          ["N"]
         ],
         "mac": [
-          "N"
+          ["N"]
         ]
       },
       "category": "calls",
@@ -847,12 +749,10 @@
       "action_zh": "在当前频道中搜索",
       "keys": {
         "windows": [
-          "Ctrl",
-          "F"
+          ["Ctrl", "F"]
         ],
         "mac": [
-          "Cmd",
-          "F"
+          ["Cmd", "F"]
         ]
       },
       "category": "navigation",
@@ -868,14 +768,10 @@
       "action_zh": "打开频道详情",
       "keys": {
         "windows": [
-          "Ctrl",
-          "Shift",
-          "I"
+          ["Ctrl", "Shift", "I"]
         ],
         "mac": [
-          "Cmd",
-          "Shift",
-          "I"
+          ["Cmd", "Shift", "I"]
         ]
       },
       "category": "navigation",
@@ -891,14 +787,10 @@
       "action_zh": "设置您的状态",
       "keys": {
         "windows": [
-          "Ctrl",
-          "Shift",
-          "Y"
+          ["Ctrl", "Shift", "Y"]
         ],
         "mac": [
-          "Cmd",
-          "Shift",
-          "Y"
+          ["Cmd", "Shift", "Y"]
         ]
       },
       "category": "navigation",
@@ -914,14 +806,10 @@
       "action_zh": "切换免打扰模式",
       "keys": {
         "windows": [
-          "Ctrl",
-          "Shift",
-          "D"
+          ["Ctrl", "Shift", "D"]
         ],
         "mac": [
-          "Cmd",
-          "Shift",
-          "D"
+          ["Cmd", "Shift", "D"]
         ]
       },
       "category": "accessibility",
@@ -937,12 +825,10 @@
       "action_zh": "放大",
       "keys": {
         "windows": [
-          "Ctrl",
-          "+"
+          ["Ctrl", "+"]
         ],
         "mac": [
-          "Cmd",
-          "+"
+          ["Cmd", "+"]
         ]
       },
       "category": "accessibility",
@@ -958,12 +844,10 @@
       "action_zh": "缩小",
       "keys": {
         "windows": [
-          "Ctrl",
-          "-"
+          ["Ctrl", "-"]
         ],
         "mac": [
-          "Cmd",
-          "-"
+          ["Cmd", "-"]
         ]
       },
       "category": "accessibility",
@@ -979,12 +863,10 @@
       "action_zh": "重置缩放",
       "keys": {
         "windows": [
-          "Ctrl",
-          "0"
+          ["Ctrl", "0"]
         ],
         "mac": [
-          "Cmd",
-          "0"
+          ["Cmd", "0"]
         ]
       },
       "category": "accessibility",
@@ -1000,14 +882,10 @@
       "action_zh": "切换侧边栏",
       "keys": {
         "windows": [
-          "Ctrl",
-          "Shift",
-          "D"
+          ["Ctrl", "Shift", "D"]
         ],
         "mac": [
-          "Cmd",
-          "Shift",
-          "D"
+          ["Cmd", "Shift", "D"]
         ]
       },
       "category": "navigation",
@@ -1023,14 +901,10 @@
       "action_zh": "打开频道浏览器",
       "keys": {
         "windows": [
-          "Ctrl",
-          "Shift",
-          "L"
+          ["Ctrl", "Shift", "L"]
         ],
         "mac": [
-          "Cmd",
-          "Shift",
-          "L"
+          ["Cmd", "Shift", "L"]
         ]
       },
       "category": "navigation",
@@ -1046,14 +920,10 @@
       "action_zh": "创建文本片段",
       "keys": {
         "windows": [
-          "Ctrl",
-          "Shift",
-          "Enter"
+          ["Ctrl", "Shift", "Enter"]
         ],
         "mac": [
-          "Cmd",
-          "Shift",
-          "Enter"
+          ["Cmd", "Shift", "Enter"]
         ]
       },
       "category": "messaging",

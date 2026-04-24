@@ -1,13 +1,17 @@
 const MODIFIER_KEYS = new Set(["Ctrl", "Shift", "Alt", "Cmd", "⌘", "⌃", "⌥", "⇧"]);
 
 interface Props {
-  keys: string[];
+  // Phase 1 grouped schema: outer list = chord groups (sequence steps),
+  // inner list = keys pressed simultaneously. Phase 1 keeps the visual
+  // identical by flattening; Phase 2 introduces a real dispatcher.
+  keys: string[][];
 }
 
 export function KeyBadge({ keys }: Props) {
+  const flat = keys.flat();
   return (
     <span style={{ display: "inline-flex", alignItems: "center", gap: 4 }}>
-      {keys.map((k) => {
+      {flat.map((k) => {
         const isModifier = MODIFIER_KEYS.has(k);
         return (
           <span

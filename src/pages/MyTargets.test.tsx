@@ -10,7 +10,7 @@ const sampleShortcut = {
   id: "vscode-command-palette",
   action: "Open Command Palette",
   action_zh: "打开命令面板",
-  keys: ["Ctrl", "Shift", "P"],
+  keys: [["Ctrl", "Shift", "P"]],
   category: "general",
   difficulty: 1,
   app: "vscode",

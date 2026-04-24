@@ -11,10 +11,11 @@ const stubShortcuts: ShortcutInfo[] = [
     id: "vscode-copy",
     action: "Copy",
     action_zh: "复制",
-    keys: ["ctrl", "c"],
+    keys: [["ctrl", "c"]],
     category: "editing",
     difficulty: 1,
     app: "vscode",
+    pattern: "chord",
   },
 ];
 
@@ -23,11 +24,12 @@ const stubRecs: Recommendation[] = [
     shortcut_id: "vscode-paste",
     action: "Paste",
     action_zh: "粘贴",
-    keys: ["ctrl", "v"],
+    keys: [["ctrl", "v"]],
     category: "editing",
     difficulty: 1,
     reason: "new_user",
     app: "vscode",
+    pattern: "chord",
   },
 ];
 

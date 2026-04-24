@@ -131,12 +131,13 @@ function CheckinCalendar({ selected, onSelect, checkedDates, completeDates }: Ca
   );
 }
 
-function KeyChips({ keys }: { keys: string[] }) {
+function KeyChips({ keys }: { keys: string[][] }) {
   const { t } = useTranslation();
-  if (!keys.length) return null;
+  const flat = keys.flat();
+  if (!flat.length) return null;
   return (
     <span className="drill-keys" aria-label={t("history.drillKeysAria")}>
-      {keys.map((k, i) => (
+      {flat.map((k, i) => (
         <kbd key={`${k}-${i}`} className="drill-keycap">{k}</kbd>
       ))}
     </span>

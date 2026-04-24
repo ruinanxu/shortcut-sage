@@ -81,7 +81,10 @@ pub fn match_shortcut(
     shortcuts: &[crate::shortcuts::schema::Shortcut],
 ) -> Option<String> {
     for shortcut in shortcuts {
-        let keys_set: HashSet<String> = shortcut.keys.iter().cloned().collect();
+        // Hook code is deprecated; flatten chord groups for the legacy
+        // single-chord matcher so multi-group sequences degrade to a set
+        // match rather than failing to compile.
+        let keys_set: HashSet<String> = shortcut.keys.iter().flatten().cloned().collect();
         if &keys_set == pressed {
             return Some(shortcut.id.clone());
         }
@@ -105,14 +108,15 @@ mod tests {
 
     #[test]
     fn test_match_shortcut_exact() {
-        use crate::shortcuts::schema::Shortcut;
+        use crate::shortcuts::schema::{Pattern, Shortcut};
         let shortcuts = vec![Shortcut {
             id: "copy".to_string(),
             action: "Copy".to_string(),
             action_zh: None,
-            keys: vec!["ctrl".to_string(), "shift".to_string(), "p".to_string()],
+            keys: vec![vec!["ctrl".to_string(), "shift".to_string(), "p".to_string()]],
             category: "test".to_string(),
             difficulty: 1,
+            pattern: Pattern::Chord,
             mouse_equivalent: None,
         }];
         let pressed: HashSet<String> = ["ctrl", "shift", "p"].iter().map(|s| s.to_string()).collect();
@@ -121,14 +125,15 @@ mod tests {
 
     #[test]
     fn test_match_shortcut_no_match() {
-        use crate::shortcuts::schema::Shortcut;
+        use crate::shortcuts::schema::{Pattern, Shortcut};
         let shortcuts = vec![Shortcut {
             id: "copy".to_string(),
             action: "Copy".to_string(),
             action_zh: None,
-            keys: vec!["ctrl".to_string(), "shift".to_string(), "p".to_string()],
+            keys: vec![vec!["ctrl".to_string(), "shift".to_string(), "p".to_string()]],
             category: "test".to_string(),
             difficulty: 1,
+            pattern: Pattern::Chord,
             mouse_equivalent: None,
         }];
         let pressed: HashSet<String> = ["ctrl", "a"].iter().map(|s| s.to_string()).collect();
@@ -137,14 +142,15 @@ mod tests {
 
     #[test]
     fn test_match_shortcut_subset_no_match() {
-        use crate::shortcuts::schema::Shortcut;
+        use crate::shortcuts::schema::{Pattern, Shortcut};
         let shortcuts = vec![Shortcut {
             id: "cmd-palette".to_string(),
             action: "Command Palette".to_string(),
             action_zh: None,
-            keys: vec!["ctrl".to_string(), "shift".to_string(), "p".to_string()],
+            keys: vec![vec!["ctrl".to_string(), "shift".to_string(), "p".to_string()]],
             category: "test".to_string(),
             difficulty: 1,
+            pattern: Pattern::Chord,
             mouse_equivalent: None,
         }];
         // Only two of three keys pressed → no match
@@ -154,14 +160,15 @@ mod tests {
 
     #[test]
     fn test_match_shortcut_superset_no_match() {
-        use crate::shortcuts::schema::Shortcut;
+        use crate::shortcuts::schema::{Pattern, Shortcut};
         let shortcuts = vec![Shortcut {
             id: "copy".to_string(),
             action: "Copy".to_string(),
             action_zh: None,
-            keys: vec!["ctrl".to_string(), "c".to_string()],
+            keys: vec![vec!["ctrl".to_string(), "c".to_string()]],
             category: "test".to_string(),
             difficulty: 1,
+            pattern: Pattern::Chord,
             mouse_equivalent: None,
         }];
         // Extra key pressed → no match (exact set equality)
@@ -177,14 +184,15 @@ mod tests {
 
     #[test]
     fn test_match_shortcut_empty_pressed() {
-        use crate::shortcuts::schema::Shortcut;
+        use crate::shortcuts::schema::{Pattern, Shortcut};
         let shortcuts = vec![Shortcut {
             id: "copy".to_string(),
             action: "Copy".to_string(),
             action_zh: None,
-            keys: vec!["ctrl".to_string(), "c".to_string()],
+            keys: vec![vec!["ctrl".to_string(), "c".to_string()]],
             category: "test".to_string(),
             difficulty: 1,
+            pattern: Pattern::Chord,
             mouse_equivalent: None,
         }];
         assert_eq!(match_shortcut(&HashSet::new(), &shortcuts), None);
@@ -192,24 +200,26 @@ mod tests {
 
     #[test]
     fn test_match_first_matching_shortcut() {
-        use crate::shortcuts::schema::Shortcut;
+        use crate::shortcuts::schema::{Pattern, Shortcut};
         let shortcuts = vec![
             Shortcut {
                 id: "first".to_string(),
                 action: "First".to_string(),
                 action_zh: None,
-                keys: vec!["ctrl".to_string(), "a".to_string()],
+                keys: vec![vec!["ctrl".to_string(), "a".to_string()]],
                 category: "test".to_string(),
                 difficulty: 1,
+                pattern: Pattern::Chord,
                 mouse_equivalent: None,
             },
             Shortcut {
                 id: "second".to_string(),
                 action: "Second".to_string(),
                 action_zh: None,
-                keys: vec!["ctrl".to_string(), "a".to_string()],
+                keys: vec![vec!["ctrl".to_string(), "a".to_string()]],
                 category: "test".to_string(),
                 difficulty: 1,
+                pattern: Pattern::Chord,
                 mouse_equivalent: None,
             },
         ];
