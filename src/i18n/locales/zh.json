@@ -87,6 +87,7 @@
   "hud": {
     "setTarget": "点击开始练习 →",
     "checkIn": "打卡",
+    "recheckin": "再来一次",
     "replace": "换一个",
     "completedToday": "今日完成",
     "streakDays": "连续 {{count}} 天",

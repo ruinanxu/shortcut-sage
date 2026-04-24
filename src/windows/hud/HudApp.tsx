@@ -340,11 +340,18 @@ export default function HudApp() {
                   </span>
                 )}
               </span>
-              {countLabel && (
-                <span className="hud-count-badge">{countLabel}</span>
-              )}
               {checked ? (
-                <span className="checked-mini"><CheckMini /></span>
+                <button
+                  type="button"
+                  className="recheckin-mini"
+                  onClick={() => handleCheckin(slot.slot, slot.shortcut_id)}
+                  disabled={slotBusy}
+                  title={t('hud.recheckin')}
+                  aria-label={t('hud.recheckin')}
+                >
+                  <CheckMini />
+                  {countLabel && <span className="recheckin-mini-count">{countLabel}</span>}
+                </button>
               ) : (
                 <button
                   className="checkin-mini"
