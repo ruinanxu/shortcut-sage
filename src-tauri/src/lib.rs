@@ -808,11 +808,15 @@ pub fn run() {
             // Uses tauri::async_runtime (tokio) — NOT std::thread — per spec P2.
             {
                 let app_handle = app.handle().clone();
-                let clock_for_rollover: Arc<dyn Clock> = Arc::new(SystemClock);
+                // Reuse the managed Arc<dyn Clock> so tests that swap in a MockClock
+                // also drive the rollover task.
+                let clock_for_rollover = app.state::<Arc<dyn Clock>>().inner().clone();
                 let last_rolled_for_task = last_rolled.clone();
                 tauri::async_runtime::spawn(async move {
                     let mut ticker = tokio::time::interval(std::time::Duration::from_secs(60));
-                    // First tick fires immediately; skip it so we don't emit on startup.
+                    // Discard the first tick: tokio's interval fires immediately, but
+                    // last_rolled was just initialized to today, so emitting now would
+                    // fire a spurious day:rolled on every app launch.
                     ticker.tick().await;
                     loop {
                         ticker.tick().await;
