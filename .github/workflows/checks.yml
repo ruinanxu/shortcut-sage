@@ -69,7 +69,33 @@ jobs:
           sudo apt-get install -y libwebkit2gtk-4.1-dev libgtk-3-dev libayatana-appindicator3-dev librsvg2-dev libsoup-3.0-dev
       - run: cargo test --manifest-path src-tauri/Cargo.toml --lib
 
+  # Detect whether this PR/push touches anything that could affect the Tauri
+  # build. If not, skip the (expensive) build-smoke jobs below — frontend-only
+  # changes don't need to re-run a 10-minute cross-platform Rust build.
+  # On push to master, always run build-smoke (treat output as 'true').
+  changes:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      tauri: ${{ steps.filter.outputs.tauri || 'true' }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: dorny/paths-filter@v3
+        id: filter
+        if: github.event_name == 'pull_request'
+        with:
+          filters: |
+            tauri:
+              - 'src-tauri/**'
+              - 'package.json'
+              - 'pnpm-lock.yaml'
+              - '.github/workflows/checks.yml'
+
   build-smoke:
+    needs: changes
+    if: needs.changes.outputs.tauri == 'true'
     strategy:
       fail-fast: false
       matrix:
