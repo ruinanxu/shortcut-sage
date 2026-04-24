@@ -1,0 +1,68 @@
+name: auto-merge
+
+# GitHub-native auto-merge requires Pro/Team for private repos. This workflow
+# replaces it: when the `checks` workflow concludes successfully on a PR, and
+# the PR carries the `auto-merge` label and is not a draft, squash-merge it.
+#
+# Opt-in per PR by adding the `auto-merge` label. Drafts are skipped.
+#
+# workflow_run only triggers from the copy of this file on the default branch.
+# Edits in a PR do NOT take effect until merged to master — that is both the
+# security boundary and a testing gotcha (no way to dry-run on the same PR).
+on:
+  workflow_run:
+    workflows: [checks]
+    types: [completed]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+# Coalesce duplicate firings (e.g. checks.yml re-run on the same SHA) so we
+# never race two merge attempts against the same head.
+concurrency:
+  group: auto-merge-${{ github.event.workflow_run.head_sha }}
+  cancel-in-progress: false
+
+jobs:
+  merge:
+    if: >
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.event == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Find eligible PR for the head SHA
+        id: find
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+          REPO: ${{ github.repository }}
+        # Trust gate: only collaborators with write access can apply labels,
+        # so the `auto-merge` label is what prevents fork PRs from self-electing.
+        # Don't relax this filter without re-reviewing the fork-PR threat model.
+        run: |
+          matches=$(gh pr list --repo "$REPO" --state open \
+                      --json number,headRefOid,isDraft,labels \
+                      --jq ".[] | select(.headRefOid == \"$HEAD_SHA\")
+                                 | select(.isDraft == false)
+                                 | select(any(.labels[]; .name == \"auto-merge\"))
+                                 | .number")
+          count=$(printf '%s\n' "$matches" | grep -c . || true)
+          if [ "$count" -eq 0 ]; then
+            echo "No eligible PR for $HEAD_SHA (missing label, draft, or no PR)."
+            exit 0
+          fi
+          if [ "$count" -gt 1 ]; then
+            echo "Refusing to merge: $count PRs share head SHA $HEAD_SHA:"
+            printf '  #%s\n' $matches
+            exit 0
+          fi
+          echo "pr=$matches" >> "$GITHUB_OUTPUT"
+
+      - name: Squash-merge
+        if: steps.find.outputs.pr != ''
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          PR: ${{ steps.find.outputs.pr }}
+        run: gh pr merge "$PR" --repo "$REPO" --squash --delete-branch
