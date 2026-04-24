@@ -30,7 +30,7 @@ You practice them in the real app, then tap **Check in**.
 Streaks build, muscle memory follows.
 
 <p align="center">
-  <img src="docs/screenshots/hud.png" alt="HUD floating window" width="720" />
+  <img src="docs/screenshots/hud.png" alt="HUD floating window" width="320" />
 </p>
 
 > [!NOTE]
