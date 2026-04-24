@@ -90,7 +90,21 @@
     "emptyHint": "去「今日练习」选个快捷键开始练习。",
     "legendNone": "未打卡",
     "legendPartial": "部分完成",
-    "legendFull": "完整完成"
+    "legendFull": "完整完成",
+    "drillEmptyTitle": "选择一天",
+    "drillEmptyHint": "点击日历中的任意一天，查看当天练习的快捷键。",
+    "drillNothing": "这一天没有练习记录。",
+    "drillItemKeys": "按键",
+    "drillItemCheckins": "{{count}} 次打卡",
+    "drillItemCheckinSingular": "1 次打卡",
+    "drillItemMissed": "已计划 · 未打卡",
+    "drillItemUnscheduled": "计划外打卡",
+    "drillBack": "返回当日",
+    "drillTrendTitle": "30 天趋势",
+    "drillTrendTotal": "{{count}} 次打卡 · {{days}} 天活跃",
+    "drillTrendEmpty": "过去 30 天没有练习记录。",
+    "drillKeysAria": "按键",
+    "drillSparklineAria": "30 天打卡趋势"
   },
   "settings": {
     "title": "设置",

@@ -90,7 +90,21 @@
     "emptyHint": "Pick a shortcut on Today to start practicing.",
     "legendNone": "No check-in",
     "legendPartial": "Partial",
-    "legendFull": "Full day"
+    "legendFull": "Full day",
+    "drillEmptyTitle": "Pick a day",
+    "drillEmptyHint": "Click any day on the calendar to see what you practiced.",
+    "drillNothing": "No activity on this day.",
+    "drillItemKeys": "Keys",
+    "drillItemCheckins": "{{count}} check-ins",
+    "drillItemCheckinSingular": "1 check-in",
+    "drillItemMissed": "Scheduled · not checked in",
+    "drillItemUnscheduled": "Off-plan check-in",
+    "drillBack": "Back to day",
+    "drillTrendTitle": "30-day trend",
+    "drillTrendTotal": "{{count}} check-ins · {{days}} active days",
+    "drillTrendEmpty": "No activity in the last 30 days.",
+    "drillKeysAria": "Keys",
+    "drillSparklineAria": "30-day check-in trend"
   },
   "settings": {
     "title": "Settings",

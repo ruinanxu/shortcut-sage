@@ -661,6 +661,64 @@ fn get_complete_days_cmd(
     db::schedule::get_complete_days(&conn).map_err(|e| e.to_string())
 }
 
+#[derive(serde::Serialize, serde::Deserialize)]
+pub struct DayDetailEntry {
+    pub shortcut_id: String,
+    pub action: String,
+    pub action_zh: Option<String>,
+    pub keys: Vec<String>,
+    pub app: String,
+    pub scheduled: bool,
+    pub checkin_count: i64,
+}
+
+#[tauri::command]
+fn get_day_detail_cmd(
+    state: tauri::State<Arc<Mutex<Connection>>>,
+    app: tauri::AppHandle,
+    date: String,
+) -> Result<Vec<DayDetailEntry>, String> {
+    let rows = {
+        let conn = state.lock().map_err(|e| e.to_string())?;
+        db::schedule::get_day_detail(&conn, &date).map_err(|e| e.to_string())?
+    };
+    if rows.is_empty() {
+        return Ok(Vec::new());
+    }
+    let infos = load_all_shortcuts(&app)?;
+    let mut by_id: std::collections::HashMap<String, ShortcutInfo> = std::collections::HashMap::new();
+    for s in infos {
+        by_id.insert(s.id.clone(), s);
+    }
+    let mut out = Vec::with_capacity(rows.len());
+    for r in rows {
+        let info = by_id.get(&r.shortcut_id);
+        out.push(DayDetailEntry {
+            shortcut_id: r.shortcut_id.clone(),
+            action: info.map(|i| i.action.clone()).unwrap_or_else(|| r.shortcut_id.clone()),
+            action_zh: info.and_then(|i| i.action_zh.clone()),
+            keys: info.map(|i| i.keys.clone()).unwrap_or_default(),
+            app: info.map(|i| i.app.clone()).unwrap_or_default(),
+            scheduled: r.scheduled,
+            checkin_count: r.checkin_count,
+        });
+    }
+    Ok(out)
+}
+
+#[tauri::command]
+fn get_shortcut_history_cmd(
+    state: tauri::State<Arc<Mutex<Connection>>>,
+    clock_state: tauri::State<Arc<dyn Clock>>,
+    shortcut_id: String,
+    days: Option<i64>,
+) -> Result<Vec<db::schedule::ShortcutHistoryDay>, String> {
+    let conn = state.lock().map_err(|e| e.to_string())?;
+    let clock: &dyn Clock = clock_state.as_ref();
+    db::schedule::get_shortcut_history(&conn, clock, &shortcut_id, days.unwrap_or(30))
+        .map_err(|e| e.to_string())
+}
+
 // ---------------------------------------------------------------------------
 // Tauri commands — window management
 // ---------------------------------------------------------------------------
@@ -979,6 +1037,8 @@ pub fn run() {
             get_checkin_calendar_cmd,
             get_streak_stats_cmd,
             get_complete_days_cmd,
+            get_day_detail_cmd,
+            get_shortcut_history_cmd,
             show_main_window,
             quit_app,
             show_hud_menu,
