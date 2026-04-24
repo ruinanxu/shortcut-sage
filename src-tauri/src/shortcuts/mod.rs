@@ -1,9 +1,7 @@
 pub mod schema;
 
+use self::schema::{MouseEquivalent, Pattern, RawShortcutLibrary, Shortcut, ShortcutLibrary};
 use std::path::Path;
-use self::schema::{
-    MouseEquivalent, Pattern, RawShortcutLibrary, Shortcut, ShortcutLibrary,
-};
 
 #[derive(Debug)]
 pub enum LoadError {
@@ -40,10 +38,7 @@ pub fn load_library(path: &Path) -> Result<ShortcutLibrary, LoadError> {
 /// Load a library file and flatten its shortcuts to the requested platform.
 /// Shortcuts that don't define keys for `target_platform` are dropped.
 /// Key strings are lowercased to match the hook matcher's expectations.
-pub fn load_library_for(
-    path: &Path,
-    target_platform: &str,
-) -> Result<ShortcutLibrary, LoadError> {
+pub fn load_library_for(path: &Path, target_platform: &str) -> Result<ShortcutLibrary, LoadError> {
     let content = std::fs::read_to_string(path).map_err(LoadError::Io)?;
     let raw: RawShortcutLibrary = serde_json::from_str(&content).map_err(LoadError::Parse)?;
 
@@ -61,7 +56,11 @@ pub fn load_library_for(
             // Infer pattern when not explicitly set: multi-group => Sequence,
             // single-group => Chord. An explicit `pattern` always wins.
             let pattern = rs.pattern.unwrap_or_else(|| {
-                if keys.len() > 1 { Pattern::Sequence } else { Pattern::Chord }
+                if keys.len() > 1 {
+                    Pattern::Sequence
+                } else {
+                    Pattern::Chord
+                }
             });
             Some(Shortcut {
                 id: rs.id,
@@ -105,7 +104,8 @@ mod tests {
     #[test]
     fn test_load_vscode_library() {
         let path = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
-            .parent().unwrap()
+            .parent()
+            .unwrap()
             .join("shortcut-data/vscode.json");
         let lib = load_library_for(&path, "windows").expect("Should load vscode library");
         assert_eq!(lib.app, "vscode");
@@ -254,7 +254,10 @@ mod tests {
         let path = write_temp(json);
         let lib = load_library_for(&path, "windows").unwrap();
         let _ = std::fs::remove_file(&path);
-        assert_eq!(lib.shortcuts[0].keys, vec![vec!["ctrl", "k"], vec!["ctrl", "s"]]);
+        assert_eq!(
+            lib.shortcuts[0].keys,
+            vec![vec!["ctrl", "k"], vec!["ctrl", "s"]]
+        );
         // Multi-group with no explicit pattern infers Sequence.
         assert_eq!(lib.shortcuts[0].pattern, schema::Pattern::Sequence);
     }
@@ -304,10 +307,10 @@ mod tests {
     #[test]
     fn test_all_shortcut_data_files_round_trip() {
         let dir = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
-            .parent().unwrap()
+            .parent()
+            .unwrap()
             .join("shortcut-data");
-        let entries = std::fs::read_dir(&dir)
-            .expect("shortcut-data directory must exist");
+        let entries = std::fs::read_dir(&dir).expect("shortcut-data directory must exist");
         let mut count = 0;
         for entry in entries {
             let entry = entry.unwrap();
@@ -316,21 +319,36 @@ mod tests {
                 continue;
             }
             for platform in ["windows", "mac"] {
-                let lib_a = load_library_for(&path, platform)
-                    .unwrap_or_else(|e| panic!("first load failed for {:?} ({platform}): {e}", path));
-                let lib_b = load_library_for(&path, platform)
-                    .unwrap_or_else(|e| panic!("second load failed for {:?} ({platform}): {e}", path));
+                let lib_a = load_library_for(&path, platform).unwrap_or_else(|e| {
+                    panic!("first load failed for {:?} ({platform}): {e}", path)
+                });
+                let lib_b = load_library_for(&path, platform).unwrap_or_else(|e| {
+                    panic!("second load failed for {:?} ({platform}): {e}", path)
+                });
                 assert_eq!(lib_a.app, lib_b.app, "app mismatch for {:?}", path);
-                assert_eq!(lib_a.shortcuts.len(), lib_b.shortcuts.len(),
-                    "shortcut count mismatch for {:?} ({platform})", path);
+                assert_eq!(
+                    lib_a.shortcuts.len(),
+                    lib_b.shortcuts.len(),
+                    "shortcut count mismatch for {:?} ({platform})",
+                    path
+                );
                 for (a, b) in lib_a.shortcuts.iter().zip(lib_b.shortcuts.iter()) {
                     assert_eq!(a.id, b.id);
                     assert_eq!(a.keys, b.keys, "keys drift in {:?} for {}", path, a.id);
-                    assert_eq!(a.pattern, b.pattern, "pattern drift in {:?} for {}", path, a.id);
+                    assert_eq!(
+                        a.pattern, b.pattern,
+                        "pattern drift in {:?} for {}",
+                        path, a.id
+                    );
                     // Every key list must be non-empty and every group non-empty.
                     assert!(!a.keys.is_empty(), "{} has empty keys in {:?}", a.id, path);
                     for group in &a.keys {
-                        assert!(!group.is_empty(), "{} has empty chord group in {:?}", a.id, path);
+                        assert!(
+                            !group.is_empty(),
+                            "{} has empty chord group in {:?}",
+                            a.id,
+                            path
+                        );
                     }
                 }
             }

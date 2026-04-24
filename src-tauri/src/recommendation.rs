@@ -25,12 +25,11 @@ pub struct Recommendation {
 /// shortcuts. The hook was removed because it required input-monitoring
 /// permissions on macOS for no end-user value — check-in is the only
 /// data source the rest of the app actually reads.
-pub fn recommend(
-    shortcuts: &[Shortcut],
-    active_targets: &[ShortcutTarget],
-) -> Vec<Recommendation> {
-    let active_ids: std::collections::HashSet<_> =
-        active_targets.iter().map(|t| t.shortcut_id.as_str()).collect();
+pub fn recommend(shortcuts: &[Shortcut], active_targets: &[ShortcutTarget]) -> Vec<Recommendation> {
+    let active_ids: std::collections::HashSet<_> = active_targets
+        .iter()
+        .map(|t| t.shortcut_id.as_str())
+        .collect();
 
     let mut candidates: Vec<&Shortcut> = shortcuts
         .iter()

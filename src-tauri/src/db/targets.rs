@@ -1,6 +1,6 @@
+use crate::clock::Clock;
 use rusqlite::{Connection, Result};
 use uuid::Uuid;
-use crate::clock::Clock;
 
 #[derive(Debug, serde::Serialize, serde::Deserialize)]
 pub struct ShortcutTarget {
@@ -12,7 +12,13 @@ pub struct ShortcutTarget {
     pub status: String,
 }
 
-pub fn add_target(conn: &Connection, clock: &dyn Clock, shortcut_id: &str, app: &str, platform: &str) -> Result<()> {
+pub fn add_target(
+    conn: &Connection,
+    clock: &dyn Clock,
+    shortcut_id: &str,
+    app: &str,
+    platform: &str,
+) -> Result<()> {
     let id = Uuid::new_v4().to_string();
     let now = clock.now().to_rfc3339();
     conn.execute(
@@ -27,18 +33,20 @@ pub fn add_target(conn: &Connection, clock: &dyn Clock, shortcut_id: &str, app: 
 pub fn get_active_targets(conn: &Connection) -> Result<Vec<ShortcutTarget>> {
     let mut stmt = conn.prepare(
         "SELECT id, shortcut_id, app, platform, added_at, status
-         FROM shortcut_targets WHERE status = 'active' ORDER BY added_at ASC"
+         FROM shortcut_targets WHERE status = 'active' ORDER BY added_at ASC",
     )?;
-    let targets = stmt.query_map([], |row| {
-        Ok(ShortcutTarget {
-            id: row.get(0)?,
-            shortcut_id: row.get(1)?,
-            app: row.get(2)?,
-            platform: row.get(3)?,
-            added_at: row.get(4)?,
-            status: row.get(5)?,
-        })
-    })?.collect::<Result<Vec<_>>>()?;
+    let targets = stmt
+        .query_map([], |row| {
+            Ok(ShortcutTarget {
+                id: row.get(0)?,
+                shortcut_id: row.get(1)?,
+                app: row.get(2)?,
+                platform: row.get(3)?,
+                added_at: row.get(4)?,
+                status: row.get(5)?,
+            })
+        })?
+        .collect::<Result<Vec<_>>>()?;
     Ok(targets)
 }
 
@@ -67,10 +75,10 @@ pub fn was_archived_today(conn: &Connection, clock: &dyn Clock) -> Result<bool> 
 #[cfg(test)]
 mod tests {
     use super::*;
-    use rusqlite::Connection;
+    use crate::clock::{Clock, MockClock, SystemClock};
     use crate::db::migrate;
-    use crate::clock::{Clock, SystemClock, MockClock};
     use chrono::{Local, NaiveDate};
+    use rusqlite::Connection;
 
     fn test_conn() -> Connection {
         let conn = Connection::open_in_memory().unwrap();
@@ -81,7 +89,14 @@ mod tests {
     #[test]
     fn test_add_and_get_targets() {
         let conn = test_conn();
-        add_target(&conn, &SystemClock, "vscode-command-palette", "vscode", "windows").unwrap();
+        add_target(
+            &conn,
+            &SystemClock,
+            "vscode-command-palette",
+            "vscode",
+            "windows",
+        )
+        .unwrap();
         let targets = get_active_targets(&conn).unwrap();
         assert_eq!(targets.len(), 1);
         assert_eq!(targets[0].shortcut_id, "vscode-command-palette");
@@ -90,7 +105,14 @@ mod tests {
     #[test]
     fn test_archive_target() {
         let conn = test_conn();
-        add_target(&conn, &SystemClock, "vscode-quick-open", "vscode", "windows").unwrap();
+        add_target(
+            &conn,
+            &SystemClock,
+            "vscode-quick-open",
+            "vscode",
+            "windows",
+        )
+        .unwrap();
         let targets = get_active_targets(&conn).unwrap();
         assert_eq!(targets.len(), 1);
         archive_target(&conn, &targets[0].id).unwrap();
@@ -163,14 +185,19 @@ mod tests {
         add_target(&conn, &SystemClock, "x", "vscode", "windows").unwrap();
         let id = get_active_targets(&conn).unwrap()[0].id.clone();
         archive_target(&conn, &id).unwrap();
-        let updated_at: String = conn.query_row(
-            "SELECT updated_at FROM shortcut_targets WHERE id = ?1",
-            rusqlite::params![id],
-            |r| r.get(0),
-        ).unwrap();
+        let updated_at: String = conn
+            .query_row(
+                "SELECT updated_at FROM shortcut_targets WHERE id = ?1",
+                rusqlite::params![id],
+                |r| r.get(0),
+            )
+            .unwrap();
         // datetime('now') is UTC date string "YYYY-MM-DD HH:MM:SS"; compare date prefix to UTC today.
         let utc_today = chrono::Utc::now().format("%Y-%m-%d").to_string(); // ALLOW-CLOCK-RAW: assertion ground truth for SQL datetime('now')
-        assert!(updated_at.starts_with(&utc_today), "got updated_at={updated_at}");
+        assert!(
+            updated_at.starts_with(&utc_today),
+            "got updated_at={updated_at}"
+        );
     }
 
     #[test]
@@ -178,7 +205,11 @@ mod tests {
         let conn = test_conn();
         add_target(&conn, &SystemClock, "a", "vscode", "windows").unwrap();
         add_target(&conn, &SystemClock, "b", "vscode", "windows").unwrap();
-        let ids: Vec<String> = get_active_targets(&conn).unwrap().into_iter().map(|t| t.id).collect();
+        let ids: Vec<String> = get_active_targets(&conn)
+            .unwrap()
+            .into_iter()
+            .map(|t| t.id)
+            .collect();
         archive_target(&conn, &ids[0]).unwrap();
         // datetime('now') writes UTC; today() honors local. Use UTC today for the clock to match.
         let utc_today = chrono::Utc::now().date_naive(); // ALLOW-CLOCK-RAW: assertion ground truth for SQL datetime('now')
@@ -210,12 +241,17 @@ mod tests {
     fn add_target_default_updated_at_is_set() {
         let conn = test_conn();
         add_target(&conn, &SystemClock, "x", "vscode", "windows").unwrap();
-        let updated_at: String = conn.query_row(
-            "SELECT updated_at FROM shortcut_targets WHERE shortcut_id = 'x'",
-            [],
-            |r| r.get(0),
-        ).unwrap();
-        assert!(!updated_at.is_empty(), "DEFAULT '' did not backfill on INSERT — add_target must set updated_at explicitly");
+        let updated_at: String = conn
+            .query_row(
+                "SELECT updated_at FROM shortcut_targets WHERE shortcut_id = 'x'",
+                [],
+                |r| r.get(0),
+            )
+            .unwrap();
+        assert!(
+            !updated_at.is_empty(),
+            "DEFAULT '' did not backfill on INSERT — add_target must set updated_at explicitly"
+        );
         // Sanity: clock is referenced so unused-import lint doesn't trip if other tests change.
         let _ = Local::now(); // ALLOW-CLOCK-RAW: keep import alive
         let _: &dyn Clock = &SystemClock;
