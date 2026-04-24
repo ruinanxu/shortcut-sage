@@ -54,11 +54,13 @@ of which shortcuts you used.
   <img src="docs/screenshots/history.png" alt="History page" width="270" />
 </p>
 
-| | |
+| Feature | Description |
 |:---:|---|
-| **🎯 Today / HUD** | Pick up to 3 shortcuts. The HUD floats above whatever you're working in and tracks today's check-ins — one click per practice rep. |
+| **☀️ Today** | Your daily dashboard — see today's practice shortcuts, tap **Check in** after each rep, and track your streak. |
+| **🎯 My Targets** | Manage the shortcuts you're actively practicing — add, archive, or swap targets any time. |
 | **📚 Library** | 15 apps' worth of curated shortcuts (VS Code, Chrome, Notion, Slack, Vim, Emacs, Excel, Word, JetBrains, PowerShell, Windows Terminal, Terminal.app, Obsidian, and Windows & macOS system). All sourced from official vendor docs — see [`shortcut-data/`](shortcut-data/). |
 | **📈 History** | Streak hero (current / total / longest), 30-day calendar with three states (none / partial / full), and a per-day drill-down showing exactly which shortcuts you practiced and when. |
+| **⚙️ Settings** | Configure default app, schedule strategy, language, and other preferences. |
 
 ## Install
 
