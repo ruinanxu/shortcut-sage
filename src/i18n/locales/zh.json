@@ -88,7 +88,10 @@
     "streakLongest": "最长连胜",
     "streakTotal": "累计打卡",
     "streakUnit": "天",
-    "emptyHint": "去「今日练习」选个快捷键开始练习。"
+    "emptyHint": "去「今日练习」选个快捷键开始练习。",
+    "legendNone": "未打卡",
+    "legendPartial": "部分完成",
+    "legendFull": "完整完成"
   },
   "settings": {
     "title": "设置",
