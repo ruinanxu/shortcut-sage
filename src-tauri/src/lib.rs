@@ -48,7 +48,7 @@ fn add_target_cmd(
         return Err(format!("Maximum {MAX_TARGETS} active targets allowed"));
     }
 
-    db::targets::add_target(&conn, &shortcut_id, &app, &platform)
+    db::targets::add_target(&conn, clock, &shortcut_id, &app, &platform)
         .map_err(|e| e.to_string())?;
 
     // Add a slot for the new target in today's schedule if there's room
@@ -466,7 +466,7 @@ fn replace_today_slot_cmd(
     }
 
     // Idempotent: no-op when the shortcut is already an active target.
-    db::targets::add_target(&conn, &shortcut_id, &app, &platform)
+    db::targets::add_target(&conn, clock, &shortcut_id, &app, &platform)
         .map_err(|e| e.to_string())?;
 
     db::schedule::set_today_slot(&conn, clock, slot, &shortcut_id).map_err(|e| e.to_string())?;
@@ -1030,7 +1030,7 @@ mod tests {
         let conn = test_conn();
         let clock = MockClock::new(chrono::Utc::now().date_naive());
         // Add and archive a target — sets updated_at to today (UTC).
-        db::targets::add_target(&conn, "x", "vscode", "windows").unwrap();
+        db::targets::add_target(&conn, &clock, "x", "vscode", "windows").unwrap();
         let id = db::targets::get_active_targets(&conn).unwrap()[0].id.clone();
         db::targets::archive_target(&conn, &id).unwrap();
         let result = compute_celebration_kind(&conn, &clock, true, false).unwrap();
@@ -1054,9 +1054,9 @@ mod tests {
         let conn = test_conn();
         let clock = MockClock::new(d(2026, 4, 24));
         // Add 3 targets, ensure 3 slots, then soft-delete 1.
-        db::targets::add_target(&conn, "a", "app", "windows").unwrap();
-        db::targets::add_target(&conn, "b", "app", "windows").unwrap();
-        db::targets::add_target(&conn, "c", "app", "windows").unwrap();
+        db::targets::add_target(&conn, &clock, "a", "app", "windows").unwrap();
+        db::targets::add_target(&conn, &clock, "b", "app", "windows").unwrap();
+        db::targets::add_target(&conn, &clock, "c", "app", "windows").unwrap();
         let ids = vec!["a".into(), "b".into(), "c".into()];
         db::schedule::ensure_today_slots(&conn, &clock, &ids, "sequential").unwrap();
         db::schedule::soft_delete_slot(&conn, &clock, 0).unwrap();
@@ -1113,10 +1113,10 @@ mod tests {
         let conn = test_conn();
         let clock = MockClock::new(d(2026, 4, 24));
         // Setup: 4 targets, 3 slots (a, b, c). Swap slot 0 (a → d).
-        db::targets::add_target(&conn, "a", "app", "windows").unwrap();
-        db::targets::add_target(&conn, "b", "app", "windows").unwrap();
-        db::targets::add_target(&conn, "c", "app", "windows").unwrap();
-        db::targets::add_target(&conn, "d", "app", "windows").unwrap();
+        db::targets::add_target(&conn, &clock, "a", "app", "windows").unwrap();
+        db::targets::add_target(&conn, &clock, "b", "app", "windows").unwrap();
+        db::targets::add_target(&conn, &clock, "c", "app", "windows").unwrap();
+        db::targets::add_target(&conn, &clock, "d", "app", "windows").unwrap();
         let ids = vec!["a".into(), "b".into(), "c".into(), "d".into()];
         db::schedule::ensure_today_slots(&conn, &clock, &ids, "sequential").unwrap();
 
@@ -1161,10 +1161,10 @@ mod tests {
         // End-to-end: MockClock → ensure → swap candidate → checkin → build_today_status
         let conn = test_conn();
         let clock = MockClock::new(d(2026, 4, 24));
-        db::targets::add_target(&conn, "a", "app", "windows").unwrap();
-        db::targets::add_target(&conn, "b", "app", "windows").unwrap();
-        db::targets::add_target(&conn, "c", "app", "windows").unwrap();
-        db::targets::add_target(&conn, "d", "app", "windows").unwrap();
+        db::targets::add_target(&conn, &clock, "a", "app", "windows").unwrap();
+        db::targets::add_target(&conn, &clock, "b", "app", "windows").unwrap();
+        db::targets::add_target(&conn, &clock, "c", "app", "windows").unwrap();
+        db::targets::add_target(&conn, &clock, "d", "app", "windows").unwrap();
         let ids = vec!["a".into(), "b".into(), "c".into(), "d".into()];
 
         db::schedule::ensure_today_slots(&conn, &clock, &ids, "sequential").unwrap();
@@ -1188,9 +1188,9 @@ mod tests {
         // AC-11: swap out A, then re-add A → A gets a new active slot, old removed row preserved.
         let conn = test_conn();
         let clock = MockClock::new(d(2026, 4, 24));
-        db::targets::add_target(&conn, "a", "app", "windows").unwrap();
-        db::targets::add_target(&conn, "b", "app", "windows").unwrap();
-        db::targets::add_target(&conn, "c", "app", "windows").unwrap();
+        db::targets::add_target(&conn, &clock, "a", "app", "windows").unwrap();
+        db::targets::add_target(&conn, &clock, "b", "app", "windows").unwrap();
+        db::targets::add_target(&conn, &clock, "c", "app", "windows").unwrap();
         let ids = vec!["a".into(), "b".into(), "c".into()];
         db::schedule::ensure_today_slots(&conn, &clock, &ids, "sequential").unwrap();
 
@@ -1225,9 +1225,9 @@ mod tests {
     fn re_added_shortcut_excluded_from_swap_candidates() {
         let conn = test_conn();
         let clock = MockClock::new(d(2026, 4, 24));
-        db::targets::add_target(&conn, "a", "app", "windows").unwrap();
-        db::targets::add_target(&conn, "b", "app", "windows").unwrap();
-        db::targets::add_target(&conn, "c", "app", "windows").unwrap();
+        db::targets::add_target(&conn, &clock, "a", "app", "windows").unwrap();
+        db::targets::add_target(&conn, &clock, "b", "app", "windows").unwrap();
+        db::targets::add_target(&conn, &clock, "c", "app", "windows").unwrap();
         let ids = vec!["a".into(), "b".into(), "c".into()];
         db::schedule::ensure_today_slots(&conn, &clock, &ids, "sequential").unwrap();
 
