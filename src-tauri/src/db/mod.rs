@@ -3,7 +3,6 @@ use dirs::data_dir;
 use std::path::PathBuf;
 
 pub mod targets;
-pub mod usage;
 pub mod schedule;
 pub mod settings;
 
@@ -48,6 +47,10 @@ pub fn migrate(conn: &Connection) -> Result<()> {
             );
 
             CREATE TABLE IF NOT EXISTS usage_records (
+                -- Kept for back-compat with v0.1.0 alpha installs. No longer
+                -- read or written; the rdev keyboard hook that populated it
+                -- was removed because it required input-monitoring permission
+                -- on macOS for no end-user value.
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
                 shortcut_id TEXT NOT NULL,
                 date TEXT NOT NULL,

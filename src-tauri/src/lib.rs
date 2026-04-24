@@ -1,5 +1,4 @@
 pub mod db;
-pub mod hook;
 pub mod shortcuts;
 pub mod recommendation;
 pub mod notification;
@@ -12,7 +11,6 @@ use tauri::{Emitter, Manager};
 use chrono::Timelike;
 
 use db::targets::ShortcutTarget;
-use db::usage::UsageRecord;
 use clock::{Clock, SystemClock};
 
 // ---------------------------------------------------------------------------
@@ -111,18 +109,6 @@ fn archive_target_cmd(
     let _ = app_handle.emit("targets:changed", ());
     let _ = app_handle.emit("schedule:updated", ());
     Ok(())
-}
-
-#[tauri::command]
-fn get_usage_cmd(
-    state: tauri::State<Arc<Mutex<Connection>>>,
-    clock_state: tauri::State<Arc<dyn Clock>>,
-    shortcut_id: String,
-    days: u32,
-) -> Result<Vec<UsageRecord>, String> {
-    let conn = state.lock().map_err(|e| e.to_string())?;
-    let clock: &dyn Clock = clock_state.as_ref();
-    db::usage::get_usage(&conn, clock, &shortcut_id, days).map_err(|e| e.to_string())
 }
 
 // ---------------------------------------------------------------------------
@@ -293,15 +279,10 @@ fn list_all_shortcuts_cmd(app: tauri::AppHandle) -> Result<Vec<ShortcutInfo>, St
 #[tauri::command]
 fn get_recommendations_cmd(
     state: tauri::State<Arc<Mutex<Connection>>>,
-    clock_state: tauri::State<Arc<dyn Clock>>,
     app: tauri::AppHandle,
 ) -> Result<Vec<recommendation::Recommendation>, String> {
     let conn = state.lock().map_err(|e| e.to_string())?;
-    let clock: &dyn Clock = clock_state.as_ref();
     let active = db::targets::get_active_targets(&conn).map_err(|e| e.to_string())?;
-    let all_usage = db::usage::get_all_usage(&conn, clock, 7).map_err(|e| e.to_string())?;
-    // Issue #15: determine new-user status from total historical count, not the 7-day window.
-    let total_records = db::usage::total_usage_count(&conn).map_err(|e| e.to_string())?;
     let dir = resolve_shortcut_dir(&app)?;
     let mut shortcuts_list: Vec<shortcuts::schema::Shortcut> = Vec::new();
     let mut id_to_app: std::collections::HashMap<String, String> = std::collections::HashMap::new();
@@ -312,7 +293,7 @@ fn get_recommendations_cmd(
         }
         shortcuts_list.extend(lib.shortcuts);
     })?;
-    let mut recs = recommendation::recommend(&shortcuts_list, &active, &all_usage, total_records);
+    let mut recs = recommendation::recommend(&shortcuts_list, &active);
     for r in &mut recs {
         if let Some(app_name) = id_to_app.get(&r.shortcut_id) {
             r.app = app_name.clone();
@@ -860,61 +841,6 @@ pub fn run() {
             let last_rolled = Arc::new(Mutex::new(chrono::Local::now().date_naive()));
             app.manage(last_rolled.clone());
 
-            // Load shortcuts from ALL bundled JSON libraries for the hook
-            // engine.  The DB has no shortcuts table; shortcut definitions
-            // come from the JSON library files.  Loading every app means the
-            // global keyboard hook can match any shortcut the user practices,
-            // not just one app's.
-            //
-            // Use Tauri's resource_dir() so the path works at runtime in
-            // installed/bundled builds (CARGO_MANIFEST_DIR is build-time only).
-            let shortcut_data_dir = app
-                .path()
-                .resource_dir()
-                .map(|dir| dir.join("shortcut-data"))
-                .unwrap_or_else(|e| {
-                    eprintln!("[setup] could not resolve resource_dir: {e}");
-                    std::path::PathBuf::new()
-                });
-
-            let mut loaded_shortcuts: Vec<shortcuts::schema::Shortcut> = Vec::new();
-            if shortcut_data_dir.exists() {
-                if let Err(e) = for_each_library(&shortcut_data_dir, |_path, lib| {
-                    loaded_shortcuts.extend(lib.shortcuts);
-                }) {
-                    eprintln!("[setup] for_each_library failed: {e}");
-                }
-            }
-
-            // Channel: hook thread -> receiver thread.
-            let (tx, rx) = std::sync::mpsc::channel::<String>();
-
-            // Start the global keyboard hook in a background thread.
-            hook::start(loaded_shortcuts, tx);
-
-            // Receive matched shortcut IDs, record hits, emit Tauri event.
-            let conn_for_receiver = conn.clone();
-            let app_handle = app.handle().clone();
-            // Reuse managed clock so MockClock injections in tests would also drive record_hit dates.
-            let clock_for_receiver = app.state::<Arc<dyn Clock>>().inner().clone();
-            std::thread::spawn(move || {
-                for shortcut_id in rx {
-                    // Record hit in DB.
-                    match conn_for_receiver.lock() {
-                        Ok(c) => {
-                            if let Err(e) = db::usage::record_hit(&c, clock_for_receiver.as_ref(), &shortcut_id) {
-                                eprintln!("[receiver] record_hit error: {e}");
-                            }
-                        }
-                        Err(e) => eprintln!("[receiver] mutex poisoned, skipping record_hit: {e}"),
-                    }
-                    // Emit event to all windows.
-                    if let Err(e) = app_handle.emit("shortcut-matched", &shortcut_id) {
-                        eprintln!("[receiver] emit error: {e}");
-                    }
-                }
-            });
-
             // Day rollover task: every 60s check if local date changed; if so,
             // emit `day:rolled` exactly once for the new date.
             // Uses tauri::async_runtime (tokio) — NOT std::thread — per spec P2.
@@ -1002,14 +928,16 @@ pub fn run() {
                                     |row| row.get(0),
                                 ).ok();
                                 if last_sent.as_deref() != Some(today.as_str()) {
-                                    if let Ok(summary) = crate::db::usage::get_today_summary(&c, clock_for_notif.as_ref()) {
-                                        crate::notification::send_daily_summary(&app_handle, &summary);
-                                        let _ = c.execute(
-                                            "INSERT INTO settings (key, value) VALUES ('last_notification_date', ?1)
-                                             ON CONFLICT(key) DO UPDATE SET value = ?1",
-                                            rusqlite::params![today],
-                                        );
-                                    }
+                                    let summary = crate::notification::build_daily_summary(
+                                        &c,
+                                        clock_for_notif.as_ref(),
+                                    );
+                                    crate::notification::send_daily_summary(&app_handle, &summary);
+                                    let _ = c.execute(
+                                        "INSERT INTO settings (key, value) VALUES ('last_notification_date', ?1)
+                                         ON CONFLICT(key) DO UPDATE SET value = ?1",
+                                        rusqlite::params![today],
+                                    );
                                 }
                             }
                         }
@@ -1023,7 +951,6 @@ pub fn run() {
             get_active_targets,
             add_target_cmd,
             archive_target_cmd,
-            get_usage_cmd,
             list_shortcuts_cmd,
             list_all_shortcuts_cmd,
             list_apps_cmd,

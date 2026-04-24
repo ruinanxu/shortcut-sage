@@ -10,7 +10,6 @@ const defaultResponses: Record<string, unknown> = {
   list_shortcuts_cmd: [],
   list_all_shortcuts_cmd: [],
   get_recommendations_cmd: [],
-  get_usage_cmd: [],
   add_target_cmd: null,
   archive_target_cmd: null,
   list_apps_cmd: [],

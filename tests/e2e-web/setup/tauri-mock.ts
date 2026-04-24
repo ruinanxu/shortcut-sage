@@ -56,11 +56,6 @@ const recommendations = [
   },
 ];
 
-const usageData = [
-  { shortcut_id: "vscode-quick-open", date: "2026-04-15", hits: 5, misses: 2 },
-  { shortcut_id: "vscode-quick-open", date: "2026-04-16", hits: 8, misses: 1 },
-];
-
 // Daily schedule + checkin stub data
 const todayDate = new Date().toISOString().slice(0, 10);
 const initialSchedule = {
@@ -91,7 +86,6 @@ export async function injectTauriMock(page: Page): Promise<void> {
     ({
       shortcuts,
       recs,
-      usage,
       initialTargets,
       schedule,
       checkinDates,
@@ -99,7 +93,6 @@ export async function injectTauriMock(page: Page): Promise<void> {
     }: {
       shortcuts: typeof allShortcuts;
       recs: typeof recommendations;
-      usage: typeof usageData;
       initialTargets: typeof activeTargets;
       schedule: typeof initialSchedule;
       checkinDates: typeof checkinCalendar;
@@ -206,9 +199,6 @@ export async function injectTauriMock(page: Page): Promise<void> {
 
           case "get_recommendations_cmd":
             return recs;
-
-          case "get_usage_cmd":
-            return usage;
 
           case "add_target_cmd": {
             const shortcutId = args?.["shortcutId"] as string | undefined;
@@ -336,7 +326,6 @@ export async function injectTauriMock(page: Page): Promise<void> {
     {
       shortcuts: allShortcuts,
       recs: recommendations,
-      usage: usageData,
       initialTargets: activeTargets,
       schedule: initialSchedule,
       checkinDates: checkinCalendar,
