@@ -138,6 +138,64 @@ Tag intentional sites with ALLOW-CLOCK-RAW or route through &dyn Clock."
   echo "$hits"
 fi
 
+# ---------------------------------------------------------------------------
+# P3 (issue #29): shortcut-data must not flatten sequences/double-taps into a
+# single chord group. Catches two encoding mistakes at the JSON level:
+#   a) duplicate-key chord:  ["Shift","Shift"]  -> should be double_tap
+#   b) known-leader prefix flattened into one group:
+#        Ctrl X | Ctrl H | Alt G | Ctrl C | Shift Semicolon followed by more keys,
+#        or Ctrl W followed by 2+ more keys (vim window prefix).
+# Implemented via node so we can parse JSON safely (no jq dependency).
+# ---------------------------------------------------------------------------
+guard_out=$(node -e '
+const fs = require("fs"), path = require("path");
+const dir = "shortcut-data";
+const violations = [];
+for (const f of fs.readdirSync(dir).filter((n) => n.endsWith(".json"))) {
+  const file = path.join(dir, f);
+  let data;
+  try { data = JSON.parse(fs.readFileSync(file, "utf8")); }
+  catch (e) { console.error(`PARSE-ERROR ${file}: ${e.message}`); process.exitCode = 1; continue; }
+  for (const sc of data.shortcuts || []) {
+    for (const plat of ["windows", "mac"]) {
+      const groups = sc.keys && sc.keys[plat];
+      if (!Array.isArray(groups)) continue;
+      for (const g of groups) {
+        if (!Array.isArray(g)) continue;
+        // a) duplicate-key chord (length 2, both keys identical).
+        if (g.length === 2 && g[0] === g[1]) {
+          violations.push(`${file}:${sc.id} (${plat}) [${g.join(",")}] looks like flattened double-tap`);
+          continue;
+        }
+        // b) known-leader prefix flattened.
+        const a = g[0], b = g[1];
+        const isLeader =
+          (a === "Ctrl" && (b === "X" || b === "H" || b === "C")) ||
+          (a === "Alt"  && b === "G") ||
+          (a === "Shift" && b === "Semicolon");
+        if (g.length > 2 && isLeader) {
+          violations.push(`${file}:${sc.id} (${plat}) [${g.join(",")}] looks like a flattened sequence — should be split into chord groups`);
+          continue;
+        }
+        // Ctrl W only flagged when length > 3 (a real chord like Ctrl+W+anything
+        // does not exist; vim window prefix has the form Ctrl+W then more keys).
+        if (a === "Ctrl" && b === "W" && g.length > 2) {
+          violations.push(`${file}:${sc.id} (${plat}) [${g.join(",")}] looks like a flattened sequence — should be split into chord groups`);
+        }
+      }
+    }
+  }
+}
+for (const v of violations) console.log("MISMATCH: " + v);
+process.exit(violations.length ? 1 : 0);
+' 2>&1)
+guard_status=$?
+if [ "$guard_status" != "0" ]; then
+  fail "P3 (#29) — flattened sequence/double-tap detected in shortcut-data/. \
+New entries must use grouped keys + explicit pattern."
+  echo "$guard_out"
+fi
+
 if [ "$failed" = "0" ]; then
   echo "OK — no regressions detected."
   exit 0

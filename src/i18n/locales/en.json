@@ -145,7 +145,11 @@
     "then": " then ",
     "twice": "twice",
     "sequenceAria": "{{combos}}",
-    "doubleTapAria": "{{key}} twice"
+    "doubleTapAria": "{{key}} twice",
+    "hold": "hold",
+    "holdWithMs": "hold {{ms}}ms",
+    "holdAria": "Hold {{key}}",
+    "holdAriaWithMs": "Hold {{key}} for {{ms}}ms"
   },
   "category": {
     "navigation": "Navigation",

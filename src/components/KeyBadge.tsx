@@ -11,9 +11,11 @@ interface Props {
   // sequence vs chord from group count.
   keys: string[][];
   pattern?: ShortcutPattern;
+  /** Optional hold duration in milliseconds; only meaningful for `hold`. */
+  holdMs?: number;
 }
 
-export function KeyBadge({ keys, pattern }: Props) {
+export function KeyBadge({ keys, pattern, holdMs }: Props) {
   const resolved = pattern ?? inferPattern(keys);
 
   if (resolved === "double_tap") {
@@ -22,7 +24,9 @@ export function KeyBadge({ keys, pattern }: Props) {
   if (resolved === "sequence") {
     return <SequenceRow keys={keys} />;
   }
-  // "chord" and "hold" (Phase 3 will give hold a dedicated row).
+  if (resolved === "hold") {
+    return <HoldRow group={keys[0] ?? []} ms={holdMs} />;
+  }
   return <ChordRow group={keys[0] ?? []} />;
 }
 
@@ -120,7 +124,45 @@ function DoubleTapRow({ keys }: { keys: string[][] }) {
   );
 }
 
-function Keycap({ label }: { label: string }) {
+/** Hold: dashed-border keycap + small `hold` pill (with optional `ms`). */
+function HoldRow({ group, ms }: { group: string[]; ms?: number }) {
+  const { t } = useTranslation();
+  const key = group.join(" ");
+  const ariaKey = ms != null
+    ? t("keys.holdAriaWithMs", { key, ms })
+    : t("keys.holdAria", { key });
+  const pillText = ms != null ? t("keys.holdWithMs", { ms }) : t("keys.hold");
+  return (
+    <span
+      style={{ display: "inline-flex", alignItems: "center" }}
+      aria-label={ariaKey}
+    >
+      {group.map((k, i) => (
+        <Keycap key={`${k}-${i}`} label={k} borderStyle="dashed" />
+      ))}
+      <span
+        aria-hidden="true"
+        style={{
+          display: "inline-block",
+          marginLeft: 6,
+          padding: "1px 6px",
+          borderRadius: 4,
+          background: "rgba(255,255,255,0.04)",
+          border: `1px solid ${SEPARATOR_COLOR}`,
+          color: SEPARATOR_COLOR,
+          fontFamily: KEYCAP_FONT,
+          fontSize: 10,
+          fontWeight: 600,
+          letterSpacing: "0.04em",
+        }}
+      >
+        {pillText}
+      </span>
+    </span>
+  );
+}
+
+function Keycap({ label, borderStyle = "solid" }: { label: string; borderStyle?: "solid" | "dashed" }) {
   const isModifier = MODIFIER_KEYS.has(label);
   return (
     <span
@@ -132,7 +174,7 @@ function Keycap({ label }: { label: string }) {
         height: 22,
         padding: "0 7px",
         background: "var(--surface2)",
-        border: "1px solid var(--border-strong)",
+        border: `1px ${borderStyle} var(--border-strong)`,
         borderRadius: "var(--radius-sm)",
         fontSize: 12,
         fontWeight: 600,

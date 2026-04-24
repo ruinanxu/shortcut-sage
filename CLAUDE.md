@@ -91,30 +91,74 @@ CI (`.github/workflows/checks.yml`) runs the same three plus `tauri build --debu
 
 ## Shortcut Data Schema (important)
 
-`shortcut-data/<app>.json` uses the **per-platform schema**:
+`shortcut-data/<app>.json` uses the **per-platform, grouped-keys schema**.
+`keys.windows` and `keys.mac` are each a list of **chord groups** (`string[][]`):
+the outer list is the sequence of chord steps a user presses in order; the
+inner list is the keys held simultaneously in each step. Single chord = one
+group of N keys; sequence = many groups; double-tap = one group containing
+the key once (renderer doubles it); hold = one group with `pattern: "hold"`.
 
 ```json
 {
-  "app": "chrome",
-  "version": "1.0.0",
+  "app": "demo",
+  "version": "2.1.0",
   "shortcuts": [
     {
-      "id": "chrome-new-tab",
+      "id": "demo-chord",
       "action": "Open New Tab",
       "action_zh": "打开新标签页",
-      "keys": { "windows": ["Ctrl", "T"], "mac": ["Cmd", "T"] },
+      "keys": { "windows": [["Ctrl", "T"]], "mac": [["Cmd", "T"]] },
       "category": "tabs",
       "difficulty": 1,
+      "pattern": "chord",
       "mouse_equivalent": { "description": "...", "detectable": false }
+    },
+    {
+      "id": "demo-sequence",
+      "action": "Save Workspace As",
+      "action_zh": "另存工作区",
+      "keys": {
+        "windows": [["Ctrl", "K"], ["Ctrl", "S"]],
+        "mac":     [["Cmd", "K"],  ["Cmd", "S"]]
+      },
+      "category": "files",
+      "difficulty": 2,
+      "pattern": "sequence"
+    },
+    {
+      "id": "demo-double-tap",
+      "action": "Search Everywhere",
+      "action_zh": "全局搜索",
+      "keys": { "windows": [["Shift"]], "mac": [["Shift"]] },
+      "category": "search",
+      "difficulty": 1,
+      "pattern": "double_tap"
+    },
+    {
+      "id": "demo-hold",
+      "action": "Press-and-hold accent menu",
+      "action_zh": "长按调出重音菜单",
+      "keys": { "windows": [["A"]], "mac": [["A"]] },
+      "category": "editing",
+      "difficulty": 1,
+      "pattern": "hold"
     }
   ]
 }
 ```
 
+**Pattern values:**
+- `chord` — keys pressed simultaneously (one group). Default if `pattern` omitted and a single group is present.
+- `sequence` — chord groups pressed in order, e.g. Emacs `C-x C-f`, Vim `:wq`. Loader infers this when group count > 1, but new entries should set it explicitly.
+- `double_tap` — single key tapped twice in quick succession (e.g. JetBrains double-Shift). Encoded as one group with one key; renderer draws it twice.
+- `hold` — single chord held briefly. Renderer uses dashed keycap + "hold" pill.
+
 **Rules:**
 - `id` is globally unique, prefix `<app>-`
-- `keys` MUST be an object with `windows` and `mac`. Do not use the old flat-array form (loader still accepts it but new data is forbidden)
+- `keys` MUST be an object with `windows` and `mac`, each containing the grouped form (`string[][]`). Do not use the legacy flat-array form (loader still accepts it for migration but new data must be grouped).
 - When adding a new app, list keys for both platforms; don't ship a partial app
+- Set `pattern` explicitly on every new entry — loader inference is a migration aid, not a substitute for declared intent
+- Don't flatten leader sequences (e.g. `C-x C-f`) or double-taps (e.g. `Shift Shift`) into a single chord group; the regression guard in `scripts/check-regressions.sh` will fail CI if you do
 - Schema definition: `src-tauri/src/shortcuts/schema.rs`
 
 ---

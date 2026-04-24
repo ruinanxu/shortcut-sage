@@ -1,6 +1,6 @@
 {
   "app": "emacs",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "shortcuts": [
     {
       "id": "emacs-open-file",
@@ -8,10 +8,12 @@
       "action_zh": "打开文件",
       "keys": {
         "windows": [
-          ["Ctrl", "X", "Ctrl", "F"]
+          ["Ctrl", "X"],
+          ["Ctrl", "F"]
         ],
         "mac": [
-          ["Ctrl", "X", "Ctrl", "F"]
+          ["Ctrl", "X"],
+          ["Ctrl", "F"]
         ]
       },
       "category": "files",
@@ -19,7 +21,8 @@
       "mouse_equivalent": {
         "description": "File > Open File",
         "detectable": false
-      }
+      },
+      "pattern": "sequence"
     },
     {
       "id": "emacs-save-file",
@@ -27,10 +30,12 @@
       "action_zh": "保存文件",
       "keys": {
         "windows": [
-          ["Ctrl", "X", "Ctrl", "S"]
+          ["Ctrl", "X"],
+          ["Ctrl", "S"]
         ],
         "mac": [
-          ["Ctrl", "X", "Ctrl", "S"]
+          ["Ctrl", "X"],
+          ["Ctrl", "S"]
         ]
       },
       "category": "files",
@@ -38,7 +43,8 @@
       "mouse_equivalent": {
         "description": "File > Save",
         "detectable": false
-      }
+      },
+      "pattern": "sequence"
     },
     {
       "id": "emacs-save-as",
@@ -46,10 +52,12 @@
       "action_zh": "另存为",
       "keys": {
         "windows": [
-          ["Ctrl", "X", "Ctrl", "W"]
+          ["Ctrl", "X"],
+          ["Ctrl", "W"]
         ],
         "mac": [
-          ["Ctrl", "X", "Ctrl", "W"]
+          ["Ctrl", "X"],
+          ["Ctrl", "W"]
         ]
       },
       "category": "files",
@@ -57,7 +65,8 @@
       "mouse_equivalent": {
         "description": "File > Save As",
         "detectable": false
-      }
+      },
+      "pattern": "sequence"
     },
     {
       "id": "emacs-quit",
@@ -65,10 +74,12 @@
       "action_zh": "退出 Emacs",
       "keys": {
         "windows": [
-          ["Ctrl", "X", "Ctrl", "C"]
+          ["Ctrl", "X"],
+          ["Ctrl", "C"]
         ],
         "mac": [
-          ["Ctrl", "X", "Ctrl", "C"]
+          ["Ctrl", "X"],
+          ["Ctrl", "C"]
         ]
       },
       "category": "files",
@@ -76,7 +87,8 @@
       "mouse_equivalent": {
         "description": "File > Quit",
         "detectable": false
-      }
+      },
+      "pattern": "sequence"
     },
     {
       "id": "emacs-execute-command",
@@ -426,10 +438,12 @@
       "action_zh": "撤销",
       "keys": {
         "windows": [
-          ["Ctrl", "X", "U"]
+          ["Ctrl", "X"],
+          ["U"]
         ],
         "mac": [
-          ["Ctrl", "X", "U"]
+          ["Ctrl", "X"],
+          ["U"]
         ]
       },
       "category": "editing",
@@ -437,7 +451,8 @@
       "mouse_equivalent": {
         "description": "Edit > Undo",
         "detectable": false
-      }
+      },
+      "pattern": "sequence"
     },
     {
       "id": "emacs-undo-alt",
@@ -597,10 +612,12 @@
       "action_zh": "列出所有缓冲区",
       "keys": {
         "windows": [
-          ["Ctrl", "X", "Ctrl", "B"]
+          ["Ctrl", "X"],
+          ["Ctrl", "B"]
         ],
         "mac": [
-          ["Ctrl", "X", "Ctrl", "B"]
+          ["Ctrl", "X"],
+          ["Ctrl", "B"]
         ]
       },
       "category": "buffers",
@@ -608,7 +625,8 @@
       "mouse_equivalent": {
         "description": "Buffers menu",
         "detectable": false
-      }
+      },
+      "pattern": "sequence"
     },
     {
       "id": "emacs-switch-buffer",
@@ -616,10 +634,12 @@
       "action_zh": "切换缓冲区",
       "keys": {
         "windows": [
-          ["Ctrl", "X", "B"]
+          ["Ctrl", "X"],
+          ["B"]
         ],
         "mac": [
-          ["Ctrl", "X", "B"]
+          ["Ctrl", "X"],
+          ["B"]
         ]
       },
       "category": "buffers",
@@ -627,7 +647,8 @@
       "mouse_equivalent": {
         "description": "Buffers menu > select",
         "detectable": false
-      }
+      },
+      "pattern": "sequence"
     },
     {
       "id": "emacs-kill-buffer",
@@ -635,10 +656,12 @@
       "action_zh": "关闭当前缓冲区",
       "keys": {
         "windows": [
-          ["Ctrl", "X", "K"]
+          ["Ctrl", "X"],
+          ["K"]
         ],
         "mac": [
-          ["Ctrl", "X", "K"]
+          ["Ctrl", "X"],
+          ["K"]
         ]
       },
       "category": "buffers",
@@ -646,7 +669,8 @@
       "mouse_equivalent": {
         "description": "Close tab/window",
         "detectable": false
-      }
+      },
+      "pattern": "sequence"
     },
     {
       "id": "emacs-split-window-vertical",
@@ -654,10 +678,12 @@
       "action_zh": "垂直分割窗口",
       "keys": {
         "windows": [
-          ["Ctrl", "X", "2"]
+          ["Ctrl", "X"],
+          ["2"]
         ],
         "mac": [
-          ["Ctrl", "X", "2"]
+          ["Ctrl", "X"],
+          ["2"]
         ]
       },
       "category": "windows",
@@ -665,7 +691,8 @@
       "mouse_equivalent": {
         "description": "Drag window border",
         "detectable": false
-      }
+      },
+      "pattern": "sequence"
     },
     {
       "id": "emacs-split-window-horizontal",
@@ -673,10 +700,12 @@
       "action_zh": "水平分割窗口",
       "keys": {
         "windows": [
-          ["Ctrl", "X", "3"]
+          ["Ctrl", "X"],
+          ["3"]
         ],
         "mac": [
-          ["Ctrl", "X", "3"]
+          ["Ctrl", "X"],
+          ["3"]
         ]
       },
       "category": "windows",
@@ -684,7 +713,8 @@
       "mouse_equivalent": {
         "description": "Drag window border",
         "detectable": false
-      }
+      },
+      "pattern": "sequence"
     },
     {
       "id": "emacs-delete-other-windows",
@@ -692,10 +722,12 @@
       "action_zh": "关闭其他窗口（最大化）",
       "keys": {
         "windows": [
-          ["Ctrl", "X", "1"]
+          ["Ctrl", "X"],
+          ["1"]
         ],
         "mac": [
-          ["Ctrl", "X", "1"]
+          ["Ctrl", "X"],
+          ["1"]
         ]
       },
       "category": "windows",
@@ -703,7 +735,8 @@
       "mouse_equivalent": {
         "description": "Maximize window",
         "detectable": false
-      }
+      },
+      "pattern": "sequence"
     },
     {
       "id": "emacs-other-window",
@@ -711,10 +744,12 @@
       "action_zh": "切换到其他窗口",
       "keys": {
         "windows": [
-          ["Ctrl", "X", "O"]
+          ["Ctrl", "X"],
+          ["O"]
         ],
         "mac": [
-          ["Ctrl", "X", "O"]
+          ["Ctrl", "X"],
+          ["O"]
         ]
       },
       "category": "windows",
@@ -722,7 +757,8 @@
       "mouse_equivalent": {
         "description": "Click on other window",
         "detectable": false
-      }
+      },
+      "pattern": "sequence"
     },
     {
       "id": "emacs-help-key",
@@ -730,10 +766,12 @@
       "action_zh": "帮助（描述按键）",
       "keys": {
         "windows": [
-          ["Ctrl", "H", "K"]
+          ["Ctrl", "H"],
+          ["K"]
         ],
         "mac": [
-          ["Ctrl", "H", "K"]
+          ["Ctrl", "H"],
+          ["K"]
         ]
       },
       "category": "help",
@@ -741,7 +779,8 @@
       "mouse_equivalent": {
         "description": "Help menu",
         "detectable": false
-      }
+      },
+      "pattern": "sequence"
     },
     {
       "id": "emacs-help-function",
@@ -749,10 +788,12 @@
       "action_zh": "描述函数",
       "keys": {
         "windows": [
-          ["Ctrl", "H", "F"]
+          ["Ctrl", "H"],
+          ["F"]
         ],
         "mac": [
-          ["Ctrl", "H", "F"]
+          ["Ctrl", "H"],
+          ["F"]
         ]
       },
       "category": "help",
@@ -760,7 +801,8 @@
       "mouse_equivalent": {
         "description": "Help menu",
         "detectable": false
-      }
+      },
+      "pattern": "sequence"
     },
     {
       "id": "emacs-help-variable",
@@ -768,10 +810,12 @@
       "action_zh": "描述变量",
       "keys": {
         "windows": [
-          ["Ctrl", "H", "V"]
+          ["Ctrl", "H"],
+          ["V"]
         ],
         "mac": [
-          ["Ctrl", "H", "V"]
+          ["Ctrl", "H"],
+          ["V"]
         ]
       },
       "category": "help",
@@ -779,7 +823,8 @@
       "mouse_equivalent": {
         "description": "Help menu",
         "detectable": false
-      }
+      },
+      "pattern": "sequence"
     },
     {
       "id": "emacs-universal-argument",
@@ -844,10 +889,12 @@
       "action_zh": "跳转到指定行号",
       "keys": {
         "windows": [
-          ["Alt", "G", "G"]
+          ["Alt", "G"],
+          ["G"]
         ],
         "mac": [
-          ["Alt", "G", "G"]
+          ["Alt", "G"],
+          ["G"]
         ]
       },
       "category": "navigation",
@@ -855,7 +902,8 @@
       "mouse_equivalent": {
         "description": "None",
         "detectable": false
-      }
+      },
+      "pattern": "sequence"
     },
     {
       "id": "emacs-indent-region",
@@ -863,10 +911,10 @@
       "action_zh": "缩进选区",
       "keys": {
         "windows": [
-          ["Ctrl", "M", "\\"]
+          ["Ctrl", "Alt", "\\"]
         ],
         "mac": [
-          ["Ctrl", "M", "\\"]
+          ["Ctrl", "Alt", "\\"]
         ]
       },
       "category": "editing",

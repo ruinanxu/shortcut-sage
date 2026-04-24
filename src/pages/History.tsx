@@ -165,7 +165,8 @@ function KeyChips({ keys, pattern }: { keys: string[][]; pattern: import("../typ
     );
   }
 
-  // chord (and hold fallback)
+  // chord (and hold fallback — no hold-using shortcut data exists today;
+  // revisit when first hold app lands).
   return (
     <span className="drill-keys" aria-label={t("history.drillKeysAria")}>
       {(keys[0] ?? []).map((k, i) => (
