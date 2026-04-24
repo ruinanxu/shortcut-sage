@@ -392,8 +392,13 @@ pub fn longest_streak(conn: &Connection) -> Result<i64> {
     Ok(longest)
 }
 
-/// Returns the total number of distinct calendar days the user has checked in
-/// at least one shortcut. Independent of schedule completeness.
+/// Returns the total number of distinct local calendar days the user has
+/// checked in at least one shortcut. Independent of schedule completeness.
+///
+/// `record_checkin` writes `clock.now()` (local) as a naive ISO string with no
+/// `Z` suffix, so SQLite's `date()` returns the local date directly. Do NOT
+/// add the `localtime` modifier here — it would re-interpret naive strings as
+/// UTC and shift early-morning checkins to the previous day.
 pub fn total_checkin_days(conn: &Connection) -> Result<i64> {
     conn.query_row(
         "SELECT COUNT(DISTINCT date(checked_at)) FROM checkins",

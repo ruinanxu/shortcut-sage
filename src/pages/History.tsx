@@ -1,19 +1,37 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { invoke } from "@tauri-apps/api/core";
+import { listen } from "@tauri-apps/api/event";
 import { useTranslation } from "react-i18next";
 import { useTargets } from "../hooks/useTargets";
 import type { StreakStats } from "../types";
 import "./History.css";
 
+const REFRESH_EVENTS = ["checkin:recorded", "schedule:updated", "day:rolled"] as const;
+
+function useRefreshOnEvents(reload: () => void) {
+  useEffect(() => {
+    let cancelled = false;
+    const unlisteners: Array<() => void> = [];
+    for (const ev of REFRESH_EVENTS) {
+      listen(ev, () => { if (!cancelled) reload(); })
+        .then((fn) => { if (cancelled) fn(); else unlisteners.push(fn); });
+    }
+    return () => { cancelled = true; for (const u of unlisteners) u(); };
+  }, [reload]);
+}
+
 function StreakHero() {
   const { t } = useTranslation();
   const [stats, setStats] = useState<StreakStats>({ current: 0, longest: 0, total_days: 0 });
 
-  useEffect(() => {
+  const reload = useCallback(() => {
     invoke<StreakStats>("get_streak_stats_cmd")
       .then(setStats)
       .catch((e) => console.error("get_streak_stats_cmd failed:", e));
   }, []);
+
+  useEffect(() => { reload(); }, [reload]);
+  useRefreshOnEvents(reload);
 
   const items: Array<{ label: string; value: number }> = [
     { label: t("history.streakCurrent"), value: stats.current },
@@ -40,11 +58,14 @@ function CheckinCalendar() {
   const { t } = useTranslation();
   const [checkedDates, setCheckedDates] = useState<Set<string>>(new Set());
 
-  useEffect(() => {
+  const reload = useCallback(() => {
     invoke<string[]>("get_checkin_calendar_cmd")
       .then((dates) => setCheckedDates(new Set(dates)))
       .catch((e) => console.error("get_checkin_calendar_cmd failed:", e));
   }, []);
+
+  useEffect(() => { reload(); }, [reload]);
+  useRefreshOnEvents(reload);
 
   const localDate = (d: Date) =>
     `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
