@@ -5,7 +5,7 @@
 <h1 align="center">Shortcut Sage</h1>
 
 <p align="center">
-  <strong>Build muscle memory for the keyboard shortcuts you already wish you used —<br>one tiny daily practice goal at a time.</strong>
+  <strong>A quiet HUD that turns shortcuts you know into shortcuts you use.</strong>
 </p>
 
 <p align="center">
@@ -37,6 +37,15 @@ Streaks build, muscle memory follows.
 > **Status:** alpha (v0.1.x). Single maintainer, breaking DB changes
 > possible between minor versions. Issues and PRs welcome.
 
+## Who this is for
+
+**✅ Built for** — keyboard-heavy desktop-tool power users (Windows + VS Code,
+JetBrains, Vim, etc.) who already know shortcuts exist but never quite
+internalize them.
+
+**❌ Not for** — people who want cloud sync, leaderboards, or auto-detection
+of which shortcuts you used.
+
 ## Features
 
 <p align="center">
@@ -58,19 +67,22 @@ Pre-built installers are published on the [**Releases**](../../releases) page.
 | OS | File |
 |---|---|
 | Windows 10/11 | `Shortcut.Sage_x.y.z_x64-setup.exe` or `.msi` |
-| macOS (universal) | `Shortcut.Sage_x.y.z_universal.dmg` |
+| macOS (universal)¹ | `Shortcut.Sage_x.y.z_universal.dmg` |
 | Linux | `.AppImage` or `.deb` |
 
-<details>
-<summary><strong>First launch — binaries are unsigned</strong></summary>
+¹ macOS builds ship but aren't daily-driven by the maintainer — Mac
+[bug reports](../../issues/new?template=bug_report.yml) are explicitly wanted.
 
-Code signing is on the post-v0.1 todo list. Until then:
+### First launch — binaries are unsigned
+
+Code signing is on the post-v0.1 todo list (the certs cost more than
+the project earns). Until then, expect a one-time scary dialog:
 
 **Windows** — Defender SmartScreen will block the unknown publisher.
 Click **More info → Run anyway**.
 
-**macOS** — Gatekeeper will refuse to open the app. Run once after
-dragging it into Applications:
+**macOS** — Gatekeeper will refuse to open the app. After dragging it
+into Applications, run once:
 
 ```bash
 xattr -cr "/Applications/Shortcut Sage.app"
@@ -78,14 +90,6 @@ xattr -cr "/Applications/Shortcut Sage.app"
 
 **Linux** — `.AppImage` needs `chmod +x` first. `.deb` works with
 `apt install ./Shortcut.Sage_*.deb`.
-
-</details>
-
-> [!TIP]
-> **macOS users:** the build is shipped, but the maintainer doesn't
-> daily-drive a Mac yet. If something is broken, please
-> [file an issue](../../issues/new?template=bug_report.yml) — Mac
-> reports are explicitly wanted.
 
 ## Privacy
 
@@ -99,21 +103,13 @@ Shortcut Sage is **not** a cheat-sheet app or a keylogger-style tracker.
 
 If any of this changes, it will be in the changelog and require opt-in.
 
-## Who this is for
-
-**✅ Built for** — keyboard-heavy desktop-tool power users (Windows + VS Code,
-JetBrains, Vim, etc.) who already know shortcuts exist but never quite
-internalize them.
-
-**❌ Not for** — people who want cloud sync, gamification / leaderboards,
-or a tool that *automatically* detects which shortcuts you used (that would
-require the global keyboard hook this project explicitly refuses).
-
 ## Contributing
 
-The single highest-leverage contribution is **adding a new app's shortcut data** —
-drop a `<app>.json` in [`shortcut-data/`](shortcut-data/) following the schema
-used by `chrome.json`, source from the vendor's official docs, and open a PR.
+Know an app's shortcuts cold? A 30-minute PR adding `<app>.json` ships
+that knowledge to every user on the next release. Apps high on the
+wishlist: **Figma, Linear, Xcode, Sublime Text**. Drop a JSON in
+[`shortcut-data/`](shortcut-data/) following the schema used by
+`chrome.json`, source from the vendor's official docs, open a PR.
 
 Full setup, test commands, schema rules, and PR conventions are in
 [**CONTRIBUTING.md**](CONTRIBUTING.md). Security reports go through
@@ -122,8 +118,6 @@ Full setup, test commands, schema rules, and PR conventions are in
 ## Tech stack
 
 [Tauri 2](https://v2.tauri.app/) (Rust backend, system tray) · React 18 · TypeScript · Vite · SQLite via `rusqlite`
-
-No global keyboard hook · No accessibility permissions · No native cloud SDKs
 
 ## License
 
