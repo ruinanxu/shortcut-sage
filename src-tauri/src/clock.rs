@@ -18,24 +18,27 @@ impl Clock for SystemClock {
 
 #[cfg(test)]
 pub struct MockClock {
-    pub date: NaiveDate,
+    date: std::sync::Mutex<NaiveDate>,
 }
 
 #[cfg(test)]
 impl MockClock {
     pub fn new(date: NaiveDate) -> Self {
-        Self { date }
+        Self { date: std::sync::Mutex::new(date) }
+    }
+    pub fn set(&self, date: NaiveDate) {
+        *self.date.lock().unwrap() = date;
     }
 }
 
 #[cfg(test)]
 impl Clock for MockClock {
     fn today(&self) -> NaiveDate {
-        self.date
+        *self.date.lock().unwrap()
     }
     fn now(&self) -> DateTime<Local> {
-        self.date
-            .and_hms_opt(0, 0, 0)
+        let d = *self.date.lock().unwrap();
+        d.and_hms_opt(0, 0, 0)
             .unwrap()
             .and_local_timezone(Local)
             .unwrap()

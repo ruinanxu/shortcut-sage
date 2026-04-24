@@ -4,6 +4,7 @@ pub mod shortcuts;
 pub mod recommendation;
 pub mod notification;
 pub mod clock;
+pub mod day_rollover;
 
 use std::sync::{Arc, Mutex};
 use rusqlite::Connection;
