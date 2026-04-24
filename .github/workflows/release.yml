@@ -7,7 +7,33 @@ on:
   workflow_dispatch:
 
 jobs:
+  # Re-run the essential checks against the tagged commit before producing
+  # binaries. push:tag does not trigger checks.yml, so without this gate a
+  # broken master would still publish a draft release.
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 20
+          cache: pnpm
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm check:regressions
+      - run: pnpm exec tsc --noEmit
+      - run: pnpm test:unit
+      - run: cargo fmt --all --manifest-path src-tauri/Cargo.toml -- --check
+      - run: cargo test --manifest-path src-tauri/Cargo.toml --lib
+
   build:
+    needs: verify
     permissions:
       contents: write
     strategy:
