@@ -48,16 +48,27 @@ of which shortcuts you used.
 
 ## Features
 
+Shortcut Sage has two surfaces: a **HUD** that lives on your screen
+all day, and a **Dashboard** you open occasionally to set up and review.
+
+### 🪟 HUD — the daily driver
+
+| | |
+|:---:|---|
+| **Always-on-top widget** | ~320px, sits in a screen corner. Shows today's targets, one tap to **Check in** after each rep. Closeable to tray; reopens instantly. |
+
+### 🗂 Dashboard — setup & review
+
 <p align="center">
   <img src="docs/screenshots/today.png" alt="Today page" width="270" />&nbsp;&nbsp;
   <img src="docs/screenshots/library.png" alt="Library page" width="270" />&nbsp;&nbsp;
   <img src="docs/screenshots/history.png" alt="History page" width="270" />
 </p>
 
-| Feature | Description |
+| Tab | Description |
 |:---:|---|
-| **☀️ Today** | Your daily dashboard — see today's practice shortcuts, tap **Check in** after each rep, and track your streak. |
-| **🎯 My Targets** | Manage the shortcuts you're actively practicing — add, archive, or swap targets any time. |
+| **☀️ Today** | Same shortcuts as the HUD, with full check-in log and streak detail. |
+| **🎯 My Targets** | Add, archive, or swap the shortcuts you're practicing. |
 | **📚 Library** | 15 apps' worth of curated shortcuts (VS Code, Chrome, Notion, Slack, Vim, Emacs, Excel, Word, JetBrains, PowerShell, Windows Terminal, Terminal.app, Obsidian, and Windows & macOS system). All sourced from official vendor docs — see [`shortcut-data/`](shortcut-data/). |
 | **📈 History** | Streak hero (current / total / longest), 30-day calendar with three states (none / partial / full), and a per-day drill-down showing exactly which shortcuts you practiced and when. |
 | **⚙️ Settings** | Configure default app, schedule strategy, language, and other preferences. |
