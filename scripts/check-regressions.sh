@@ -121,14 +121,12 @@ fi
 # Allowed sites tag the line with ALLOW-CLOCK-RAW (test ground-truth assertions
 # against SQL datetime('now'), or sanity imports).
 # ---------------------------------------------------------------------------
-for f in src-tauri/src/db/usage.rs; do
-  hits=$(grep -nE 'Local::now\(\)|Utc::now\(\)' "$f" 2>/dev/null \
-         | grep -v 'ALLOW-CLOCK-RAW' || true)
-  if [ -n "$hits" ]; then
-    fail "P2 — $f calls chrono Local::now()/Utc::now() directly. Use clock: &dyn Clock instead."
-    echo "$hits"
-  fi
-done
+hits=$(grep -nE 'Local::now\(\)|Utc::now\(\)' src-tauri/src/db/usage.rs 2>/dev/null \
+       | grep -v 'ALLOW-CLOCK-RAW' || true)
+if [ -n "$hits" ]; then
+  fail "P2 — src-tauri/src/db/usage.rs calls chrono Local::now()/Utc::now() directly. Use clock: &dyn Clock instead."
+  echo "$hits"
+fi
 
 # targets.rs: archive sites are tagged ALLOW-CLOCK-RAW (SQL datetime('now')
 # ground-truth assertions in tests).

@@ -739,10 +739,12 @@ fn set_hud_pinned(
 pub fn run() {
     tauri::Builder::default()
         .plugin(tauri_plugin_single_instance::init(|app, _argv, _cwd| {
-            // Second instance launched → focus the existing main window and exit.
+            // Second instance launched → restore + focus the existing main window and exit.
+            // Unminimize before show: on Windows, set_focus on a still-minimized
+            // window can leave it visually minimized.
             if let Some(win) = app.get_webview_window("main") {
-                let _ = win.show();
                 let _ = win.unminimize();
+                let _ = win.show();
                 let _ = win.set_focus();
             }
         }))
