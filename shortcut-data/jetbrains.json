@@ -1,6 +1,6 @@
 {
   "app": "jetbrains",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "shortcuts": [
     {
       "id": "jetbrains-search-everywhere",
@@ -8,14 +8,15 @@
       "action_zh": "全局搜索",
       "keys": {
         "windows": [
-          ["Shift", "Shift"]
+          ["Shift"]
         ],
         "mac": [
-          ["Shift", "Shift"]
+          ["Shift"]
         ]
       },
       "category": "search",
-      "difficulty": 1
+      "difficulty": 1,
+      "pattern": "double_tap"
     },
     {
       "id": "jetbrains-find-action",

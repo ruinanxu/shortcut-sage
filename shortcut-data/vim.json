@@ -1,6 +1,6 @@
 {
   "app": "vim",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "shortcuts": [
     {
       "id": "vim-insert-before",
@@ -388,10 +388,12 @@
       "action_zh": "跳到文件开头",
       "keys": {
         "windows": [
-          ["G", "G"]
+          ["G"],
+          ["G"]
         ],
         "mac": [
-          ["G", "G"]
+          ["G"],
+          ["G"]
         ]
       },
       "category": "navigation",
@@ -399,7 +401,8 @@
       "mouse_equivalent": {
         "description": "Scroll to top",
         "detectable": false
-      }
+      },
+      "pattern": "sequence"
     },
     {
       "id": "vim-file-end",
@@ -540,10 +543,12 @@
       "action_zh": "删除整行",
       "keys": {
         "windows": [
-          ["D", "D"]
+          ["D"],
+          ["D"]
         ],
         "mac": [
-          ["D", "D"]
+          ["D"],
+          ["D"]
         ]
       },
       "category": "editing",
@@ -551,7 +556,8 @@
       "mouse_equivalent": {
         "description": "No direct mouse equivalent",
         "detectable": false
-      }
+      },
+      "pattern": "sequence"
     },
     {
       "id": "vim-delete-word",
@@ -559,10 +565,12 @@
       "action_zh": "删除单词",
       "keys": {
         "windows": [
-          ["D", "W"]
+          ["D"],
+          ["W"]
         ],
         "mac": [
-          ["D", "W"]
+          ["D"],
+          ["W"]
         ]
       },
       "category": "editing",
@@ -570,7 +578,8 @@
       "mouse_equivalent": {
         "description": "No direct mouse equivalent",
         "detectable": false
-      }
+      },
+      "pattern": "sequence"
     },
     {
       "id": "vim-delete-to-line-end",
@@ -597,10 +606,12 @@
       "action_zh": "替换单词",
       "keys": {
         "windows": [
-          ["C", "W"]
+          ["C"],
+          ["W"]
         ],
         "mac": [
-          ["C", "W"]
+          ["C"],
+          ["W"]
         ]
       },
       "category": "editing",
@@ -608,7 +619,8 @@
       "mouse_equivalent": {
         "description": "No direct mouse equivalent",
         "detectable": false
-      }
+      },
+      "pattern": "sequence"
     },
     {
       "id": "vim-change-line",
@@ -616,10 +628,12 @@
       "action_zh": "替换整行",
       "keys": {
         "windows": [
-          ["C", "C"]
+          ["C"],
+          ["C"]
         ],
         "mac": [
-          ["C", "C"]
+          ["C"],
+          ["C"]
         ]
       },
       "category": "editing",
@@ -627,7 +641,8 @@
       "mouse_equivalent": {
         "description": "No direct mouse equivalent",
         "detectable": false
-      }
+      },
+      "pattern": "sequence"
     },
     {
       "id": "vim-change-to-line-end",
@@ -673,10 +688,12 @@
       "action_zh": "复制整行",
       "keys": {
         "windows": [
-          ["Y", "Y"]
+          ["Y"],
+          ["Y"]
         ],
         "mac": [
-          ["Y", "Y"]
+          ["Y"],
+          ["Y"]
         ]
       },
       "category": "editing",
@@ -684,7 +701,8 @@
       "mouse_equivalent": {
         "description": "No direct mouse equivalent",
         "detectable": false
-      }
+      },
+      "pattern": "sequence"
     },
     {
       "id": "vim-yank-word",
@@ -692,10 +710,12 @@
       "action_zh": "复制单词",
       "keys": {
         "windows": [
-          ["Y", "W"]
+          ["Y"],
+          ["W"]
         ],
         "mac": [
-          ["Y", "W"]
+          ["Y"],
+          ["W"]
         ]
       },
       "category": "editing",
@@ -703,7 +723,8 @@
       "mouse_equivalent": {
         "description": "No direct mouse equivalent",
         "detectable": false
-      }
+      },
+      "pattern": "sequence"
     },
     {
       "id": "vim-paste-after",
@@ -958,10 +979,12 @@
       "action_zh": "当前行替换",
       "keys": {
         "windows": [
-          ["Shift", "Semicolon", "S"]
+          ["Shift", "Semicolon"],
+          ["S"]
         ],
         "mac": [
-          ["Shift", "Semicolon", "S"]
+          ["Shift", "Semicolon"],
+          ["S"]
         ]
       },
       "category": "search",
@@ -969,7 +992,8 @@
       "mouse_equivalent": {
         "description": "No direct mouse equivalent",
         "detectable": false
-      }
+      },
+      "pattern": "sequence"
     },
     {
       "id": "vim-substitute-all",
@@ -977,10 +1001,14 @@
       "action_zh": "全文替换",
       "keys": {
         "windows": [
-          ["Shift", "Semicolon", "Shift", "5", "S"]
+          ["Shift", "Semicolon"],
+          ["Shift", "5"],
+          ["S"]
         ],
         "mac": [
-          ["Shift", "Semicolon", "Shift", "5", "S"]
+          ["Shift", "Semicolon"],
+          ["Shift", "5"],
+          ["S"]
         ]
       },
       "category": "search",
@@ -988,7 +1016,8 @@
       "mouse_equivalent": {
         "description": "No direct mouse equivalent",
         "detectable": false
-      }
+      },
+      "pattern": "sequence"
     },
     {
       "id": "vim-save",
@@ -996,10 +1025,12 @@
       "action_zh": "保存文件",
       "keys": {
         "windows": [
-          ["Shift", "Semicolon", "W"]
+          ["Shift", "Semicolon"],
+          ["W"]
         ],
         "mac": [
-          ["Shift", "Semicolon", "W"]
+          ["Shift", "Semicolon"],
+          ["W"]
         ]
       },
       "category": "file",
@@ -1007,7 +1038,8 @@
       "mouse_equivalent": {
         "description": "No direct mouse equivalent",
         "detectable": false
-      }
+      },
+      "pattern": "sequence"
     },
     {
       "id": "vim-quit",
@@ -1015,10 +1047,12 @@
       "action_zh": "退出",
       "keys": {
         "windows": [
-          ["Shift", "Semicolon", "Q"]
+          ["Shift", "Semicolon"],
+          ["Q"]
         ],
         "mac": [
-          ["Shift", "Semicolon", "Q"]
+          ["Shift", "Semicolon"],
+          ["Q"]
         ]
       },
       "category": "file",
@@ -1026,7 +1060,8 @@
       "mouse_equivalent": {
         "description": "No direct mouse equivalent",
         "detectable": false
-      }
+      },
+      "pattern": "sequence"
     },
     {
       "id": "vim-save-quit",
@@ -1034,10 +1069,14 @@
       "action_zh": "保存并退出",
       "keys": {
         "windows": [
-          ["Shift", "Semicolon", "W", "Q"]
+          ["Shift", "Semicolon"],
+          ["W"],
+          ["Q"]
         ],
         "mac": [
-          ["Shift", "Semicolon", "W", "Q"]
+          ["Shift", "Semicolon"],
+          ["W"],
+          ["Q"]
         ]
       },
       "category": "file",
@@ -1045,7 +1084,8 @@
       "mouse_equivalent": {
         "description": "No direct mouse equivalent",
         "detectable": false
-      }
+      },
+      "pattern": "sequence"
     },
     {
       "id": "vim-quit-force",
@@ -1053,10 +1093,14 @@
       "action_zh": "强制退出不保存",
       "keys": {
         "windows": [
-          ["Shift", "Semicolon", "Q", "Shift", "1"]
+          ["Shift", "Semicolon"],
+          ["Q"],
+          ["Shift", "1"]
         ],
         "mac": [
-          ["Shift", "Semicolon", "Q", "Shift", "1"]
+          ["Shift", "Semicolon"],
+          ["Q"],
+          ["Shift", "1"]
         ]
       },
       "category": "file",
@@ -1064,7 +1108,8 @@
       "mouse_equivalent": {
         "description": "No direct mouse equivalent",
         "detectable": false
-      }
+      },
+      "pattern": "sequence"
     },
     {
       "id": "vim-split-horizontal",
@@ -1072,10 +1117,14 @@
       "action_zh": "水平分屏",
       "keys": {
         "windows": [
-          ["Shift", "Semicolon", "S", "P"]
+          ["Shift", "Semicolon"],
+          ["S"],
+          ["P"]
         ],
         "mac": [
-          ["Shift", "Semicolon", "S", "P"]
+          ["Shift", "Semicolon"],
+          ["S"],
+          ["P"]
         ]
       },
       "category": "window",
@@ -1083,7 +1132,8 @@
       "mouse_equivalent": {
         "description": "No direct mouse equivalent",
         "detectable": false
-      }
+      },
+      "pattern": "sequence"
     },
     {
       "id": "vim-split-vertical",
@@ -1091,10 +1141,14 @@
       "action_zh": "垂直分屏",
       "keys": {
         "windows": [
-          ["Shift", "Semicolon", "V", "S"]
+          ["Shift", "Semicolon"],
+          ["V"],
+          ["S"]
         ],
         "mac": [
-          ["Shift", "Semicolon", "V", "S"]
+          ["Shift", "Semicolon"],
+          ["V"],
+          ["S"]
         ]
       },
       "category": "window",
@@ -1102,7 +1156,8 @@
       "mouse_equivalent": {
         "description": "No direct mouse equivalent",
         "detectable": false
-      }
+      },
+      "pattern": "sequence"
     },
     {
       "id": "vim-window-switch",
@@ -1110,10 +1165,12 @@
       "action_zh": "切换分屏窗口",
       "keys": {
         "windows": [
-          ["Ctrl", "W", "W"]
+          ["Ctrl", "W"],
+          ["W"]
         ],
         "mac": [
-          ["Ctrl", "W", "W"]
+          ["Ctrl", "W"],
+          ["W"]
         ]
       },
       "category": "window",
@@ -1121,7 +1178,8 @@
       "mouse_equivalent": {
         "description": "Click target window",
         "detectable": false
-      }
+      },
+      "pattern": "sequence"
     },
     {
       "id": "vim-window-close",
@@ -1129,10 +1187,12 @@
       "action_zh": "关闭分屏窗口",
       "keys": {
         "windows": [
-          ["Ctrl", "W", "Q"]
+          ["Ctrl", "W"],
+          ["Q"]
         ],
         "mac": [
-          ["Ctrl", "W", "Q"]
+          ["Ctrl", "W"],
+          ["Q"]
         ]
       },
       "category": "window",
@@ -1140,7 +1200,8 @@
       "mouse_equivalent": {
         "description": "No direct mouse equivalent",
         "detectable": false
-      }
+      },
+      "pattern": "sequence"
     },
     {
       "id": "vim-tab-new",
@@ -1148,10 +1209,22 @@
       "action_zh": "新建标签",
       "keys": {
         "windows": [
-          ["Shift", "Semicolon", "T", "A", "B", "N", "E", "W"]
+          ["Shift", "Semicolon"],
+          ["T"],
+          ["A"],
+          ["B"],
+          ["N"],
+          ["E"],
+          ["W"]
         ],
         "mac": [
-          ["Shift", "Semicolon", "T", "A", "B", "N", "E", "W"]
+          ["Shift", "Semicolon"],
+          ["T"],
+          ["A"],
+          ["B"],
+          ["N"],
+          ["E"],
+          ["W"]
         ]
       },
       "category": "window",
@@ -1159,7 +1232,8 @@
       "mouse_equivalent": {
         "description": "No direct mouse equivalent",
         "detectable": false
-      }
+      },
+      "pattern": "sequence"
     },
     {
       "id": "vim-tab-next",
@@ -1167,10 +1241,12 @@
       "action_zh": "下一个标签",
       "keys": {
         "windows": [
-          ["G", "T"]
+          ["G"],
+          ["T"]
         ],
         "mac": [
-          ["G", "T"]
+          ["G"],
+          ["T"]
         ]
       },
       "category": "window",
@@ -1178,7 +1254,8 @@
       "mouse_equivalent": {
         "description": "Click on tab",
         "detectable": false
-      }
+      },
+      "pattern": "sequence"
     },
     {
       "id": "vim-tab-prev",
@@ -1186,10 +1263,12 @@
       "action_zh": "上一个标签",
       "keys": {
         "windows": [
-          ["G", "Shift", "T"]
+          ["G"],
+          ["Shift", "T"]
         ],
         "mac": [
-          ["G", "Shift", "T"]
+          ["G"],
+          ["Shift", "T"]
         ]
       },
       "category": "window",
@@ -1197,7 +1276,8 @@
       "mouse_equivalent": {
         "description": "Click on tab",
         "detectable": false
-      }
+      },
+      "pattern": "sequence"
     },
     {
       "id": "vim-mark-set",

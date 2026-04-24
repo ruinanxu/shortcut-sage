@@ -145,7 +145,11 @@
     "then": " 然后 ",
     "twice": "两次",
     "sequenceAria": "{{combos}}",
-    "doubleTapAria": "{{key}} 两次"
+    "doubleTapAria": "{{key}} 两次",
+    "hold": "长按",
+    "holdWithMs": "长按 {{ms}}ms",
+    "holdAria": "长按 {{key}}",
+    "holdAriaWithMs": "长按 {{key}} {{ms}}毫秒"
   },
   "category": {
     "navigation": "导航",

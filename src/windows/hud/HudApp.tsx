@@ -103,7 +103,9 @@ function KeyCombo({ keys, pattern, t }: { keys: string[][]; pattern: ShortcutPat
     );
   }
 
-  // "chord" and "hold" (Phase 3 will give hold a dedicated row).
+  // "chord" and "hold" fall through here. KeyBadge has a dedicated HoldRow,
+  // but no hold-using shortcut data exists today; revisit when first hold
+  // app lands so we don't duplicate the dashed-cap UI in three places.
   return <ChordTokens group={keys[0] ?? []} />;
 }
 

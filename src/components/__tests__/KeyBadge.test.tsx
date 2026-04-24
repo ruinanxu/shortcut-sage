@@ -66,10 +66,56 @@ describe("KeyBadge dispatcher", () => {
     expect(container.textContent).not.toContain("→");
   });
 
-  it("falls back to chord rendering for hold pattern", () => {
-    const { container } = render(<KeyBadge keys={[["Space"]]} pattern="hold" />);
-    expect(container.textContent).not.toContain("→");
+  it("hold without ms: dashed cap + hold pill, aria includes the key", () => {
+    const { container } = render(<KeyBadge keys={[["A"]]} pattern="hold" />);
+    // 1 keycap ("A") + 1 pill (locale-dependent text). Both are leaf spans.
+    const leaves = keycaps(container);
+    expect(leaves).toHaveLength(2);
+    expect(leaves[0].textContent).toBe("A");
+    // Pill text differs per locale ("hold" / "长按"); just assert no `ms`.
+    expect(leaves[1].textContent ?? "").not.toMatch(/\d+/);
+    expect(ariaLabel(container)).toMatch(/A/);
+    // Dashed border on the keycap distinguishes hold from chord visually.
+    expect(leaves[0].getAttribute("style")).toMatch(/border:\s*1px\s+dashed/);
+  });
+
+  it("hold with holdMs: pill text contains the duration", () => {
+    const { container } = render(
+      <KeyBadge keys={[["A"]]} pattern="hold" holdMs={500} />,
+    );
+    const leaves = keycaps(container);
+    expect(leaves).toHaveLength(2);
+    expect(leaves[0].textContent).toBe("A");
+    expect(leaves[1].textContent ?? "").toContain("500");
+    expect(ariaLabel(container)).toMatch(/500/);
+  });
+
+  // Re-encoded fixtures from the Phase 3 audit — semantic assertions, not
+  // snapshots, so they document the expected rendering of a real (post-fix)
+  // shortcut without churning on style changes.
+  it("vim re-encoded: gg renders as 2 keycaps with 1 → separator", () => {
+    const { container } = render(
+      <KeyBadge keys={[["G"], ["G"]]} pattern="sequence" />,
+    );
+    expect(keycaps(container)).toHaveLength(2);
+    expect(container.textContent?.match(/→/g)?.length).toBe(1);
     expect(container.textContent).not.toContain("·");
-    expect(container.textContent).toContain("Space");
+  });
+
+  it("emacs re-encoded: C-x C-f renders as 4 keycaps with 1 → separator", () => {
+    const { container } = render(
+      <KeyBadge keys={[["Ctrl", "X"], ["Ctrl", "F"]]} pattern="sequence" />,
+    );
+    expect(keycaps(container)).toHaveLength(4);
+    expect(container.textContent?.match(/→/g)?.length).toBe(1);
+  });
+
+  it("jetbrains re-encoded: double-Shift renders as 2 caps + · + ×2", () => {
+    const { container } = render(
+      <KeyBadge keys={[["Shift"]]} pattern="double_tap" />,
+    );
+    expect(keycaps(container)).toHaveLength(2);
+    expect(container.textContent).toContain("·");
+    expect(container.textContent).toContain("×2");
   });
 });
