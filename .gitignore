@@ -37,3 +37,9 @@ brand/sprout-kit.html
 test-results/
 playwright-report/
 SESSION-BOOTSTRAP.md
+
+# Internal session artifacts (not for public consumption)
+CLAUDE.md
+BACKLOG.md
+DECISIONS.md
+HISTORY.md

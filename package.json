@@ -1,7 +1,7 @@
 {
   "name": "shortcut-sage",
   "private": true,
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "A desktop coach that helps you learn keyboard shortcuts for the apps you actually use — local-first, no telemetry.",
   "license": "MIT",
   "author": "ruinanxu",
