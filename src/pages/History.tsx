@@ -131,13 +131,44 @@ function CheckinCalendar({ selected, onSelect, checkedDates, completeDates }: Ca
   );
 }
 
-function KeyChips({ keys }: { keys: string[][] }) {
+function KeyChips({ keys, pattern }: { keys: string[][]; pattern: import("../types").ShortcutPattern }) {
   const { t } = useTranslation();
-  const flat = keys.flat();
-  if (!flat.length) return null;
+  if (!keys.length || !keys[0]?.length) return null;
+
+  const resolved = pattern ?? (keys.length > 1 ? "sequence" : "chord");
+
+  if (resolved === "double_tap") {
+    const k = keys[0]?.[0] ?? "";
+    return (
+      <span className="drill-keys" aria-label={t("keys.doubleTapAria", { key: k })}>
+        <kbd className="drill-keycap">{k}</kbd>
+        <span aria-hidden="true" className="drill-keys-sep drill-keys-sep--dot">·</span>
+        <kbd className="drill-keycap">{k}</kbd>
+        <span aria-hidden="true" className="drill-keys-x2">×2</span>
+      </span>
+    );
+  }
+
+  if (resolved === "sequence") {
+    const combos = keys.map((g) => g.join(" ")).join(t("keys.then"));
+    return (
+      <span className="drill-keys" aria-label={t("keys.sequenceAria", { combos })}>
+        {keys.map((group, gi) => (
+          <span key={gi} className="drill-keys-group">
+            {gi > 0 && <span aria-hidden="true" className="drill-keys-sep">→</span>}
+            {group.map((k, i) => (
+              <kbd key={`${k}-${i}`} className="drill-keycap">{k}</kbd>
+            ))}
+          </span>
+        ))}
+      </span>
+    );
+  }
+
+  // chord (and hold fallback)
   return (
     <span className="drill-keys" aria-label={t("history.drillKeysAria")}>
-      {flat.map((k, i) => (
+      {(keys[0] ?? []).map((k, i) => (
         <kbd key={`${k}-${i}`} className="drill-keycap">{k}</kbd>
       ))}
     </span>
@@ -190,7 +221,7 @@ function ShortcutRow({
       <div className="drill-row-main">
         <div className="drill-row-line">
           <span className="drill-row-action" title={lang}>{lang}</span>
-          <KeyChips keys={entry.keys} />
+          <KeyChips keys={entry.keys} pattern={entry.pattern} />
         </div>
         <div className="drill-row-line drill-row-line--sub">
           <span className="drill-row-app">{entry.app}</span>

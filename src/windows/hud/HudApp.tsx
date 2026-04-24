@@ -5,7 +5,7 @@ import { getCurrentWindow, LogicalSize } from '@tauri-apps/api/window';
 import { useTranslation } from 'react-i18next';
 import i18n from '../../i18n';
 import { appDisplayName } from '../../lib/appNames';
-import type { TodayStatus, ShortcutInfo } from '../../types';
+import type { TodayStatus, ShortcutInfo, ShortcutPattern } from '../../types';
 
 const HUD_WIDTH = 360;
 const HUD_HEIGHT_SMALL = 160;
@@ -61,11 +61,10 @@ function PinIcon({ active }: { active: boolean }) {
   );
 }
 
-function renderKeyCombo(keys: string[][]) {
-  const flat = keys.flat();
+function ChordTokens({ group }: { group: string[] }) {
   return (
     <>
-      {flat.map((k, i) => (
+      {group.map((k, i) => (
         <span key={i}>
           {i > 0 && <span className="key-sep">+</span>}
           <span className="key-token">{k}</span>
@@ -73,6 +72,39 @@ function renderKeyCombo(keys: string[][]) {
       ))}
     </>
   );
+}
+
+function KeyCombo({ keys, pattern, t }: { keys: string[][]; pattern: ShortcutPattern; t: (k: string, opts?: Record<string, unknown>) => string }) {
+  const resolved = pattern ?? (keys.length > 1 ? 'sequence' : 'chord');
+
+  if (resolved === 'double_tap') {
+    const k = keys[0]?.[0] ?? '';
+    return (
+      <span aria-label={t('keys.doubleTapAria', { key: k })}>
+        <span className="key-token">{k}</span>
+        <span aria-hidden="true" className="key-doubletap-dot">·</span>
+        <span className="key-token">{k}</span>
+        <span aria-hidden="true" className="key-doubletap-x2">×2</span>
+      </span>
+    );
+  }
+
+  if (resolved === 'sequence') {
+    const combos = keys.map((g) => g.join(' ')).join(t('keys.then'));
+    return (
+      <span aria-label={t('keys.sequenceAria', { combos })}>
+        {keys.map((group, gi) => (
+          <span key={gi}>
+            {gi > 0 && <span aria-hidden="true" className="key-seq-sep">→</span>}
+            <ChordTokens group={group} />
+          </span>
+        ))}
+      </span>
+    );
+  }
+
+  // "chord" and "hold" (Phase 3 will give hold a dedicated row).
+  return <ChordTokens group={keys[0] ?? []} />;
 }
 
 function resizeHud(height: number) {
@@ -331,7 +363,7 @@ export default function HudApp() {
             <div key={slot.slot} className={`hud-row${checked ? ' hud-row--done' : ''}`}>
               {sc && <span className={`app-tag app-tag--${sc.app}`}>{appDisplayName(sc.app)}</span>}
               <span className="key-badge" onClick={handleOpenApp}>
-                {sc ? renderKeyCombo(sc.keys) : slot.shortcut_id}
+                {sc ? <KeyCombo keys={sc.keys} pattern={sc.pattern} t={t} /> : slot.shortcut_id}
               </span>
               <span className="row-action-name">
                 {sc ? (sc.action_zh ?? sc.action) : ''}

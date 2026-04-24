@@ -372,6 +372,27 @@ html, body, #root {
   color: white;
 }
 
+/* Sequence / double-tap separators. Wider margins than .key-sep (which
+ * is tuned for the tight intra-chord `+`). Color matches dim text. */
+.key-seq-sep {
+  color: #8a8a92;
+  margin: 0 8px;
+  font-size: 11px;
+}
+
+.key-doubletap-dot {
+  color: #8a8a92;
+  margin: 0 4px;
+  font-size: 11px;
+}
+
+.key-doubletap-x2 {
+  color: #8a8a92;
+  margin-left: 4px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
 .row-action-name {
   flex: 1;
   font-size: 11px;

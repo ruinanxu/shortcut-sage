@@ -113,7 +113,7 @@ function OnboardingCard({ onNavigate, t }: {
             return (
               <div key={rec.shortcut_id} className="onboarding-rec-row">
                 <div className="onboarding-rec-info">
-                  <KeyBadge keys={rec.keys} />
+                  <KeyBadge keys={rec.keys} pattern={rec.pattern} />
                   <span className="onboarding-rec-name">
                     {rec.action_zh ?? rec.action}
                   </span>
@@ -505,7 +505,7 @@ export function Today({ onNavigate }: TodayProps) {
               <div className="slot-content">
                 <div className="slot-top-line">
                   {sc && <span className={`app-tag app-tag--${sc.app}`}>{appDisplayName(sc.app)}</span>}
-                  {sc && <KeyBadge keys={sc.keys} />}
+                  {sc && <KeyBadge keys={sc.keys} pattern={sc.pattern} />}
                 </div>
                 <div className="slot-action-name">
                   {actionName}

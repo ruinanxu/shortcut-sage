@@ -673,6 +673,7 @@ pub struct DayDetailEntry {
     pub app: String,
     pub scheduled: bool,
     pub checkin_count: i64,
+    pub pattern: shortcuts::schema::Pattern,
 }
 
 #[tauri::command]
@@ -704,6 +705,7 @@ fn get_day_detail_cmd(
             app: info.map(|i| i.app.clone()).unwrap_or_default(),
             scheduled: r.scheduled,
             checkin_count: r.checkin_count,
+            pattern: info.map(|i| i.pattern.clone()).unwrap_or(shortcuts::schema::Pattern::Chord),
         });
     }
     Ok(out)
