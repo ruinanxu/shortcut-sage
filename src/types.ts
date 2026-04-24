@@ -48,10 +48,13 @@ export interface SlotStatus {
   checkin_count: number;
 }
 
+export type CelebrationKind = 'None' | 'AllDone' | 'DoneAfterTrim';
+
 export interface TodayStatus {
   slots: SlotStatus[];
   streak: number;
   is_complete: boolean;
+  should_celebrate: CelebrationKind;
 }
 
 export type ScheduleStrategy = "sequential" | "weakest";
