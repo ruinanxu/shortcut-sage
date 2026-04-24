@@ -5,7 +5,7 @@ interface NavBarProps {
   onChange: (tab: string) => void;
 }
 
-const TAB_IDS = ["today", "library", "history", "settings"] as const;
+const TAB_IDS = ["today", "myTargets", "library", "history", "settings"] as const;
 
 export function NavBar({ active, onChange }: NavBarProps) {
   const { t } = useTranslation();

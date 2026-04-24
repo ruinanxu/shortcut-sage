@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { NavBar } from "./components/NavBar";
 import { Today } from "./pages/Today";
+import { MyTargets } from "./pages/MyTargets";
 import { Library } from "./pages/Library";
 import { History } from "./pages/History";
 import { Settings } from "./pages/Settings";
@@ -12,6 +13,7 @@ function App() {
   const renderPage = () => {
     switch (tab) {
       case "today": return <Today onNavigate={setTab} />;
+      case "myTargets": return <MyTargets onNavigate={setTab} />;
       case "library": return <Library />;
       case "history": return <History />;
       case "settings": return <Settings />;

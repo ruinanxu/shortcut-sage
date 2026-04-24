@@ -1,6 +1,7 @@
 {
   "nav": {
     "today": "Today",
+    "myTargets": "My Targets",
     "library": "Library",
     "history": "History",
     "settings": "Settings"
@@ -44,6 +45,25 @@
     "emptyTodayTitle": "Nothing left for today",
     "emptyTodayDesc": "All targets removed today. Add more from Library or come back tomorrow.",
     "emptyTodayAction": "Open Library →"
+  },
+  "myTargets": {
+    "title": "My Targets",
+    "countSuffix": "active",
+    "addFromLibrary": "Add from Library →",
+    "row": {
+      "inToday": "In today's schedule",
+      "added": "added {{rel}}",
+      "archive": "Archive"
+    },
+    "empty": {
+      "headline": "No active targets yet.",
+      "body": "Pick a few shortcuts from the Library to start building muscle memory.",
+      "cta": "Browse Library"
+    },
+    "error": {
+      "load": "Couldn't load targets.",
+      "retry": "Retry"
+    }
   },
   "library": {
     "title": "Shortcut Library",

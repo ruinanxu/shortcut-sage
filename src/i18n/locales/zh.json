@@ -1,6 +1,7 @@
 {
   "nav": {
     "today": "今日练习",
+    "myTargets": "我的目标",
     "library": "快捷键库",
     "history": "历史",
     "settings": "设置"
@@ -44,6 +45,25 @@
     "emptyTodayTitle": "今日已无目标",
     "emptyTodayDesc": "今日所有目标都已移除。去 Library 添加，或明天再来。",
     "emptyTodayAction": "打开 Library →"
+  },
+  "myTargets": {
+    "title": "我的目标",
+    "countSuffix": "活跃",
+    "addFromLibrary": "从库中添加 →",
+    "row": {
+      "inToday": "今日计划中",
+      "added": "{{rel}}添加",
+      "archive": "归档"
+    },
+    "empty": {
+      "headline": "还没有活跃的目标。",
+      "body": "去『库』里挑几个快捷键，开始练习。",
+      "cta": "浏览库"
+    },
+    "error": {
+      "load": "无法加载目标。",
+      "retry": "重试"
+    }
   },
   "library": {
     "title": "快捷键库",
