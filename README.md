@@ -17,9 +17,9 @@
 
 ---
 
-Shortcut Sage runs in the background, listens for the shortcuts you press,
-and gives you a tiny daily practice goal. Local-first, no telemetry, no
-account.
+Shortcut Sage gives you a tiny daily practice goal and a one-tap check-in
+so you can build muscle memory deliberately. Local-first, no telemetry,
+no account, no global keyboard hook.
 
 > **Status:** alpha. The cross-platform schema and Mac data exist, but
 > Mac builds haven't been smoke-tested end-to-end. If you try it on a
@@ -36,6 +36,8 @@ account.
   Terminal, Terminal.app, Windows system, macOS system).
 - **Recommendations** — suggests which shortcut to learn next based on
   what you already practice and what you don't.
+- **You're in the loop** — practice the shortcut in the real app, then
+  tap check-in. No keystroke logging, no accessibility permission prompt.
 - **Local-first** — everything stays in a SQLite file on your machine.
   No network calls. No analytics. No "anonymous usage data."
 
@@ -72,15 +74,16 @@ pnpm tauri build    # produce a native installer
 
 ## Privacy
 
-Shortcut Sage installs a global keyboard hook to detect when you use a
-shortcut. **It only matches against the shortcuts you've added as practice
-targets** — it does not log keystrokes, transmit anything, or persist raw
-key data. The hook code lives in [`src-tauri/src/hook/`](src-tauri/src/hook/);
-audit it yourself before granting accessibility permissions.
+Shortcut Sage **does not observe your keystrokes**. Check-in is a
+deliberate action: you practice the shortcut in the real app, then tap
+the check-in button here. There is no global keyboard hook, no
+accessibility permission prompt on macOS, and no keystroke buffer
+anywhere on disk or in memory. All data — targets, schedules, check-ins,
+streaks — lives in a local SQLite file. No network calls, ever.
 
 ## Tech stack
 
-- **Tauri 2** (Rust backend + system tray + global hook via `rdev`)
+- **Tauri 2** (Rust backend + system tray; no global keyboard hook)
 - **React 18 + TypeScript + Vite**
 - **SQLite** for local persistence
 - Shortcut data in `shortcut-data/*.json` (cross-platform key arrays —

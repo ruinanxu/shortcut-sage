@@ -23,7 +23,10 @@ Shortcut Sage is a cross-platform desktop app (Tauri 2 + Rust + React 18 + TypeS
 - **Desktop framework:** Tauri 2 (NOT Tauri 1 — APIs differ significantly)
 - **Frontend:** React 18 + Vite + TypeScript
 - **Persistence:** SQLite via `rusqlite` (bundled feature) — **purely local**, no cloud sync
-- **Keyboard hook:** `rdev` for global key listening
+- **Check-in model:** user-initiated only. **No keystroke detection.** See
+  [`DECISIONS.md`](DECISIONS.md) (2026-04-24 entry). The legacy `rdev`
+  global hook in `src-tauri/src/hook/` is slated for removal — do not
+  extend it.
 - **i18n:** `react-i18next`, English + Chinese
 - **Charts:** `recharts`
 
@@ -42,7 +45,7 @@ Shortcut Sage is a cross-platform desktop app (Tauri 2 + Rust + React 18 + TypeS
 │   ├── src/
 │   │   ├── lib.rs                ← Tauri command entrypoint
 │   │   ├── db/                   ← SQLite schema + queries
-│   │   ├── hook/                 ← Global keyboard listener
+│   │   ├── hook/                 ← Legacy global keyboard listener (deprecated; pending removal — see DECISIONS.md, 2026-04-24 entry)
 │   │   ├── shortcuts/            ← Shortcut data loading & parsing
 │   │   ├── notification.rs       ← Daily summary notification
 │   │   └── recommendation.rs     ← Recommendation algorithm
@@ -197,4 +200,4 @@ Details in `docs/superpowers/code-review/2026-04-18-second-review.md`.
 
 ---
 
-*Last updated: 2026-04-22. Keep this file in sync as the project structure evolves.*
+*Last updated: 2026-04-24. Keep this file in sync as the project structure evolves.*
