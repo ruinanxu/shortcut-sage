@@ -83,7 +83,6 @@
   "history": {
     "title": "历史",
     "calendar": "打卡日历",
-    "noTracking": "还没有追踪的快捷键。",
     "streakCurrent": "当前连胜",
     "streakLongest": "最长连胜",
     "streakTotal": "累计打卡",
@@ -119,15 +118,12 @@
     "replace": "换一个",
     "completedToday": "今日完成",
     "streakDays": "连续 {{count}} 天",
-    "openApp": "打开应用",
-    "quit": "退出",
     "loadFailed": "加载失败",
     "brand": "ShortcutSage",
     "todayProgress": "今日 {{done}}/{{total}}",
     "coldStartTitle": "选 3 个快捷键",
     "coldStartSubtitle": "开始今天的练习",
     "coldStartCta": "选择目标 →",
-    "footerHint": "双击展开 · 右键菜单",
     "pinWindow": "固定窗口",
     "unpinWindow": "取消固定"
   },

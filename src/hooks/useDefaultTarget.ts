@@ -11,7 +11,3 @@ export function setLibraryDefaultApp(appId: string): void {
   if (typeof localStorage === "undefined") return;
   localStorage.setItem(STORAGE_KEY, appId);
 }
-
-export function useLibraryDefaultApp(): string | null {
-  return getLibraryDefaultApp();
-}
