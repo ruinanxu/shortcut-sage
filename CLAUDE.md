@@ -120,11 +120,12 @@ CI (`.github/workflows/checks.yml`) runs the same three plus `tauri build --debu
 
 Full list in `docs/superpowers/BUGS.md`. Read before touching related code:
 
-1. **Cross-window data sync:** every Tauri command that writes to the DB MUST `app_handle.emit(...)` at least one event (`targets:changed` / `schedule:updated` / `checkin:recorded`), otherwise Today / HUD show stale data. **Not covered by automated tests.**
+1. **Cross-window data sync:** every Tauri command that writes to the DB MUST `app_handle.emit(...)` at least one event from `{ targets:changed, schedule:updated, checkin:recorded, day:rolled }`, otherwise Today / HUD show stale data. **Not covered by automated tests.** Cross-day refresh is handled by the `day_rollover` task emitting `day:rolled` from a tokio interval (see `src-tauri/src/day_rollover.rs`).
 2. **HUD drag vs. double-click:** use JS `getCurrentWindow().startDragging()`, never CSS `-webkit-app-region: drag` (a grep guard already exists)
-3. **Day boundary / timezone:** `schedule.rs` uses `Local::now()`, `usage.rs` uses `Utc::now()` — **known inconsistency**, days drift across timezones (fix pending)
+3. **Time injection via Clock trait:** `schedule.rs`, `usage.rs`, and `targets::add_target` all read time through `&dyn Clock` (not bare `Local::now()` / `Utc::now()`). Tests use `MockClock` to drive cross-day scenarios. The `scripts/check-regressions.sh` `ALLOW-CLOCK-RAW` guard enforces this — tag intentional exceptions inline. The single remaining `datetime('now')` site (`archive_target`) writes a UTC timestamp and is reconciled by `was_archived_today` via the Clock — see comments in `targets.rs`.
 4. **Mutex poison is unrecoverable:** an `Arc<Mutex<Connection>>` panic blocks all subsequent commands. Prefer `?` + `Result` over unwrap/expect in Rust
-5. **Front/back type drift:** `ShortcutInfo` / `TodayStatus` / `SlotStatus` are defined twice — once in Rust (`lib.rs`) and once in TS (`src/types.ts`). **Manually kept in sync.**
+5. **Front/back type drift:** `ShortcutInfo` / `TodayStatus` / `SlotStatus` are defined twice — once in Rust (`lib.rs`) and once in TS (`src/types.ts`). **Manually kept in sync.** New fields require both halves; e.g. `SlotStatus.is_archived` (P3) ships in both.
+6. **Streak invariant:** `db::schedule::streak` and `date_was_complete` MUST read only `daily_schedule` + `checkins`. Any reference to `shortcut_targets` from `schedule.rs` is a bug — archive must not retroactively break a streak. Backed by a grep guard in `scripts/check-regressions.sh` (P5 / spec AC-20).
 
 ---
 

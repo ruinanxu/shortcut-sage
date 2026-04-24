@@ -5,8 +5,6 @@ import { getCurrentWindow, LogicalSize } from '@tauri-apps/api/window';
 import { useTranslation } from 'react-i18next';
 import i18n from '../../i18n';
 import { appDisplayName } from '../../lib/appNames';
-import { pickReplacementShortcutId } from '../../lib/pickReplacement';
-import { currentPlatform } from '../../lib/platform';
 import type { TodayStatus, ShortcutInfo } from '../../types';
 
 const HUD_WIDTH = 360;
@@ -23,23 +21,13 @@ function invokeWithTimeout<T>(cmd: string, args: Record<string, unknown> | undef
   });
 }
 
-/* ── SVG Icons (ANTI-EMOJI policy) ── */
+/* ── SVG Icons ── */
 
 function FlameIcon({ size = 12 }: { size?: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 16 16" fill="none" style={{ flexShrink: 0 }}>
       <path d="M8 1C8 1 3 6 3 9.5C3 12.5 5.2 14.5 8 14.5C10.8 14.5 13 12.5 13 9.5C13 6 8 1 8 1Z" fill="#f97316" opacity="0.9"/>
       <path d="M8 6C8 6 5.5 8.5 5.5 10.2C5.5 11.8 6.6 12.8 8 12.8C9.4 12.8 10.5 11.8 10.5 10.2C10.5 8.5 8 6 8 6Z" fill="#fbbf24"/>
-    </svg>
-  );
-}
-
-function CheckCircleIcon() {
-  return (
-    <svg width="28" height="28" viewBox="0 0 28 28" fill="none" className="check-circle-icon">
-      <circle cx="14" cy="14" r="13" stroke="#4ade80" strokeWidth="2" opacity="0.3"/>
-      <circle cx="14" cy="14" r="13" stroke="#4ade80" strokeWidth="2" strokeDasharray="82" strokeDashoffset="0" className="check-circle-ring"/>
-      <path d="M9 14.5L12.5 18L19 11" stroke="#4ade80" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"/>
     </svg>
   );
 }
@@ -86,7 +74,6 @@ function renderKeyCombo(keys: string[]) {
   );
 }
 
-/* ── Resize helper ── */
 function resizeHud(height: number) {
   try {
     getCurrentWindow().setSize(new LogicalSize(HUD_WIDTH, height)).catch(() => {});
@@ -152,68 +139,73 @@ export default function HudApp() {
     </button>
   );
 
-  const reloadStatus = async () => {
+  // Refresh status + shortcut metadata. Both invoke calls fire in parallel
+  // and are bounded by an 8s timeout each. React batches the state updates;
+  // event bursts (checkin + schedule:updated) tolerate overlap because each
+  // payload is the full snapshot.
+  const reload = useCallback(async (): Promise<void> => {
     try {
-      const s = await invokeWithTimeout<TodayStatus>('get_today_status', undefined, 8000);
+      const [s, list] = await Promise.all([
+        invokeWithTimeout<TodayStatus>('get_today_status', undefined, 8000),
+        invokeWithTimeout<ShortcutInfo[]>('list_all_shortcuts_cmd', undefined, 8000),
+      ]);
       setStatus(s);
+      setShortcuts(list);
       setLoadError(null);
     } catch (e) {
-      console.error('[hud] get_today_status failed:', e);
+      console.error('[hud] reload failed:', e);
       setLoadError(String(e));
     }
-  };
-
-  const loadShortcuts = async () => {
-    try {
-      const list = await invokeWithTimeout<ShortcutInfo[]>('list_all_shortcuts_cmd', undefined, 8000);
-      setShortcuts(list);
-    } catch (e) {
-      console.error('[hud] list_all_shortcuts_cmd failed:', e);
-    }
-  };
+  }, []);
 
   useEffect(() => {
-    reloadStatus();
-    loadShortcuts();
+    let cancelled = false;
+    const unlisteners: Array<() => void> = [];
+
+    // P4 spec: HUD must call ensure_today_schedule_cmd on mount so the slots
+    // exist before first paint (covers cold-start after midnight). Fire-and-
+    // forget — reload runs immediately so the test/mount path doesn't depend
+    // on the ensure call's microtask chain.
+    invoke('ensure_today_schedule').catch((e) =>
+      console.warn('[hud] ensure_today_schedule failed:', e),
+    );
+    reload();
+
     invoke<boolean>('get_hud_pinned')
-      .then((v) => setPinned(v))
+      .then((v) => { if (!cancelled) setPinned(v); })
       .catch((e) => console.error('[hud] get_hud_pinned failed:', e));
 
-    let cancelled = false;
-    let unlistenCheckin: (() => void) | null = null;
-    let unlistenSchedule: (() => void) | null = null;
-    let unlistenTargets: (() => void) | null = null;
+    const wire = (event: string) =>
+      listen(event, () => { if (!cancelled) reload(); }).then((fn) => {
+        if (cancelled) fn(); else unlisteners.push(fn);
+      });
 
-    listen('checkin:recorded', () => { if (!cancelled) reloadStatus(); }).then((fn) => {
-      unlistenCheckin = fn; if (cancelled) fn();
-    });
-    listen('schedule:updated', () => { if (!cancelled) { reloadStatus(); loadShortcuts(); } }).then((fn) => {
-      unlistenSchedule = fn; if (cancelled) fn();
-    });
-    listen('targets:changed', () => { if (!cancelled) { reloadStatus(); loadShortcuts(); } }).then((fn) => {
-      unlistenTargets = fn; if (cancelled) fn();
-    });
+    wire('checkin:recorded');
+    wire('schedule:updated');
+    wire('targets:changed');
 
-    let unlistenLang: (() => void) | null = null;
+    // Cross-midnight: re-ensure schedule then reload.
+    listen('day:rolled', async () => {
+      if (cancelled) return;
+      try { await invoke('ensure_today_schedule'); } catch (e) { console.warn('[hud] ensure on day:rolled failed:', e); }
+      if (!cancelled) reload();
+    }).then((fn) => { if (cancelled) fn(); else unlisteners.push(fn); });
+
     listen<string>('language:changed', (ev) => {
       if (!cancelled && ev.payload) i18n.changeLanguage(ev.payload);
-    }).then((fn) => {
-      unlistenLang = fn; if (cancelled) fn();
-    });
+    }).then((fn) => { if (cancelled) fn(); else unlisteners.push(fn); });
 
     return () => {
       cancelled = true;
-      unlistenCheckin?.();
-      unlistenSchedule?.();
-      unlistenTargets?.();
-      unlistenLang?.();
+      for (const u of unlisteners) u();
     };
-  }, []);
+  }, [reload]);
 
-  // Dynamic window resize based on state
+  // Dynamic window resize. Spec P4 removes the hud-complete branch; the multi
+  // body always carries the slots, so total size depends only on slot count.
   useEffect(() => {
     if (!status) return;
-    const hasSlots = status.slots.length > 0 && !status.is_complete;
+    const hasSlots = status.slots.length > 0;
     resizeHud(hasSlots ? HUD_HEIGHT_FULL : HUD_HEIGHT_SMALL);
   }, [status]);
 
@@ -230,34 +222,10 @@ export default function HudApp() {
     }
   };
 
-  const handleReplace = async (slot: number) => {
-    if (busy.has(slot)) return;
-    setBusy((prev) => new Set(prev).add(slot));
-    try {
-      const usedIds = (status?.slots ?? []).map((s) => s.shortcut_id);
-      const pick = await pickReplacementShortcutId(usedIds);
-      if (!pick) {
-        console.warn('[hud] no candidate available for replacement');
-        return;
-      }
-      const s = await invoke<TodayStatus>('replace_today_slot_cmd', {
-        slot,
-        shortcutId: pick.id,
-        app: pick.app,
-        platform: currentPlatform(),
-      });
-      setStatus(s);
-    } catch (e) {
-      console.error(e);
-    } finally {
-      setBusy((prev) => { const next = new Set(prev); next.delete(slot); return next; });
-    }
-  };
-
   const dragProps = { onMouseDown: handleHudMouseDown };
   const pinnedProps = pinned ? { 'data-pinned': 'true' } : {};
 
-  // ── Cold start (no targets) ──
+  // ── Cold start (no targets / no slots) ──
   if (status && status.slots.length === 0) {
     return (
       <div className="hud hud-card hud-coldstart" {...pinnedProps} {...dragProps} onContextMenu={handleContextMenu} onDoubleClick={handleOpenApp}>
@@ -279,27 +247,6 @@ export default function HudApp() {
     );
   }
 
-  // ── Completion ──
-  if (status?.is_complete) {
-    return (
-      <div className="hud hud-card hud-complete" {...pinnedProps} {...dragProps} onContextMenu={handleContextMenu} onDoubleClick={handleOpenApp}>
-        <div className="hud-header">
-          <span className="status-dot status-dot-done" />
-          <span className="brand">{t('hud.completedToday')}</span>
-          <span className="header-meta header-meta-streak">
-            <FlameIcon size={11} />
-            <span>{t('hud.streakDays', { count: status.streak })}</span>
-          </span>
-          {pinButton}
-        </div>
-        <div className="hud-body complete-body">
-          <CheckCircleIcon />
-          <div className="complete-sub">{t('hud.footerHint')}</div>
-        </div>
-      </div>
-    );
-  }
-
   // ── Error ──
   if (loadError) {
     return (
@@ -313,7 +260,7 @@ export default function HudApp() {
           <span className="hud-error-text">{t('hud.loadFailed')}</span>
           <button
             className="checkin-mini"
-            onClick={(e) => { e.stopPropagation(); reloadStatus(); loadShortcuts(); }}
+            onClick={(e) => { e.stopPropagation(); reload(); }}
           >
             {t('common.retry')}
           </button>
@@ -338,14 +285,22 @@ export default function HudApp() {
     );
   }
 
-  // ── Active: 1-3 slots ──
+  // ── Active: 1-N slots (no separate "complete" page anymore) ──
   const total = status.slots.length;
   const done = status.slots.filter((s) => s.checkin_count > 0).length;
+  const isComplete = total > 0 && done === total;
+  const progressPct = total > 0 ? (done / total) * 100 : 0;
 
   return (
-    <div className="hud hud-card hud-multi" {...pinnedProps} {...dragProps} onContextMenu={handleContextMenu} onDoubleClick={handleOpenApp}>
+    <div
+      className={`hud hud-card hud-multi${isComplete ? ' hud-multi--complete' : ''}`}
+      {...pinnedProps}
+      {...dragProps}
+      onContextMenu={handleContextMenu}
+      onDoubleClick={handleOpenApp}
+    >
       <div className="hud-header">
-        <span className={`status-dot${done === total ? ' status-dot-done' : ''}`} />
+        <span className={`status-dot${isComplete ? ' status-dot-done' : ''}`} />
         <span className="brand">{t('hud.todayProgress', { done, total })}</span>
         <span className="header-meta header-meta-streak">
           <FlameIcon size={11} />
@@ -353,11 +308,24 @@ export default function HudApp() {
         </span>
         {pinButton}
       </div>
+
+      <div className="hud-progress">
+        <div
+          className={`hud-progress-fill${isComplete ? ' hud-progress-fill--complete' : ''}`}
+          style={{ width: `${progressPct}%` }}
+        />
+      </div>
+
       <div className="hud-body multi-body">
         {status.slots.map((slot) => {
           const sc = shortcuts.find((s) => s.id === slot.shortcut_id);
           const checked = slot.checkin_count > 0;
           const slotBusy = busy.has(slot.slot);
+          const countLabel = slot.checkin_count >= 100
+            ? t('today.checkinCountTruncated')
+            : slot.checkin_count >= 1
+              ? t('today.checkinCountSuffix', { count: slot.checkin_count })
+              : '';
           return (
             <div key={slot.slot} className={`hud-row${checked ? ' hud-row--done' : ''}`}>
               {sc && <span className={`app-tag app-tag--${sc.app}`}>{appDisplayName(sc.app)}</span>}
@@ -366,7 +334,15 @@ export default function HudApp() {
               </span>
               <span className="row-action-name">
                 {sc ? (sc.action_zh ?? sc.action) : ''}
+                {slot.is_archived && (
+                  <span className="hud-archived-tag" title={t('today.archivedTag')}>
+                    {t('today.archivedTag')}
+                  </span>
+                )}
               </span>
+              {countLabel && (
+                <span className="hud-count-badge">{countLabel}</span>
+              )}
               {checked ? (
                 <span className="checked-mini"><CheckMini /></span>
               ) : (
@@ -376,16 +352,6 @@ export default function HudApp() {
                   disabled={slotBusy}
                 >
                   {t('hud.checkIn')}
-                </button>
-              )}
-              {!checked && (
-                <button
-                  className="replace-btn"
-                  onClick={() => handleReplace(slot.slot)}
-                  disabled={slotBusy}
-                  title={t('hud.replace')}
-                >
-                  {t('hud.replace')}
                 </button>
               )}
             </div>

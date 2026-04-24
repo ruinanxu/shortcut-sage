@@ -312,6 +312,11 @@ fn date_was_complete(conn: &Connection, date: &str) -> Result<bool> {
 
 /// Streak: consecutive calendar days (counting today if complete, else starting at yesterday)
 /// where all of that day's scheduled slots had check-ins.
+///
+/// INVARIANT: Reads only `daily_schedule` and `checkins`. Must NOT JOIN or
+/// read `shortcut_targets` — archive must not retroactively break a streak
+/// (P5 / spec AC-20). The grep guard in `scripts/check-regressions.sh`
+/// (search for `shortcut_targets` in this file) backstops this rule.
 pub fn streak(conn: &Connection, clock: &dyn Clock) -> Result<i64> {
     let today = clock.today();
     let mut day = today;

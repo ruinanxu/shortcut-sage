@@ -46,6 +46,7 @@ export interface SlotStatus {
   shortcut_id: string;
   strategy: string;
   checkin_count: number;
+  is_archived: boolean;
 }
 
 export type CelebrationKind = 'None' | 'AllDone' | 'DoneAfterTrim';
