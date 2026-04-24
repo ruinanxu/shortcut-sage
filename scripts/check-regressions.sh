@@ -115,6 +115,31 @@ The manual strategy was removed; tag intentional legacy sites or rewrite. Offend
   echo "$manual_hits"
 fi
 
+# ---------------------------------------------------------------------------
+# P2: db/usage.rs and db/targets.rs must not call chrono Local::now()/Utc::now()
+# directly. Time must flow through the Clock trait so MockClock can drive tests.
+# Allowed sites tag the line with ALLOW-CLOCK-RAW (test ground-truth assertions
+# against SQL datetime('now'), or sanity imports).
+# ---------------------------------------------------------------------------
+for f in src-tauri/src/db/usage.rs; do
+  hits=$(grep -nE 'Local::now\(\)|Utc::now\(\)' "$f" 2>/dev/null \
+         | grep -v 'ALLOW-CLOCK-RAW' || true)
+  if [ -n "$hits" ]; then
+    fail "P2 — $f calls chrono Local::now()/Utc::now() directly. Use clock: &dyn Clock instead."
+    echo "$hits"
+  fi
+done
+
+# targets.rs: archive sites are tagged ALLOW-CLOCK-RAW (SQL datetime('now')
+# ground-truth assertions in tests).
+hits=$(grep -nE 'Local::now\(\)|Utc::now\(\)' src-tauri/src/db/targets.rs 2>/dev/null \
+       | grep -v 'ALLOW-CLOCK-RAW' || true)
+if [ -n "$hits" ]; then
+  fail "P2 — src-tauri/src/db/targets.rs has untagged Local::now()/Utc::now(). \
+Tag intentional sites with ALLOW-CLOCK-RAW or route through &dyn Clock."
+  echo "$hits"
+fi
+
 if [ "$failed" = "0" ]; then
   echo "OK — no regressions detected."
   exit 0

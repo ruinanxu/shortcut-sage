@@ -169,7 +169,7 @@ mod tests {
             |r| r.get(0),
         ).unwrap();
         // datetime('now') is UTC date string "YYYY-MM-DD HH:MM:SS"; compare date prefix to UTC today.
-        let utc_today = chrono::Utc::now().format("%Y-%m-%d").to_string();
+        let utc_today = chrono::Utc::now().format("%Y-%m-%d").to_string(); // ALLOW-CLOCK-RAW: assertion ground truth for SQL datetime('now')
         assert!(updated_at.starts_with(&utc_today), "got updated_at={updated_at}");
     }
 
@@ -181,7 +181,7 @@ mod tests {
         let ids: Vec<String> = get_active_targets(&conn).unwrap().into_iter().map(|t| t.id).collect();
         archive_target(&conn, &ids[0]).unwrap();
         // datetime('now') writes UTC; today() honors local. Use UTC today for the clock to match.
-        let utc_today = chrono::Utc::now().date_naive();
+        let utc_today = chrono::Utc::now().date_naive(); // ALLOW-CLOCK-RAW: assertion ground truth for SQL datetime('now')
         let clock = MockClock::new(utc_today);
         assert!(was_archived_today(&conn, &clock).unwrap());
     }
@@ -217,7 +217,7 @@ mod tests {
         ).unwrap();
         assert!(!updated_at.is_empty(), "DEFAULT '' did not backfill on INSERT — add_target must set updated_at explicitly");
         // Sanity: clock is referenced so unused-import lint doesn't trip if other tests change.
-        let _ = Local::now();
+        let _ = Local::now(); // ALLOW-CLOCK-RAW: keep import alive
         let _: &dyn Clock = &SystemClock;
     }
 }
