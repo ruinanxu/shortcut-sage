@@ -222,9 +222,9 @@ pub fn clear_today_unchecked_slots(conn: &Connection, clock: &dyn Clock) -> Resu
 
 // DEPRECATED: Remove once the UI has fully migrated to swap_today_slot_cmd.
 /// Sets the shortcut at the given slot to a new shortcut id, marking the slot
-/// as user-replaced (`strategy = 'manual'`). Errors if the slot doesn't exist
-/// or has already been checked in today. Caller is responsible for picking the
-/// new shortcut id (e.g. randomly from the user's preferred app library).
+/// as user-replaced. Errors if the slot doesn't exist or has already been
+/// checked in today. Caller is responsible for picking the new shortcut id
+/// (e.g. randomly from the user's preferred app library).
 pub fn set_today_slot(
     conn: &Connection,
     clock: &dyn Clock,
@@ -242,7 +242,7 @@ pub fn set_today_slot(
     }
 
     conn.execute(
-        "UPDATE daily_schedule SET shortcut_id = ?1, strategy = 'manual' WHERE date = ?2 AND slot = ?3",
+        "UPDATE daily_schedule SET shortcut_id = ?1, strategy = 'manual' WHERE date = ?2 AND slot = ?3", // ALLOW-LEGACY-MANUAL: deprecated set_today_slot path; removed in P3
         rusqlite::params![new_shortcut_id, today, slot as i64],
     )?;
 
@@ -357,7 +357,7 @@ pub fn get_strategy(conn: &Connection) -> Result<String> {
         )
         .ok();
     let s = val.unwrap_or_else(|| "sequential".to_string());
-    // Legacy 'manual' strategy was removed; fall back to sequential.
+    // ALLOW-LEGACY-MANUAL: legacy 'manual' setting value mapped to sequential; removed in P3.
     if s == "manual" { Ok("sequential".to_string()) } else { Ok(s) }
 }
 
@@ -456,7 +456,7 @@ mod tests {
         // slot 0 = "a"; replace with arbitrary external id "z"
         let updated = set_today_slot(&c, clk(), 0, "z").unwrap();
         assert_eq!(updated.shortcut_id, "z");
-        assert_eq!(updated.strategy, "manual");
+        assert_eq!(updated.strategy, "manual"); // ALLOW-LEGACY-MANUAL: legacy set_today_slot test
     }
 
     #[test]
@@ -583,7 +583,7 @@ mod tests {
     fn get_strategy_maps_legacy_manual_to_sequential() {
         let c = conn();
         c.execute(
-            "INSERT INTO settings (key, value) VALUES ('schedule_strategy', 'manual')",
+            "INSERT INTO settings (key, value) VALUES ('schedule_strategy', 'manual')", // ALLOW-LEGACY-MANUAL: test fixture for legacy migration path
             [],
         ).unwrap();
         assert_eq!(get_strategy(&c).unwrap(), "sequential");

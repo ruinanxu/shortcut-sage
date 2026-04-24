@@ -78,6 +78,43 @@ if grep -qE '"transparent"\s*:\s*true' src-tauri/tauri.conf.json && \
 Transparent regions intercept clicks on apps below the HUD. Keep it opaque."
 fi
 
+# ---------------------------------------------------------------------------
+# P1 invariant S2/S3: streak must be computed from the daily_schedule snapshot.
+# schedule.rs must never JOIN/read shortcut_targets at runtime, otherwise
+# archiving a target retroactively breaks yesterday's streak.
+# Comments are allowed (the invariant itself is documented in-source).
+# See docs/superpowers/specs/today-model-redesign.md
+# ---------------------------------------------------------------------------
+if grep -nE 'shortcut_targets' src-tauri/src/db/schedule.rs 2>/dev/null \
+   | grep -vE '^\s*[0-9]+:\s*(//|/\*|\*)' >/dev/null; then
+  fail "P1-S2/S3 — src-tauri/src/db/schedule.rs references 'shortcut_targets' in code. \
+Streak/snapshot logic must stay independent of the live targets table."
+fi
+
+# ---------------------------------------------------------------------------
+# P1: targets are soft-deleted (status='archived'). Physical DELETE on
+# shortcut_targets would erase historical schedule context and break
+# AC-12 (archived shortcut still resolvable in today's snapshot).
+# ---------------------------------------------------------------------------
+if grep -rnE 'DELETE\s+FROM\s+shortcut_targets' src-tauri/src/ 2>/dev/null; then
+  fail "P1 — physical DELETE on shortcut_targets is forbidden. \
+Use status='archived' (soft delete) so historical snapshots remain valid."
+fi
+
+# ---------------------------------------------------------------------------
+# P1: 'manual' strategy was removed. Any new branch reading strategy='manual'
+# for special handling is dead code. Known legacy sites (deprecated
+# set_today_slot path + legacy migration in get_strategy) are tagged with
+# `ALLOW-LEGACY-MANUAL` and removed in P3 along with set_today_slot itself.
+# ---------------------------------------------------------------------------
+manual_hits=$(grep -rnE "strategy.*['\"]manual['\"]|['\"]manual['\"].*strategy" src-tauri/src/ 2>/dev/null \
+              | grep -v 'ALLOW-LEGACY-MANUAL' || true)
+if [ -n "$manual_hits" ]; then
+  fail "P1 — residual reference to strategy='manual' found without ALLOW-LEGACY-MANUAL marker. \
+The manual strategy was removed; tag intentional legacy sites or rewrite. Offending sites:"
+  echo "$manual_hits"
+fi
+
 if [ "$failed" = "0" ]; then
   echo "OK — no regressions detected."
   exit 0
