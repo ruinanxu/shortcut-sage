@@ -256,7 +256,7 @@ fn list_shortcuts_by_app_cmd(
 }
 
 /// Load shortcuts from ALL app JSON files for the current platform.
-/// Used by Dashboard, History, and HUD to resolve shortcut ids → display info.
+/// Used by MyTargets, History, and HUD to resolve shortcut ids → display info.
 fn load_all_shortcuts(app: &tauri::AppHandle) -> Result<Vec<ShortcutInfo>, String> {
     let dir = resolve_shortcut_dir(app)?;
     let mut all: Vec<ShortcutInfo> = Vec::new();

@@ -34,7 +34,7 @@ Shortcut Sage is a cross-platform desktop app (Tauri 2 + Rust + React 18 + TypeS
 ```
 .
 ├── src/                          ← Frontend (React)
-│   ├── pages/                    ← Today / Library / History / Settings / Dashboard
+│   ├── pages/                    ← Today / My Targets / Library / History / Settings
 │   ├── windows/hud/              ← HUD floating window (separate entry hud.html)
 │   ├── components/, hooks/, lib/, i18n/, test/
 │   └── types.ts                  ← TS types, manually kept in sync with Rust structs
