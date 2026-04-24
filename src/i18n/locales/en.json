@@ -68,7 +68,10 @@
     "streakLongest": "Longest streak",
     "streakTotal": "Total days",
     "streakUnit": "days",
-    "emptyHint": "Pick a shortcut on Today to start practicing."
+    "emptyHint": "Pick a shortcut on Today to start practicing.",
+    "legendNone": "No check-in",
+    "legendPartial": "Partial",
+    "legendFull": "Full day"
   },
   "settings": {
     "title": "Settings",

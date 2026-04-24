@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { invoke } from "@tauri-apps/api/core";
+import { listen } from "@tauri-apps/api/event";
 import { useTranslation } from "react-i18next";
 import { useTargets } from "../hooks/useTargets";
 import type { StreakStats } from "../types";
@@ -10,9 +11,19 @@ function StreakHero() {
   const [stats, setStats] = useState<StreakStats>({ current: 0, longest: 0, total_days: 0 });
 
   useEffect(() => {
-    invoke<StreakStats>("get_streak_stats_cmd")
-      .then(setStats)
-      .catch((e) => console.error("get_streak_stats_cmd failed:", e));
+    const load = () => {
+      invoke<StreakStats>("get_streak_stats_cmd")
+        .then(setStats)
+        .catch((e) => console.error("get_streak_stats_cmd failed:", e));
+    };
+    load();
+    const unsub: Array<Promise<() => void>> = [
+      listen("checkin:recorded", load),
+      listen("day:rolled", load),
+    ];
+    return () => {
+      unsub.forEach((p) => p.then((fn) => fn()));
+    };
   }, []);
 
   const items: Array<{ label: string; value: number }> = [
@@ -39,11 +50,25 @@ function StreakHero() {
 function CheckinCalendar() {
   const { t } = useTranslation();
   const [checkedDates, setCheckedDates] = useState<Set<string>>(new Set());
+  const [completeDates, setCompleteDates] = useState<Set<string>>(new Set());
 
   useEffect(() => {
-    invoke<string[]>("get_checkin_calendar_cmd")
-      .then((dates) => setCheckedDates(new Set(dates)))
-      .catch((e) => console.error("get_checkin_calendar_cmd failed:", e));
+    const load = () => {
+      invoke<string[]>("get_checkin_calendar_cmd")
+        .then((dates) => setCheckedDates(new Set(dates)))
+        .catch((e) => console.error("get_checkin_calendar_cmd failed:", e));
+      invoke<string[]>("get_complete_days_cmd")
+        .then((dates) => setCompleteDates(new Set(dates)))
+        .catch((e) => console.error("get_complete_days_cmd failed:", e));
+    };
+    load();
+    const unsub: Array<Promise<() => void>> = [
+      listen("checkin:recorded", load),
+      listen("day:rolled", load),
+    ];
+    return () => {
+      unsub.forEach((p) => p.then((fn) => fn()));
+    };
   }, []);
 
   const localDate = (d: Date) =>
@@ -62,11 +87,13 @@ function CheckinCalendar() {
       <div className="history-calendar-label">{t("history.calendar")}</div>
       <div className="history-calendar-grid">
         {days.map((day) => {
-          const checked = checkedDates.has(day);
+          const full = completeDates.has(day);
+          const partial = !full && checkedDates.has(day);
           const isToday = day === today;
           const cls = [
             "history-cell",
-            checked ? "history-cell--checked" : "",
+            full ? "history-cell--full" : "",
+            partial ? "history-cell--partial" : "",
             isToday ? "history-cell--today" : "",
           ]
             .filter(Boolean)
@@ -77,6 +104,20 @@ function CheckinCalendar() {
             </div>
           );
         })}
+      </div>
+      <div className="history-legend">
+        <span className="history-legend-item">
+          <span className="history-legend-swatch history-legend-swatch--none" />
+          {t("history.legendNone")}
+        </span>
+        <span className="history-legend-item">
+          <span className="history-legend-swatch history-legend-swatch--partial" />
+          {t("history.legendPartial")}
+        </span>
+        <span className="history-legend-item">
+          <span className="history-legend-swatch history-legend-swatch--full" />
+          {t("history.legendFull")}
+        </span>
       </div>
     </div>
   );

@@ -653,6 +653,14 @@ fn get_streak_stats_cmd(
     Ok(StreakStats { current, longest, total_days })
 }
 
+#[tauri::command]
+fn get_complete_days_cmd(
+    state: tauri::State<Arc<Mutex<Connection>>>,
+) -> Result<Vec<String>, String> {
+    let conn = state.lock().map_err(|e| e.to_string())?;
+    db::schedule::get_complete_days(&conn).map_err(|e| e.to_string())
+}
+
 // ---------------------------------------------------------------------------
 // Tauri commands — window management
 // ---------------------------------------------------------------------------
@@ -970,6 +978,7 @@ pub fn run() {
             set_schedule_strategy,
             get_checkin_calendar_cmd,
             get_streak_stats_cmd,
+            get_complete_days_cmd,
             show_main_window,
             quit_app,
             show_hud_menu,

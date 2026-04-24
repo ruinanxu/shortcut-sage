@@ -402,6 +402,29 @@ pub fn total_checkin_days(conn: &Connection) -> Result<i64> {
     )
 }
 
+// INVARIANT: Reads only `daily_schedule` and `checkins` (same rule as `streak`).
+// Must NOT read `shortcut_targets` — archive must not retroactively change history.
+/// Returns dates (YYYY-MM-DD) within the last 90 days where every scheduled
+/// slot got at least one check-in — i.e. the same "complete day" rule used by
+/// `streak`. Bounded to 90 days because the History calendar only renders
+/// the last 30; 90 gives slack for future window changes.
+pub fn get_complete_days(conn: &Connection) -> Result<Vec<String>> {
+    let mut stmt = conn.prepare(
+        "SELECT DISTINCT date FROM daily_schedule \
+         WHERE date >= date('now', '-90 days') ORDER BY date DESC",
+    )?;
+    let dates: Vec<String> = stmt
+        .query_map([], |row| row.get(0))?
+        .collect::<Result<Vec<_>>>()?;
+    let mut out = Vec::new();
+    for d in dates {
+        if date_was_complete(conn, &d)? {
+            out.push(d);
+        }
+    }
+    Ok(out)
+}
+
 pub fn get_strategy(conn: &Connection) -> Result<String> {
     let val: Option<String> = conn
         .query_row(
@@ -715,6 +738,45 @@ mod tests {
     fn total_checkin_days_zero_when_empty() {
         let c = conn();
         assert_eq!(total_checkin_days(&c).unwrap(), 0);
+    }
+
+    #[test]
+    fn get_complete_days_empty_when_no_data() {
+        let c = conn();
+        assert!(get_complete_days(&c).unwrap().is_empty());
+    }
+
+    #[test]
+    fn get_complete_days_returns_only_fully_checked_days() {
+        let c = conn();
+        let today = chrono::Local::now().date_naive();
+        let d1 = today.pred_opt().unwrap().format("%Y-%m-%d").to_string();
+        let d2 = today.format("%Y-%m-%d").to_string();
+        // Day 1: 2 slots, only 1 checked → incomplete.
+        c.execute(
+            "INSERT INTO daily_schedule (date, slot, shortcut_id, strategy) VALUES (?1, 0, 'a', 'sequential')",
+            rusqlite::params![d1],
+        ).unwrap();
+        c.execute(
+            "INSERT INTO daily_schedule (date, slot, shortcut_id, strategy) VALUES (?1, 1, 'b', 'sequential')",
+            rusqlite::params![d1],
+        ).unwrap();
+        c.execute(
+            "INSERT INTO checkins (shortcut_id, checked_at) VALUES ('a', ?1)",
+            rusqlite::params![format!("{d1}T10:00:00")],
+        ).unwrap();
+        // Day 2: 1 slot, 1 checkin → complete.
+        c.execute(
+            "INSERT INTO daily_schedule (date, slot, shortcut_id, strategy) VALUES (?1, 0, 'a', 'sequential')",
+            rusqlite::params![d2],
+        ).unwrap();
+        c.execute(
+            "INSERT INTO checkins (shortcut_id, checked_at) VALUES ('a', ?1)",
+            rusqlite::params![format!("{d2}T10:00:00")],
+        ).unwrap();
+
+        let days = get_complete_days(&c).unwrap();
+        assert_eq!(days, vec![d2]);
     }
 
     #[test]
