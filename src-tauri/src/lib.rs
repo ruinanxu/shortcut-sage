@@ -745,6 +745,11 @@ pub fn run() {
             // Clock abstraction — allows tests to inject a mock clock.
             app.manage(Arc::new(SystemClock) as Arc<dyn Clock>);
 
+            // Day rollover bookkeeping. Initialize to today so the first tick
+            // doesn't fire spuriously.
+            let last_rolled = Arc::new(Mutex::new(chrono::Local::now().date_naive()));
+            app.manage(last_rolled.clone());
+
             // Load shortcuts from ALL bundled JSON libraries for the hook
             // engine.  The DB has no shortcuts table; shortcut definitions
             // come from the JSON library files.  Loading every app means the
@@ -797,6 +802,34 @@ pub fn run() {
                     }
                 }
             });
+
+            // Day rollover task: every 60s check if local date changed; if so,
+            // emit `day:rolled` exactly once for the new date.
+            // Uses tauri::async_runtime (tokio) — NOT std::thread — per spec P2.
+            {
+                let app_handle = app.handle().clone();
+                let clock_for_rollover: Arc<dyn Clock> = Arc::new(SystemClock);
+                let last_rolled_for_task = last_rolled.clone();
+                tauri::async_runtime::spawn(async move {
+                    let mut ticker = tokio::time::interval(std::time::Duration::from_secs(60));
+                    // First tick fires immediately; skip it so we don't emit on startup.
+                    ticker.tick().await;
+                    loop {
+                        ticker.tick().await;
+                        if let Some(new_date) = day_rollover::check_rollover(
+                            clock_for_rollover.as_ref(),
+                            last_rolled_for_task.as_ref(),
+                        ) {
+                            let payload = serde_json::json!({
+                                "new_date": new_date.format("%Y-%m-%d").to_string()
+                            });
+                            if let Err(e) = app_handle.emit("day:rolled", payload) {
+                                eprintln!("[day_rollover] emit error: {e}");
+                            }
+                        }
+                    }
+                });
+            }
 
             // System tray
             use tauri::tray::{TrayIconBuilder, TrayIconEvent};
