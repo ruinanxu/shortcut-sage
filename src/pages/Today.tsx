@@ -18,7 +18,7 @@ const UNDO_TIMEOUT_MS = 10_000;
 
 function FlameIcon() {
   return (
-    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" className="flame-icon">
+    <svg width="20" height="20" viewBox="0 0 16 16" fill="none" className="flame-icon">
       <path d="M8 1C8 1 3 6 3 9.5C3 12.5 5.2 14.5 8 14.5C10.8 14.5 13 12.5 13 9.5C13 6 8 1 8 1Z" fill="#f97316" opacity="0.9"/>
       <path d="M8 6C8 6 5.5 8.5 5.5 10.2C5.5 11.8 6.6 12.8 8 12.8C9.4 12.8 10.5 11.8 10.5 10.2C10.5 8.5 8 6 8 6Z" fill="#fbbf24"/>
     </svg>
@@ -27,15 +27,15 @@ function FlameIcon() {
 
 function CheckIcon() {
   return (
-    <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
-      <path d="M3 7.5L5.5 10L11 4" stroke="#4ade80" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" style={{ color: "var(--success-bright)" }}>
+      <path d="M3 7.5L5.5 10L11 4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
     </svg>
   );
 }
 
 function CelebrateIcon() {
   return (
-    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+    <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
       <path d="M3 8.5L6.5 12L13 4.5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
     </svg>
   );
