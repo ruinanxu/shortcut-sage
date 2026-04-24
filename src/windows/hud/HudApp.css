@@ -3,8 +3,12 @@
    DESIGN_VARIANCE: 8 | MOTION_INTENSITY: 6 | VISUAL_DENSITY: 4
    ═══════════════════════════════════════════════════════════════ */
 
-/* HUD is a separate window entry and does not import styles.css.
-   Tokens are duplicated here intentionally — keep in sync with src/styles.css. */
+/* HUD is a separate window/webview with its own document. It does NOT import
+   styles.css and does NOT call initTheme(), so [data-theme] is never set on
+   <html> here. Tokens below are always-dark on purpose — HUD floats over
+   arbitrary OS content and a light translucent panel would visually disappear
+   over light backgrounds. Do not couple HUD to the main-window light/dark
+   theme system. */
 :root {
   --bg: #0a0a0b;
   --surface: #161618;

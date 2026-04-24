@@ -117,7 +117,12 @@
     "strategySequential": "Sequential (default)",
     "strategyWeakest": "Weakest first",
     "language": "Language",
-    "languageLabel": "UI Language:"
+    "languageLabel": "UI Language:",
+    "theme": "Appearance",
+    "themeLabel": "Theme:",
+    "themeSystem": "Follow system",
+    "themeLight": "Light",
+    "themeDark": "Dark"
   },
   "target": {
     "mastered": "Mastered",

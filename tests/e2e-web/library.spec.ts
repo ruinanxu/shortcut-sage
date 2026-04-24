@@ -43,7 +43,7 @@ test("clearing search restores full list", async ({ page }) => {
 test("default sort is by difficulty", async ({ page }) => {
   // The "Difficulty" sort button should be active by default
   const difficultyBtn = page.locator(".lib-sort-btn", { hasText: "Difficulty" });
-  await expect(difficultyBtn).toHaveCSS("color", "rgb(59, 130, 246)"); // accent color = active
+  await expect(difficultyBtn).toHaveClass(/lib-sort-btn--active/);
 });
 
 test("sort by name reorders list alphabetically", async ({ page }) => {

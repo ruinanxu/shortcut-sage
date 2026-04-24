@@ -1,17 +1,62 @@
+/* ═══════════════════════════════════════════════════════════════
+   Design tokens — light is default; [data-theme="dark"] overrides.
+   The HUD window (src/windows/hud/HudApp.css) is dark-glass always
+   and uses --hud-* tokens — do NOT couple it to this theme system.
+   ═══════════════════════════════════════════════════════════════ */
 :root {
-  --bg: #0a0a0b;
-  --surface: #161618;
-  --surface2: #232327;
-  --border: rgba(255, 255, 255, 0.07);
-  --border-strong: rgba(255, 255, 255, 0.12);
-  --text: #ededef;
-  --text-dim: #8a8a92;
-  --accent: #3b82f6;
-  --accent-hover: #2f74ea;
-  --success: #22c55e;
-  --success-bright: #4ade80;
-  --warn: #ef4444;
-  --warn-bright: #f87171;
+  /* Surfaces */
+  --bg: #fafafa;
+  --surface: #ffffff;
+  --surface-2: #f4f4f5;
+  --surface-elevated: #ffffff;
+  --surface-translucent: rgba(255, 255, 255, 0.92);
+
+  /* Borders */
+  --border: rgba(0, 0, 0, 0.08);
+  --border-strong: rgba(0, 0, 0, 0.14);
+  --border-subtle: rgba(0, 0, 0, 0.04);
+
+  /* Text */
+  --text: #0a0a0b;
+  --text-dim: #52525b;
+  --text-muted: #a1a1aa;
+
+  /* Accent */
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --accent-soft-bg: rgba(37, 99, 235, 0.08);
+
+  /* Semantic */
+  --success: #16a34a;
+  --success-bright: #22c55e;
+  --success-soft-bg: rgba(22, 163, 74, 0.07);
+  --warn: #dc2626;
+  --warn-bright: #ef4444;
+  --warn-soft-bg: rgba(220, 38, 38, 0.07);
+
+  /* Interaction overlays */
+  --hover-overlay: rgba(0, 0, 0, 0.04);
+  --press-overlay: rgba(0, 0, 0, 0.08);
+
+  /* Shadows */
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.04), 0 1px 3px rgba(0, 0, 0, 0.06);
+  --shadow-elevated: 0 4px 12px rgba(0, 0, 0, 0.08), 0 1px 3px rgba(0, 0, 0, 0.06);
+
+  /* Gradients */
+  --gradient-progress: linear-gradient(90deg, #16a34a, #22c55e);
+
+  /* Difficulty pills */
+  --difficulty-easy: #15803d;
+  --difficulty-easy-bg: rgba(22, 163, 74, 0.08);
+  --difficulty-medium: #b45309;
+  --difficulty-medium-bg: rgba(217, 119, 6, 0.08);
+  --difficulty-hard: #b91c1c;
+  --difficulty-hard-bg: rgba(220, 38, 38, 0.08);
+
+  /* Backwards-compat alias (old name) — replaced incrementally in PR-B */
+  --surface2: var(--surface-2);
+
+  /* Geometry */
   --radius-sm: 4px;
   --radius-pill: 6px;
   --radius-md: 8px;
@@ -38,6 +83,48 @@
   -moz-osx-font-smoothing: grayscale;
 }
 
+[data-theme="dark"] {
+  --bg: #0a0a0b;
+  --surface: #161618;
+  --surface-2: #232327;
+  --surface-elevated: #1c1c1f;
+  --surface-translucent: rgba(22, 22, 26, 0.96);
+
+  --border: rgba(255, 255, 255, 0.07);
+  --border-strong: rgba(255, 255, 255, 0.12);
+  --border-subtle: rgba(255, 255, 255, 0.04);
+
+  --text: #ededef;
+  --text-dim: #a1a1aa;
+  --text-muted: #71717a;
+
+  --accent: #3b82f6;
+  --accent-hover: #60a5fa;
+  --accent-soft-bg: rgba(59, 130, 246, 0.12);
+
+  --success: #22c55e;
+  --success-bright: #4ade80;
+  --success-soft-bg: rgba(34, 197, 94, 0.06);
+  --warn: #ef4444;
+  --warn-bright: #f87171;
+  --warn-soft-bg: rgba(239, 68, 68, 0.08);
+
+  --hover-overlay: rgba(255, 255, 255, 0.04);
+  --press-overlay: rgba(255, 255, 255, 0.08);
+
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-elevated: 0 8px 24px rgba(0, 0, 0, 0.55);
+
+  --gradient-progress: linear-gradient(90deg, #34d399, #22c55e);
+
+  --difficulty-easy: #4ade80;
+  --difficulty-easy-bg: rgba(34, 197, 94, 0.10);
+  --difficulty-medium: #fbbf24;
+  --difficulty-medium-bg: rgba(251, 191, 36, 0.10);
+  --difficulty-hard: #f87171;
+  --difficulty-hard-bg: rgba(248, 113, 113, 0.10);
+}
+
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 html, body { height: 100%; overflow: hidden; background: var(--bg); }
@@ -46,10 +133,10 @@ html, body { height: 100%; overflow: hidden; background: var(--bg); }
 ::-webkit-scrollbar { width: 6px; }
 ::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb {
-  background: var(--surface2);
+  background: var(--surface-2);
   border-radius: 3px;
 }
-::-webkit-scrollbar-thumb:hover { background: #3f3f46; }
+::-webkit-scrollbar-thumb:hover { background: var(--border-strong); }
 
 .app { display: flex; flex-direction: column; height: 100vh; }
 
@@ -83,18 +170,18 @@ html, body { height: 100%; overflow: hidden; background: var(--bg); }
 .btn:active { transform: translateY(1px); }
 .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .btn.secondary {
-  background: var(--surface2);
+  background: var(--surface-2);
   color: var(--text);
   border-color: var(--border);
 }
-.btn.secondary:hover { background: #2c2c31; border-color: var(--border-strong); }
+.btn.secondary:hover { background: var(--press-overlay); border-color: var(--border-strong); }
 .btn.danger { background: var(--warn); }
-.btn.danger:hover { background: #dc3a3a; }
+.btn.danger:hover { background: var(--warn-bright); }
 .btn.ghost { background: transparent; color: var(--text-dim); }
-.btn.ghost:hover { color: var(--text); background: rgba(255,255,255,0.04); }
+.btn.ghost:hover { color: var(--text); background: var(--hover-overlay); }
 
 .kbd {
-  background: var(--surface2);
+  background: var(--surface-2);
   border-radius: 4px;
   padding: 2px 6px;
   font-family: 'JetBrains Mono', 'SF Mono', 'Cascadia Code', monospace;
@@ -104,7 +191,7 @@ html, body { height: 100%; overflow: hidden; background: var(--bg); }
 
 .progress-bar {
   height: 4px;
-  background: var(--surface2);
+  background: var(--surface-2);
   border-radius: 2px;
   overflow: hidden;
   margin-top: 8px;
@@ -115,8 +202,8 @@ html, body { height: 100%; overflow: hidden; background: var(--bg); }
   transition: width 0.3s ease;
 }
 
-h2 { font-size: 20px; font-weight: 700; color: #fafafa; margin-bottom: 20px; letter-spacing: -0.025em; }
-h3 { font-size: 13px; font-weight: 600; margin-bottom: 8px; color: #d4d4d8; letter-spacing: -0.01em; }
+h2 { font-size: 20px; font-weight: 700; color: var(--text); margin-bottom: 20px; letter-spacing: -0.025em; }
+h3 { font-size: 13px; font-weight: 600; margin-bottom: 8px; color: var(--text-dim); letter-spacing: -0.01em; }
 
 .row { display: flex; align-items: center; gap: var(--gap); }
 .spacer { flex: 1; }
@@ -131,17 +218,17 @@ h3 { font-size: 13px; font-weight: 600; margin-bottom: 8px; color: #d4d4d8; lett
   align-items: center;
   border: none;
   background: transparent;
-  color: #71717a;
+  color: var(--text-muted);
   cursor: pointer;
   font-size: 13px;
   font-weight: 500;
   transition: color 150ms ease;
 }
 .nav-item:hover {
-  color: #a1a1aa;
+  color: var(--text-dim);
 }
 .nav-item.active {
-  color: #fafafa;
+  color: var(--text);
   font-weight: 600;
 }
 .nav-item.active::after {

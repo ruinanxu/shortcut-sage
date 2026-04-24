@@ -6,6 +6,11 @@ import { ScheduleStrategy } from "../types";
 import { appDisplayName } from "../lib/appNames";
 import { invokeWithRetry } from "../lib/invokeWithRetry";
 import { getLibraryDefaultApp, setLibraryDefaultApp } from "../hooks/useDefaultTarget";
+import {
+  getThemePreference,
+  setThemePreference,
+  type ThemePreference,
+} from "../lib/theme";
 import type { AppInfo } from "../hooks/useLibrary";
 import "./Library.css";
 import "./Settings.css";
@@ -30,6 +35,7 @@ export function Settings() {
   );
   const [notifyEnabled, setNotifyEnabled] = useState(false);
   const [strategy, setStrategy] = useState<ScheduleStrategy>("sequential");
+  const [theme, setTheme] = useState<ThemePreference>(() => getThemePreference());
 
   useEffect(() => {
     invokeWithRetry<AppInfo[]>("list_apps_cmd")
@@ -124,6 +130,28 @@ export function Settings() {
             >
               <option value="zh">中文</option>
               <option value="en">English</option>
+            </select>
+          </label>
+        </div>
+      </div>
+      <div className="card">
+        <h3>{t("settings.theme")}</h3>
+        <div className="settings-row">
+          <label className="settings-label">
+            <span>{t("settings.themeLabel")}</span>
+            <select
+              className="lib-app-select"
+              data-testid="theme-select"
+              value={theme}
+              onChange={(e) => {
+                const next = e.target.value as ThemePreference;
+                setTheme(next);
+                setThemePreference(next);
+              }}
+            >
+              <option value="system">{t("settings.themeSystem")}</option>
+              <option value="light">{t("settings.themeLight")}</option>
+              <option value="dark">{t("settings.themeDark")}</option>
             </select>
           </label>
         </div>
