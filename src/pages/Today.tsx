@@ -7,6 +7,7 @@ import { appDisplayName } from "../lib/appNames";
 import { currentPlatform } from "../lib/platform";
 import { KeyBadge } from "../components/KeyBadge";
 import { pickActionLabel } from "../lib/actionLabel";
+import { invokeWithRetry } from "../lib/invokeWithRetry";
 import "./Today.css";
 
 interface TodayProps {
@@ -235,9 +236,9 @@ export function Today({ onNavigate }: TodayProps) {
     setError(null);
     try {
       const [s, list, activeTargets] = await Promise.all([
-        invoke("ensure_today_schedule").then(() => invoke<TodayStatus>("get_today_status")),
-        invoke<ShortcutInfo[]>("list_all_shortcuts_cmd"),
-        invoke<ShortcutTarget[]>("get_active_targets"),
+        invokeWithRetry("ensure_today_schedule").then(() => invokeWithRetry<TodayStatus>("get_today_status")),
+        invokeWithRetry<ShortcutInfo[]>("list_all_shortcuts_cmd"),
+        invokeWithRetry<ShortcutTarget[]>("get_active_targets"),
       ]);
       setStatus(s);
       setShortcuts(list);

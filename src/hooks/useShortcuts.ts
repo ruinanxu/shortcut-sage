@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { invoke } from "@tauri-apps/api/core";
+import { invokeWithRetry } from "../lib/invokeWithRetry";
 import type { ShortcutInfo, Recommendation } from "../types";
 
 export function useShortcuts() {
@@ -10,8 +10,8 @@ export function useShortcuts() {
 
   useEffect(() => {
     Promise.all([
-      invoke<ShortcutInfo[]>("list_shortcuts_cmd"),
-      invoke<Recommendation[]>("get_recommendations_cmd"),
+      invokeWithRetry<ShortcutInfo[]>("list_shortcuts_cmd"),
+      invokeWithRetry<Recommendation[]>("get_recommendations_cmd"),
     ])
       .then(([s, r]) => {
         setShortcuts(s);

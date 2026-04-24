@@ -4,6 +4,7 @@ import { listen } from "@tauri-apps/api/event";
 import { useTranslation } from "react-i18next";
 import { useTargets } from "../hooks/useTargets";
 import { pickActionLabel } from "../lib/actionLabel";
+import { invokeWithRetry } from "../lib/invokeWithRetry";
 import type { StreakStats, DayDetailEntry, ShortcutHistoryDay } from "../types";
 import "./History.css";
 
@@ -331,13 +332,13 @@ export function History() {
   const [completeDates, setCompleteDates] = useState<Set<string>>(new Set());
 
   const reload = useCallback(() => {
-    invoke<StreakStats>("get_streak_stats_cmd")
+    invokeWithRetry<StreakStats>("get_streak_stats_cmd")
       .then(setStats)
       .catch((e) => console.error("get_streak_stats_cmd failed:", e));
-    invoke<string[]>("get_checkin_calendar_cmd")
+    invokeWithRetry<string[]>("get_checkin_calendar_cmd")
       .then((dates) => setCheckedDates(new Set(dates)))
       .catch((e) => console.error("get_checkin_calendar_cmd failed:", e));
-    invoke<string[]>("get_complete_days_cmd")
+    invokeWithRetry<string[]>("get_complete_days_cmd")
       .then((dates) => setCompleteDates(new Set(dates)))
       .catch((e) => console.error("get_complete_days_cmd failed:", e));
   }, []);
