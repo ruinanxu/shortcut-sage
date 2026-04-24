@@ -173,7 +173,7 @@ function Keycap({ label, borderStyle = "solid" }: { label: string; borderStyle?:
         minWidth: 28,
         height: 22,
         padding: "0 7px",
-        background: "var(--surface2)",
+        background: "var(--surface-2)",
         border: `1px ${borderStyle} var(--border-strong)`,
         borderRadius: "var(--radius-sm)",
         fontSize: 12,

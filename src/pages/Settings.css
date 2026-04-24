@@ -22,7 +22,7 @@
   position: relative;
   flex-shrink: 0;
   cursor: pointer;
-  background: var(--surface2);
+  background: var(--surface-2);
   transition: background 200ms ease;
 }
 

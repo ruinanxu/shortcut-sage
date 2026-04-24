@@ -48,7 +48,7 @@
   letter-spacing: -0.005em;
   transition: color 120ms ease;
 }
-.my-targets-add-link:hover { color: #60a5fa; }
+.my-targets-add-link:hover { color: var(--accent-hover); }
 .my-targets-add-link:active { transform: translateY(1px); }
 
 /* ── List ─────────────────────────────────────────────────── */
@@ -71,7 +71,7 @@
 }
 
 .my-targets-row:hover {
-  background: rgba(255, 255, 255, 0.025);
+  background: var(--hover-overlay);
 }
 
 .my-targets-row:hover .my-targets-archive-btn,
@@ -130,7 +130,7 @@
 
 .my-targets-archive-btn:hover {
   color: var(--warn);
-  background: rgba(239, 68, 68, 0.08);
+  background: var(--warn-soft-bg);
 }
 
 .my-targets-archive-btn:focus-visible {
