@@ -353,6 +353,55 @@ pub fn get_checkin_calendar(conn: &Connection) -> Result<Vec<String>> {
     Ok(dates)
 }
 
+// INVARIANT: Reads only `daily_schedule` and `checkins` (same rule as `streak`).
+// Must NOT read `shortcut_targets` — archive must not retroactively change history.
+/// Returns the longest run of consecutive complete days anywhere in history,
+/// where "complete" matches `date_was_complete` (≥1 schedule slot AND every
+/// slot had ≥1 checkin that day).
+pub fn longest_streak(conn: &Connection) -> Result<i64> {
+    let mut stmt = conn.prepare(
+        "SELECT DISTINCT date FROM daily_schedule ORDER BY date ASC",
+    )?;
+    let dates: Vec<String> = stmt
+        .query_map([], |row| row.get(0))?
+        .collect::<Result<Vec<_>>>()?;
+
+    let mut longest = 0i64;
+    let mut current = 0i64;
+    let mut prev_date: Option<chrono::NaiveDate> = None;
+
+    for date_str in dates {
+        let parsed = match chrono::NaiveDate::parse_from_str(&date_str, "%Y-%m-%d") {
+            Ok(d) => d,
+            Err(_) => continue,
+        };
+        if !date_was_complete(conn, &date_str)? {
+            current = 0;
+            prev_date = Some(parsed);
+            continue;
+        }
+        match prev_date {
+            Some(p) if parsed.signed_duration_since(p).num_days() == 1 => current += 1,
+            _ => current = 1,
+        }
+        if current > longest {
+            longest = current;
+        }
+        prev_date = Some(parsed);
+    }
+    Ok(longest)
+}
+
+/// Returns the total number of distinct calendar days the user has checked in
+/// at least one shortcut. Independent of schedule completeness.
+pub fn total_checkin_days(conn: &Connection) -> Result<i64> {
+    conn.query_row(
+        "SELECT COUNT(DISTINCT date(checked_at)) FROM checkins",
+        [],
+        |row| row.get(0),
+    )
+}
+
 pub fn get_strategy(conn: &Connection) -> Result<String> {
     let val: Option<String> = conn
         .query_row(
@@ -602,6 +651,70 @@ mod tests {
         c.execute("INSERT INTO checkins (shortcut_id, checked_at) VALUES ('x', '2026-01-03T09:00:00')", []).unwrap();
         let dates = get_checkin_calendar(&c).unwrap();
         assert_eq!(dates, vec!["2026-01-03".to_string(), "2026-01-01".to_string()]);
+    }
+
+    #[test]
+    fn longest_streak_zero_when_no_data() {
+        let c = conn();
+        assert_eq!(longest_streak(&c).unwrap(), 0);
+    }
+
+    #[test]
+    fn longest_streak_finds_longest_consecutive_run() {
+        let c = conn();
+        // Two complete runs: Jan 1-3 (len 3), Jan 5-9 (len 5). Gap on Jan 4.
+        for date in &["2026-01-01", "2026-01-02", "2026-01-03", "2026-01-05", "2026-01-06", "2026-01-07", "2026-01-08", "2026-01-09"] {
+            c.execute(
+                "INSERT INTO daily_schedule (date, slot, shortcut_id, strategy) VALUES (?1, 0, 'a', 'sequential')",
+                rusqlite::params![date],
+            ).unwrap();
+            c.execute(
+                "INSERT INTO checkins (shortcut_id, checked_at) VALUES ('a', ?1)",
+                rusqlite::params![format!("{date}T10:00:00")],
+            ).unwrap();
+        }
+        assert_eq!(longest_streak(&c).unwrap(), 5);
+    }
+
+    #[test]
+    fn longest_streak_ignores_incomplete_days() {
+        let c = conn();
+        // Day 1: scheduled but no checkin → incomplete, breaks streak.
+        c.execute(
+            "INSERT INTO daily_schedule (date, slot, shortcut_id, strategy) VALUES ('2026-01-01', 0, 'a', 'sequential')",
+            [],
+        ).unwrap();
+        // Day 2-3: complete.
+        for date in &["2026-01-02", "2026-01-03"] {
+            c.execute(
+                "INSERT INTO daily_schedule (date, slot, shortcut_id, strategy) VALUES (?1, 0, 'a', 'sequential')",
+                rusqlite::params![date],
+            ).unwrap();
+            c.execute(
+                "INSERT INTO checkins (shortcut_id, checked_at) VALUES ('a', ?1)",
+                rusqlite::params![format!("{date}T10:00:00")],
+            ).unwrap();
+        }
+        assert_eq!(longest_streak(&c).unwrap(), 2);
+    }
+
+    #[test]
+    fn total_checkin_days_counts_distinct_dates() {
+        let c = conn();
+        // 3 checkins on day 1, 1 on day 3, 2 on day 5 → 3 distinct days.
+        c.execute("INSERT INTO checkins (shortcut_id, checked_at) VALUES ('a', '2026-01-01T08:00:00')", []).unwrap();
+        c.execute("INSERT INTO checkins (shortcut_id, checked_at) VALUES ('b', '2026-01-01T12:00:00')", []).unwrap();
+        c.execute("INSERT INTO checkins (shortcut_id, checked_at) VALUES ('a', '2026-01-01T20:00:00')", []).unwrap();
+        c.execute("INSERT INTO checkins (shortcut_id, checked_at) VALUES ('a', '2026-01-03T10:00:00')", []).unwrap();
+        c.execute("INSERT INTO checkins (shortcut_id, checked_at) VALUES ('a', '2026-01-05T09:00:00')", []).unwrap();
+        c.execute("INSERT INTO checkins (shortcut_id, checked_at) VALUES ('b', '2026-01-05T15:00:00')", []).unwrap();
+        assert_eq!(total_checkin_days(&c).unwrap(), 3);
+    }
+
+    #[test]
+    fn total_checkin_days_zero_when_empty() {
+        let c = conn();
+        assert_eq!(total_checkin_days(&c).unwrap(), 0);
     }
 
     #[test]

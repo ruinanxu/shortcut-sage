@@ -61,9 +61,14 @@
     "sortCategory": "分类"
   },
   "history": {
-    "title": "历史图表",
+    "title": "历史",
     "calendar": "打卡日历",
-    "noTracking": "还没有追踪的快捷键。"
+    "noTracking": "还没有追踪的快捷键。",
+    "streakCurrent": "当前连胜",
+    "streakLongest": "最长连胜",
+    "streakTotal": "累计打卡",
+    "streakUnit": "天",
+    "emptyHint": "去「今日练习」选个快捷键开始练习。"
   },
   "settings": {
     "title": "设置",

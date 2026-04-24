@@ -59,3 +59,9 @@ export interface TodayStatus {
 }
 
 export type ScheduleStrategy = "sequential" | "weakest";
+
+export interface StreakStats {
+  current: number;
+  longest: number;
+  total_days: number;
+}

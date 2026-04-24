@@ -26,6 +26,7 @@ const defaultResponses: Record<string, unknown> = {
   get_schedule_strategy: "sequential",
   set_schedule_strategy: null,
   get_checkin_calendar_cmd: [],
+  get_streak_stats_cmd: { current: 0, longest: 0, total_days: 0 },
   show_main_window: null,
   get_hud_pinned: false,
   set_hud_pinned: null,

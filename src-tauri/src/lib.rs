@@ -633,6 +633,26 @@ fn get_checkin_calendar_cmd(
     db::schedule::get_checkin_calendar(&conn).map_err(|e| e.to_string())
 }
 
+#[derive(serde::Serialize, serde::Deserialize)]
+pub struct StreakStats {
+    pub current: i64,
+    pub longest: i64,
+    pub total_days: i64,
+}
+
+#[tauri::command]
+fn get_streak_stats_cmd(
+    state: tauri::State<Arc<Mutex<Connection>>>,
+    clock_state: tauri::State<Arc<dyn Clock>>,
+) -> Result<StreakStats, String> {
+    let conn = state.lock().map_err(|e| e.to_string())?;
+    let clock: &dyn Clock = clock_state.as_ref();
+    let current = db::schedule::streak(&conn, clock).map_err(|e| e.to_string())?;
+    let longest = db::schedule::longest_streak(&conn).map_err(|e| e.to_string())?;
+    let total_days = db::schedule::total_checkin_days(&conn).map_err(|e| e.to_string())?;
+    Ok(StreakStats { current, longest, total_days })
+}
+
 // ---------------------------------------------------------------------------
 // Tauri commands — window management
 // ---------------------------------------------------------------------------
@@ -949,6 +969,7 @@ pub fn run() {
             get_schedule_strategy,
             set_schedule_strategy,
             get_checkin_calendar_cmd,
+            get_streak_stats_cmd,
             show_main_window,
             quit_app,
             show_hud_menu,

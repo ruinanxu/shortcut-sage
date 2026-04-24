@@ -1,0 +1,137 @@
+/* ═══════════════════════════════════════════════════════════════
+   History page — simplified streak hero + calendar
+   DESIGN_VARIANCE: 8 | MOTION_INTENSITY: 6 | VISUAL_DENSITY: 4
+   ═══════════════════════════════════════════════════════════════ */
+
+@keyframes history-enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ── Streak Hero — 3 stats, left-aligned (anti-center) ── */
+
+.streak-hero {
+  display: flex;
+  align-items: flex-end;
+  gap: 40px;
+  padding: 8px 0 24px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 28px;
+}
+
+.streak-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  animation: history-enter 360ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: calc(var(--index, 0) * 80ms);
+}
+
+.streak-stat-row {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.streak-stat-value {
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+  font-family: 'JetBrains Mono', 'SF Mono', 'Cascadia Code', monospace;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+.streak-stat-unit {
+  font-size: 13px;
+  color: var(--text-dim);
+  font-weight: 500;
+}
+
+.streak-stat-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+/* ── Calendar ── */
+
+.history-calendar {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  animation: history-enter 360ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: 240ms;
+}
+
+.history-calendar-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.history-calendar-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.history-cell {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  font-family: 'JetBrains Mono', 'SF Mono', 'Cascadia Code', monospace;
+  background: var(--surface2);
+  color: var(--text-dim);
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.history-cell--checked {
+  background: color-mix(in srgb, var(--success) 18%, transparent);
+  color: var(--success);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--success) 25%, transparent);
+}
+
+.history-cell--today {
+  outline: 1.5px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.history-cell:hover {
+  transform: translateY(-1px);
+}
+
+/* ── Empty hint ── */
+
+.history-empty-hint {
+  margin-top: 24px;
+  font-size: 13px;
+  color: var(--text-dim);
+  line-height: 1.5;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .streak-stat,
+  .history-calendar {
+    animation: none !important;
+  }
+  .history-cell {
+    transition: none !important;
+  }
+}

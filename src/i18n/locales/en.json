@@ -63,7 +63,12 @@
   "history": {
     "title": "History",
     "calendar": "Check-in Calendar",
-    "noTracking": "No shortcuts being tracked."
+    "noTracking": "No shortcuts being tracked.",
+    "streakCurrent": "Current streak",
+    "streakLongest": "Longest streak",
+    "streakTotal": "Total days",
+    "streakUnit": "days",
+    "emptyHint": "Pick a shortcut on Today to start practicing."
   },
   "settings": {
     "title": "Settings",
