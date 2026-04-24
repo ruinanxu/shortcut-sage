@@ -6,37 +6,17 @@ import { ScheduleStrategy } from "../types";
 import { appDisplayName } from "../lib/appNames";
 import { getLibraryDefaultApp, setLibraryDefaultApp } from "../hooks/useDefaultTarget";
 import type { AppInfo } from "../hooks/useLibrary";
+import "./Library.css";
+import "./Settings.css";
 
 function Toggle({ on, onToggle }: { on: boolean; onToggle: () => void }) {
   return (
     <button
       onClick={onToggle}
-      style={{
-        width: 42,
-        height: 24,
-        borderRadius: 12,
-        border: "none",
-        background: on ? "#4f46e5" : "#374151",
-        cursor: "pointer",
-        padding: 0,
-        position: "relative",
-        flexShrink: 0,
-        transition: "background 200ms ease",
-      }}
+      className={`settings-toggle${on ? " settings-toggle--on" : ""}`}
       aria-pressed={on}
     >
-      <span
-        style={{
-          position: "absolute",
-          top: 3,
-          left: on ? 21 : 3,
-          width: 18,
-          height: 18,
-          borderRadius: "50%",
-          background: "#fff",
-          transition: "left 200ms ease",
-        }}
-      />
+      <span className="settings-toggle-knob" />
     </button>
   );
 }
@@ -54,7 +34,6 @@ export function Settings() {
     invoke<AppInfo[]>("list_apps_cmd")
       .then((list) => {
         setApps(list);
-        // If user hasn't picked, or the picked app no longer exists, fall back to first.
         setDefaultApp((current) => {
           if (current && list.some((a) => a.id === current)) return current;
           return list[0]?.id ?? "";
@@ -89,21 +68,14 @@ export function Settings() {
       <h2>{t("settings.title")}</h2>
       <div className="card">
         <h3>{t("settings.libraryDefaultApp")}</h3>
-        <div style={{ display: "flex", gap: 16, marginTop: 12, alignItems: "center", flexWrap: "wrap" }}>
-          <label style={{ display: "flex", alignItems: "center", gap: 8 }}>
-            <span style={{ fontSize: 14 }}>{t("settings.defaultApp")}</span>
+        <div className="settings-row">
+          <label className="settings-label">
+            <span>{t("settings.defaultApp")}</span>
             <select
+              className="lib-app-select"
               value={defaultApp}
               onChange={(e) => setDefaultApp(e.target.value)}
               disabled={apps.length === 0}
-              style={{
-                padding: "4px 8px",
-                borderRadius: "var(--radius)",
-                border: "1px solid var(--surface2)",
-                background: "var(--surface)",
-                color: "var(--text)",
-                fontSize: 14,
-              }}
             >
               {apps.map((a) => (
                 <option key={a.id} value={a.id}>{appDisplayName(a.id)}</option>
@@ -112,31 +84,22 @@ export function Settings() {
           </label>
         </div>
       </div>
-      <div className="card row" style={{ alignItems: "center" }}>
-        <div style={{ flex: 1 }}>
+      <div className="card row settings-notify-card">
+        <div className="settings-notify-text">
           <h3>{t("settings.notification")}</h3>
-          <p className="dim" style={{ marginTop: 4, fontSize: 13 }}>
-            {t("settings.notificationDesc")}
-          </p>
+          <p className="dim">{t("settings.notificationDesc")}</p>
         </div>
         <Toggle on={notifyEnabled} onToggle={handleToggle} />
       </div>
       <div className="card">
         <h3>{t("settings.strategy")}</h3>
-        <div style={{ display: "flex", gap: 16, marginTop: 12, alignItems: "center" }}>
-          <label style={{ display: "flex", alignItems: "center", gap: 8 }}>
-            <span style={{ fontSize: 14 }}>{t("settings.strategyLabel")}</span>
+        <div className="settings-row">
+          <label className="settings-label">
+            <span>{t("settings.strategyLabel")}</span>
             <select
+              className="lib-app-select"
               value={strategy}
               onChange={(e) => handleStrategyChange(e.target.value as ScheduleStrategy)}
-              style={{
-                padding: "4px 8px",
-                borderRadius: "var(--radius)",
-                border: "1px solid var(--surface2)",
-                background: "var(--surface)",
-                color: "var(--text)",
-                fontSize: 14,
-              }}
             >
               <option value="sequential">{t("settings.strategySequential")}</option>
               <option value="weakest">{t("settings.strategyWeakest")}</option>
@@ -146,23 +109,16 @@ export function Settings() {
       </div>
       <div className="card">
         <h3>{t("settings.language")}</h3>
-        <div style={{ display: "flex", gap: 16, marginTop: 12, alignItems: "center" }}>
-          <label style={{ display: "flex", alignItems: "center", gap: 8 }}>
-            <span style={{ fontSize: 14 }}>{t("settings.languageLabel")}</span>
+        <div className="settings-row">
+          <label className="settings-label">
+            <span>{t("settings.languageLabel")}</span>
             <select
+              className="lib-app-select"
               value={i18n.language}
               onChange={(e) => {
                 const lang = e.target.value;
                 i18n.changeLanguage(lang);
                 emit('language:changed', lang).catch(() => {});
-              }}
-              style={{
-                padding: "4px 8px",
-                borderRadius: "var(--radius)",
-                border: "1px solid var(--surface2)",
-                background: "var(--surface)",
-                color: "var(--text)",
-                fontSize: 14,
               }}
             >
               <option value="zh">中文</option>
@@ -171,9 +127,7 @@ export function Settings() {
           </label>
         </div>
       </div>
-      <p className="dim" style={{ marginTop: 32, fontSize: 11, textAlign: "center" }}>
-        ShortcutSage v0.1 — Phase 3
-      </p>
+      <p className="dim settings-footer">Shortcut Sage v0.1.0</p>
     </div>
   );
 }

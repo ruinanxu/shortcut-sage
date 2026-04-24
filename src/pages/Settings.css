@@ -1,0 +1,70 @@
+.settings-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 12px;
+  flex-wrap: wrap;
+}
+
+.settings-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+}
+
+.settings-toggle {
+  width: 42px;
+  height: 24px;
+  border-radius: 12px;
+  border: none;
+  padding: 0;
+  position: relative;
+  flex-shrink: 0;
+  cursor: pointer;
+  background: var(--surface2);
+  transition: background 200ms ease;
+}
+
+.settings-toggle--on {
+  background: var(--accent);
+}
+
+.settings-toggle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.settings-toggle-knob {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #fff;
+  transition: left 200ms ease;
+}
+
+.settings-toggle--on .settings-toggle-knob {
+  left: 21px;
+}
+
+.settings-notify-card {
+  align-items: center;
+}
+
+.settings-notify-card .dim {
+  margin-top: 4px;
+  font-size: 13px;
+}
+
+.settings-notify-text {
+  flex: 1;
+}
+
+.settings-footer {
+  margin-top: 32px;
+  font-size: 11px;
+  text-align: center;
+}
