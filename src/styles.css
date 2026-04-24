@@ -102,10 +102,10 @@
   --text-dim: #a1a1aa;
   --text-muted: #71717a;
 
-  --accent: #6d9bf2;
-  --accent-hover: #8db3f5;
-  --accent-soft-bg: rgba(109, 155, 242, 0.10);
-  --accent-soft-border: rgba(109, 155, 242, 0.22);
+  --accent: #3b82f6;
+  --accent-hover: #2f74ea;
+  --accent-soft-bg: rgba(59, 130, 246, 0.10);
+  --accent-soft-border: rgba(59, 130, 246, 0.22);
 
   --success: #22c55e;
   --success-bright: #4ade80;
