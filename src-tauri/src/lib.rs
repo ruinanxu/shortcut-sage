@@ -956,31 +956,38 @@ pub fn run() {
                         let today = now.format("%Y-%m-%d").to_string();
                         // Send at 20:00 local time, once per day.
                         if now.time().hour() >= 20 {
-                            if let Ok(c) = conn_for_notif.lock() {
-                                // Check if notifications are enabled
-                                let enabled: bool = c.query_row(
-                                    "SELECT value FROM settings WHERE key = 'notification_enabled'",
-                                    [],
-                                    |row| row.get::<_, String>(0),
-                                ).map(|v| v == "true").unwrap_or(false);
-                                if !enabled { continue; }
+                            match conn_for_notif.lock() {
+                                Ok(c) => {
+                                    // Check if notifications are enabled
+                                    let enabled: bool = c.query_row(
+                                        "SELECT value FROM settings WHERE key = 'notification_enabled'",
+                                        [],
+                                        |row| row.get::<_, String>(0),
+                                    ).map(|v| v == "true").unwrap_or(false);
+                                    if !enabled { continue; }
 
-                                let last_sent: Option<String> = c.query_row(
-                                    "SELECT value FROM settings WHERE key = 'last_notification_date'",
-                                    [],
-                                    |row| row.get(0),
-                                ).ok();
-                                if last_sent.as_deref() != Some(today.as_str()) {
-                                    let summary = crate::notification::build_daily_summary(
-                                        &c,
-                                        clock_for_notif.as_ref(),
-                                    );
-                                    crate::notification::send_daily_summary(&app_handle, &summary);
-                                    let _ = c.execute(
-                                        "INSERT INTO settings (key, value) VALUES ('last_notification_date', ?1)
-                                         ON CONFLICT(key) DO UPDATE SET value = ?1",
-                                        rusqlite::params![today],
-                                    );
+                                    let last_sent: Option<String> = c.query_row(
+                                        "SELECT value FROM settings WHERE key = 'last_notification_date'",
+                                        [],
+                                        |row| row.get(0),
+                                    ).ok();
+                                    if last_sent.as_deref() != Some(today.as_str()) {
+                                        let summary = crate::notification::build_daily_summary(
+                                            &c,
+                                            clock_for_notif.as_ref(),
+                                        );
+                                        crate::notification::send_daily_summary(&app_handle, &summary);
+                                        if let Err(e) = c.execute(
+                                            "INSERT INTO settings (key, value) VALUES ('last_notification_date', ?1)
+                                             ON CONFLICT(key) DO UPDATE SET value = ?1",
+                                            rusqlite::params![today],
+                                        ) {
+                                            eprintln!("[notification] failed to record last_notification_date: {e}");
+                                        }
+                                    }
+                                }
+                                Err(e) => {
+                                    eprintln!("[notification] mutex poisoned, skipping daily summary: {e}");
                                 }
                             }
                         }
