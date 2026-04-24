@@ -52,7 +52,7 @@
     "addFromLibrary": "Add from Library →",
     "row": {
       "inToday": "In today's schedule",
-      "added": "added {{rel}}",
+      "added": "added {{date}}",
       "archive": "Archive"
     },
     "empty": {

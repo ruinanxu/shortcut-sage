@@ -21,7 +21,7 @@ const sampleTarget = {
   shortcut_id: "vscode-command-palette",
   app: "vscode",
   platform: "windows" as const,
-  added_at: new Date(Date.now() - 3 * 86_400_000).toISOString(),
+  added_at: "2026-04-21T10:00:00.000Z",
   status: "active" as const,
 };
 
@@ -63,6 +63,8 @@ describe("MyTargets", () => {
       expect(screen.getByText("打开命令面板")).toBeInTheDocument();
     });
     expect(screen.getAllByRole("listitem")).toHaveLength(1);
+    // Locale-formatted absolute date — 2026-04-21 in zh ("2026年4月21日") or en ("Apr 21").
+    expect(screen.getByText(/2026/)).toBeInTheDocument();
   });
 
   it("clicking archive calls invoke with correct args", async () => {

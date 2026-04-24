@@ -52,7 +52,7 @@
     "addFromLibrary": "从库中添加 →",
     "row": {
       "inToday": "今日计划中",
-      "added": "{{rel}}添加",
+      "added": "{{date}}添加",
       "archive": "归档"
     },
     "empty": {
