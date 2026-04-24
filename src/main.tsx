@@ -3,6 +3,9 @@ import ReactDOM from "react-dom/client";
 import App from "./App";
 import "./i18n";
 import "./styles.css";
+import { initTheme } from "./lib/theme";
+
+initTheme();
 
 const rootEl = document.getElementById("root");
 if (!rootEl) {
