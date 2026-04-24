@@ -5,6 +5,7 @@ use std::path::PathBuf;
 pub mod targets;
 pub mod usage;
 pub mod schedule;
+pub mod settings;
 
 pub fn db_path() -> PathBuf {
     data_dir()
@@ -27,7 +28,7 @@ pub fn open() -> Result<Connection> {
     Ok(conn)
 }
 
-const SCHEMA_VERSION: i64 = 2;
+const SCHEMA_VERSION: i64 = 3;
 
 pub fn migrate(conn: &Connection) -> Result<()> {
     let version: i64 = conn.query_row("PRAGMA user_version", [], |r| r.get(0)).unwrap_or(0);
@@ -101,6 +102,19 @@ pub fn migrate(conn: &Connection) -> Result<()> {
         ")?;
     }
 
+    if version < 3 {
+        conn.execute_batch("
+            BEGIN;
+
+            ALTER TABLE daily_schedule ADD COLUMN removed_at INTEGER NULL;
+
+            ALTER TABLE shortcut_targets ADD COLUMN updated_at TEXT NOT NULL DEFAULT '';
+            UPDATE shortcut_targets SET updated_at = datetime('now') WHERE updated_at = '';
+
+            COMMIT;
+        ")?;
+    }
+
     conn.pragma_update(None, "user_version", SCHEMA_VERSION)?;
     Ok(())
 }
@@ -153,10 +167,10 @@ mod tests {
     }
 
     #[test]
-    fn test_user_version_is_2_after_migrate() {
+    fn test_user_version_is_3_after_migrate() {
         let conn = test_conn();
         let v: i64 = conn.query_row("PRAGMA user_version", [], |r| r.get(0)).unwrap();
-        assert_eq!(v, 2);
+        assert_eq!(v, 3);
     }
 
     #[test]
@@ -164,6 +178,15 @@ mod tests {
         let conn = Connection::open_in_memory().unwrap();
         // Simulate v1 schema state
         conn.execute_batch("
+            CREATE TABLE shortcut_targets (
+                id TEXT PRIMARY KEY,
+                shortcut_id TEXT NOT NULL,
+                app TEXT NOT NULL,
+                platform TEXT NOT NULL,
+                added_at TEXT NOT NULL,
+                status TEXT NOT NULL DEFAULT 'active',
+                UNIQUE(shortcut_id, app, platform)
+            );
             CREATE TABLE daily_schedule (
                 date        TEXT PRIMARY KEY,
                 shortcut_id TEXT NOT NULL,
@@ -184,5 +207,133 @@ mod tests {
         assert_eq!(rows.len(), 2);
         assert_eq!(rows[0], ("2026-04-19".into(), 0, "old-id-a".into(), "sequential".into()));
         assert_eq!(rows[1], ("2026-04-20".into(), 0, "old-id-b".into(), "weakest".into()));
+    }
+
+    fn column_names(conn: &Connection, table: &str) -> Vec<String> {
+        conn.prepare(&format!("PRAGMA table_info({})", table))
+            .unwrap()
+            .query_map([], |row| row.get::<_, String>(1))
+            .unwrap()
+            .collect::<rusqlite::Result<Vec<_>>>()
+            .unwrap()
+    }
+
+    #[test]
+    fn migrate_v3_adds_removed_at_column() {
+        let conn = test_conn();
+        let cols = column_names(&conn, "daily_schedule");
+        assert!(cols.contains(&"removed_at".to_string()), "got: {:?}", cols);
+    }
+
+    #[test]
+    fn migrate_v3_adds_updated_at_column_with_backfill() {
+        let conn = Connection::open_in_memory().unwrap();
+        // Build v2 state manually.
+        conn.execute_batch("
+            CREATE TABLE shortcut_targets (
+                id TEXT PRIMARY KEY,
+                shortcut_id TEXT NOT NULL,
+                app TEXT NOT NULL,
+                platform TEXT NOT NULL,
+                added_at TEXT NOT NULL,
+                status TEXT NOT NULL DEFAULT 'active',
+                UNIQUE(shortcut_id, app, platform)
+            );
+            CREATE TABLE daily_schedule (
+                date        TEXT NOT NULL,
+                slot        INTEGER NOT NULL,
+                shortcut_id TEXT NOT NULL,
+                strategy    TEXT NOT NULL DEFAULT 'sequential',
+                PRIMARY KEY (date, slot)
+            );
+            INSERT INTO shortcut_targets (id, shortcut_id, app, platform, added_at)
+            VALUES ('t1', 'chrome-new-tab', 'chrome', 'windows', '2026-04-20T10:00:00Z');
+        ").unwrap();
+        conn.pragma_update(None, "user_version", 2).unwrap();
+
+        migrate(&conn).unwrap();
+
+        let updated_at: Option<String> = conn.query_row(
+            "SELECT updated_at FROM shortcut_targets WHERE id = 't1'",
+            [],
+            |r| r.get(0),
+        ).unwrap();
+        assert!(updated_at.is_some(), "updated_at should be backfilled");
+        let s = updated_at.unwrap();
+        assert!(!s.is_empty());
+    }
+
+    #[test]
+    fn migrate_v3_existing_rows_have_null_removed_at() {
+        let conn = test_conn();
+        conn.execute(
+            "INSERT INTO daily_schedule (date, slot, shortcut_id, strategy) VALUES (?,?,?,?)",
+            rusqlite::params!["2026-04-24", 0, "chrome-new-tab", "sequential"],
+        ).unwrap();
+        let removed_at: Option<i64> = conn.query_row(
+            "SELECT removed_at FROM daily_schedule WHERE date = '2026-04-24' AND slot = 0",
+            [],
+            |r| r.get(0),
+        ).unwrap();
+        assert!(removed_at.is_none());
+    }
+
+    #[test]
+    fn migrate_v3_idempotent() {
+        let conn = test_conn();
+        migrate(&conn).unwrap();
+        migrate(&conn).unwrap();
+        let v: i64 = conn.query_row("PRAGMA user_version", [], |r| r.get(0)).unwrap();
+        assert_eq!(v, 3);
+    }
+
+    #[test]
+    fn migrate_v3_preserves_existing_checkin_history() {
+        let conn = Connection::open_in_memory().unwrap();
+        // Build v2 state with daily_schedule + checkins data.
+        conn.execute_batch("
+            CREATE TABLE shortcut_targets (
+                id TEXT PRIMARY KEY,
+                shortcut_id TEXT NOT NULL,
+                app TEXT NOT NULL,
+                platform TEXT NOT NULL,
+                added_at TEXT NOT NULL,
+                status TEXT NOT NULL DEFAULT 'active',
+                UNIQUE(shortcut_id, app, platform)
+            );
+            CREATE TABLE checkins (
+                id          INTEGER PRIMARY KEY AUTOINCREMENT,
+                shortcut_id TEXT NOT NULL,
+                checked_at  TEXT NOT NULL
+            );
+            CREATE TABLE daily_schedule (
+                date        TEXT NOT NULL,
+                slot        INTEGER NOT NULL,
+                shortcut_id TEXT NOT NULL,
+                strategy    TEXT NOT NULL DEFAULT 'sequential',
+                PRIMARY KEY (date, slot)
+            );
+            INSERT INTO daily_schedule VALUES ('2026-04-22', 0, 'chrome-new-tab', 'sequential');
+            INSERT INTO daily_schedule VALUES ('2026-04-22', 1, 'chrome-close-tab', 'sequential');
+            INSERT INTO daily_schedule VALUES ('2026-04-23', 0, 'vscode-cmd-p', 'weakest');
+            INSERT INTO checkins (shortcut_id, checked_at) VALUES ('chrome-new-tab', '2026-04-22T09:00:00Z');
+            INSERT INTO checkins (shortcut_id, checked_at) VALUES ('chrome-close-tab', '2026-04-22T09:05:00Z');
+            INSERT INTO checkins (shortcut_id, checked_at) VALUES ('vscode-cmd-p', '2026-04-23T10:00:00Z');
+        ").unwrap();
+        conn.pragma_update(None, "user_version", 2).unwrap();
+
+        migrate(&conn).unwrap();
+
+        let schedule_count: i64 = conn.query_row("SELECT COUNT(*) FROM daily_schedule", [], |r| r.get(0)).unwrap();
+        assert_eq!(schedule_count, 3);
+        let checkin_count: i64 = conn.query_row("SELECT COUNT(*) FROM checkins", [], |r| r.get(0)).unwrap();
+        assert_eq!(checkin_count, 3);
+
+        let row: (String, i64, String, String) = conn.query_row(
+            "SELECT date, slot, shortcut_id, strategy FROM daily_schedule WHERE date='2026-04-23' AND slot=0",
+            [],
+            |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?, r.get(3)?)),
+        ).unwrap();
+        assert_eq!(row, ("2026-04-23".into(), 0, "vscode-cmd-p".into(), "weakest".into()));
     }
 }
