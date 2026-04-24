@@ -1,0 +1,51 @@
+name: New app shortcut pack
+description: Propose a new app's keyboard shortcuts to add to the library.
+title: "[App] Add shortcuts for "
+labels: ["app-request", "good first issue"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Want to see your favorite app supported? File this issue, or
+        better yet — open a PR with the JSON file directly. See
+        [CONTRIBUTING.md](../CONTRIBUTING.md#adding-a-new-apps-shortcuts)
+        for the format.
+  - type: input
+    id: app
+    attributes:
+      label: App name
+      placeholder: "Figma"
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Official shortcuts reference
+      description: Link to the vendor's docs. We don't accept data scraped from third-party blogs.
+      placeholder: "https://help.figma.com/..."
+    validations:
+      required: true
+  - type: dropdown
+    id: platforms
+    attributes:
+      label: Platforms covered by the source
+      multiple: true
+      options:
+        - Windows
+        - macOS
+        - Linux
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Suggested scope
+      description: Roughly how many shortcuts, and which categories matter most? (Don't dump every key combo — focus on the ones a power user would actually want to learn.)
+      placeholder: "~20 shortcuts: navigation (5), editing (8), view (4), selection (3)"
+  - type: checkboxes
+    id: willing
+    attributes:
+      label: Are you up for sending the PR yourself?
+      options:
+        - label: "Yes — I'll open a PR following CONTRIBUTING.md"
+        - label: "No, just suggesting"
