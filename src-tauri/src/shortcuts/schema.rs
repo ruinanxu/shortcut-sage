@@ -28,7 +28,9 @@ pub struct Shortcut {
     pub mouse_equivalent: Option<MouseEquivalent>,
 }
 
-fn default_pattern() -> Pattern { Pattern::Chord }
+fn default_pattern() -> Pattern {
+    Pattern::Chord
+}
 
 #[derive(Debug, Serialize, Deserialize, Clone, PartialEq, Eq)]
 #[serde(rename_all = "snake_case")]

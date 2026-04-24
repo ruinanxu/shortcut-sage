@@ -1,5 +1,5 @@
-use rusqlite::{Connection, Result};
 use crate::clock::Clock;
+use rusqlite::{Connection, Result};
 
 fn schedule_err(msg: impl Into<String>) -> rusqlite::Error {
     rusqlite::Error::SqliteFailure(
@@ -55,7 +55,10 @@ pub fn get_today_slots(conn: &Connection, clock: &dyn Clock) -> Result<Vec<Daily
 /// Returns today's schedule rows including soft-deleted ones (removed_at NOT NULL).
 /// Used to compute "shortcuts that already appeared today" for swap candidate
 /// selection.
-pub fn get_today_slots_including_removed(conn: &Connection, clock: &dyn Clock) -> Result<Vec<DailyScheduleSlot>> {
+pub fn get_today_slots_including_removed(
+    conn: &Connection,
+    clock: &dyn Clock,
+) -> Result<Vec<DailyScheduleSlot>> {
     let today = clock.today().format("%Y-%m-%d").to_string();
     let mut stmt = conn.prepare(
         "SELECT date, slot, shortcut_id, strategy FROM daily_schedule \
@@ -118,18 +121,30 @@ pub fn pick_swap_candidate(
                     |row| row.get(0),
                 )
                 .ok();
-            Ok(pick_sequential(active_ids, &history, last_scheduled.as_deref()))
+            Ok(pick_sequential(
+                active_ids,
+                &history,
+                last_scheduled.as_deref(),
+            ))
         }
     }
 }
 
-fn pick_sequential(active_ids: &[String], used: &[String], last_scheduled: Option<&str>) -> Option<String> {
+fn pick_sequential(
+    active_ids: &[String],
+    used: &[String],
+    last_scheduled: Option<&str>,
+) -> Option<String> {
     if active_ids.is_empty() {
         return None;
     }
     let start = match last_scheduled {
         None => 0,
-        Some(id) => active_ids.iter().position(|x| x == id).map(|p| (p + 1) % active_ids.len()).unwrap_or(0),
+        Some(id) => active_ids
+            .iter()
+            .position(|x| x == id)
+            .map(|p| (p + 1) % active_ids.len())
+            .unwrap_or(0),
     };
     for offset in 0..active_ids.len() {
         let idx = (start + offset) % active_ids.len();
@@ -140,13 +155,21 @@ fn pick_sequential(active_ids: &[String], used: &[String], last_scheduled: Optio
     None
 }
 
-fn pick_weakest(conn: &Connection, active_ids: &[String], used: &[String]) -> Result<Option<String>> {
+fn pick_weakest(
+    conn: &Connection,
+    active_ids: &[String],
+    used: &[String],
+) -> Result<Option<String>> {
     if active_ids.is_empty() {
         return Ok(None);
     }
-    let mut counts: std::collections::HashMap<String, i64> = active_ids.iter().map(|id| (id.clone(), 0)).collect();
-    let mut stmt = conn.prepare("SELECT shortcut_id, COUNT(*) FROM checkins GROUP BY shortcut_id")?;
-    let rows = stmt.query_map([], |row| Ok((row.get::<_, String>(0)?, row.get::<_, i64>(1)?)))?;
+    let mut counts: std::collections::HashMap<String, i64> =
+        active_ids.iter().map(|id| (id.clone(), 0)).collect();
+    let mut stmt =
+        conn.prepare("SELECT shortcut_id, COUNT(*) FROM checkins GROUP BY shortcut_id")?;
+    let rows = stmt.query_map([], |row| {
+        Ok((row.get::<_, String>(0)?, row.get::<_, i64>(1)?))
+    })?;
     for r in rows {
         let (id, cnt) = r?;
         if counts.contains_key(&id) {
@@ -233,12 +256,17 @@ pub fn set_today_slot(
 ) -> Result<DailyScheduleSlot> {
     let today = clock.today().format("%Y-%m-%d").to_string();
     let slots = get_today_slots(conn, clock)?;
-    let target_slot = slots.iter().find(|s| s.slot == slot)
+    let target_slot = slots
+        .iter()
+        .find(|s| s.slot == slot)
         .ok_or_else(|| schedule_err(format!("slot {} not found", slot)))?;
 
     let count = today_checkin_count(conn, clock, &target_slot.shortcut_id)?;
     if count > 0 {
-        return Err(schedule_err(format!("slot {} already checked in today", slot)));
+        return Err(schedule_err(format!(
+            "slot {} already checked in today",
+            slot
+        )));
     }
 
     conn.execute(
@@ -246,7 +274,9 @@ pub fn set_today_slot(
         rusqlite::params![new_shortcut_id, today, slot as i64],
     )?;
 
-    let updated = get_today_slots(conn, clock)?.into_iter().find(|s| s.slot == slot)
+    let updated = get_today_slots(conn, clock)?
+        .into_iter()
+        .find(|s| s.slot == slot)
         .ok_or_else(|| schedule_err(format!("slot {} disappeared after update", slot)))?;
     Ok(updated)
 }
@@ -289,10 +319,9 @@ pub fn is_today_complete(conn: &Connection, clock: &dyn Clock) -> Result<bool> {
 // be based solely on the daily_schedule snapshot.
 /// Returns true iff a given date has at least 1 schedule slot AND every slot had ≥1 checkin on that date.
 fn date_was_complete(conn: &Connection, date: &str) -> Result<bool> {
-    let mut stmt = conn.prepare(
-        "SELECT shortcut_id FROM daily_schedule WHERE date = ?1",
-    )?;
-    let slots: Vec<String> = stmt.query_map(rusqlite::params![date], |r| r.get::<_, String>(0))?
+    let mut stmt = conn.prepare("SELECT shortcut_id FROM daily_schedule WHERE date = ?1")?;
+    let slots: Vec<String> = stmt
+        .query_map(rusqlite::params![date], |r| r.get::<_, String>(0))?
         .collect::<Result<Vec<_>>>()?;
     if slots.is_empty() {
         return Ok(false);
@@ -344,9 +373,8 @@ pub fn streak(conn: &Connection, clock: &dyn Clock) -> Result<i64> {
 }
 
 pub fn get_checkin_calendar(conn: &Connection) -> Result<Vec<String>> {
-    let mut stmt = conn.prepare(
-        "SELECT DISTINCT date(checked_at) as d FROM checkins ORDER BY d DESC",
-    )?;
+    let mut stmt =
+        conn.prepare("SELECT DISTINCT date(checked_at) as d FROM checkins ORDER BY d DESC")?;
     let dates = stmt
         .query_map([], |row| row.get(0))?
         .collect::<Result<Vec<String>>>()?;
@@ -359,9 +387,7 @@ pub fn get_checkin_calendar(conn: &Connection) -> Result<Vec<String>> {
 /// where "complete" matches `date_was_complete` (≥1 schedule slot AND every
 /// slot had ≥1 checkin that day).
 pub fn longest_streak(conn: &Connection) -> Result<i64> {
-    let mut stmt = conn.prepare(
-        "SELECT DISTINCT date FROM daily_schedule ORDER BY date ASC",
-    )?;
+    let mut stmt = conn.prepare("SELECT DISTINCT date FROM daily_schedule ORDER BY date ASC")?;
     let dates: Vec<String> = stmt
         .query_map([], |row| row.get(0))?
         .collect::<Result<Vec<_>>>()?;
@@ -447,9 +473,8 @@ pub struct DayDetailItem {
 pub fn get_day_detail(conn: &Connection, date: &str) -> Result<Vec<DayDetailItem>> {
     let mut scheduled_ids: Vec<String> = Vec::new();
     {
-        let mut stmt = conn.prepare(
-            "SELECT shortcut_id FROM daily_schedule WHERE date = ?1 ORDER BY slot ASC",
-        )?;
+        let mut stmt = conn
+            .prepare("SELECT shortcut_id FROM daily_schedule WHERE date = ?1 ORDER BY slot ASC")?;
         let rows = stmt.query_map(rusqlite::params![date], |r| r.get::<_, String>(0))?;
         for r in rows {
             let id = r?;
@@ -579,7 +604,11 @@ pub fn get_strategy(conn: &Connection) -> Result<String> {
         .ok();
     let s = val.unwrap_or_else(|| "sequential".to_string());
     // ALLOW-LEGACY-MANUAL: legacy 'manual' setting value mapped to sequential; removed in P3.
-    if s == "manual" { Ok("sequential".to_string()) } else { Ok(s) }
+    if s == "manual" {
+        Ok("sequential".to_string())
+    } else {
+        Ok(s)
+    }
 }
 
 pub fn set_strategy(conn: &Connection, strategy: &str) -> Result<()> {
@@ -594,8 +623,8 @@ pub fn set_strategy(conn: &Connection, strategy: &str) -> Result<()> {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::db::migrate;
     use crate::clock::SystemClock;
+    use crate::db::migrate;
     use chrono::Local;
 
     fn conn() -> Connection {
@@ -666,7 +695,11 @@ mod tests {
         // c, d have 0 checkins — should be picked first; a is most-used → last
         let slots = ensure_today_slots(&c, clk(), &ids, "weakest").unwrap();
         let picked: Vec<&str> = slots.iter().map(|s| s.shortcut_id.as_str()).collect();
-        assert!(!picked.contains(&"a"), "weakest should not pick most-used 'a' first; got {:?}", picked);
+        assert!(
+            !picked.contains(&"a"),
+            "weakest should not pick most-used 'a' first; got {:?}",
+            picked
+        );
     }
 
     #[test]
@@ -750,7 +783,11 @@ mod tests {
         let ystr = yesterday.format("%Y-%m-%d").to_string();
         // Insert yesterday's full schedule + checkins.
         c.execute("INSERT INTO daily_schedule (date, slot, shortcut_id, strategy) VALUES (?1, 0, 'a', 'sequential')", rusqlite::params![ystr]).unwrap();
-        c.execute("INSERT INTO checkins (shortcut_id, checked_at) VALUES ('a', ?1)", rusqlite::params![format!("{}T10:00:00", ystr)]).unwrap();
+        c.execute(
+            "INSERT INTO checkins (shortcut_id, checked_at) VALUES ('a', ?1)",
+            rusqlite::params![format!("{}T10:00:00", ystr)],
+        )
+        .unwrap();
         // Today: schedule but no checkins.
         let ids = vec!["a".into(), "b".into()];
         ensure_today_slots(&c, clk(), &ids, "sequential").unwrap();
@@ -764,7 +801,11 @@ mod tests {
         let two_ago = today - chrono::Duration::days(2);
         let dstr = two_ago.format("%Y-%m-%d").to_string();
         c.execute("INSERT INTO daily_schedule (date, slot, shortcut_id, strategy) VALUES (?1, 0, 'a', 'sequential')", rusqlite::params![dstr]).unwrap();
-        c.execute("INSERT INTO checkins (shortcut_id, checked_at) VALUES ('a', ?1)", rusqlite::params![format!("{}T10:00:00", dstr)]).unwrap();
+        c.execute(
+            "INSERT INTO checkins (shortcut_id, checked_at) VALUES ('a', ?1)",
+            rusqlite::params![format!("{}T10:00:00", dstr)],
+        )
+        .unwrap();
         assert_eq!(streak(&c, clk()).unwrap(), 0);
     }
 
@@ -806,18 +847,34 @@ mod tests {
         c.execute(
             "INSERT INTO settings (key, value) VALUES ('schedule_strategy', 'manual')", // ALLOW-LEGACY-MANUAL: test fixture for legacy migration path
             [],
-        ).unwrap();
+        )
+        .unwrap();
         assert_eq!(get_strategy(&c).unwrap(), "sequential");
     }
 
     #[test]
     fn get_checkin_calendar_returns_distinct_dates_desc() {
         let c = conn();
-        c.execute("INSERT INTO checkins (shortcut_id, checked_at) VALUES ('x', '2026-01-01T10:00:00')", []).unwrap();
-        c.execute("INSERT INTO checkins (shortcut_id, checked_at) VALUES ('x', '2026-01-01T18:00:00')", []).unwrap();
-        c.execute("INSERT INTO checkins (shortcut_id, checked_at) VALUES ('x', '2026-01-03T09:00:00')", []).unwrap();
+        c.execute(
+            "INSERT INTO checkins (shortcut_id, checked_at) VALUES ('x', '2026-01-01T10:00:00')",
+            [],
+        )
+        .unwrap();
+        c.execute(
+            "INSERT INTO checkins (shortcut_id, checked_at) VALUES ('x', '2026-01-01T18:00:00')",
+            [],
+        )
+        .unwrap();
+        c.execute(
+            "INSERT INTO checkins (shortcut_id, checked_at) VALUES ('x', '2026-01-03T09:00:00')",
+            [],
+        )
+        .unwrap();
         let dates = get_checkin_calendar(&c).unwrap();
-        assert_eq!(dates, vec!["2026-01-03".to_string(), "2026-01-01".to_string()]);
+        assert_eq!(
+            dates,
+            vec!["2026-01-03".to_string(), "2026-01-01".to_string()]
+        );
     }
 
     #[test]
@@ -830,7 +887,16 @@ mod tests {
     fn longest_streak_finds_longest_consecutive_run() {
         let c = conn();
         // Two complete runs: Jan 1-3 (len 3), Jan 5-9 (len 5). Gap on Jan 4.
-        for date in &["2026-01-01", "2026-01-02", "2026-01-03", "2026-01-05", "2026-01-06", "2026-01-07", "2026-01-08", "2026-01-09"] {
+        for date in &[
+            "2026-01-01",
+            "2026-01-02",
+            "2026-01-03",
+            "2026-01-05",
+            "2026-01-06",
+            "2026-01-07",
+            "2026-01-08",
+            "2026-01-09",
+        ] {
             c.execute(
                 "INSERT INTO daily_schedule (date, slot, shortcut_id, strategy) VALUES (?1, 0, 'a', 'sequential')",
                 rusqlite::params![date],
@@ -838,7 +904,8 @@ mod tests {
             c.execute(
                 "INSERT INTO checkins (shortcut_id, checked_at) VALUES ('a', ?1)",
                 rusqlite::params![format!("{date}T10:00:00")],
-            ).unwrap();
+            )
+            .unwrap();
         }
         assert_eq!(longest_streak(&c).unwrap(), 5);
     }
@@ -860,7 +927,8 @@ mod tests {
             c.execute(
                 "INSERT INTO checkins (shortcut_id, checked_at) VALUES ('a', ?1)",
                 rusqlite::params![format!("{date}T10:00:00")],
-            ).unwrap();
+            )
+            .unwrap();
         }
         assert_eq!(longest_streak(&c).unwrap(), 2);
     }
@@ -869,12 +937,36 @@ mod tests {
     fn total_checkin_days_counts_distinct_dates() {
         let c = conn();
         // 3 checkins on day 1, 1 on day 3, 2 on day 5 → 3 distinct days.
-        c.execute("INSERT INTO checkins (shortcut_id, checked_at) VALUES ('a', '2026-01-01T08:00:00')", []).unwrap();
-        c.execute("INSERT INTO checkins (shortcut_id, checked_at) VALUES ('b', '2026-01-01T12:00:00')", []).unwrap();
-        c.execute("INSERT INTO checkins (shortcut_id, checked_at) VALUES ('a', '2026-01-01T20:00:00')", []).unwrap();
-        c.execute("INSERT INTO checkins (shortcut_id, checked_at) VALUES ('a', '2026-01-03T10:00:00')", []).unwrap();
-        c.execute("INSERT INTO checkins (shortcut_id, checked_at) VALUES ('a', '2026-01-05T09:00:00')", []).unwrap();
-        c.execute("INSERT INTO checkins (shortcut_id, checked_at) VALUES ('b', '2026-01-05T15:00:00')", []).unwrap();
+        c.execute(
+            "INSERT INTO checkins (shortcut_id, checked_at) VALUES ('a', '2026-01-01T08:00:00')",
+            [],
+        )
+        .unwrap();
+        c.execute(
+            "INSERT INTO checkins (shortcut_id, checked_at) VALUES ('b', '2026-01-01T12:00:00')",
+            [],
+        )
+        .unwrap();
+        c.execute(
+            "INSERT INTO checkins (shortcut_id, checked_at) VALUES ('a', '2026-01-01T20:00:00')",
+            [],
+        )
+        .unwrap();
+        c.execute(
+            "INSERT INTO checkins (shortcut_id, checked_at) VALUES ('a', '2026-01-03T10:00:00')",
+            [],
+        )
+        .unwrap();
+        c.execute(
+            "INSERT INTO checkins (shortcut_id, checked_at) VALUES ('a', '2026-01-05T09:00:00')",
+            [],
+        )
+        .unwrap();
+        c.execute(
+            "INSERT INTO checkins (shortcut_id, checked_at) VALUES ('b', '2026-01-05T15:00:00')",
+            [],
+        )
+        .unwrap();
         assert_eq!(total_checkin_days(&c).unwrap(), 3);
     }
 
@@ -908,7 +1000,8 @@ mod tests {
         c.execute(
             "INSERT INTO checkins (shortcut_id, checked_at) VALUES ('a', ?1)",
             rusqlite::params![format!("{d1}T10:00:00")],
-        ).unwrap();
+        )
+        .unwrap();
         // Day 2: 1 slot, 1 checkin → complete.
         c.execute(
             "INSERT INTO daily_schedule (date, slot, shortcut_id, strategy) VALUES (?1, 0, 'a', 'sequential')",
@@ -917,7 +1010,8 @@ mod tests {
         c.execute(
             "INSERT INTO checkins (shortcut_id, checked_at) VALUES ('a', ?1)",
             rusqlite::params![format!("{d2}T10:00:00")],
-        ).unwrap();
+        )
+        .unwrap();
 
         let days = get_complete_days(&c).unwrap();
         assert_eq!(days, vec![d2]);
@@ -945,10 +1039,22 @@ mod tests {
         ).unwrap();
         // Check-ins: b ×2, a ×1, c ×1 (c not scheduled)
         for _ in 0..2 {
-            c.execute("INSERT INTO checkins (shortcut_id, checked_at) VALUES ('b', ?1)", rusqlite::params![format!("{d}T10:00:00")]).unwrap();
+            c.execute(
+                "INSERT INTO checkins (shortcut_id, checked_at) VALUES ('b', ?1)",
+                rusqlite::params![format!("{d}T10:00:00")],
+            )
+            .unwrap();
         }
-        c.execute("INSERT INTO checkins (shortcut_id, checked_at) VALUES ('a', ?1)", rusqlite::params![format!("{d}T11:00:00")]).unwrap();
-        c.execute("INSERT INTO checkins (shortcut_id, checked_at) VALUES ('c', ?1)", rusqlite::params![format!("{d}T12:00:00")]).unwrap();
+        c.execute(
+            "INSERT INTO checkins (shortcut_id, checked_at) VALUES ('a', ?1)",
+            rusqlite::params![format!("{d}T11:00:00")],
+        )
+        .unwrap();
+        c.execute(
+            "INSERT INTO checkins (shortcut_id, checked_at) VALUES ('c', ?1)",
+            rusqlite::params![format!("{d}T12:00:00")],
+        )
+        .unwrap();
 
         let items = get_day_detail(&c, d).unwrap();
         assert_eq!(items.len(), 3);
@@ -975,10 +1081,18 @@ mod tests {
             rusqlite::params![d_yest],
         ).unwrap();
         for _ in 0..2 {
-            c.execute("INSERT INTO checkins (shortcut_id, checked_at) VALUES ('a', ?1)", rusqlite::params![format!("{d_yest}T10:00:00")]).unwrap();
+            c.execute(
+                "INSERT INTO checkins (shortcut_id, checked_at) VALUES ('a', ?1)",
+                rusqlite::params![format!("{d_yest}T10:00:00")],
+            )
+            .unwrap();
         }
         // Today: only checkin, no schedule
-        c.execute("INSERT INTO checkins (shortcut_id, checked_at) VALUES ('a', ?1)", rusqlite::params![format!("{d_today}T10:00:00")]).unwrap();
+        c.execute(
+            "INSERT INTO checkins (shortcut_id, checked_at) VALUES ('a', ?1)",
+            rusqlite::params![format!("{d_today}T10:00:00")],
+        )
+        .unwrap();
 
         let hist = get_shortcut_history(&c, clk(), "a", 7).unwrap();
         assert_eq!(hist.len(), 7);
@@ -1068,11 +1182,13 @@ mod tests {
         ensure_today_slots(&c, clk(), &ids, "sequential").unwrap();
         soft_delete_slot(&c, clk(), 0).unwrap();
         let today = today_str();
-        let removed_at: Option<i64> = c.query_row(
-            "SELECT removed_at FROM daily_schedule WHERE date = ?1 AND slot = 0",
-            rusqlite::params![today],
-            |r| r.get(0),
-        ).unwrap();
+        let removed_at: Option<i64> = c
+            .query_row(
+                "SELECT removed_at FROM daily_schedule WHERE date = ?1 AND slot = 0",
+                rusqlite::params![today],
+                |r| r.get(0),
+            )
+            .unwrap();
         assert!(removed_at.is_some());
     }
 
@@ -1084,11 +1200,13 @@ mod tests {
         soft_delete_slot(&c, clk(), 0).unwrap();
         restore_slot(&c, clk(), 0).unwrap();
         let today = today_str();
-        let removed_at: Option<i64> = c.query_row(
-            "SELECT removed_at FROM daily_schedule WHERE date = ?1 AND slot = 0",
-            rusqlite::params![today],
-            |r| r.get(0),
-        ).unwrap();
+        let removed_at: Option<i64> = c
+            .query_row(
+                "SELECT removed_at FROM daily_schedule WHERE date = ?1 AND slot = 0",
+                rusqlite::params![today],
+                |r| r.get(0),
+            )
+            .unwrap();
         assert!(removed_at.is_none());
     }
 
@@ -1136,7 +1254,11 @@ mod tests {
         let pick = pick_swap_candidate(&c, clk(), &active, "weakest").unwrap();
         assert!(pick.is_some());
         let id = pick.unwrap();
-        assert!(id == "b" || id == "c", "weakest should not pick most-used 'a', got {}", id);
+        assert!(
+            id == "b" || id == "c",
+            "weakest should not pick most-used 'a', got {}",
+            id
+        );
     }
 
     #[test]
@@ -1147,7 +1269,11 @@ mod tests {
         let ystr = yesterday.format("%Y-%m-%d").to_string();
         // Yesterday: one slot, checked in → complete day
         c.execute("INSERT INTO daily_schedule (date, slot, shortcut_id, strategy) VALUES (?1, 0, 'a', 'sequential')", rusqlite::params![ystr]).unwrap();
-        c.execute("INSERT INTO checkins (shortcut_id, checked_at) VALUES ('a', ?1)", rusqlite::params![format!("{}T10:00:00", ystr)]).unwrap();
+        c.execute(
+            "INSERT INTO checkins (shortcut_id, checked_at) VALUES ('a', ?1)",
+            rusqlite::params![format!("{}T10:00:00", ystr)],
+        )
+        .unwrap();
         // Today: ensure slots then archive all targets (simulate user archiving)
         let ids = vec!["a".into()];
         ensure_today_slots(&c, clk(), &ids, "sequential").unwrap();
@@ -1169,11 +1295,13 @@ mod tests {
         assert_eq!(second.len(), third.len());
         // Exactly 3 rows in daily_schedule for today
         let today = today_str();
-        let count: i64 = c.query_row(
-            "SELECT COUNT(*) FROM daily_schedule WHERE date = ?1",
-            rusqlite::params![today],
-            |r| r.get(0),
-        ).unwrap();
+        let count: i64 = c
+            .query_row(
+                "SELECT COUNT(*) FROM daily_schedule WHERE date = ?1",
+                rusqlite::params![today],
+                |r| r.get(0),
+            )
+            .unwrap();
         assert_eq!(count, 3, "idempotent: should not duplicate rows");
     }
 
@@ -1185,18 +1313,24 @@ mod tests {
         let ystr = yesterday.format("%Y-%m-%d").to_string();
         // Yesterday complete: 1 slot, 1 checkin
         c.execute("INSERT INTO daily_schedule (date, slot, shortcut_id, strategy) VALUES (?1, 0, 'a', 'sequential')", rusqlite::params![ystr]).unwrap();
-        c.execute("INSERT INTO checkins (shortcut_id, checked_at) VALUES ('a', ?1)", rusqlite::params![format!("{}T10:00:00", ystr)]).unwrap();
+        c.execute(
+            "INSERT INTO checkins (shortcut_id, checked_at) VALUES ('a', ?1)",
+            rusqlite::params![format!("{}T10:00:00", ystr)],
+        )
+        .unwrap();
         // Today: 3 slots
         let ids = vec!["a".into(), "b".into(), "c".into(), "d".into()];
         ensure_today_slots(&c, clk(), &ids, "sequential").unwrap();
         // Swap slot 0 (a → d via soft-delete + insert)
         soft_delete_slot(&c, clk(), 0).unwrap();
         let today_s = today_str();
-        let max_slot: i64 = c.query_row(
-            "SELECT COALESCE(MAX(slot), -1) FROM daily_schedule WHERE date = ?1",
-            rusqlite::params![today_s],
-            |r| r.get(0),
-        ).unwrap();
+        let max_slot: i64 = c
+            .query_row(
+                "SELECT COALESCE(MAX(slot), -1) FROM daily_schedule WHERE date = ?1",
+                rusqlite::params![today_s],
+                |r| r.get(0),
+            )
+            .unwrap();
         c.execute(
             "INSERT INTO daily_schedule (date, slot, shortcut_id, strategy) VALUES (?1, ?2, 'd', 'sequential')",
             rusqlite::params![today_s, max_slot + 1],
@@ -1215,7 +1349,11 @@ mod tests {
         let ystr = yesterday.format("%Y-%m-%d").to_string();
         // Yesterday was complete
         c.execute("INSERT INTO daily_schedule (date, slot, shortcut_id, strategy) VALUES (?1, 0, 'a', 'sequential')", rusqlite::params![ystr]).unwrap();
-        c.execute("INSERT INTO checkins (shortcut_id, checked_at) VALUES ('a', ?1)", rusqlite::params![format!("{}T10:00:00", ystr)]).unwrap();
+        c.execute(
+            "INSERT INTO checkins (shortcut_id, checked_at) VALUES ('a', ?1)",
+            rusqlite::params![format!("{}T10:00:00", ystr)],
+        )
+        .unwrap();
         // Today: no schedule at all (user archived everything)
         // Streak should count yesterday (= 1), not break to 0
         assert_eq!(streak(&c, clk()).unwrap(), 1);

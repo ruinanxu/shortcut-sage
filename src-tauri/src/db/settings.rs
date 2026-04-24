@@ -1,5 +1,5 @@
-use rusqlite::{Connection, Result};
 use chrono::NaiveDate;
+use rusqlite::{Connection, Result};
 
 fn celebrated_key(date: NaiveDate) -> String {
     format!("celebrated:{}", date.format("%Y-%m-%d"))
@@ -32,8 +32,8 @@ pub fn set_celebrated(conn: &Connection, date: NaiveDate) -> Result<()> {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use rusqlite::Connection;
     use crate::db::migrate;
+    use rusqlite::Connection;
 
     fn test_conn() -> Connection {
         let conn = Connection::open_in_memory().unwrap();
@@ -64,11 +64,13 @@ mod tests {
         set_celebrated(&conn, d(2026, 4, 23)).unwrap();
         set_celebrated(&conn, d(2026, 4, 23)).unwrap();
         assert!(get_celebrated(&conn, d(2026, 4, 23)).unwrap());
-        let count: i64 = conn.query_row(
-            "SELECT COUNT(*) FROM settings WHERE key = 'celebrated:2026-04-23'",
-            [],
-            |r| r.get(0),
-        ).unwrap();
+        let count: i64 = conn
+            .query_row(
+                "SELECT COUNT(*) FROM settings WHERE key = 'celebrated:2026-04-23'",
+                [],
+                |r| r.get(0),
+            )
+            .unwrap();
         assert_eq!(count, 1);
     }
 

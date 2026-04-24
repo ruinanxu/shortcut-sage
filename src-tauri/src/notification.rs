@@ -24,7 +24,11 @@ pub fn build_daily_summary(conn: &Connection, clock: &dyn Clock) -> DailySummary
         }
     }
     let streak = db::schedule::streak(conn, clock).unwrap_or(0);
-    DailySummary { checked_in, total_slots: slots.len(), streak }
+    DailySummary {
+        checked_in,
+        total_slots: slots.len(),
+        streak,
+    }
 }
 
 /// Send the daily check-in summary notification.
@@ -46,7 +50,9 @@ pub fn send_daily_summary(app: &AppHandle, summary: &DailySummary) {
     } else {
         "Open the app to check in your remaining shortcuts.".to_string()
     };
-    if let Err(e) = app.notification().builder()
+    if let Err(e) = app
+        .notification()
+        .builder()
         .title(&title)
         .body(&body)
         .show()
@@ -72,7 +78,14 @@ mod tests {
     fn empty_when_no_slots() {
         let c = conn();
         let s = build_daily_summary(&c, &SystemClock);
-        assert_eq!(s, DailySummary { checked_in: 0, total_slots: 0, streak: 0 });
+        assert_eq!(
+            s,
+            DailySummary {
+                checked_in: 0,
+                total_slots: 0,
+                streak: 0
+            }
+        );
     }
 
     #[test]

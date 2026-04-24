@@ -24,7 +24,9 @@ pub struct MockClock {
 #[cfg(test)]
 impl MockClock {
     pub fn new(date: NaiveDate) -> Self {
-        Self { date: std::sync::Mutex::new(date) }
+        Self {
+            date: std::sync::Mutex::new(date),
+        }
     }
     pub fn set(&self, date: NaiveDate) {
         *self.date.lock().unwrap() = date;
@@ -54,7 +56,10 @@ mod tests {
         let before = Local::now().date_naive();
         let got = SystemClock.today();
         let after = Local::now().date_naive();
-        assert!(got == before || got == after, "today() drifted: {got} not in [{before}, {after}]");
+        assert!(
+            got == before || got == after,
+            "today() drifted: {got} not in [{before}, {after}]"
+        );
     }
 
     #[test]

@@ -18,7 +18,7 @@ test("switches to library tab", async ({ page }) => {
 
 test("switches to history tab", async ({ page }) => {
   await page.getByRole("button", { name: /历史/ }).first().click();
-  await expect(page.getByRole("heading", { name: "历史图表" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "历史" })).toBeVisible();
 });
 
 test("switches to settings tab", async ({ page }) => {

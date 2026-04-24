@@ -21,7 +21,7 @@ const allShortcuts = [
     id: "vscode-quick-open",
     action: "Quick Open File",
     action_zh: "快速打开文件",
-    keys: ["Ctrl", "P"],
+    keys: [["Ctrl", "P"]],
     category: "navigation",
     difficulty: 1,
   },
@@ -29,7 +29,7 @@ const allShortcuts = [
     id: "vscode-command-palette",
     action: "Open Command Palette",
     action_zh: "打开命令面板",
-    keys: ["Ctrl", "Shift", "P"],
+    keys: [["Ctrl", "Shift", "P"]],
     category: "navigation",
     difficulty: 1,
   },
@@ -37,9 +37,9 @@ const allShortcuts = [
     id: "vscode-toggle-terminal",
     action: "Toggle Terminal",
     action_zh: "切换终端",
-    keys: ["Ctrl", "`"],
+    keys: [["Ctrl", "`"]],
     category: "navigation",
-    difficulty: 1,
+    difficulty: 2,
   },
 ];
 
@@ -48,7 +48,7 @@ const recommendations = [
     shortcut_id: "vscode-command-palette",
     action: "Open Command Palette",
     action_zh: "打开命令面板",
-    keys: ["Ctrl", "Shift", "P"],
+    keys: [["Ctrl", "Shift", "P"]],
     category: "navigation",
     difficulty: 1,
     reason: "new_user",
@@ -275,6 +275,18 @@ export async function injectTauriMock(page: Page): Promise<void> {
 
           case "get_checkin_calendar_cmd":
             return checkinDates;
+
+          case "get_complete_days_cmd":
+            return checkinDates;
+
+          case "get_streak_stats_cmd":
+            return { current: 0, longest: 0, total_days: 0 };
+
+          case "get_day_detail_cmd":
+            return [];
+
+          case "get_shortcut_history_cmd":
+            return [];
 
           case "list_apps_cmd":
             return appList;

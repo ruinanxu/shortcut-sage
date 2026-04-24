@@ -5,16 +5,14 @@ test.beforeEach(async ({ page }) => {
   await injectTauriMock(page);
   await page.goto("/");
   await page.getByRole("button", { name: /历史/ }).first().click();
-  await expect(page.getByRole("heading", { name: "历史图表" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "历史" })).toBeVisible();
 });
 
 test("renders checkin calendar", async ({ page }) => {
-  await expect(page.getByText("打卡日历")).toBeVisible();
+  await expect(page.locator(".history-calendar-grid")).toBeVisible();
 });
 
 test("calendar shows 30 day cells", async ({ page }) => {
-  // Each day cell is a 28×28 div inside the calendar
-  const calendarContainer = page.locator("text=打卡日历").locator("..");
-  const dayCells = calendarContainer.locator("div[title]");
+  const dayCells = page.locator(".history-calendar-grid button");
   await expect(dayCells).toHaveCount(30);
 });

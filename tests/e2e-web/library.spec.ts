@@ -10,21 +10,21 @@ test.beforeEach(async ({ page }) => {
 });
 
 test("renders shortcut list from stub data", async ({ page }) => {
-  await expect(page.getByText("Quick Open File")).toBeVisible();
-  await expect(page.getByText("Open Command Palette")).toBeVisible();
-  await expect(page.getByText("Toggle Terminal")).toBeVisible();
+  await expect(page.getByText("快速打开文件")).toBeVisible();
+  await expect(page.getByText("打开命令面板")).toBeVisible();
+  await expect(page.getByText("切换终端")).toBeVisible();
 });
 
 test("search filters shortcuts by action name", async ({ page }) => {
   await page.getByPlaceholder("搜索…").fill("terminal");
-  await expect(page.getByText("Toggle Terminal")).toBeVisible();
-  await expect(page.getByText("Quick Open File")).not.toBeVisible();
+  await expect(page.getByText("切换终端")).toBeVisible();
+  await expect(page.getByText("快速打开文件")).not.toBeVisible();
 });
 
 test("search filters shortcuts by Chinese action name", async ({ page }) => {
   await page.getByPlaceholder("搜索…").fill("命令");
-  await expect(page.getByText("Open Command Palette")).toBeVisible();
-  await expect(page.getByText("Toggle Terminal")).not.toBeVisible();
+  await expect(page.getByText("打开命令面板")).toBeVisible();
+  await expect(page.getByText("切换终端")).not.toBeVisible();
 });
 
 test("empty state shown when search has no matches", async ({ page }) => {
@@ -34,9 +34,9 @@ test("empty state shown when search has no matches", async ({ page }) => {
 
 test("clearing search restores full list", async ({ page }) => {
   await page.getByPlaceholder("搜索…").fill("terminal");
-  await expect(page.getByText("Quick Open File")).not.toBeVisible();
+  await expect(page.getByText("快速打开文件")).not.toBeVisible();
   await page.getByPlaceholder("搜索…").fill("");
-  await expect(page.getByText("Quick Open File")).toBeVisible();
+  await expect(page.getByText("快速打开文件")).toBeVisible();
 });
 
 test("default sort is by difficulty", async ({ page }) => {
@@ -52,9 +52,11 @@ test("sort by name reorders list alphabetically", async ({ page }) => {
   const rows = page.locator(".lib-row");
   const first = rows.nth(0);
   const last = rows.nth(2);
-  // "Open Command Palette" < "Quick Open File" < "Toggle Terminal" alphabetically
-  await expect(first).toContainText("Open Command Palette");
-  await expect(last).toContainText("Toggle Terminal");
+  // Sort uses the English `action` field, so order is:
+  // "Open Command Palette" < "Quick Open File" < "Toggle Terminal".
+  // UI displays the Chinese label for each.
+  await expect(first).toContainText("打开命令面板");
+  await expect(last).toContainText("切换终端");
 });
 
 test("difficulty sort puts easier shortcuts first", async ({ page }) => {
@@ -62,12 +64,12 @@ test("difficulty sort puts easier shortcuts first", async ({ page }) => {
   const rows = page.locator(".lib-row");
   const lastRow = rows.last();
   // Toggle Terminal has difficulty 2, should be last
-  await expect(lastRow).toContainText("Toggle Terminal");
+  await expect(lastRow).toContainText("切换终端");
 });
 
 test("clicking add target shows added state", async ({ page }) => {
   // Find a shortcut that is not yet added (Toggle Terminal)
-  const terminalRow = page.locator(".lib-row").filter({ hasText: "Toggle Terminal" });
+  const terminalRow = page.locator(".lib-row").filter({ hasText: "切换终端" });
   const addBtn = terminalRow.getByRole("button", { name: "添加目标" });
   await expect(addBtn).toBeVisible();
   await addBtn.click();
@@ -77,7 +79,7 @@ test("clicking add target shows added state", async ({ page }) => {
 
 test("clicking added button removes the target", async ({ page }) => {
   // vscode-quick-open is already added in stub data
-  const quickOpenRow = page.locator(".lib-row").filter({ hasText: "Quick Open File" });
+  const quickOpenRow = page.locator(".lib-row").filter({ hasText: "快速打开文件" });
   const addedBtn = quickOpenRow.getByRole("button", { name: /已添加/ });
   await expect(addedBtn).toBeVisible();
   await addedBtn.click();
@@ -87,7 +89,7 @@ test("clicking added button removes the target", async ({ page }) => {
 
 test("re-add after remove works", async ({ page }) => {
   // Remove vscode-quick-open first
-  const row = page.locator(".lib-row").filter({ hasText: "Quick Open File" });
+  const row = page.locator(".lib-row").filter({ hasText: "快速打开文件" });
   await row.getByRole("button", { name: /已添加/ }).click();
   await expect(row.getByRole("button", { name: "添加目标" })).toBeVisible();
   // Re-add it

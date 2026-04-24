@@ -1,10 +1,10 @@
-use rusqlite::{Connection, Result};
 use dirs::data_dir;
+use rusqlite::{Connection, Result};
 use std::path::PathBuf;
 
-pub mod targets;
 pub mod schedule;
 pub mod settings;
+pub mod targets;
 
 pub fn db_path() -> PathBuf {
     data_dir()
@@ -16,11 +16,12 @@ pub fn db_path() -> PathBuf {
 pub fn open() -> Result<Connection> {
     let path = db_path();
     if let Some(parent) = path.parent() {
-        std::fs::create_dir_all(parent)
-            .map_err(|e| rusqlite::Error::SqliteFailure(
+        std::fs::create_dir_all(parent).map_err(|e| {
+            rusqlite::Error::SqliteFailure(
                 rusqlite::ffi::Error::new(rusqlite::ffi::SQLITE_CANTOPEN),
                 Some(e.to_string()),
-            ))?;
+            )
+        })?;
     }
     let conn = Connection::open(&path)?;
     migrate(&conn)?;
@@ -30,10 +31,13 @@ pub fn open() -> Result<Connection> {
 const SCHEMA_VERSION: i64 = 3;
 
 pub fn migrate(conn: &Connection) -> Result<()> {
-    let version: i64 = conn.query_row("PRAGMA user_version", [], |r| r.get(0)).unwrap_or(0);
+    let version: i64 = conn
+        .query_row("PRAGMA user_version", [], |r| r.get(0))
+        .unwrap_or(0);
 
     if version < 1 {
-        conn.execute_batch("
+        conn.execute_batch(
+            "
             BEGIN;
 
             CREATE TABLE IF NOT EXISTS shortcut_targets (
@@ -79,11 +83,13 @@ pub fn migrate(conn: &Connection) -> Result<()> {
             CREATE INDEX IF NOT EXISTS idx_checkins_date ON checkins (checked_at);
 
             COMMIT;
-        ")?;
+        ",
+        )?;
     }
 
     if version < 2 {
-        conn.execute_batch("
+        conn.execute_batch(
+            "
             BEGIN;
 
             ALTER TABLE daily_schedule RENAME TO daily_schedule_v1;
@@ -102,11 +108,13 @@ pub fn migrate(conn: &Connection) -> Result<()> {
             DROP TABLE daily_schedule_v1;
 
             COMMIT;
-        ")?;
+        ",
+        )?;
     }
 
     if version < 3 {
-        conn.execute_batch("
+        conn.execute_batch(
+            "
             BEGIN;
 
             ALTER TABLE daily_schedule ADD COLUMN removed_at INTEGER NULL;
@@ -115,7 +123,8 @@ pub fn migrate(conn: &Connection) -> Result<()> {
             UPDATE shortcut_targets SET updated_at = datetime('now') WHERE updated_at = '';
 
             COMMIT;
-        ")?;
+        ",
+        )?;
     }
 
     conn.pragma_update(None, "user_version", SCHEMA_VERSION)?;
@@ -172,7 +181,9 @@ mod tests {
     #[test]
     fn test_user_version_is_3_after_migrate() {
         let conn = test_conn();
-        let v: i64 = conn.query_row("PRAGMA user_version", [], |r| r.get(0)).unwrap();
+        let v: i64 = conn
+            .query_row("PRAGMA user_version", [], |r| r.get(0))
+            .unwrap();
         assert_eq!(v, 3);
     }
 
@@ -180,7 +191,8 @@ mod tests {
     fn migrate_v1_data_preserved_as_slot_zero() {
         let conn = Connection::open_in_memory().unwrap();
         // Simulate v1 schema state
-        conn.execute_batch("
+        conn.execute_batch(
+            "
             CREATE TABLE shortcut_targets (
                 id TEXT PRIMARY KEY,
                 shortcut_id TEXT NOT NULL,
@@ -197,19 +209,35 @@ mod tests {
             );
             INSERT INTO daily_schedule VALUES ('2026-04-19', 'old-id-a', 'sequential');
             INSERT INTO daily_schedule VALUES ('2026-04-20', 'old-id-b', 'weakest');
-        ").unwrap();
+        ",
+        )
+        .unwrap();
         conn.pragma_update(None, "user_version", 1).unwrap();
 
         // Now upgrade to v2
         migrate(&conn).unwrap();
 
-        let rows: Vec<(String, i64, String, String)> = conn.prepare(
-            "SELECT date, slot, shortcut_id, strategy FROM daily_schedule ORDER BY date"
-        ).unwrap().query_map([], |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?, r.get(3)?))).unwrap()
-            .collect::<rusqlite::Result<Vec<_>>>().unwrap();
+        let rows: Vec<(String, i64, String, String)> = conn
+            .prepare("SELECT date, slot, shortcut_id, strategy FROM daily_schedule ORDER BY date")
+            .unwrap()
+            .query_map([], |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?, r.get(3)?)))
+            .unwrap()
+            .collect::<rusqlite::Result<Vec<_>>>()
+            .unwrap();
         assert_eq!(rows.len(), 2);
-        assert_eq!(rows[0], ("2026-04-19".into(), 0, "old-id-a".into(), "sequential".into()));
-        assert_eq!(rows[1], ("2026-04-20".into(), 0, "old-id-b".into(), "weakest".into()));
+        assert_eq!(
+            rows[0],
+            (
+                "2026-04-19".into(),
+                0,
+                "old-id-a".into(),
+                "sequential".into()
+            )
+        );
+        assert_eq!(
+            rows[1],
+            ("2026-04-20".into(), 0, "old-id-b".into(), "weakest".into())
+        );
     }
 
     fn column_names(conn: &Connection, table: &str) -> Vec<String> {
@@ -232,7 +260,8 @@ mod tests {
     fn migrate_v3_adds_updated_at_column_with_backfill() {
         let conn = Connection::open_in_memory().unwrap();
         // Build v2 state manually.
-        conn.execute_batch("
+        conn.execute_batch(
+            "
             CREATE TABLE shortcut_targets (
                 id TEXT PRIMARY KEY,
                 shortcut_id TEXT NOT NULL,
@@ -251,16 +280,20 @@ mod tests {
             );
             INSERT INTO shortcut_targets (id, shortcut_id, app, platform, added_at)
             VALUES ('t1', 'chrome-new-tab', 'chrome', 'windows', '2026-04-20T10:00:00Z');
-        ").unwrap();
+        ",
+        )
+        .unwrap();
         conn.pragma_update(None, "user_version", 2).unwrap();
 
         migrate(&conn).unwrap();
 
-        let updated_at: Option<String> = conn.query_row(
-            "SELECT updated_at FROM shortcut_targets WHERE id = 't1'",
-            [],
-            |r| r.get(0),
-        ).unwrap();
+        let updated_at: Option<String> = conn
+            .query_row(
+                "SELECT updated_at FROM shortcut_targets WHERE id = 't1'",
+                [],
+                |r| r.get(0),
+            )
+            .unwrap();
         assert!(updated_at.is_some(), "updated_at should be backfilled");
         let s = updated_at.unwrap();
         assert!(!s.is_empty());
@@ -272,12 +305,15 @@ mod tests {
         conn.execute(
             "INSERT INTO daily_schedule (date, slot, shortcut_id, strategy) VALUES (?,?,?,?)",
             rusqlite::params!["2026-04-24", 0, "chrome-new-tab", "sequential"],
-        ).unwrap();
-        let removed_at: Option<i64> = conn.query_row(
-            "SELECT removed_at FROM daily_schedule WHERE date = '2026-04-24' AND slot = 0",
-            [],
-            |r| r.get(0),
-        ).unwrap();
+        )
+        .unwrap();
+        let removed_at: Option<i64> = conn
+            .query_row(
+                "SELECT removed_at FROM daily_schedule WHERE date = '2026-04-24' AND slot = 0",
+                [],
+                |r| r.get(0),
+            )
+            .unwrap();
         assert!(removed_at.is_none());
     }
 
@@ -286,7 +322,9 @@ mod tests {
         let conn = test_conn();
         migrate(&conn).unwrap();
         migrate(&conn).unwrap();
-        let v: i64 = conn.query_row("PRAGMA user_version", [], |r| r.get(0)).unwrap();
+        let v: i64 = conn
+            .query_row("PRAGMA user_version", [], |r| r.get(0))
+            .unwrap();
         assert_eq!(v, 3);
     }
 
@@ -327,9 +365,13 @@ mod tests {
 
         migrate(&conn).unwrap();
 
-        let schedule_count: i64 = conn.query_row("SELECT COUNT(*) FROM daily_schedule", [], |r| r.get(0)).unwrap();
+        let schedule_count: i64 = conn
+            .query_row("SELECT COUNT(*) FROM daily_schedule", [], |r| r.get(0))
+            .unwrap();
         assert_eq!(schedule_count, 3);
-        let checkin_count: i64 = conn.query_row("SELECT COUNT(*) FROM checkins", [], |r| r.get(0)).unwrap();
+        let checkin_count: i64 = conn
+            .query_row("SELECT COUNT(*) FROM checkins", [], |r| r.get(0))
+            .unwrap();
         assert_eq!(checkin_count, 3);
 
         let row: (String, i64, String, String) = conn.query_row(
@@ -337,6 +379,14 @@ mod tests {
             [],
             |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?, r.get(3)?)),
         ).unwrap();
-        assert_eq!(row, ("2026-04-23".into(), 0, "vscode-cmd-p".into(), "weakest".into()));
+        assert_eq!(
+            row,
+            (
+                "2026-04-23".into(),
+                0,
+                "vscode-cmd-p".into(),
+                "weakest".into()
+            )
+        );
     }
 }

@@ -15,10 +15,7 @@ use crate::clock::Clock;
 ///
 /// `last_rolled` is held behind a Mutex because the rollover task is the
 /// only writer but other code may read it (e.g. for diagnostics).
-pub fn check_rollover(
-    clock: &dyn Clock,
-    last_rolled: &Mutex<NaiveDate>,
-) -> Option<NaiveDate> {
+pub fn check_rollover(clock: &dyn Clock, last_rolled: &Mutex<NaiveDate>) -> Option<NaiveDate> {
     let today = clock.today();
     let mut guard = match last_rolled.lock() {
         Ok(g) => g,
