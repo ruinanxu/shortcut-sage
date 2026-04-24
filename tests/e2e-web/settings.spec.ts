@@ -4,21 +4,22 @@ import { injectTauriMock } from "./setup/tauri-mock";
 test.beforeEach(async ({ page }) => {
   await injectTauriMock(page);
   await page.goto("/");
-  await page.getByRole("button", { name: /设置/ }).click();
-  await expect(page.getByRole("heading", { name: "设置" })).toBeVisible();
+  await page.locator(".nav-item", { hasText: "Settings" }).click();
+  await expect(page.getByRole("heading", { name: "Settings" })).toBeVisible();
 });
 
 test("shows library default app select (no platform)", async ({ page }) => {
-  await expect(page.getByText("默认应用:")).toBeVisible();
-  await expect(page.getByText("默认平台:")).toHaveCount(0);
+  await expect(page.getByText("Default app:")).toBeVisible();
+  // Regression guard: platform selector was removed; should never come back
+  await expect(page.getByText("Default platform:")).toHaveCount(0);
 });
 
 test("shows notification toggle", async ({ page }) => {
-  await expect(page.getByText("每日摘要通知")).toBeVisible();
+  await expect(page.getByText("Daily Summary Notification")).toBeVisible();
 });
 
 test("shows strategy selector", async ({ page }) => {
-  await expect(page.getByText("学习策略:")).toBeVisible();
+  await expect(page.getByText("Learning strategy:")).toBeVisible();
 });
 
 test("shows version info", async ({ page }) => {

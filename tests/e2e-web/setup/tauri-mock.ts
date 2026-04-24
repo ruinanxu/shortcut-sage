@@ -98,6 +98,14 @@ export async function injectTauriMock(page: Page): Promise<void> {
       checkinDates: typeof checkinCalendar;
       appList: typeof apps;
     }) => {
+      // Pin UI language so locator text stays deterministic in CI.
+      // App's i18n reads localStorage("language") at boot; default fallback is zh.
+      try {
+        window.localStorage.setItem("language", "en");
+      } catch {
+        // Ignore — some contexts deny localStorage; tests fall back to zh default.
+      }
+
       // ---- callbacks registry (needed by transformCallback / runCallback) ----
       const callbacks = new Map<number, (data: unknown) => void>();
 
