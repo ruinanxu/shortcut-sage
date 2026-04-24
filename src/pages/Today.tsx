@@ -19,6 +19,7 @@ const UNDO_TIMEOUT_MS = 10_000;
 /* ── SVG icons ── */
 
 function FlameIcon() {
+  // Decorative brand icon — fixed orange/yellow palette, not themed.
   return (
     <svg width="20" height="20" viewBox="0 0 16 16" fill="none" className="flame-icon">
       <path d="M8 1C8 1 3 6 3 9.5C3 12.5 5.2 14.5 8 14.5C10.8 14.5 13 12.5 13 9.5C13 6 8 1 8 1Z" fill="#f97316" opacity="0.9"/>
@@ -52,6 +53,8 @@ function CloseIcon() {
 }
 
 function TargetIcon() {
+  // Decorative brand icon — hand-tuned red bullseye + 4-tone blue arrow.
+  // Intentionally not themed (would muddy the visual identity).
   return (
     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
       <circle cx="11" cy="13" r="9.5" fill="#ef4444" />
@@ -475,7 +478,7 @@ export function Today({ onNavigate }: TodayProps) {
       )}
 
       {error && (
-        <div className="today-complete-banner" role="alert" style={{ background: "rgba(239,68,68,0.06)", borderColor: "rgba(239,68,68,0.18)", color: "#fca5a5" }}>
+        <div className="today-complete-banner" role="alert" style={{ background: "var(--warn-soft-bg)", borderColor: "var(--warn-soft-border)", color: "var(--warn-bright)" }}>
           <span>{error}</span>
           {error === t("today.swapNoCandidate") && (
             <button className="btn btn-sm ghost" style={{ marginLeft: "auto" }} onClick={() => onNavigate("library")}>

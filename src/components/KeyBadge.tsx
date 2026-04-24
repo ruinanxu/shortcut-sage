@@ -3,7 +3,7 @@ import type { ShortcutPattern } from "../types";
 
 const MODIFIER_KEYS = new Set(["Ctrl", "Shift", "Alt", "Cmd", "Option", "⌘", "⌃", "⌥", "⇧"]);
 const KEYCAP_FONT = "'JetBrains Mono', 'SF Mono', 'Cascadia Code', monospace";
-const SEPARATOR_COLOR = "#8a8a92";
+const SEPARATOR_COLOR = "var(--text-muted)";
 
 interface Props {
   // Outer list = chord groups (sequence steps), inner list = keys pressed
@@ -147,7 +147,7 @@ function HoldRow({ group, ms }: { group: string[]; ms?: number }) {
           marginLeft: 6,
           padding: "1px 6px",
           borderRadius: 4,
-          background: "rgba(255,255,255,0.04)",
+          background: "var(--hover-overlay)",
           border: `1px solid ${SEPARATOR_COLOR}`,
           color: SEPARATOR_COLOR,
           fontFamily: KEYCAP_FONT,
