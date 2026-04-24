@@ -6,6 +6,7 @@ import type { TodayStatus, ShortcutInfo, ShortcutTarget, Recommendation, Celebra
 import { appDisplayName } from "../lib/appNames";
 import { currentPlatform } from "../lib/platform";
 import { KeyBadge } from "../components/KeyBadge";
+import { pickActionLabel } from "../lib/actionLabel";
 import "./Today.css";
 
 interface TodayProps {
@@ -67,9 +68,10 @@ function TargetIcon() {
 
 /* ── Onboarding (cold start) ── */
 
-function OnboardingCard({ onNavigate, t }: {
+function OnboardingCard({ onNavigate, t, lang }: {
   onNavigate: (tab: string) => void;
   t: (key: string, opts?: Record<string, unknown>) => string;
+  lang: string;
 }) {
   const [recs, setRecs] = useState<Recommendation[]>([]);
   const [addingId, setAddingId] = useState<string | null>(null);
@@ -115,7 +117,7 @@ function OnboardingCard({ onNavigate, t }: {
                 <div className="onboarding-rec-info">
                   <KeyBadge keys={rec.keys} pattern={rec.pattern} />
                   <span className="onboarding-rec-name">
-                    {rec.action_zh ?? rec.action}
+                    {pickActionLabel(rec, lang)}
                   </span>
                 </div>
                 {added ? (
@@ -217,7 +219,7 @@ interface UndoState {
 }
 
 export function Today({ onNavigate }: TodayProps) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const [status, setStatus] = useState<TodayStatus | null>(null);
   const [shortcuts, setShortcuts] = useState<ShortcutInfo[]>([]);
   const [targets, setTargets] = useState<ShortcutTarget[]>([]);
@@ -410,7 +412,7 @@ export function Today({ onNavigate }: TodayProps) {
     return (
       <div className="page">
         <h2>{t("today.title")}</h2>
-        <OnboardingCard onNavigate={onNavigate} t={t} />
+        <OnboardingCard onNavigate={onNavigate} t={t} lang={i18n.language} />
       </div>
     );
   }
@@ -488,7 +490,7 @@ export function Today({ onNavigate }: TodayProps) {
           const sc = shortcuts.find((s) => s.id === slot.shortcut_id);
           const checked = slot.checkin_count > 0;
           const isBusy = busy.has(slot.slot);
-          const actionName = sc ? (sc.action_zh ?? sc.action) : slot.shortcut_id;
+          const actionName = sc ? pickActionLabel(sc, i18n.language) : slot.shortcut_id;
           const countLabel = slot.checkin_count >= 100
             ? t("today.checkinCountTruncated")
             : t("today.checkinCountSuffix", { count: slot.checkin_count });

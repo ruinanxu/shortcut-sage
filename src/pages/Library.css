@@ -234,13 +234,6 @@
   text-overflow: ellipsis;
 }
 
-.lib-row-action-zh {
-  font-weight: 400;
-  color: var(--text-dim);
-  margin-left: 8px;
-  font-size: 12px;
-}
-
 .lib-row-meta {
   font-size: 11px;
   color: var(--text-dim);

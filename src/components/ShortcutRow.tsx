@@ -1,6 +1,7 @@
 import { useTranslation } from "react-i18next";
 import type { ShortcutInfo } from "../types";
 import { KeyBadge } from "./KeyBadge";
+import { pickActionLabel } from "../lib/actionLabel";
 
 interface Props {
   shortcut: ShortcutInfo;
@@ -22,7 +23,7 @@ function CheckIcon() {
 }
 
 export function ShortcutRow({ shortcut, index = 0, onAdd, onRemove, added, loading, error, disabled }: Props) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
 
   return (
     <div
@@ -33,10 +34,7 @@ export function ShortcutRow({ shortcut, index = 0, onAdd, onRemove, added, loadi
         <div className="lib-row-top">
           <KeyBadge keys={shortcut.keys} pattern={shortcut.pattern} />
           <span className="lib-row-action">
-            {shortcut.action}
-            {shortcut.action_zh && (
-              <span className="lib-row-action-zh">{shortcut.action_zh}</span>
-            )}
+            {pickActionLabel(shortcut, i18n.language)}
           </span>
         </div>
         <div className="lib-row-meta">

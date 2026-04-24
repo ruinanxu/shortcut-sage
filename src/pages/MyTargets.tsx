@@ -5,6 +5,7 @@ import { useTranslation } from "react-i18next";
 import type { ShortcutTarget, ShortcutInfo, TodayStatus } from "../types";
 import { KeyBadge } from "../components/KeyBadge";
 import { appDisplayName } from "../lib/appNames";
+import { pickActionLabel } from "../lib/actionLabel";
 import "./MyTargets.css";
 
 interface MyTargetsProps {
@@ -170,7 +171,7 @@ export function MyTargets({ onNavigate }: MyTargetsProps) {
         {list.map((target) => {
           const sc = shortcutMap.get(target.shortcut_id);
           const inToday = todayIds.has(target.shortcut_id);
-          const actionName = sc ? (sc.action_zh ?? sc.action) : target.shortcut_id;
+          const actionName = sc ? pickActionLabel(sc, i18n.language) : target.shortcut_id;
 
           return (
             <div key={target.id} className="my-targets-row" role="listitem">
