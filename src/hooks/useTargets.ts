@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback } from "react";
 import { invoke } from "@tauri-apps/api/core";
 import { listen } from "@tauri-apps/api/event";
+import { invokeWithRetry } from "../lib/invokeWithRetry";
 import type { ShortcutTarget, ShortcutInfo } from "../types";
 import { currentPlatform } from "../lib/platform";
 
@@ -10,7 +11,7 @@ export function useTargets() {
 
   const refresh = useCallback(async () => {
     try {
-      const result = await invoke<ShortcutTarget[]>("get_active_targets");
+      const result = await invokeWithRetry<ShortcutTarget[]>("get_active_targets");
       setTargets(result);
     } catch (e) {
       console.error("get_active_targets failed:", e);

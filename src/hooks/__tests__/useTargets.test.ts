@@ -31,7 +31,7 @@ describe("useTargets", () => {
     expect(result.current.loading).toBe(true);
     await waitFor(() => expect(result.current.loading).toBe(false));
     expect(result.current.targets).toEqual(stubTargets);
-    expect(mockInvoke).toHaveBeenCalledWith("get_active_targets");
+    expect(mockInvoke).toHaveBeenCalledWith("get_active_targets", undefined);
   });
 
   it("addTarget derives app from the shortcut and uses current platform", async () => {

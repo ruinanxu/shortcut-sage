@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { invoke } from "@tauri-apps/api/core";
+import { invokeWithRetry } from "../lib/invokeWithRetry";
 import type { ShortcutInfo } from "../types";
 import { getLibraryDefaultApp } from "./useDefaultTarget";
 
@@ -17,7 +17,7 @@ export function useLibrary() {
   const [shortcutsLoading, setShortcutsLoading] = useState(false);
 
   useEffect(() => {
-    invoke<AppInfo[]>("list_apps_cmd")
+    invokeWithRetry<AppInfo[]>("list_apps_cmd")
       .then((list) => {
         setApps(list);
         if (list.length === 0) return;
@@ -33,7 +33,7 @@ export function useLibrary() {
   useEffect(() => {
     if (!selectedAppId) return;
     setShortcutsLoading(true);
-    invoke<ShortcutInfo[]>("list_shortcuts_by_app_cmd", { appId: selectedAppId })
+    invokeWithRetry<ShortcutInfo[]>("list_shortcuts_by_app_cmd", { appId: selectedAppId })
       .then(setShortcuts)
       .catch((e) => console.error("list_shortcuts_by_app_cmd failed:", e))
       .finally(() => setShortcutsLoading(false));

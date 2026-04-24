@@ -4,6 +4,7 @@ import { emit } from "@tauri-apps/api/event";
 import { useTranslation } from "react-i18next";
 import { ScheduleStrategy } from "../types";
 import { appDisplayName } from "../lib/appNames";
+import { invokeWithRetry } from "../lib/invokeWithRetry";
 import { getLibraryDefaultApp, setLibraryDefaultApp } from "../hooks/useDefaultTarget";
 import type { AppInfo } from "../hooks/useLibrary";
 import "./Library.css";
@@ -31,7 +32,7 @@ export function Settings() {
   const [strategy, setStrategy] = useState<ScheduleStrategy>("sequential");
 
   useEffect(() => {
-    invoke<AppInfo[]>("list_apps_cmd")
+    invokeWithRetry<AppInfo[]>("list_apps_cmd")
       .then((list) => {
         setApps(list);
         setDefaultApp((current) => {
@@ -40,10 +41,10 @@ export function Settings() {
         });
       })
       .catch((e) => console.error("list_apps_cmd failed:", e));
-    invoke<boolean>("get_notification_enabled")
+    invokeWithRetry<boolean>("get_notification_enabled")
       .then(setNotifyEnabled)
       .catch(e => console.error("get_notification_enabled failed:", e));
-    invoke<string>("get_schedule_strategy")
+    invokeWithRetry<string>("get_schedule_strategy")
       .then(s => setStrategy(s as ScheduleStrategy))
       .catch(e => console.error("get_schedule_strategy failed:", e));
   }, []);

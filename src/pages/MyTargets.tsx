@@ -6,6 +6,7 @@ import type { ShortcutTarget, ShortcutInfo, TodayStatus } from "../types";
 import { KeyBadge } from "../components/KeyBadge";
 import { appDisplayName } from "../lib/appNames";
 import { pickActionLabel } from "../lib/actionLabel";
+import { invokeWithRetry } from "../lib/invokeWithRetry";
 import "./MyTargets.css";
 
 interface MyTargetsProps {
@@ -55,9 +56,9 @@ export function MyTargets({ onNavigate }: MyTargetsProps) {
     setError(null);
     try {
       const [tList, sList, status] = await Promise.all([
-        invoke<ShortcutTarget[]>("get_active_targets"),
-        invoke<ShortcutInfo[]>("list_all_shortcuts_cmd"),
-        invoke<TodayStatus>("get_today_status"),
+        invokeWithRetry<ShortcutTarget[]>("get_active_targets"),
+        invokeWithRetry<ShortcutInfo[]>("list_all_shortcuts_cmd"),
+        invokeWithRetry<TodayStatus>("get_today_status"),
       ]);
       setTargets(tList);
       setShortcuts(sList);

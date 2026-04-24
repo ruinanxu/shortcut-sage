@@ -6,6 +6,7 @@ import { useTranslation } from 'react-i18next';
 import i18n from '../../i18n';
 import { appDisplayName } from '../../lib/appNames';
 import { pickActionLabel } from '../../lib/actionLabel';
+import { invokeWithRetry } from '../../lib/invokeWithRetry';
 import type { TodayStatus, ShortcutInfo, ShortcutPattern } from '../../types';
 
 const HUD_WIDTH = 360;
@@ -15,7 +16,7 @@ const HUD_HEIGHT_FULL = 220;
 function invokeWithTimeout<T>(cmd: string, args: Record<string, unknown> | undefined, timeoutMs: number): Promise<T> {
   return new Promise<T>((resolve, reject) => {
     const timer = setTimeout(() => reject(new Error(`invoke '${cmd}' timed out after ${timeoutMs}ms`)), timeoutMs);
-    invoke<T>(cmd, args).then(
+    invokeWithRetry<T>(cmd, args).then(
       (v) => { clearTimeout(timer); resolve(v); },
       (e) => { clearTimeout(timer); reject(e); },
     );
@@ -202,12 +203,12 @@ export default function HudApp() {
     // exist before first paint (covers cold-start after midnight). Fire-and-
     // forget — reload runs immediately so the test/mount path doesn't depend
     // on the ensure call's microtask chain.
-    invoke('ensure_today_schedule').catch((e) =>
+    invokeWithRetry('ensure_today_schedule').catch((e) =>
       console.warn('[hud] ensure_today_schedule failed:', e),
     );
     reload();
 
-    invoke<boolean>('get_hud_pinned')
+    invokeWithRetry<boolean>('get_hud_pinned')
       .then((v) => { if (!cancelled) setPinned(v); })
       .catch((e) => console.error('[hud] get_hud_pinned failed:', e));
 
