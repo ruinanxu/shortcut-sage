@@ -7,13 +7,6 @@ export interface ShortcutTarget {
   status: "active" | "archived";
 }
 
-export interface UsageRecord {
-  shortcut_id: string;
-  date: string;
-  hits: number;
-  misses: number;
-}
-
 export type ShortcutPattern = "chord" | "sequence" | "double_tap" | "hold";
 
 export interface ShortcutInfo {

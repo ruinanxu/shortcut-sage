@@ -21,19 +21,11 @@ export function useTargets() {
 
   useEffect(() => {
     let cancelled = false;
-    let unlistenMatch: (() => void) | undefined;
     let unlistenChanged: (() => void) | undefined;
 
-    (async () => {
-      await refresh();
-      if (cancelled) return;
-      unlistenMatch = await listen<string>("shortcut-matched", () => {
-        refresh();
-      });
-      if (cancelled) { unlistenMatch(); }
-    })();
+    refresh();
 
-    // Also refresh when targets are added/removed from any window
+    // Refresh when targets are added/removed from any window
     listen("targets:changed", () => {
       if (!cancelled) refresh();
     }).then((fn) => {
@@ -43,7 +35,6 @@ export function useTargets() {
 
     return () => {
       cancelled = true;
-      unlistenMatch?.();
       unlistenChanged?.();
     };
   }, [refresh]);

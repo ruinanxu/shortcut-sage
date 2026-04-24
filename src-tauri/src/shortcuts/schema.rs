@@ -149,15 +149,6 @@ pub struct ShortcutTarget {
     pub status: String,
 }
 
-/// Per-day usage row (maps to `usage_records` table).
-#[derive(Debug, Serialize, Deserialize, Clone)]
-pub struct UsageRecord {
-    pub shortcut_id: String,
-    pub date: String,
-    pub hits: i64,
-    pub misses: i64,
-}
-
 /// A shortcut recommendation returned to the frontend.
 #[derive(Debug, Serialize, Deserialize, Clone)]
 pub struct Recommendation {
