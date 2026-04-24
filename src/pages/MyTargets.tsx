@@ -192,7 +192,7 @@ export function MyTargets({ onNavigate }: MyTargetsProps) {
                 <span aria-hidden="true" />
               )}
 
-              {sc ? <KeyBadge keys={sc.keys} /> : <span aria-hidden="true" />}
+              {sc ? <KeyBadge keys={sc.keys} pattern={sc.pattern} /> : <span aria-hidden="true" />}
 
               <span className="my-targets-added">
                 {t("myTargets.row.added", { date: formatAddedDate(target.added_at, i18n.language) })}

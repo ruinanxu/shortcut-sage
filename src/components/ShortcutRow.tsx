@@ -31,7 +31,7 @@ export function ShortcutRow({ shortcut, index = 0, onAdd, onRemove, added, loadi
     >
       <div className="lib-row-content">
         <div className="lib-row-top">
-          <KeyBadge keys={shortcut.keys} />
+          <KeyBadge keys={shortcut.keys} pattern={shortcut.pattern} />
           <span className="lib-row-action">
             {shortcut.action}
             {shortcut.action_zh && (

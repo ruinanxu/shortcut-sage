@@ -141,6 +141,12 @@
     "pinWindow": "Pin window",
     "unpinWindow": "Unpin window"
   },
+  "keys": {
+    "then": " then ",
+    "twice": "twice",
+    "sequenceAria": "{{combos}}",
+    "doubleTapAria": "{{key}} twice"
+  },
   "category": {
     "navigation": "Navigation",
     "editing": "Editing",

@@ -78,6 +78,7 @@ export interface DayDetailEntry {
   app: string;
   scheduled: boolean;
   checkin_count: number;
+  pattern: ShortcutPattern;
 }
 
 export interface ShortcutHistoryDay {

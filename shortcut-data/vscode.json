@@ -1,6 +1,6 @@
 {
   "app": "vscode",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "shortcuts": [
     {
       "id": "vscode-command-palette",
@@ -103,12 +103,15 @@
       "action_zh": "保存所有文件",
       "keys": {
         "windows": [
-          ["Ctrl", "K", "S"]
+          ["Ctrl", "K"],
+          ["S"]
         ],
         "mac": [
-          ["Cmd", "K", "S"]
+          ["Cmd", "K"],
+          ["S"]
         ]
       },
+      "pattern": "sequence",
       "category": "editing",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -1110,12 +1113,15 @@
       "action_zh": "显示悬停信息",
       "keys": {
         "windows": [
-          ["Ctrl", "K", "Ctrl", "I"]
+          ["Ctrl", "K"],
+          ["Ctrl", "I"]
         ],
         "mac": [
-          ["Cmd", "K", "Cmd", "I"]
+          ["Cmd", "K"],
+          ["Cmd", "I"]
         ]
       },
+      "pattern": "sequence",
       "category": "navigation",
       "difficulty": 3,
       "mouse_equivalent": {
@@ -1148,12 +1154,15 @@
       "action_zh": "打开键盘快捷键",
       "keys": {
         "windows": [
-          ["Ctrl", "K", "Ctrl", "S"]
+          ["Ctrl", "K"],
+          ["Ctrl", "S"]
         ],
         "mac": [
-          ["Cmd", "K", "Cmd", "S"]
+          ["Cmd", "K"],
+          ["Cmd", "S"]
         ]
       },
+      "pattern": "sequence",
       "category": "navigation",
       "difficulty": 2,
       "mouse_equivalent": {

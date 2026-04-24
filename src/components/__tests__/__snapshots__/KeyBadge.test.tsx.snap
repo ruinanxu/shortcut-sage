@@ -1,0 +1,18 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`KeyBadge dispatcher > renders single chord (snapshot canary) 1`] = `
+<span
+  style="display: inline-flex; align-items: center; gap: 4px;"
+>
+  <span
+    style="display: inline-flex; align-items: center; justify-content: center; min-width: 28px; height: 22px; padding: 0px 7px; background: var(--surface2); border: 1px solid var(--border-strong); border-radius: var(--radius-sm); font-size: 12px; font-weight: 600; color: var(--accent); font-family: "JetBrains Mono", "SF Mono", "Cascadia Code", monospace; letter-spacing: 0.02em;"
+  >
+    Ctrl
+  </span>
+  <span
+    style="display: inline-flex; align-items: center; justify-content: center; min-width: 28px; height: 22px; padding: 0px 7px; background: var(--surface2); border: 1px solid var(--border-strong); border-radius: var(--radius-sm); font-size: 12px; font-weight: 600; color: var(--text); font-family: "JetBrains Mono", "SF Mono", "Cascadia Code", monospace; letter-spacing: 0.02em;"
+  >
+    T
+  </span>
+</span>
+`;

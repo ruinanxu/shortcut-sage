@@ -141,6 +141,12 @@
     "pinWindow": "固定窗口",
     "unpinWindow": "取消固定"
   },
+  "keys": {
+    "then": " 然后 ",
+    "twice": "两次",
+    "sequenceAria": "{{combos}}",
+    "doubleTapAria": "{{key}} 两次"
+  },
   "category": {
     "navigation": "导航",
     "editing": "编辑",

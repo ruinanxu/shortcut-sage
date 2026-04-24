@@ -552,6 +552,31 @@
   box-shadow: inset 0 0 0 1px var(--border);
 }
 
+.drill-keys-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.drill-keys-sep {
+  color: #8a8a92;
+  font-family: 'JetBrains Mono', 'SF Mono', 'Cascadia Code', monospace;
+  font-size: 9px;
+  margin: 0 6px;
+}
+
+.drill-keys-sep--dot {
+  margin: 0 3px;
+}
+
+.drill-keys-x2 {
+  color: #8a8a92;
+  font-family: 'JetBrains Mono', 'SF Mono', 'Cascadia Code', monospace;
+  font-size: 9px;
+  font-weight: 600;
+  margin-left: 3px;
+}
+
 /* Skeleton list */
 
 .drill-skeleton-list {
