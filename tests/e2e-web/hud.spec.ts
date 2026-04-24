@@ -12,7 +12,7 @@ test("renders HUD widget", async ({ page }) => {
 });
 
 test("shows today's shortcut name", async ({ page }) => {
-  await expect(page.getByText("快速打开文件")).toBeVisible();
+  await expect(page.getByText("Quick Open File")).toBeVisible();
 });
 
 test("shows checkin button", async ({ page }) => {

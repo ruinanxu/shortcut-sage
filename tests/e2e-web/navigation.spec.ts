@@ -12,22 +12,22 @@ test("loads on today tab by default", async ({ page }) => {
 });
 
 test("switches to library tab", async ({ page }) => {
-  await page.locator(".nav-item", { hasText: "快捷键库" }).click();
-  await expect(page.getByRole("heading", { name: "快捷键库" })).toBeVisible();
+  await page.locator(".nav-item", { hasText: "Library" }).click();
+  await expect(page.getByRole("heading", { name: "Shortcut Library" })).toBeVisible();
 });
 
 test("switches to history tab", async ({ page }) => {
-  await page.getByRole("button", { name: /历史/ }).first().click();
-  await expect(page.getByRole("heading", { name: "历史" })).toBeVisible();
+  await page.locator(".nav-item", { hasText: "History" }).click();
+  await expect(page.getByRole("heading", { name: "History" })).toBeVisible();
 });
 
 test("switches to settings tab", async ({ page }) => {
-  await page.getByRole("button", { name: /设置/ }).click();
-  await expect(page.getByRole("heading", { name: "设置" })).toBeVisible();
+  await page.locator(".nav-item", { hasText: "Settings" }).click();
+  await expect(page.getByRole("heading", { name: "Settings" })).toBeVisible();
 });
 
 test("navigates back to today from another tab", async ({ page }) => {
-  await page.locator(".nav-item", { hasText: "快捷键库" }).click();
-  await page.locator(".nav-item", { hasText: "今日练习" }).click();
+  await page.locator(".nav-item", { hasText: "Library" }).click();
+  await page.locator(".nav-item", { hasText: "Today" }).click();
   await expect(page.locator(".slot-row, .onboarding")).toBeVisible();
 });
