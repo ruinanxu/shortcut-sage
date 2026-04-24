@@ -5,7 +5,7 @@
 <h1 align="center">Shortcut Sage</h1>
 
 <p align="center">
-  <strong>A quiet HUD that turns shortcuts you know into shortcuts you use.</strong>
+  <strong>A focused practice companion that turns shortcuts you know into shortcuts you use.</strong>
 </p>
 
 <p align="center">
@@ -25,13 +25,9 @@
 
 ---
 
-You pick up to 3 shortcuts. The HUD floats in a corner all day.
-You practice them in the real app, then tap **Check in**.
+Pick up to 3 shortcuts at a time. Your targets stay visible while you work.
+Practice them in the real app, then tap **Check in**.
 Streaks build, muscle memory follows.
-
-<p align="center">
-  <img src="docs/screenshots/hud.png" alt="HUD floating window" width="320" />
-</p>
 
 > [!NOTE]
 > **Status:** alpha (v0.1.x). Single maintainer, breaking DB changes
@@ -53,6 +49,10 @@ all day, and a **Dashboard** you open occasionally to set up and review.
 
 ### 🪟 HUD — the daily driver
 
+<p align="center">
+  <img src="docs/screenshots/hud.png" alt="HUD floating window" width="320" />
+</p>
+
 | | |
 |:---:|---|
 | **Always-on-top widget** | ~320px, sits in a screen corner. Shows today's targets, one tap to **Check in** after each rep. Closeable to tray; reopens instantly. |
@@ -67,7 +67,7 @@ all day, and a **Dashboard** you open occasionally to set up and review.
 
 | Tab | Description |
 |:---:|---|
-| **☀️ Today** | Same shortcuts as the HUD, with full check-in log and streak detail. |
+| **☀️ Today** | Your current practice targets, with full check-in log and streak detail. |
 | **🎯 My Targets** | Add, archive, or swap the shortcuts you're practicing. |
 | **📚 Library** | 15 apps' worth of curated shortcuts (VS Code, Chrome, Notion, Slack, Vim, Emacs, Excel, Word, JetBrains, PowerShell, Windows Terminal, Terminal.app, Obsidian, and Windows & macOS system). All sourced from official vendor docs — see [`shortcut-data/`](shortcut-data/). |
 | **📈 History** | Streak hero (current / total / longest), 30-day calendar with three states (none / partial / full), and a per-day drill-down showing exactly which shortcuts you practiced and when. |
