@@ -15,11 +15,12 @@ pub struct Recommendation {
     pub app: String,
 }
 
-/// 返回推荐列表（最多 3 条）。
-/// 算法：
-///   - 已有 active targets 的 shortcut_id 排除在外。
-///   - 若用户没有任何历史 usage 记录（新用户），按 difficulty 升序。
-///   - 否则，按过去 7 天 hits 升序（hits 越少代表越少用到）。
+/// Returns up to 3 recommended shortcuts.
+/// Algorithm:
+///   - Excludes shortcuts that are already in the user's active targets.
+///   - If the user has no historical usage records (new user), sorts by
+///     ascending difficulty.
+///   - Otherwise, sorts by ascending 7-day hit count (less-used first).
 ///
 /// `total_records`: total rows in usage_records across all time.
 /// Issue #15: new-user detection is based on total historical records, not a 7-day window.

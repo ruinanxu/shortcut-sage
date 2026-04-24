@@ -83,7 +83,6 @@
   "history": {
     "title": "History",
     "calendar": "Check-in Calendar",
-    "noTracking": "No shortcuts being tracked.",
     "streakCurrent": "Current streak",
     "streakLongest": "Longest streak",
     "streakTotal": "Total days",
@@ -116,15 +115,12 @@
     "replace": "Replace",
     "completedToday": "Done for today",
     "streakDays": "{{count}}-day streak",
-    "openApp": "Open App",
-    "quit": "Quit",
     "loadFailed": "Failed to load",
     "brand": "ShortcutSage",
     "todayProgress": "Today {{done}}/{{total}}",
     "coldStartTitle": "Pick 3 shortcuts",
     "coldStartSubtitle": "to start practicing today",
     "coldStartCta": "Choose targets →",
-    "footerHint": "Double-click to expand · right-click for menu",
     "pinWindow": "Pin window",
     "unpinWindow": "Unpin window"
   },
