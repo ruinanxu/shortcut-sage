@@ -1,0 +1,196 @@
+/* ═══════════════════════════════════════════════════════════════
+   My Targets page — list rows, no cards
+   DESIGN_VARIANCE: 4 | MOTION_INTENSITY: 2 | VISUAL_DENSITY: 4
+   ═══════════════════════════════════════════════════════════════ */
+
+/* Override .page max-width for this surface only — list affords more breadth */
+.my-targets-page {
+  max-width: 860px;
+}
+
+/* ── Header ───────────────────────────────────────────────── */
+
+.my-targets-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.my-targets-header-meta {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.my-targets-header-meta h2 {
+  margin: 0;
+}
+
+.my-targets-count {
+  color: var(--text-dim);
+  font-family: 'JetBrains Mono', 'SF Mono', 'Cascadia Code', monospace;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.01em;
+}
+
+.my-targets-add-link {
+  background: none;
+  border: none;
+  color: var(--accent);
+  font-size: 13px;
+  cursor: pointer;
+  padding: 0;
+  font-family: inherit;
+  font-weight: 500;
+  letter-spacing: -0.005em;
+  transition: color 120ms ease;
+}
+.my-targets-add-link:hover { color: #60a5fa; }
+.my-targets-add-link:active { transform: translateY(1px); }
+
+/* ── List ─────────────────────────────────────────────────── */
+
+.my-targets-list {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--border);
+}
+
+.my-targets-row {
+  display: grid;
+  grid-template-columns: 14px minmax(0, 1fr) auto auto auto auto;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 4px;
+  min-height: 56px;
+  border-bottom: 1px solid var(--border);
+  transition: background 120ms ease;
+}
+
+.my-targets-row:hover {
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.my-targets-row:hover .my-targets-archive-btn,
+.my-targets-row:focus-within .my-targets-archive-btn {
+  opacity: 1;
+}
+
+/* "In today" indicator dot — 6px circle in accent blue */
+.my-targets-in-today-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  justify-self: center;
+  flex-shrink: 0;
+}
+
+/* Spacer keeps the grid columns aligned when the dot is absent */
+.my-targets-in-today-spacer {
+  width: 6px;
+  height: 6px;
+}
+
+.my-targets-action-name {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text);
+  letter-spacing: -0.005em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+
+.my-targets-added {
+  font-size: 12px;
+  color: var(--text-dim);
+  font-family: 'JetBrains Mono', 'SF Mono', 'Cascadia Code', monospace;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.my-targets-archive-btn {
+  background: none;
+  border: 1px solid transparent;
+  color: var(--text-dim);
+  cursor: pointer;
+  padding: 6px;
+  border-radius: 6px;
+  opacity: 0;
+  transition: opacity 120ms ease, color 120ms ease, background 120ms ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.my-targets-archive-btn:hover {
+  color: var(--warn);
+  background: rgba(239, 68, 68, 0.08);
+}
+
+.my-targets-archive-btn:focus-visible {
+  opacity: 1;
+  outline: 1px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.my-targets-archive-btn:active {
+  transform: scale(0.94);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .my-targets-row,
+  .my-targets-archive-btn,
+  .my-targets-add-link {
+    transition: none;
+  }
+}
+
+/* ── Empty state ──────────────────────────────────────────── */
+
+.my-targets-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 22vh 16px 0;
+  gap: 10px;
+}
+
+.my-targets-empty-headline {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text);
+  letter-spacing: -0.01em;
+}
+
+.my-targets-empty-body {
+  font-size: 13px;
+  color: var(--text-dim);
+  line-height: 1.5;
+  max-width: 360px;
+  margin-bottom: 12px;
+}
+
+/* ── Error state ──────────────────────────────────────────── */
+
+.my-targets-error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 30px 16px;
+  text-align: center;
+}
+
+.my-targets-error-msg {
+  margin: 0;
+  color: var(--warn);
+  font-size: 14px;
+  font-weight: 500;
+}
