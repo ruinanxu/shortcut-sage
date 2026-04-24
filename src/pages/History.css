@@ -143,7 +143,7 @@
 .history-legend-swatch {
   width: 10px;
   height: 10px;
-  border-radius: 3px;
+  border-radius: var(--radius-sm);
   flex-shrink: 0;
 }
 
@@ -241,7 +241,7 @@
   flex-direction: column;
   gap: 16px;
   padding: 18px 18px 20px;
-  border-radius: 14px;
+  border-radius: var(--radius-lg);
   background: var(--surface);
   box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text) 6%, transparent);
   border: 1px solid var(--border);
@@ -263,7 +263,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border-radius: 10px;
+  border-radius: var(--radius-md);
   color: var(--text-dim);
   background: color-mix(in srgb, var(--text) 4%, transparent);
 }

@@ -17,7 +17,7 @@ export function NavBar({ active, onChange }: NavBarProps) {
       height: 44,
       padding: "0 24px",
       background: "var(--surface)",
-      borderBottom: "1px solid rgba(255,255,255,0.06)",
+      borderBottom: "1px solid var(--border)",
       gap: 0,
     }}>
       {TAB_IDS.map((id) => (
