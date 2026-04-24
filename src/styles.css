@@ -30,6 +30,7 @@
   --success: #16a34a;
   --success-bright: #22c55e;
   --success-soft-bg: rgba(22, 163, 74, 0.07);
+  --success-soft-border: rgba(22, 163, 74, 0.20);
   --warn: #dc2626;
   --warn-bright: #ef4444;
   --warn-soft-bg: rgba(220, 38, 38, 0.07);
@@ -52,9 +53,6 @@
   --difficulty-medium-bg: rgba(217, 119, 6, 0.08);
   --difficulty-hard: #b91c1c;
   --difficulty-hard-bg: rgba(220, 38, 38, 0.08);
-
-  /* Backwards-compat alias (old name) — replaced incrementally in PR-B */
-  --surface2: var(--surface-2);
 
   /* Geometry */
   --radius-sm: 4px;
@@ -105,6 +103,7 @@
   --success: #22c55e;
   --success-bright: #4ade80;
   --success-soft-bg: rgba(34, 197, 94, 0.06);
+  --success-soft-border: rgba(34, 197, 94, 0.20);
   --warn: #ef4444;
   --warn-bright: #f87171;
   --warn-soft-bg: rgba(239, 68, 68, 0.08);

@@ -154,7 +154,7 @@
   font-weight: 500;
   font-variant-numeric: tabular-nums;
   font-family: 'JetBrains Mono', 'SF Mono', 'Cascadia Code', monospace;
-  background: var(--surface2);
+  background: var(--surface-2);
   color: var(--text-dim);
   cursor: pointer;
   transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1),
@@ -193,7 +193,7 @@
 }
 
 .history-cell--selected {
-  background: color-mix(in srgb, var(--accent) 18%, var(--surface2));
+  background: color-mix(in srgb, var(--accent) 18%, var(--surface-2));
   outline: 1.5px solid var(--accent);
   outline-offset: 1px;
   color: var(--text);
@@ -223,7 +223,7 @@
 }
 
 .history-legend-swatch--none {
-  background: var(--surface2);
+  background: var(--surface-2);
 }
 
 .history-legend-swatch--partial {
@@ -559,7 +559,7 @@
 }
 
 .drill-keys-sep {
-  color: #8a8a92;
+  color: var(--text-muted);
   font-family: 'JetBrains Mono', 'SF Mono', 'Cascadia Code', monospace;
   font-size: 9px;
   margin: 0 6px;
@@ -570,7 +570,7 @@
 }
 
 .drill-keys-x2 {
-  color: #8a8a92;
+  color: var(--text-muted);
   font-family: 'JetBrains Mono', 'SF Mono', 'Cascadia Code', monospace;
   font-size: 9px;
   font-weight: 600;
