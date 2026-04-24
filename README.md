@@ -5,8 +5,8 @@
 <h1 align="center">Shortcut Sage</h1>
 
 <p align="center">
-  A desktop coach that helps you actually learn the keyboard shortcuts of the apps you use every day —
-  instead of just bookmarking another cheat sheet.
+  Build muscle memory for the keyboard shortcuts you already wish you used —
+  one tiny daily practice goal at a time.
 </p>
 
 <p align="center">
@@ -15,98 +15,150 @@
   <a href="LICENSE"><img alt="License" src="https://img.shields.io/badge/license-MIT-blue.svg"></a>
 </p>
 
----
-
-Shortcut Sage gives you a tiny daily practice goal and a one-tap check-in
-so you can build muscle memory deliberately. Local-first, no telemetry,
-no account, no global keyboard hook.
-
-> **Status:** alpha. The cross-platform schema and Mac data exist, but
-> Mac builds haven't been smoke-tested end-to-end. If you try it on a
-> Mac, please file an issue.
+<p align="center">
+  <a href="../../issues/new?template=bug_report.yml">Report a bug</a> ·
+  <a href="../../issues/new?template=app_request.yml">Request an app</a> ·
+  <a href="CONTRIBUTING.md">Contribute</a>
+</p>
 
 ---
-
-## What it does
-
-- **Daily practice (HUD)** — pick up to 3 shortcuts to focus on; a small
-  always-on-top window reminds you and tracks your check-ins.
-- **Library** — browse 13 apps' worth of curated shortcuts (Chrome,
-  VS Code, Notion, Slack, Vim, Emacs, Excel, Word, PowerShell, Windows
-  Terminal, Terminal.app, Windows system, macOS system).
-- **Recommendations** — suggests which shortcut to learn next based on
-  what you already practice and what you don't.
-- **You're in the loop** — practice the shortcut in the real app, then
-  tap check-in. No keystroke logging, no accessibility permission prompt.
-- **Local-first** — everything stays in a SQLite file on your machine.
-  No network calls. No analytics. No "anonymous usage data."
 
 <p align="center">
-  <img src="brand/png/social-card-1200x630.png" alt="Shortcut Sage social card" width="640" />
+  <img src="docs/screenshots/today.png" alt="Today page showing three daily practice slots" width="720" />
 </p>
+
+You pick up to 3 shortcuts. The HUD floats in a corner all day. You
+practice them in the real app, then tap **Check in**. Streaks build,
+muscle memory follows.
+
+Built and tested daily on **Windows + VS Code**. macOS data exists in
+the library, but Mac builds aren't end-to-end smoke-tested yet.
+
+> **Status:** alpha (v0.1.x). Single maintainer, breaking DB changes
+> possible between minor versions. Issues and PRs welcome.
+
+## Privacy — what this app does NOT do
+
+This is the wedge that makes Shortcut Sage different from a cheat-sheet
+app or a key-logger-style tracker:
+
+- **No global keyboard hook.** Shortcut Sage does not listen to keys you
+  press in other apps. There is no `rdev`/`pynput` background process,
+  no input-monitoring permission prompt on macOS, no keystroke buffer
+  in memory or on disk. Check-in is a **deliberate tap**, not a
+  silent observation.
+- **No telemetry, no account, no network calls.** Everything —
+  targets, schedules, check-ins, streaks — lives in a local SQLite
+  file on your machine.
+- **No cloud sync.** If you want your data on another machine, copy
+  the SQLite file. (Path:
+  `%APPDATA%/com.shortcutsage/` on Windows,
+  `~/Library/Application Support/com.shortcutsage/` on macOS.)
+
+If any of this changes, it will be in the changelog and require an
+opt-in toggle.
+
+## What's inside
+
+<table>
+<tr>
+<td width="60%">
+
+**Today / HUD** — pick up to 3 shortcuts. The HUD floats above
+whatever you're working in and tracks today's check-ins. One click
+per practice rep.
+
+</td>
+<td><img src="docs/screenshots/hud.png" alt="HUD floating window" width="280" /></td>
+</tr>
+<tr>
+<td>
+
+**Library** — 15 apps' worth of curated shortcuts (VS Code, Chrome,
+Notion, Slack, Vim, Emacs, Excel, Word, PowerShell, Windows Terminal,
+Terminal.app, Windows + macOS system, and more — see
+[`shortcut-data/`](shortcut-data/)). Sourced from official vendor docs.
+
+</td>
+<td><img src="docs/screenshots/library.png" alt="Library page" width="280" /></td>
+</tr>
+<tr>
+<td>
+
+**History** — streak hero (current / total / longest), 30-day calendar
+with three states (none / partial / full), and a per-day drill-down
+showing exactly which shortcuts you practiced and when.
+
+</td>
+<td><img src="docs/screenshots/history.png" alt="History page" width="280" /></td>
+</tr>
+</table>
 
 ## Install
 
-Pre-built installers are published to [Releases](../../releases) — pick the file for your OS:
+> Pre-built installers are published to the
+> [**Releases**](../../releases) page. Pick the file for your OS:
+>
+> | OS | File |
+> |---|---|
+> | Windows 10/11 | `Shortcut.Sage_x.y.z_x64-setup.exe` or `.msi` |
+> | macOS (universal) | `Shortcut.Sage_x.y.z_universal.dmg` |
+> | Linux | `.AppImage` or `.deb` |
 
-| OS | File |
-|---|---|
-| Windows | `Shortcut.Sage_x.y.z_x64-setup.exe` or `.msi` |
-| macOS | `Shortcut.Sage_x.y.z_universal.dmg` |
-| Linux | `.AppImage` or `.deb` |
+### First launch (binaries are unsigned)
 
-> Binaries are **unsigned**. On Windows click *More info → Run anyway* past SmartScreen.
-> On macOS run `xattr -cr "/Applications/Shortcut Sage.app"` after first install.
+Code signing is on the post-v0.1 todo list. Until then:
 
-### Build from source
+**Windows** — Defender SmartScreen will block the unknown publisher.
+Click **More info → Run anyway**.
+
+**macOS** — Gatekeeper will refuse to open the app. Run this once
+after dragging it into Applications:
 
 ```bash
-# Prerequisites: Rust toolchain, Node 20+, pnpm 9
-# Tauri also needs platform-specific deps:
-#   https://v2.tauri.app/start/prerequisites/
-
-git clone https://github.com/ruinanxu/shortcut-sage.git
-cd shortcut-sage
-pnpm install
-pnpm tauri dev      # run in dev mode
-pnpm tauri build    # produce a native installer
+xattr -cr "/Applications/Shortcut Sage.app"
 ```
 
-## Privacy
+Then double-click as normal.
 
-Shortcut Sage **does not observe your keystrokes**. Check-in is a
-deliberate action: you practice the shortcut in the real app, then tap
-the check-in button here. There is no global keyboard hook, no
-accessibility permission prompt on macOS, and no keystroke buffer
-anywhere on disk or in memory. All data — targets, schedules, check-ins,
-streaks — lives in a local SQLite file. No network calls, ever.
+**Linux** — `.AppImage` needs `chmod +x` first. `.deb` works with
+`apt install ./Shortcut.Sage_*.deb`.
 
-## Tech stack
+> **macOS users:** the build is shipped, but the maintainer doesn't
+> daily-drive a Mac yet. If something is broken, please
+> [file an issue](../../issues/new?template=bug_report.yml) — Mac
+> reports are explicitly wanted.
 
-- **Tauri 2** (Rust backend + system tray; no global keyboard hook)
-- **React 18 + TypeScript + Vite**
-- **SQLite** for local persistence
-- Shortcut data in `shortcut-data/*.json` (cross-platform key arrays —
-  see [the schema](src-tauri/src/shortcuts/schema.rs))
+## Who this is (and isn't) for
+
+**Built for:** Windows + VS Code power users (and other keyboard-heavy
+desktop tools) who already know shortcuts exist but never quite
+internalize them.
+
+**Not built for:** people who want cloud sync across devices,
+gamification / leaderboards / streaks-as-social, or a tool that
+*automatically* detects which shortcuts you used. (That last one would
+require the global keyboard hook this project explicitly refuses.)
 
 ## Contributing
 
-Issues and PRs are welcome. A `CONTRIBUTING.md` is on the way; in the
-meantime:
+The single highest-leverage contribution is **adding a new app's
+shortcut JSON** — drop a `<app>.json` in
+[`shortcut-data/`](shortcut-data/) following the schema used by
+`chrome.json`, source from the vendor's official docs, and open a PR.
 
-- **Adding a new app's shortcuts** — drop a `<app>.json` in `shortcut-data/`
-  following the cross-platform format used by `chrome.json`. Source from
-  the official vendor docs and link the source in your PR.
-- **Bug reports** — please include OS, version, and what you were doing
-  when it broke.
+Full setup, test commands, schema rules, and PR conventions are in
+[**CONTRIBUTING.md**](CONTRIBUTING.md). Security reports go through
+[**SECURITY.md**](SECURITY.md), please don't file public issues for
+those.
 
-## Brand
+## Tech stack
 
-The full Sprout brand kit lives in [`brand/`](brand/) — sources in `brand/svg/`,
-generated PNG/ICO/ICNS in `brand/png/` and `brand/icons/`.
-Open `brand/sprout-kit.html` in a browser to preview every variant.
-Regenerate binaries with `pnpm build:brand`.
+Tauri 2 (Rust backend, system tray) · React 18 · TypeScript · Vite ·
+SQLite via `rusqlite`. No global keyboard hook, no accessibility
+permissions, no native cloud SDKs.
 
 ## License
 
-[MIT](LICENSE) © ruinanxu
+[MIT](LICENSE) © ruinanxu — fork it, ship it, sell it. Brand assets in
+[`brand/`](brand/) follow the terms in `brand/README.md`.

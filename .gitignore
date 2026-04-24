@@ -25,7 +25,9 @@ src-tauri/gen/
 .superpowers/
 
 # Internal docs (design notes, code reviews, plans — not for public consumption)
-docs/
+docs/*
+# ...except README screenshots, which need to be served from the repo
+!docs/screenshots/
 
 # Local-only dev artifacts
 ux-screenshots/
