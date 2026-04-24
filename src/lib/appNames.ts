@@ -12,6 +12,8 @@ export const APP_DISPLAY_NAMES: Record<string, string> = {
   "windows-system": "Windows",
   "windows-terminal": "Windows Terminal",
   "mac-system": "macOS",
+  obsidian: "Obsidian",
+  jetbrains: "JetBrains IDE",
 };
 
 export function appDisplayName(appId: string): string {

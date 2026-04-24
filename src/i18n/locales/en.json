@@ -112,6 +112,7 @@
     "file": "File",
     "view": "View",
     "selection": "Selection",
-    "general": "General"
+    "general": "General",
+    "refactoring": "Refactoring"
   }
 }

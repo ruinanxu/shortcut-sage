@@ -1,0 +1,394 @@
+{
+  "app": "obsidian",
+  "version": "1.0.0",
+  "shortcuts": [
+    {
+      "id": "obsidian-copy",
+      "action": "Copy",
+      "action_zh": "复制",
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "C"
+        ],
+        "mac": [
+          "Cmd",
+          "C"
+        ]
+      },
+      "category": "editing",
+      "difficulty": 1
+    },
+    {
+      "id": "obsidian-cut",
+      "action": "Cut",
+      "action_zh": "剪切",
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "X"
+        ],
+        "mac": [
+          "Cmd",
+          "X"
+        ]
+      },
+      "category": "editing",
+      "difficulty": 1
+    },
+    {
+      "id": "obsidian-paste",
+      "action": "Paste",
+      "action_zh": "粘贴",
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "V"
+        ],
+        "mac": [
+          "Cmd",
+          "V"
+        ]
+      },
+      "category": "editing",
+      "difficulty": 1
+    },
+    {
+      "id": "obsidian-paste-plain",
+      "action": "Paste without formatting",
+      "action_zh": "粘贴为纯文本",
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "Shift",
+          "V"
+        ],
+        "mac": [
+          "Cmd",
+          "Shift",
+          "V"
+        ]
+      },
+      "category": "editing",
+      "difficulty": 2
+    },
+    {
+      "id": "obsidian-undo",
+      "action": "Undo",
+      "action_zh": "撤销",
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "Z"
+        ],
+        "mac": [
+          "Cmd",
+          "Z"
+        ]
+      },
+      "category": "editing",
+      "difficulty": 1
+    },
+    {
+      "id": "obsidian-redo",
+      "action": "Redo",
+      "action_zh": "重做",
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "Shift",
+          "Z"
+        ],
+        "mac": [
+          "Cmd",
+          "Shift",
+          "Z"
+        ]
+      },
+      "category": "editing",
+      "difficulty": 2
+    },
+    {
+      "id": "obsidian-select-all",
+      "action": "Select All",
+      "action_zh": "全选",
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "A"
+        ],
+        "mac": [
+          "Cmd",
+          "A"
+        ]
+      },
+      "category": "selection",
+      "difficulty": 1
+    },
+    {
+      "id": "obsidian-delete-prev-word",
+      "action": "Delete previous word",
+      "action_zh": "删除前一个词",
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "Backspace"
+        ],
+        "mac": [
+          "Option",
+          "Backspace"
+        ]
+      },
+      "category": "editing",
+      "difficulty": 2
+    },
+    {
+      "id": "obsidian-delete-next-word",
+      "action": "Delete next word",
+      "action_zh": "删除后一个词",
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "Delete"
+        ],
+        "mac": [
+          "Option",
+          "Delete"
+        ]
+      },
+      "category": "editing",
+      "difficulty": 2
+    },
+    {
+      "id": "obsidian-delete-line",
+      "action": "Delete current line",
+      "action_zh": "删除当前行",
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "Shift",
+          "K"
+        ],
+        "mac": [
+          "Cmd",
+          "Shift",
+          "K"
+        ]
+      },
+      "category": "editing",
+      "difficulty": 2
+    },
+    {
+      "id": "obsidian-move-prev-word",
+      "action": "Move cursor to previous word",
+      "action_zh": "光标移到上一个词",
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "Left"
+        ],
+        "mac": [
+          "Option",
+          "Left"
+        ]
+      },
+      "category": "navigation",
+      "difficulty": 2
+    },
+    {
+      "id": "obsidian-move-next-word",
+      "action": "Move cursor to next word",
+      "action_zh": "光标移到下一个词",
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "Right"
+        ],
+        "mac": [
+          "Option",
+          "Right"
+        ]
+      },
+      "category": "navigation",
+      "difficulty": 2
+    },
+    {
+      "id": "obsidian-move-line-start",
+      "action": "Move cursor to beginning of line",
+      "action_zh": "光标移到行首",
+      "keys": {
+        "windows": [
+          "Home"
+        ],
+        "mac": [
+          "Cmd",
+          "Left"
+        ]
+      },
+      "category": "navigation",
+      "difficulty": 2
+    },
+    {
+      "id": "obsidian-move-line-end",
+      "action": "Move cursor to end of line",
+      "action_zh": "光标移到行尾",
+      "keys": {
+        "windows": [
+          "End"
+        ],
+        "mac": [
+          "Cmd",
+          "Right"
+        ]
+      },
+      "category": "navigation",
+      "difficulty": 2
+    },
+    {
+      "id": "obsidian-move-note-start",
+      "action": "Move cursor to beginning of note",
+      "action_zh": "光标移到笔记开头",
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "Home"
+        ],
+        "mac": [
+          "Cmd",
+          "Up"
+        ]
+      },
+      "category": "navigation",
+      "difficulty": 2
+    },
+    {
+      "id": "obsidian-move-note-end",
+      "action": "Move cursor to end of note",
+      "action_zh": "光标移到笔记末尾",
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "End"
+        ],
+        "mac": [
+          "Cmd",
+          "Down"
+        ]
+      },
+      "category": "navigation",
+      "difficulty": 2
+    },
+    {
+      "id": "obsidian-extend-prev-word",
+      "action": "Extend selection to previous word",
+      "action_zh": "向左按词扩展选区",
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "Shift",
+          "Left"
+        ],
+        "mac": [
+          "Option",
+          "Shift",
+          "Left"
+        ]
+      },
+      "category": "selection",
+      "difficulty": 2
+    },
+    {
+      "id": "obsidian-extend-next-word",
+      "action": "Extend selection to next word",
+      "action_zh": "向右按词扩展选区",
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "Shift",
+          "Right"
+        ],
+        "mac": [
+          "Option",
+          "Shift",
+          "Right"
+        ]
+      },
+      "category": "selection",
+      "difficulty": 2
+    },
+    {
+      "id": "obsidian-extend-line-start",
+      "action": "Extend selection to beginning of line",
+      "action_zh": "向行首扩展选区",
+      "keys": {
+        "windows": [
+          "Shift",
+          "Home"
+        ],
+        "mac": [
+          "Cmd",
+          "Shift",
+          "Left"
+        ]
+      },
+      "category": "selection",
+      "difficulty": 2
+    },
+    {
+      "id": "obsidian-extend-line-end",
+      "action": "Extend selection to end of line",
+      "action_zh": "向行尾扩展选区",
+      "keys": {
+        "windows": [
+          "Shift",
+          "End"
+        ],
+        "mac": [
+          "Cmd",
+          "Shift",
+          "Right"
+        ]
+      },
+      "category": "selection",
+      "difficulty": 2
+    },
+    {
+      "id": "obsidian-extend-note-start",
+      "action": "Extend selection to beginning of note",
+      "action_zh": "向笔记开头扩展选区",
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "Shift",
+          "Home"
+        ],
+        "mac": [
+          "Cmd",
+          "Shift",
+          "Up"
+        ]
+      },
+      "category": "selection",
+      "difficulty": 3
+    },
+    {
+      "id": "obsidian-extend-note-end",
+      "action": "Extend selection to end of note",
+      "action_zh": "向笔记末尾扩展选区",
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "Shift",
+          "End"
+        ],
+        "mac": [
+          "Cmd",
+          "Shift",
+          "Down"
+        ]
+      },
+      "category": "selection",
+      "difficulty": 3
+    }
+  ]
+}

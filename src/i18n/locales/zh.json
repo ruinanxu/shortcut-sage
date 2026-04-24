@@ -112,6 +112,7 @@
     "file": "文件",
     "view": "视图",
     "selection": "选择",
-    "general": "通用"
+    "general": "通用",
+    "refactoring": "重构"
   }
 }
