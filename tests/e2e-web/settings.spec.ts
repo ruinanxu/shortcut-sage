@@ -22,7 +22,7 @@ test("shows strategy selector", async ({ page }) => {
 });
 
 test("shows version info", async ({ page }) => {
-  await expect(page.getByText("ShortcutSage v0.1")).toBeVisible();
+  await expect(page.getByText("Shortcut Sage v0.1")).toBeVisible();
 });
 
 test("default app select reflects available apps", async ({ page }) => {
