@@ -1,0 +1,530 @@
+{
+  "app": "jetbrains",
+  "version": "1.0.0",
+  "shortcuts": [
+    {
+      "id": "jetbrains-search-everywhere",
+      "action": "Search Everywhere",
+      "action_zh": "全局搜索",
+      "keys": {
+        "windows": [
+          "Shift",
+          "Shift"
+        ],
+        "mac": [
+          "Shift",
+          "Shift"
+        ]
+      },
+      "category": "search",
+      "difficulty": 1
+    },
+    {
+      "id": "jetbrains-find-action",
+      "action": "Find Action",
+      "action_zh": "查找操作",
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "Shift",
+          "A"
+        ],
+        "mac": [
+          "Cmd",
+          "Shift",
+          "A"
+        ]
+      },
+      "category": "search",
+      "difficulty": 1
+    },
+    {
+      "id": "jetbrains-go-to-file",
+      "action": "Go to File",
+      "action_zh": "跳转到文件",
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "Shift",
+          "N"
+        ],
+        "mac": [
+          "Cmd",
+          "Shift",
+          "O"
+        ]
+      },
+      "category": "navigation",
+      "difficulty": 1
+    },
+    {
+      "id": "jetbrains-recent-files",
+      "action": "Recent Files",
+      "action_zh": "最近打开的文件",
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "E"
+        ],
+        "mac": [
+          "Cmd",
+          "E"
+        ]
+      },
+      "category": "navigation",
+      "difficulty": 1
+    },
+    {
+      "id": "jetbrains-go-to-declaration",
+      "action": "Go to Declaration or Usages",
+      "action_zh": "跳转到声明或用法",
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "B"
+        ],
+        "mac": [
+          "Cmd",
+          "B"
+        ]
+      },
+      "category": "navigation",
+      "difficulty": 2
+    },
+    {
+      "id": "jetbrains-go-to-implementation",
+      "action": "Go to Implementation(s)",
+      "action_zh": "跳转到实现",
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "Alt",
+          "B"
+        ],
+        "mac": [
+          "Cmd",
+          "Option",
+          "B"
+        ]
+      },
+      "category": "navigation",
+      "difficulty": 2
+    },
+    {
+      "id": "jetbrains-find-in-file",
+      "action": "Find in Current File",
+      "action_zh": "当前文件中查找",
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "F"
+        ],
+        "mac": [
+          "Cmd",
+          "F"
+        ]
+      },
+      "category": "search",
+      "difficulty": 1
+    },
+    {
+      "id": "jetbrains-find-in-files",
+      "action": "Find in Files",
+      "action_zh": "全局文件中查找",
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "Shift",
+          "F"
+        ],
+        "mac": [
+          "Cmd",
+          "Shift",
+          "F"
+        ]
+      },
+      "category": "search",
+      "difficulty": 1
+    },
+    {
+      "id": "jetbrains-show-intentions",
+      "action": "Show Intention Actions",
+      "action_zh": "显示意图操作",
+      "keys": {
+        "windows": [
+          "Alt",
+          "Enter"
+        ],
+        "mac": [
+          "Option",
+          "Enter"
+        ]
+      },
+      "category": "editing",
+      "difficulty": 1
+    },
+    {
+      "id": "jetbrains-basic-completion",
+      "action": "Basic Code Completion",
+      "action_zh": "基础代码补全",
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "Space"
+        ],
+        "mac": [
+          "Ctrl",
+          "Space"
+        ]
+      },
+      "category": "editing",
+      "difficulty": 1
+    },
+    {
+      "id": "jetbrains-reformat-code",
+      "action": "Reformat Code",
+      "action_zh": "格式化代码",
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "Alt",
+          "L"
+        ],
+        "mac": [
+          "Cmd",
+          "Option",
+          "L"
+        ]
+      },
+      "category": "editing",
+      "difficulty": 2
+    },
+    {
+      "id": "jetbrains-comment-line",
+      "action": "Comment with Line Comment",
+      "action_zh": "注释当前行",
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "/"
+        ],
+        "mac": [
+          "Cmd",
+          "/"
+        ]
+      },
+      "category": "editing",
+      "difficulty": 1
+    },
+    {
+      "id": "jetbrains-duplicate-line",
+      "action": "Duplicate Line or Selection",
+      "action_zh": "复制当前行或选区",
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "D"
+        ],
+        "mac": [
+          "Cmd",
+          "D"
+        ]
+      },
+      "category": "editing",
+      "difficulty": 1
+    },
+    {
+      "id": "jetbrains-generate",
+      "action": "Generate",
+      "action_zh": "生成代码",
+      "keys": {
+        "windows": [
+          "Alt",
+          "Insert"
+        ],
+        "mac": [
+          "Cmd",
+          "N"
+        ]
+      },
+      "category": "editing",
+      "difficulty": 2
+    },
+    {
+      "id": "jetbrains-parameter-info",
+      "action": "Parameter Info",
+      "action_zh": "参数提示",
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "P"
+        ],
+        "mac": [
+          "Cmd",
+          "P"
+        ]
+      },
+      "category": "editing",
+      "difficulty": 2
+    },
+    {
+      "id": "jetbrains-rename",
+      "action": "Rename",
+      "action_zh": "重命名",
+      "keys": {
+        "windows": [
+          "Shift",
+          "F6"
+        ],
+        "mac": [
+          "Shift",
+          "F6"
+        ]
+      },
+      "category": "refactoring",
+      "difficulty": 2
+    },
+    {
+      "id": "jetbrains-refactor-this",
+      "action": "Refactor This",
+      "action_zh": "重构…",
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "Alt",
+          "Shift",
+          "T"
+        ],
+        "mac": [
+          "Ctrl",
+          "T"
+        ]
+      },
+      "category": "refactoring",
+      "difficulty": 3
+    },
+    {
+      "id": "jetbrains-extract-method",
+      "action": "Extract Method",
+      "action_zh": "提取方法",
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "Alt",
+          "M"
+        ],
+        "mac": [
+          "Cmd",
+          "Option",
+          "M"
+        ]
+      },
+      "category": "refactoring",
+      "difficulty": 2
+    },
+    {
+      "id": "jetbrains-extract-variable",
+      "action": "Extract Variable",
+      "action_zh": "提取变量",
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "Alt",
+          "V"
+        ],
+        "mac": [
+          "Cmd",
+          "Option",
+          "V"
+        ]
+      },
+      "category": "refactoring",
+      "difficulty": 2
+    },
+    {
+      "id": "jetbrains-run",
+      "action": "Run Context Configuration",
+      "action_zh": "运行上下文配置",
+      "keys": {
+        "windows": [
+          "Shift",
+          "F10"
+        ],
+        "mac": [
+          "Ctrl",
+          "R"
+        ]
+      },
+      "category": "debug",
+      "difficulty": 2
+    },
+    {
+      "id": "jetbrains-debug",
+      "action": "Debug Context Configuration",
+      "action_zh": "调试上下文配置",
+      "keys": {
+        "windows": [
+          "Shift",
+          "F9"
+        ],
+        "mac": [
+          "Ctrl",
+          "D"
+        ]
+      },
+      "category": "debug",
+      "difficulty": 2
+    },
+    {
+      "id": "jetbrains-step-over",
+      "action": "Step Over",
+      "action_zh": "单步跳过",
+      "keys": {
+        "windows": [
+          "F8"
+        ],
+        "mac": [
+          "F8"
+        ]
+      },
+      "category": "debug",
+      "difficulty": 2
+    },
+    {
+      "id": "jetbrains-step-into",
+      "action": "Step Into",
+      "action_zh": "单步进入",
+      "keys": {
+        "windows": [
+          "F7"
+        ],
+        "mac": [
+          "F7"
+        ]
+      },
+      "category": "debug",
+      "difficulty": 2
+    },
+    {
+      "id": "jetbrains-toggle-breakpoint",
+      "action": "Toggle Line Breakpoint",
+      "action_zh": "切换行断点",
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "F8"
+        ],
+        "mac": [
+          "Cmd",
+          "F8"
+        ]
+      },
+      "category": "debug",
+      "difficulty": 2
+    },
+    {
+      "id": "jetbrains-commit",
+      "action": "Commit",
+      "action_zh": "提交",
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "K"
+        ],
+        "mac": [
+          "Cmd",
+          "K"
+        ]
+      },
+      "category": "general",
+      "difficulty": 2
+    },
+    {
+      "id": "jetbrains-update-project",
+      "action": "Update Project",
+      "action_zh": "更新项目",
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "T"
+        ],
+        "mac": [
+          "Cmd",
+          "T"
+        ]
+      },
+      "category": "general",
+      "difficulty": 2
+    },
+    {
+      "id": "jetbrains-push",
+      "action": "Push",
+      "action_zh": "推送",
+      "keys": {
+        "windows": [
+          "Ctrl",
+          "Shift",
+          "K"
+        ],
+        "mac": [
+          "Cmd",
+          "Shift",
+          "K"
+        ]
+      },
+      "category": "general",
+      "difficulty": 2
+    },
+    {
+      "id": "jetbrains-show-project",
+      "action": "Show Project Window",
+      "action_zh": "显示项目窗口",
+      "keys": {
+        "windows": [
+          "Alt",
+          "1"
+        ],
+        "mac": [
+          "Cmd",
+          "1"
+        ]
+      },
+      "category": "view",
+      "difficulty": 2
+    },
+    {
+      "id": "jetbrains-toggle-terminal",
+      "action": "Toggle Terminal",
+      "action_zh": "切换终端",
+      "keys": {
+        "windows": [
+          "Alt",
+          "F12"
+        ],
+        "mac": [
+          "Option",
+          "F12"
+        ]
+      },
+      "category": "view",
+      "difficulty": 2
+    },
+    {
+      "id": "jetbrains-select-in",
+      "action": "Select In",
+      "action_zh": "在…中定位",
+      "keys": {
+        "windows": [
+          "Alt",
+          "F1"
+        ],
+        "mac": [
+          "Option",
+          "F1"
+        ]
+      },
+      "category": "navigation",
+      "difficulty": 2
+    }
+  ]
+}
