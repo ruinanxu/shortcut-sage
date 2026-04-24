@@ -344,6 +344,7 @@ pub struct SlotStatus {
     pub shortcut_id: String,
     pub strategy: String,
     pub checkin_count: i64,
+    pub is_archived: bool,
 }
 
 fn build_today_status(conn: &Connection, clock: &dyn Clock) -> Result<TodayStatus, String> {
@@ -354,16 +355,20 @@ fn build_today_status(conn: &Connection, clock: &dyn Clock) -> Result<TodayStatu
     if active.is_empty() {
         db::schedule::clear_today_unchecked_slots(conn, clock).map_err(|e| e.to_string())?;
     }
+    let active_ids: std::collections::HashSet<String> =
+        active.iter().map(|t| t.shortcut_id.clone()).collect();
 
     let slots = db::schedule::get_today_slots(conn, clock).map_err(|e| e.to_string())?;
     let mut slot_statuses = Vec::with_capacity(slots.len());
     for s in slots {
         let count = db::schedule::today_checkin_count(conn, clock, &s.shortcut_id).map_err(|e| e.to_string())?;
+        let is_archived = !active_ids.contains(&s.shortcut_id);
         slot_statuses.push(SlotStatus {
             slot: s.slot,
             shortcut_id: s.shortcut_id,
             strategy: s.strategy,
             checkin_count: count,
+            is_archived,
         });
     }
     let streak = db::schedule::streak(conn, clock).map_err(|e| e.to_string())?;
