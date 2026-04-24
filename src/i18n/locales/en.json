@@ -87,6 +87,7 @@
   "hud": {
     "setTarget": "Set today's target →",
     "checkIn": "Check in",
+    "recheckin": "Check in again",
     "replace": "Replace",
     "completedToday": "Done for today",
     "streakDays": "{{count}}-day streak",
