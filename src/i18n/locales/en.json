@@ -111,7 +111,7 @@
     "libraryDefaultApp": "Library Default App",
     "defaultApp": "Default app:",
     "notification": "Daily Summary Notification",
-    "notificationDesc": "Automatically send a daily shortcut usage summary at 20:00 (Beijing time).",
+    "notificationDesc": "Automatically send a daily shortcut usage summary at 20:00.",
     "strategy": "Strategy",
     "strategyLabel": "Learning strategy:",
     "strategySequential": "Sequential (default)",

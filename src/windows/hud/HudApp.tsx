@@ -5,6 +5,7 @@ import { getCurrentWindow, LogicalSize } from '@tauri-apps/api/window';
 import { useTranslation } from 'react-i18next';
 import i18n from '../../i18n';
 import { appDisplayName } from '../../lib/appNames';
+import { pickActionLabel } from '../../lib/actionLabel';
 import type { TodayStatus, ShortcutInfo, ShortcutPattern } from '../../types';
 
 const HUD_WIDTH = 360;
@@ -368,7 +369,7 @@ export default function HudApp() {
                 {sc ? <KeyCombo keys={sc.keys} pattern={sc.pattern} t={t} /> : slot.shortcut_id}
               </span>
               <span className="row-action-name">
-                {sc ? (sc.action_zh ?? sc.action) : ''}
+                {sc ? pickActionLabel(sc, i18n.language) : ''}
                 {slot.is_archived && (
                   <span className="hud-archived-tag" title={t('today.archivedTag')}>
                     {t('today.archivedTag')}

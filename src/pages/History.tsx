@@ -3,6 +3,7 @@ import { invoke } from "@tauri-apps/api/core";
 import { listen } from "@tauri-apps/api/event";
 import { useTranslation } from "react-i18next";
 import { useTargets } from "../hooks/useTargets";
+import { pickActionLabel } from "../lib/actionLabel";
 import type { StreakStats, DayDetailEntry, ShortcutHistoryDay } from "../types";
 import "./History.css";
 
@@ -213,7 +214,7 @@ function ShortcutRow({
     return () => { cancelled = true; };
   }, [entry.shortcut_id]);
 
-  const lang = i18n.language === "zh" && entry.action_zh ? entry.action_zh : entry.action;
+  const actionName = pickActionLabel(entry, i18n.language);
   const missed = entry.scheduled && entry.checkin_count === 0;
   const offplan = !entry.scheduled;
 
@@ -221,7 +222,7 @@ function ShortcutRow({
     <li className="drill-row" style={{ ["--index" as string]: index }}>
       <div className="drill-row-main">
         <div className="drill-row-line">
-          <span className="drill-row-action" title={lang}>{lang}</span>
+          <span className="drill-row-action" title={actionName}>{actionName}</span>
           <KeyChips keys={entry.keys} pattern={entry.pattern} />
         </div>
         <div className="drill-row-line drill-row-line--sub">

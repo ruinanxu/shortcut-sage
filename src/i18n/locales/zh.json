@@ -111,7 +111,7 @@
     "libraryDefaultApp": "快捷键库默认应用",
     "defaultApp": "默认应用:",
     "notification": "每日摘要通知",
-    "notificationDesc": "每天 20:00（北京时间）自动发送今日快捷键使用摘要。",
+    "notificationDesc": "每天 20:00 自动发送今日快捷键使用摘要。",
     "strategy": "策略",
     "strategyLabel": "学习策略:",
     "strategySequential": "顺序（默认）",
