@@ -1,6 +1,6 @@
 {
   "app": "obsidian",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "shortcuts": [
     {
       "id": "obsidian-copy",
@@ -8,12 +8,10 @@
       "action_zh": "复制",
       "keys": {
         "windows": [
-          "Ctrl",
-          "C"
+          ["Ctrl", "C"]
         ],
         "mac": [
-          "Cmd",
-          "C"
+          ["Cmd", "C"]
         ]
       },
       "category": "editing",
@@ -25,12 +23,10 @@
       "action_zh": "剪切",
       "keys": {
         "windows": [
-          "Ctrl",
-          "X"
+          ["Ctrl", "X"]
         ],
         "mac": [
-          "Cmd",
-          "X"
+          ["Cmd", "X"]
         ]
       },
       "category": "editing",
@@ -42,12 +38,10 @@
       "action_zh": "粘贴",
       "keys": {
         "windows": [
-          "Ctrl",
-          "V"
+          ["Ctrl", "V"]
         ],
         "mac": [
-          "Cmd",
-          "V"
+          ["Cmd", "V"]
         ]
       },
       "category": "editing",
@@ -59,14 +53,10 @@
       "action_zh": "粘贴为纯文本",
       "keys": {
         "windows": [
-          "Ctrl",
-          "Shift",
-          "V"
+          ["Ctrl", "Shift", "V"]
         ],
         "mac": [
-          "Cmd",
-          "Shift",
-          "V"
+          ["Cmd", "Shift", "V"]
         ]
       },
       "category": "editing",
@@ -78,12 +68,10 @@
       "action_zh": "撤销",
       "keys": {
         "windows": [
-          "Ctrl",
-          "Z"
+          ["Ctrl", "Z"]
         ],
         "mac": [
-          "Cmd",
-          "Z"
+          ["Cmd", "Z"]
         ]
       },
       "category": "editing",
@@ -95,14 +83,10 @@
       "action_zh": "重做",
       "keys": {
         "windows": [
-          "Ctrl",
-          "Shift",
-          "Z"
+          ["Ctrl", "Shift", "Z"]
         ],
         "mac": [
-          "Cmd",
-          "Shift",
-          "Z"
+          ["Cmd", "Shift", "Z"]
         ]
       },
       "category": "editing",
@@ -114,12 +98,10 @@
       "action_zh": "全选",
       "keys": {
         "windows": [
-          "Ctrl",
-          "A"
+          ["Ctrl", "A"]
         ],
         "mac": [
-          "Cmd",
-          "A"
+          ["Cmd", "A"]
         ]
       },
       "category": "selection",
@@ -131,12 +113,10 @@
       "action_zh": "删除前一个词",
       "keys": {
         "windows": [
-          "Ctrl",
-          "Backspace"
+          ["Ctrl", "Backspace"]
         ],
         "mac": [
-          "Option",
-          "Backspace"
+          ["Option", "Backspace"]
         ]
       },
       "category": "editing",
@@ -148,12 +128,10 @@
       "action_zh": "删除后一个词",
       "keys": {
         "windows": [
-          "Ctrl",
-          "Delete"
+          ["Ctrl", "Delete"]
         ],
         "mac": [
-          "Option",
-          "Delete"
+          ["Option", "Delete"]
         ]
       },
       "category": "editing",
@@ -165,14 +143,10 @@
       "action_zh": "删除当前行",
       "keys": {
         "windows": [
-          "Ctrl",
-          "Shift",
-          "K"
+          ["Ctrl", "Shift", "K"]
         ],
         "mac": [
-          "Cmd",
-          "Shift",
-          "K"
+          ["Cmd", "Shift", "K"]
         ]
       },
       "category": "editing",
@@ -184,12 +158,10 @@
       "action_zh": "光标移到上一个词",
       "keys": {
         "windows": [
-          "Ctrl",
-          "Left"
+          ["Ctrl", "Left"]
         ],
         "mac": [
-          "Option",
-          "Left"
+          ["Option", "Left"]
         ]
       },
       "category": "navigation",
@@ -201,12 +173,10 @@
       "action_zh": "光标移到下一个词",
       "keys": {
         "windows": [
-          "Ctrl",
-          "Right"
+          ["Ctrl", "Right"]
         ],
         "mac": [
-          "Option",
-          "Right"
+          ["Option", "Right"]
         ]
       },
       "category": "navigation",
@@ -218,11 +188,10 @@
       "action_zh": "光标移到行首",
       "keys": {
         "windows": [
-          "Home"
+          ["Home"]
         ],
         "mac": [
-          "Cmd",
-          "Left"
+          ["Cmd", "Left"]
         ]
       },
       "category": "navigation",
@@ -234,11 +203,10 @@
       "action_zh": "光标移到行尾",
       "keys": {
         "windows": [
-          "End"
+          ["End"]
         ],
         "mac": [
-          "Cmd",
-          "Right"
+          ["Cmd", "Right"]
         ]
       },
       "category": "navigation",
@@ -250,12 +218,10 @@
       "action_zh": "光标移到笔记开头",
       "keys": {
         "windows": [
-          "Ctrl",
-          "Home"
+          ["Ctrl", "Home"]
         ],
         "mac": [
-          "Cmd",
-          "Up"
+          ["Cmd", "Up"]
         ]
       },
       "category": "navigation",
@@ -267,12 +233,10 @@
       "action_zh": "光标移到笔记末尾",
       "keys": {
         "windows": [
-          "Ctrl",
-          "End"
+          ["Ctrl", "End"]
         ],
         "mac": [
-          "Cmd",
-          "Down"
+          ["Cmd", "Down"]
         ]
       },
       "category": "navigation",
@@ -284,14 +248,10 @@
       "action_zh": "向左按词扩展选区",
       "keys": {
         "windows": [
-          "Ctrl",
-          "Shift",
-          "Left"
+          ["Ctrl", "Shift", "Left"]
         ],
         "mac": [
-          "Option",
-          "Shift",
-          "Left"
+          ["Option", "Shift", "Left"]
         ]
       },
       "category": "selection",
@@ -303,14 +263,10 @@
       "action_zh": "向右按词扩展选区",
       "keys": {
         "windows": [
-          "Ctrl",
-          "Shift",
-          "Right"
+          ["Ctrl", "Shift", "Right"]
         ],
         "mac": [
-          "Option",
-          "Shift",
-          "Right"
+          ["Option", "Shift", "Right"]
         ]
       },
       "category": "selection",
@@ -322,13 +278,10 @@
       "action_zh": "向行首扩展选区",
       "keys": {
         "windows": [
-          "Shift",
-          "Home"
+          ["Shift", "Home"]
         ],
         "mac": [
-          "Cmd",
-          "Shift",
-          "Left"
+          ["Cmd", "Shift", "Left"]
         ]
       },
       "category": "selection",
@@ -340,13 +293,10 @@
       "action_zh": "向行尾扩展选区",
       "keys": {
         "windows": [
-          "Shift",
-          "End"
+          ["Shift", "End"]
         ],
         "mac": [
-          "Cmd",
-          "Shift",
-          "Right"
+          ["Cmd", "Shift", "Right"]
         ]
       },
       "category": "selection",
@@ -358,14 +308,10 @@
       "action_zh": "向笔记开头扩展选区",
       "keys": {
         "windows": [
-          "Ctrl",
-          "Shift",
-          "Home"
+          ["Ctrl", "Shift", "Home"]
         ],
         "mac": [
-          "Cmd",
-          "Shift",
-          "Up"
+          ["Cmd", "Shift", "Up"]
         ]
       },
       "category": "selection",
@@ -377,14 +323,10 @@
       "action_zh": "向笔记末尾扩展选区",
       "keys": {
         "windows": [
-          "Ctrl",
-          "Shift",
-          "End"
+          ["Ctrl", "Shift", "End"]
         ],
         "mac": [
-          "Cmd",
-          "Shift",
-          "Down"
+          ["Cmd", "Shift", "Down"]
         ]
       },
       "category": "selection",

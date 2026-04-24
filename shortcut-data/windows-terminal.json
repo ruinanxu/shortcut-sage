@@ -1,6 +1,6 @@
 {
   "app": "windows-terminal",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "shortcuts": [
     {
       "id": "wt-copy",
@@ -8,9 +8,7 @@
       "action_zh": "复制到剪贴板",
       "keys": {
         "windows": [
-          "Ctrl",
-          "Shift",
-          "C"
+          ["Ctrl", "Shift", "C"]
         ]
       },
       "category": "editing",
@@ -26,9 +24,7 @@
       "action_zh": "从剪贴板粘贴",
       "keys": {
         "windows": [
-          "Ctrl",
-          "Shift",
-          "V"
+          ["Ctrl", "Shift", "V"]
         ]
       },
       "category": "editing",
@@ -44,9 +40,7 @@
       "action_zh": "全选",
       "keys": {
         "windows": [
-          "Ctrl",
-          "Shift",
-          "A"
+          ["Ctrl", "Shift", "A"]
         ]
       },
       "category": "editing",
@@ -62,9 +56,7 @@
       "action_zh": "查找文本",
       "keys": {
         "windows": [
-          "Ctrl",
-          "Shift",
-          "F"
+          ["Ctrl", "Shift", "F"]
         ]
       },
       "category": "editing",
@@ -80,9 +72,7 @@
       "action_zh": "切换标记模式",
       "keys": {
         "windows": [
-          "Ctrl",
-          "Shift",
-          "M"
+          ["Ctrl", "Shift", "M"]
         ]
       },
       "category": "editing",
@@ -98,9 +88,7 @@
       "action_zh": "新建标签页（默认配置）",
       "keys": {
         "windows": [
-          "Ctrl",
-          "Shift",
-          "T"
+          ["Ctrl", "Shift", "T"]
         ]
       },
       "category": "tab",
@@ -116,9 +104,7 @@
       "action_zh": "新建标签页（配置 1）",
       "keys": {
         "windows": [
-          "Ctrl",
-          "Shift",
-          "1"
+          ["Ctrl", "Shift", "1"]
         ]
       },
       "category": "tab",
@@ -134,9 +120,7 @@
       "action_zh": "新建标签页（配置 2）",
       "keys": {
         "windows": [
-          "Ctrl",
-          "Shift",
-          "2"
+          ["Ctrl", "Shift", "2"]
         ]
       },
       "category": "tab",
@@ -152,9 +136,7 @@
       "action_zh": "新建标签页（配置 3）",
       "keys": {
         "windows": [
-          "Ctrl",
-          "Shift",
-          "3"
+          ["Ctrl", "Shift", "3"]
         ]
       },
       "category": "tab",
@@ -170,9 +152,7 @@
       "action_zh": "打开新建标签下拉菜单",
       "keys": {
         "windows": [
-          "Ctrl",
-          "Shift",
-          "Space"
+          ["Ctrl", "Shift", "Space"]
         ]
       },
       "category": "tab",
@@ -188,9 +168,7 @@
       "action_zh": "复制标签页",
       "keys": {
         "windows": [
-          "Ctrl",
-          "Shift",
-          "D"
+          ["Ctrl", "Shift", "D"]
         ]
       },
       "category": "tab",
@@ -206,9 +184,7 @@
       "action_zh": "关闭标签页",
       "keys": {
         "windows": [
-          "Ctrl",
-          "Shift",
-          "W"
+          ["Ctrl", "Shift", "W"]
         ]
       },
       "category": "tab",
@@ -224,8 +200,7 @@
       "action_zh": "下一个标签页",
       "keys": {
         "windows": [
-          "Ctrl",
-          "Tab"
+          ["Ctrl", "Tab"]
         ]
       },
       "category": "tab",
@@ -241,9 +216,7 @@
       "action_zh": "上一个标签页",
       "keys": {
         "windows": [
-          "Ctrl",
-          "Shift",
-          "Tab"
+          ["Ctrl", "Shift", "Tab"]
         ]
       },
       "category": "tab",
@@ -259,9 +232,7 @@
       "action_zh": "切换到标签 1",
       "keys": {
         "windows": [
-          "Ctrl",
-          "Alt",
-          "1"
+          ["Ctrl", "Alt", "1"]
         ]
       },
       "category": "tab",
@@ -277,9 +248,7 @@
       "action_zh": "切换到标签 2",
       "keys": {
         "windows": [
-          "Ctrl",
-          "Alt",
-          "2"
+          ["Ctrl", "Alt", "2"]
         ]
       },
       "category": "tab",
@@ -295,9 +264,7 @@
       "action_zh": "切换到标签 3",
       "keys": {
         "windows": [
-          "Ctrl",
-          "Alt",
-          "3"
+          ["Ctrl", "Alt", "3"]
         ]
       },
       "category": "tab",
@@ -313,9 +280,7 @@
       "action_zh": "新建窗口",
       "keys": {
         "windows": [
-          "Ctrl",
-          "Shift",
-          "N"
+          ["Ctrl", "Shift", "N"]
         ]
       },
       "category": "window",
@@ -331,8 +296,7 @@
       "action_zh": "关闭窗口",
       "keys": {
         "windows": [
-          "Alt",
-          "F4"
+          ["Alt", "F4"]
         ]
       },
       "category": "window",
@@ -348,8 +312,7 @@
       "action_zh": "切换全屏",
       "keys": {
         "windows": [
-          "Alt",
-          "Enter"
+          ["Alt", "Enter"]
         ]
       },
       "category": "window",
@@ -365,7 +328,7 @@
       "action_zh": "切换全屏 (F11)",
       "keys": {
         "windows": [
-          "F11"
+          ["F11"]
         ]
       },
       "category": "window",
@@ -381,8 +344,7 @@
       "action_zh": "打开系统菜单",
       "keys": {
         "windows": [
-          "Alt",
-          "Space"
+          ["Alt", "Space"]
         ]
       },
       "category": "window",
@@ -398,9 +360,7 @@
       "action_zh": "复制窗格（自动分割）",
       "keys": {
         "windows": [
-          "Alt",
-          "Shift",
-          "D"
+          ["Alt", "Shift", "D"]
         ]
       },
       "category": "pane",
@@ -416,9 +376,7 @@
       "action_zh": "复制窗格（向下分割）",
       "keys": {
         "windows": [
-          "Alt",
-          "Shift",
-          "Minus"
+          ["Alt", "Shift", "Minus"]
         ]
       },
       "category": "pane",
@@ -434,9 +392,7 @@
       "action_zh": "复制窗格（向右分割）",
       "keys": {
         "windows": [
-          "Alt",
-          "Shift",
-          "Plus"
+          ["Alt", "Shift", "Plus"]
         ]
       },
       "category": "pane",
@@ -452,9 +408,7 @@
       "action_zh": "关闭窗格",
       "keys": {
         "windows": [
-          "Ctrl",
-          "Shift",
-          "W"
+          ["Ctrl", "Shift", "W"]
         ]
       },
       "category": "pane",
@@ -470,8 +424,7 @@
       "action_zh": "焦点上移窗格",
       "keys": {
         "windows": [
-          "Alt",
-          "Up"
+          ["Alt", "Up"]
         ]
       },
       "category": "pane",
@@ -487,8 +440,7 @@
       "action_zh": "焦点下移窗格",
       "keys": {
         "windows": [
-          "Alt",
-          "Down"
+          ["Alt", "Down"]
         ]
       },
       "category": "pane",
@@ -504,8 +456,7 @@
       "action_zh": "焦点左移窗格",
       "keys": {
         "windows": [
-          "Alt",
-          "Left"
+          ["Alt", "Left"]
         ]
       },
       "category": "pane",
@@ -521,8 +472,7 @@
       "action_zh": "焦点右移窗格",
       "keys": {
         "windows": [
-          "Alt",
-          "Right"
+          ["Alt", "Right"]
         ]
       },
       "category": "pane",
@@ -538,9 +488,7 @@
       "action_zh": "焦点切到上一个窗格",
       "keys": {
         "windows": [
-          "Ctrl",
-          "Alt",
-          "Left"
+          ["Ctrl", "Alt", "Left"]
         ]
       },
       "category": "pane",
@@ -556,9 +504,7 @@
       "action_zh": "调整窗格大小（上）",
       "keys": {
         "windows": [
-          "Alt",
-          "Shift",
-          "Up"
+          ["Alt", "Shift", "Up"]
         ]
       },
       "category": "pane",
@@ -574,9 +520,7 @@
       "action_zh": "调整窗格大小（下）",
       "keys": {
         "windows": [
-          "Alt",
-          "Shift",
-          "Down"
+          ["Alt", "Shift", "Down"]
         ]
       },
       "category": "pane",
@@ -592,9 +536,7 @@
       "action_zh": "调整窗格大小（左）",
       "keys": {
         "windows": [
-          "Alt",
-          "Shift",
-          "Left"
+          ["Alt", "Shift", "Left"]
         ]
       },
       "category": "pane",
@@ -610,9 +552,7 @@
       "action_zh": "调整窗格大小（右）",
       "keys": {
         "windows": [
-          "Alt",
-          "Shift",
-          "Right"
+          ["Alt", "Shift", "Right"]
         ]
       },
       "category": "pane",
@@ -628,9 +568,7 @@
       "action_zh": "向上滚动一行",
       "keys": {
         "windows": [
-          "Ctrl",
-          "Shift",
-          "Up"
+          ["Ctrl", "Shift", "Up"]
         ]
       },
       "category": "scroll",
@@ -646,9 +584,7 @@
       "action_zh": "向下滚动一行",
       "keys": {
         "windows": [
-          "Ctrl",
-          "Shift",
-          "Down"
+          ["Ctrl", "Shift", "Down"]
         ]
       },
       "category": "scroll",
@@ -664,9 +600,7 @@
       "action_zh": "向上滚动一页",
       "keys": {
         "windows": [
-          "Ctrl",
-          "Shift",
-          "PageUp"
+          ["Ctrl", "Shift", "PageUp"]
         ]
       },
       "category": "scroll",
@@ -682,9 +616,7 @@
       "action_zh": "向下滚动一页",
       "keys": {
         "windows": [
-          "Ctrl",
-          "Shift",
-          "PageDown"
+          ["Ctrl", "Shift", "PageDown"]
         ]
       },
       "category": "scroll",
@@ -700,9 +632,7 @@
       "action_zh": "滚动到顶部",
       "keys": {
         "windows": [
-          "Ctrl",
-          "Shift",
-          "Home"
+          ["Ctrl", "Shift", "Home"]
         ]
       },
       "category": "scroll",
@@ -718,9 +648,7 @@
       "action_zh": "滚动到底部",
       "keys": {
         "windows": [
-          "Ctrl",
-          "Shift",
-          "End"
+          ["Ctrl", "Shift", "End"]
         ]
       },
       "category": "scroll",
@@ -736,8 +664,7 @@
       "action_zh": "增大字号",
       "keys": {
         "windows": [
-          "Ctrl",
-          "Plus"
+          ["Ctrl", "Plus"]
         ]
       },
       "category": "view",
@@ -753,8 +680,7 @@
       "action_zh": "减小字号",
       "keys": {
         "windows": [
-          "Ctrl",
-          "Minus"
+          ["Ctrl", "Minus"]
         ]
       },
       "category": "view",
@@ -770,8 +696,7 @@
       "action_zh": "重置字号",
       "keys": {
         "windows": [
-          "Ctrl",
-          "0"
+          ["Ctrl", "0"]
         ]
       },
       "category": "view",
@@ -787,8 +712,7 @@
       "action_zh": "打开设置界面",
       "keys": {
         "windows": [
-          "Ctrl",
-          "Comma"
+          ["Ctrl", "Comma"]
         ]
       },
       "category": "view",
@@ -804,9 +728,7 @@
       "action_zh": "打开设置文件 (JSON)",
       "keys": {
         "windows": [
-          "Ctrl",
-          "Shift",
-          "Comma"
+          ["Ctrl", "Shift", "Comma"]
         ]
       },
       "category": "view",
@@ -822,9 +744,7 @@
       "action_zh": "打开默认设置文件",
       "keys": {
         "windows": [
-          "Ctrl",
-          "Alt",
-          "Comma"
+          ["Ctrl", "Alt", "Comma"]
         ]
       },
       "category": "view",

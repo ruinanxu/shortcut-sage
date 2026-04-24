@@ -1,6 +1,6 @@
 {
   "app": "excel",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "shortcuts": [
     {
       "id": "excel-close-workbook",
@@ -8,8 +8,7 @@
       "action_zh": "关闭工作簿",
       "keys": {
         "windows": [
-          "Ctrl",
-          "W"
+          ["Ctrl", "W"]
         ]
       },
       "category": "file",
@@ -25,8 +24,7 @@
       "action_zh": "打开工作簿",
       "keys": {
         "windows": [
-          "Ctrl",
-          "O"
+          ["Ctrl", "O"]
         ]
       },
       "category": "file",
@@ -42,8 +40,7 @@
       "action_zh": "保存工作簿",
       "keys": {
         "windows": [
-          "Ctrl",
-          "S"
+          ["Ctrl", "S"]
         ]
       },
       "category": "file",
@@ -59,7 +56,7 @@
       "action_zh": "另存为",
       "keys": {
         "windows": [
-          "F12"
+          ["F12"]
         ]
       },
       "category": "file",
@@ -75,8 +72,7 @@
       "action_zh": "新建工作簿",
       "keys": {
         "windows": [
-          "Ctrl",
-          "N"
+          ["Ctrl", "N"]
         ]
       },
       "category": "file",
@@ -92,8 +88,7 @@
       "action_zh": "打印",
       "keys": {
         "windows": [
-          "Ctrl",
-          "P"
+          ["Ctrl", "P"]
         ]
       },
       "category": "file",
@@ -109,8 +104,7 @@
       "action_zh": "移到工作表开头",
       "keys": {
         "windows": [
-          "Ctrl",
-          "Home"
+          ["Ctrl", "Home"]
         ]
       },
       "category": "navigation",
@@ -126,8 +120,7 @@
       "action_zh": "移到最后使用的单元格",
       "keys": {
         "windows": [
-          "Ctrl",
-          "End"
+          ["Ctrl", "End"]
         ]
       },
       "category": "navigation",
@@ -143,8 +136,7 @@
       "action_zh": "移到数据区域边缘",
       "keys": {
         "windows": [
-          "Ctrl",
-          "Arrow"
+          ["Ctrl", "Arrow"]
         ]
       },
       "category": "navigation",
@@ -160,7 +152,7 @@
       "action_zh": "向下翻页",
       "keys": {
         "windows": [
-          "Page Down"
+          ["Page Down"]
         ]
       },
       "category": "navigation",
@@ -176,7 +168,7 @@
       "action_zh": "向上翻页",
       "keys": {
         "windows": [
-          "Page Up"
+          ["Page Up"]
         ]
       },
       "category": "navigation",
@@ -192,8 +184,7 @@
       "action_zh": "移到下一个工作表",
       "keys": {
         "windows": [
-          "Ctrl",
-          "Page Down"
+          ["Ctrl", "Page Down"]
         ]
       },
       "category": "navigation",
@@ -209,8 +200,7 @@
       "action_zh": "移到上一个工作表",
       "keys": {
         "windows": [
-          "Ctrl",
-          "Page Up"
+          ["Ctrl", "Page Up"]
         ]
       },
       "category": "navigation",
@@ -226,8 +216,7 @@
       "action_zh": "打开定位对话框",
       "keys": {
         "windows": [
-          "Ctrl",
-          "G"
+          ["Ctrl", "G"]
         ]
       },
       "category": "navigation",
@@ -243,8 +232,7 @@
       "action_zh": "查找",
       "keys": {
         "windows": [
-          "Ctrl",
-          "F"
+          ["Ctrl", "F"]
         ]
       },
       "category": "navigation",
@@ -260,7 +248,7 @@
       "action_zh": "编辑当前单元格",
       "keys": {
         "windows": [
-          "F2"
+          ["F2"]
         ]
       },
       "category": "editing",
@@ -276,7 +264,7 @@
       "action_zh": "删除单元格内容",
       "keys": {
         "windows": [
-          "Delete"
+          ["Delete"]
         ]
       },
       "category": "editing",
@@ -292,8 +280,7 @@
       "action_zh": "在单元格内换行",
       "keys": {
         "windows": [
-          "Alt",
-          "Enter"
+          ["Alt", "Enter"]
         ]
       },
       "category": "editing",
@@ -309,8 +296,7 @@
       "action_zh": "向下填充",
       "keys": {
         "windows": [
-          "Ctrl",
-          "D"
+          ["Ctrl", "D"]
         ]
       },
       "category": "editing",
@@ -326,8 +312,7 @@
       "action_zh": "向右填充",
       "keys": {
         "windows": [
-          "Ctrl",
-          "R"
+          ["Ctrl", "R"]
         ]
       },
       "category": "editing",
@@ -343,8 +328,7 @@
       "action_zh": "撤销",
       "keys": {
         "windows": [
-          "Ctrl",
-          "Z"
+          ["Ctrl", "Z"]
         ]
       },
       "category": "editing",
@@ -360,8 +344,7 @@
       "action_zh": "重做",
       "keys": {
         "windows": [
-          "Ctrl",
-          "Y"
+          ["Ctrl", "Y"]
         ]
       },
       "category": "editing",
@@ -377,8 +360,7 @@
       "action_zh": "复制",
       "keys": {
         "windows": [
-          "Ctrl",
-          "C"
+          ["Ctrl", "C"]
         ]
       },
       "category": "editing",
@@ -394,8 +376,7 @@
       "action_zh": "剪切",
       "keys": {
         "windows": [
-          "Ctrl",
-          "X"
+          ["Ctrl", "X"]
         ]
       },
       "category": "editing",
@@ -411,8 +392,7 @@
       "action_zh": "粘贴",
       "keys": {
         "windows": [
-          "Ctrl",
-          "V"
+          ["Ctrl", "V"]
         ]
       },
       "category": "editing",
@@ -428,9 +408,7 @@
       "action_zh": "选择性粘贴",
       "keys": {
         "windows": [
-          "Ctrl",
-          "Alt",
-          "V"
+          ["Ctrl", "Alt", "V"]
         ]
       },
       "category": "editing",
@@ -446,9 +424,7 @@
       "action_zh": "插入单元格对话框",
       "keys": {
         "windows": [
-          "Ctrl",
-          "Shift",
-          "+"
+          ["Ctrl", "Shift", "+"]
         ]
       },
       "category": "editing",
@@ -464,8 +440,7 @@
       "action_zh": "删除单元格对话框",
       "keys": {
         "windows": [
-          "Ctrl",
-          "-"
+          ["Ctrl", "-"]
         ]
       },
       "category": "editing",
@@ -481,8 +456,7 @@
       "action_zh": "快速填充",
       "keys": {
         "windows": [
-          "Ctrl",
-          "E"
+          ["Ctrl", "E"]
         ]
       },
       "category": "editing",
@@ -498,8 +472,7 @@
       "action_zh": "查找和替换",
       "keys": {
         "windows": [
-          "Ctrl",
-          "H"
+          ["Ctrl", "H"]
         ]
       },
       "category": "editing",
@@ -515,8 +488,7 @@
       "action_zh": "加粗",
       "keys": {
         "windows": [
-          "Ctrl",
-          "B"
+          ["Ctrl", "B"]
         ]
       },
       "category": "formatting",
@@ -532,8 +504,7 @@
       "action_zh": "斜体",
       "keys": {
         "windows": [
-          "Ctrl",
-          "I"
+          ["Ctrl", "I"]
         ]
       },
       "category": "formatting",
@@ -549,8 +520,7 @@
       "action_zh": "下划线",
       "keys": {
         "windows": [
-          "Ctrl",
-          "U"
+          ["Ctrl", "U"]
         ]
       },
       "category": "formatting",
@@ -566,8 +536,7 @@
       "action_zh": "删除线",
       "keys": {
         "windows": [
-          "Ctrl",
-          "5"
+          ["Ctrl", "5"]
         ]
       },
       "category": "formatting",
@@ -583,8 +552,7 @@
       "action_zh": "打开设置单元格格式对话框",
       "keys": {
         "windows": [
-          "Ctrl",
-          "1"
+          ["Ctrl", "1"]
         ]
       },
       "category": "formatting",
@@ -600,9 +568,7 @@
       "action_zh": "应用货币格式",
       "keys": {
         "windows": [
-          "Ctrl",
-          "Shift",
-          "$"
+          ["Ctrl", "Shift", "$"]
         ]
       },
       "category": "formatting",
@@ -618,9 +584,7 @@
       "action_zh": "应用百分比格式",
       "keys": {
         "windows": [
-          "Ctrl",
-          "Shift",
-          "%"
+          ["Ctrl", "Shift", "%"]
         ]
       },
       "category": "formatting",
@@ -636,9 +600,7 @@
       "action_zh": "应用日期格式",
       "keys": {
         "windows": [
-          "Ctrl",
-          "Shift",
-          "#"
+          ["Ctrl", "Shift", "#"]
         ]
       },
       "category": "formatting",
@@ -654,9 +616,7 @@
       "action_zh": "应用时间格式",
       "keys": {
         "windows": [
-          "Ctrl",
-          "Shift",
-          "@"
+          ["Ctrl", "Shift", "@"]
         ]
       },
       "category": "formatting",
@@ -672,9 +632,7 @@
       "action_zh": "应用常规数字格式",
       "keys": {
         "windows": [
-          "Ctrl",
-          "Shift",
-          "~"
+          ["Ctrl", "Shift", "~"]
         ]
       },
       "category": "formatting",
@@ -690,9 +648,7 @@
       "action_zh": "应用科学计数格式",
       "keys": {
         "windows": [
-          "Ctrl",
-          "Shift",
-          "^"
+          ["Ctrl", "Shift", "^"]
         ]
       },
       "category": "formatting",
@@ -708,9 +664,7 @@
       "action_zh": "添加外框线",
       "keys": {
         "windows": [
-          "Ctrl",
-          "Shift",
-          "&"
+          ["Ctrl", "Shift", "&"]
         ]
       },
       "category": "formatting",
@@ -726,9 +680,7 @@
       "action_zh": "删除外框线",
       "keys": {
         "windows": [
-          "Ctrl",
-          "Shift",
-          "_"
+          ["Ctrl", "Shift", "_"]
         ]
       },
       "category": "formatting",
@@ -744,8 +696,7 @@
       "action_zh": "隐藏选定行",
       "keys": {
         "windows": [
-          "Ctrl",
-          "9"
+          ["Ctrl", "9"]
         ]
       },
       "category": "formatting",
@@ -761,8 +712,7 @@
       "action_zh": "隐藏选定列",
       "keys": {
         "windows": [
-          "Ctrl",
-          "0"
+          ["Ctrl", "0"]
         ]
       },
       "category": "formatting",
@@ -778,8 +728,7 @@
       "action_zh": "插入自动求和公式",
       "keys": {
         "windows": [
-          "Alt",
-          "="
+          ["Alt", "="]
         ]
       },
       "category": "formula",
@@ -795,8 +744,7 @@
       "action_zh": "插入函数",
       "keys": {
         "windows": [
-          "Shift",
-          "F3"
+          ["Shift", "F3"]
         ]
       },
       "category": "formula",
@@ -812,7 +760,7 @@
       "action_zh": "切换绝对/相对引用",
       "keys": {
         "windows": [
-          "F4"
+          ["F4"]
         ]
       },
       "category": "formula",
@@ -828,9 +776,7 @@
       "action_zh": "输入数组公式",
       "keys": {
         "windows": [
-          "Ctrl",
-          "Shift",
-          "Enter"
+          ["Ctrl", "Shift", "Enter"]
         ]
       },
       "category": "formula",
@@ -846,8 +792,7 @@
       "action_zh": "显示/隐藏公式",
       "keys": {
         "windows": [
-          "Ctrl",
-          "`"
+          ["Ctrl", "`"]
         ]
       },
       "category": "formula",
@@ -863,7 +808,7 @@
       "action_zh": "计算所有工作表",
       "keys": {
         "windows": [
-          "F9"
+          ["F9"]
         ]
       },
       "category": "formula",
@@ -879,8 +824,7 @@
       "action_zh": "计算当前工作表",
       "keys": {
         "windows": [
-          "Shift",
-          "F9"
+          ["Shift", "F9"]
         ]
       },
       "category": "formula",
@@ -896,9 +840,7 @@
       "action_zh": "展开/折叠编辑栏",
       "keys": {
         "windows": [
-          "Ctrl",
-          "Shift",
-          "U"
+          ["Ctrl", "Shift", "U"]
         ]
       },
       "category": "formula",
@@ -914,8 +856,7 @@
       "action_zh": "选择整个工作表",
       "keys": {
         "windows": [
-          "Ctrl",
-          "A"
+          ["Ctrl", "A"]
         ]
       },
       "category": "selection",
@@ -931,8 +872,7 @@
       "action_zh": "选择整列",
       "keys": {
         "windows": [
-          "Ctrl",
-          "Space"
+          ["Ctrl", "Space"]
         ]
       },
       "category": "selection",
@@ -948,8 +888,7 @@
       "action_zh": "选择整行",
       "keys": {
         "windows": [
-          "Shift",
-          "Space"
+          ["Shift", "Space"]
         ]
       },
       "category": "selection",
@@ -965,8 +904,7 @@
       "action_zh": "将选区扩展一个单元格",
       "keys": {
         "windows": [
-          "Shift",
-          "Arrow"
+          ["Shift", "Arrow"]
         ]
       },
       "category": "selection",
@@ -982,9 +920,7 @@
       "action_zh": "将选区扩展到最后一个非空白单元格",
       "keys": {
         "windows": [
-          "Ctrl",
-          "Shift",
-          "Arrow"
+          ["Ctrl", "Shift", "Arrow"]
         ]
       },
       "category": "selection",
@@ -1000,9 +936,7 @@
       "action_zh": "将选区扩展到工作表开头",
       "keys": {
         "windows": [
-          "Ctrl",
-          "Shift",
-          "Home"
+          ["Ctrl", "Shift", "Home"]
         ]
       },
       "category": "selection",
@@ -1018,9 +952,7 @@
       "action_zh": "将选区扩展到最后使用的单元格",
       "keys": {
         "windows": [
-          "Ctrl",
-          "Shift",
-          "End"
+          ["Ctrl", "Shift", "End"]
         ]
       },
       "category": "selection",
@@ -1036,8 +968,7 @@
       "action_zh": "显示/隐藏功能区",
       "keys": {
         "windows": [
-          "Ctrl",
-          "F1"
+          ["Ctrl", "F1"]
         ]
       },
       "category": "view",
@@ -1053,9 +984,7 @@
       "action_zh": "放大",
       "keys": {
         "windows": [
-          "Ctrl",
-          "Alt",
-          "+"
+          ["Ctrl", "Alt", "+"]
         ]
       },
       "category": "view",
@@ -1071,9 +1000,7 @@
       "action_zh": "切换全屏视图",
       "keys": {
         "windows": [
-          "Ctrl",
-          "Shift",
-          "F1"
+          ["Ctrl", "Shift", "F1"]
         ]
       },
       "category": "view",
@@ -1089,10 +1016,7 @@
       "action_zh": "冻结/取消冻结窗格",
       "keys": {
         "windows": [
-          "Alt",
-          "W",
-          "F",
-          "F"
+          ["Alt", "W", "F", "F"]
         ]
       },
       "category": "view",
@@ -1108,9 +1032,7 @@
       "action_zh": "拆分窗口",
       "keys": {
         "windows": [
-          "Alt",
-          "W",
-          "S"
+          ["Alt", "W", "S"]
         ]
       },
       "category": "view",
@@ -1126,8 +1048,7 @@
       "action_zh": "插入超链接",
       "keys": {
         "windows": [
-          "Ctrl",
-          "K"
+          ["Ctrl", "K"]
         ]
       },
       "category": "editing",
@@ -1143,8 +1064,7 @@
       "action_zh": "创建表格",
       "keys": {
         "windows": [
-          "Ctrl",
-          "T"
+          ["Ctrl", "T"]
         ]
       },
       "category": "editing",
@@ -1160,7 +1080,7 @@
       "action_zh": "拼写检查",
       "keys": {
         "windows": [
-          "F7"
+          ["F7"]
         ]
       },
       "category": "editing",
@@ -1176,8 +1096,7 @@
       "action_zh": "打开上下文菜单",
       "keys": {
         "windows": [
-          "Shift",
-          "F10"
+          ["Shift", "F10"]
         ]
       },
       "category": "editing",
@@ -1193,8 +1112,7 @@
       "action_zh": "显示快速分析",
       "keys": {
         "windows": [
-          "Ctrl",
-          "Q"
+          ["Ctrl", "Q"]
         ]
       },
       "category": "view",
@@ -1210,7 +1128,7 @@
       "action_zh": "确认输入并向下移动",
       "keys": {
         "windows": [
-          "Enter"
+          ["Enter"]
         ]
       },
       "category": "editing",
@@ -1226,7 +1144,7 @@
       "action_zh": "取消输入",
       "keys": {
         "windows": [
-          "Escape"
+          ["Escape"]
         ]
       },
       "category": "editing",

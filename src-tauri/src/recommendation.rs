@@ -1,18 +1,19 @@
 use crate::db::targets::ShortcutTarget;
 use crate::db::usage::UsageRecord;
-use crate::shortcuts::schema::Shortcut;
+use crate::shortcuts::schema::{Pattern, Shortcut};
 
 #[derive(Debug, serde::Serialize)]
 pub struct Recommendation {
     pub shortcut_id: String,
     pub action: String,
     pub action_zh: Option<String>,
-    pub keys: Vec<String>,
+    pub keys: Vec<Vec<String>>,
     pub category: String,
     pub difficulty: u8,
     pub reason: String, // "new_user" | "low_usage"
     #[serde(default)]
     pub app: String,
+    pub pattern: Pattern,
 }
 
 /// Returns up to 3 recommended shortcuts.
@@ -69,6 +70,7 @@ pub fn recommend(
                 "low_usage".to_string()
             },
             app: String::new(),
+            pattern: s.pattern.clone(),
         })
         .collect()
 }
@@ -85,9 +87,10 @@ mod tests {
             id: id.to_string(),
             action: id.to_string(),
             action_zh: None,
-            keys: vec!["ctrl".to_string(), "a".to_string()],
+            keys: vec![vec!["ctrl".to_string(), "a".to_string()]],
             category: "test".to_string(),
             difficulty,
+            pattern: Pattern::Chord,
             mouse_equivalent: None,
         }
     }

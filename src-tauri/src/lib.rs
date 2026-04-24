@@ -134,10 +134,11 @@ pub struct ShortcutInfo {
     pub id: String,
     pub action: String,
     pub action_zh: Option<String>,
-    pub keys: Vec<String>,
+    pub keys: Vec<Vec<String>>,
     pub category: String,
     pub difficulty: u8,
     pub app: String,
+    pub pattern: shortcuts::schema::Pattern,
 }
 
 fn resolve_shortcut_dir(app: &tauri::AppHandle) -> Result<std::path::PathBuf, String> {
@@ -251,6 +252,7 @@ fn list_shortcuts_by_app_cmd(
             category: s.category,
             difficulty: s.difficulty,
             app: app_name.clone(),
+            pattern: s.pattern,
         })
         .collect())
 }
@@ -271,6 +273,7 @@ fn load_all_shortcuts(app: &tauri::AppHandle) -> Result<Vec<ShortcutInfo>, Strin
                 category: s.category,
                 difficulty: s.difficulty,
                 app: app_name.clone(),
+                pattern: s.pattern,
             });
         }
     })?;
@@ -666,7 +669,7 @@ pub struct DayDetailEntry {
     pub shortcut_id: String,
     pub action: String,
     pub action_zh: Option<String>,
-    pub keys: Vec<String>,
+    pub keys: Vec<Vec<String>>,
     pub app: String,
     pub scheduled: bool,
     pub checkin_count: i64,

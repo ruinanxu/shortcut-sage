@@ -14,25 +14,29 @@ export interface UsageRecord {
   misses: number;
 }
 
+export type ShortcutPattern = "chord" | "sequence" | "double_tap" | "hold";
+
 export interface ShortcutInfo {
   id: string;
   action: string;
   action_zh: string | null;
-  keys: string[];
+  keys: string[][];
   category: string;
   difficulty: number;
   app: string;
+  pattern: ShortcutPattern;
 }
 
 export interface Recommendation {
   shortcut_id: string;
   action: string;
   action_zh: string | null;
-  keys: string[];
+  keys: string[][];
   category: string;
   difficulty: number;
   reason: "new_user" | "low_usage";
   app: string;
+  pattern: ShortcutPattern;
 }
 
 export interface CheckinRecord {
@@ -70,7 +74,7 @@ export interface DayDetailEntry {
   shortcut_id: string;
   action: string;
   action_zh: string | null;
-  keys: string[];
+  keys: string[][];
   app: string;
   scheduled: boolean;
   checkin_count: number;

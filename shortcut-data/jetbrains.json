@@ -1,6 +1,6 @@
 {
   "app": "jetbrains",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "shortcuts": [
     {
       "id": "jetbrains-search-everywhere",
@@ -8,12 +8,10 @@
       "action_zh": "全局搜索",
       "keys": {
         "windows": [
-          "Shift",
-          "Shift"
+          ["Shift", "Shift"]
         ],
         "mac": [
-          "Shift",
-          "Shift"
+          ["Shift", "Shift"]
         ]
       },
       "category": "search",
@@ -25,14 +23,10 @@
       "action_zh": "查找操作",
       "keys": {
         "windows": [
-          "Ctrl",
-          "Shift",
-          "A"
+          ["Ctrl", "Shift", "A"]
         ],
         "mac": [
-          "Cmd",
-          "Shift",
-          "A"
+          ["Cmd", "Shift", "A"]
         ]
       },
       "category": "search",
@@ -44,14 +38,10 @@
       "action_zh": "跳转到文件",
       "keys": {
         "windows": [
-          "Ctrl",
-          "Shift",
-          "N"
+          ["Ctrl", "Shift", "N"]
         ],
         "mac": [
-          "Cmd",
-          "Shift",
-          "O"
+          ["Cmd", "Shift", "O"]
         ]
       },
       "category": "navigation",
@@ -63,12 +53,10 @@
       "action_zh": "最近打开的文件",
       "keys": {
         "windows": [
-          "Ctrl",
-          "E"
+          ["Ctrl", "E"]
         ],
         "mac": [
-          "Cmd",
-          "E"
+          ["Cmd", "E"]
         ]
       },
       "category": "navigation",
@@ -80,12 +68,10 @@
       "action_zh": "跳转到声明或用法",
       "keys": {
         "windows": [
-          "Ctrl",
-          "B"
+          ["Ctrl", "B"]
         ],
         "mac": [
-          "Cmd",
-          "B"
+          ["Cmd", "B"]
         ]
       },
       "category": "navigation",
@@ -97,14 +83,10 @@
       "action_zh": "跳转到实现",
       "keys": {
         "windows": [
-          "Ctrl",
-          "Alt",
-          "B"
+          ["Ctrl", "Alt", "B"]
         ],
         "mac": [
-          "Cmd",
-          "Option",
-          "B"
+          ["Cmd", "Option", "B"]
         ]
       },
       "category": "navigation",
@@ -116,12 +98,10 @@
       "action_zh": "当前文件中查找",
       "keys": {
         "windows": [
-          "Ctrl",
-          "F"
+          ["Ctrl", "F"]
         ],
         "mac": [
-          "Cmd",
-          "F"
+          ["Cmd", "F"]
         ]
       },
       "category": "search",
@@ -133,14 +113,10 @@
       "action_zh": "全局文件中查找",
       "keys": {
         "windows": [
-          "Ctrl",
-          "Shift",
-          "F"
+          ["Ctrl", "Shift", "F"]
         ],
         "mac": [
-          "Cmd",
-          "Shift",
-          "F"
+          ["Cmd", "Shift", "F"]
         ]
       },
       "category": "search",
@@ -152,12 +128,10 @@
       "action_zh": "显示意图操作",
       "keys": {
         "windows": [
-          "Alt",
-          "Enter"
+          ["Alt", "Enter"]
         ],
         "mac": [
-          "Option",
-          "Enter"
+          ["Option", "Enter"]
         ]
       },
       "category": "editing",
@@ -169,12 +143,10 @@
       "action_zh": "基础代码补全",
       "keys": {
         "windows": [
-          "Ctrl",
-          "Space"
+          ["Ctrl", "Space"]
         ],
         "mac": [
-          "Ctrl",
-          "Space"
+          ["Ctrl", "Space"]
         ]
       },
       "category": "editing",
@@ -186,14 +158,10 @@
       "action_zh": "格式化代码",
       "keys": {
         "windows": [
-          "Ctrl",
-          "Alt",
-          "L"
+          ["Ctrl", "Alt", "L"]
         ],
         "mac": [
-          "Cmd",
-          "Option",
-          "L"
+          ["Cmd", "Option", "L"]
         ]
       },
       "category": "editing",
@@ -205,12 +173,10 @@
       "action_zh": "注释当前行",
       "keys": {
         "windows": [
-          "Ctrl",
-          "/"
+          ["Ctrl", "/"]
         ],
         "mac": [
-          "Cmd",
-          "/"
+          ["Cmd", "/"]
         ]
       },
       "category": "editing",
@@ -222,12 +188,10 @@
       "action_zh": "复制当前行或选区",
       "keys": {
         "windows": [
-          "Ctrl",
-          "D"
+          ["Ctrl", "D"]
         ],
         "mac": [
-          "Cmd",
-          "D"
+          ["Cmd", "D"]
         ]
       },
       "category": "editing",
@@ -239,12 +203,10 @@
       "action_zh": "生成代码",
       "keys": {
         "windows": [
-          "Alt",
-          "Insert"
+          ["Alt", "Insert"]
         ],
         "mac": [
-          "Cmd",
-          "N"
+          ["Cmd", "N"]
         ]
       },
       "category": "editing",
@@ -256,12 +218,10 @@
       "action_zh": "参数提示",
       "keys": {
         "windows": [
-          "Ctrl",
-          "P"
+          ["Ctrl", "P"]
         ],
         "mac": [
-          "Cmd",
-          "P"
+          ["Cmd", "P"]
         ]
       },
       "category": "editing",
@@ -273,12 +233,10 @@
       "action_zh": "重命名",
       "keys": {
         "windows": [
-          "Shift",
-          "F6"
+          ["Shift", "F6"]
         ],
         "mac": [
-          "Shift",
-          "F6"
+          ["Shift", "F6"]
         ]
       },
       "category": "refactoring",
@@ -290,14 +248,10 @@
       "action_zh": "重构…",
       "keys": {
         "windows": [
-          "Ctrl",
-          "Alt",
-          "Shift",
-          "T"
+          ["Ctrl", "Alt", "Shift", "T"]
         ],
         "mac": [
-          "Ctrl",
-          "T"
+          ["Ctrl", "T"]
         ]
       },
       "category": "refactoring",
@@ -309,14 +263,10 @@
       "action_zh": "提取方法",
       "keys": {
         "windows": [
-          "Ctrl",
-          "Alt",
-          "M"
+          ["Ctrl", "Alt", "M"]
         ],
         "mac": [
-          "Cmd",
-          "Option",
-          "M"
+          ["Cmd", "Option", "M"]
         ]
       },
       "category": "refactoring",
@@ -328,14 +278,10 @@
       "action_zh": "提取变量",
       "keys": {
         "windows": [
-          "Ctrl",
-          "Alt",
-          "V"
+          ["Ctrl", "Alt", "V"]
         ],
         "mac": [
-          "Cmd",
-          "Option",
-          "V"
+          ["Cmd", "Option", "V"]
         ]
       },
       "category": "refactoring",
@@ -347,12 +293,10 @@
       "action_zh": "运行上下文配置",
       "keys": {
         "windows": [
-          "Shift",
-          "F10"
+          ["Shift", "F10"]
         ],
         "mac": [
-          "Ctrl",
-          "R"
+          ["Ctrl", "R"]
         ]
       },
       "category": "debug",
@@ -364,12 +308,10 @@
       "action_zh": "调试上下文配置",
       "keys": {
         "windows": [
-          "Shift",
-          "F9"
+          ["Shift", "F9"]
         ],
         "mac": [
-          "Ctrl",
-          "D"
+          ["Ctrl", "D"]
         ]
       },
       "category": "debug",
@@ -381,10 +323,10 @@
       "action_zh": "单步跳过",
       "keys": {
         "windows": [
-          "F8"
+          ["F8"]
         ],
         "mac": [
-          "F8"
+          ["F8"]
         ]
       },
       "category": "debug",
@@ -396,10 +338,10 @@
       "action_zh": "单步进入",
       "keys": {
         "windows": [
-          "F7"
+          ["F7"]
         ],
         "mac": [
-          "F7"
+          ["F7"]
         ]
       },
       "category": "debug",
@@ -411,12 +353,10 @@
       "action_zh": "切换行断点",
       "keys": {
         "windows": [
-          "Ctrl",
-          "F8"
+          ["Ctrl", "F8"]
         ],
         "mac": [
-          "Cmd",
-          "F8"
+          ["Cmd", "F8"]
         ]
       },
       "category": "debug",
@@ -428,12 +368,10 @@
       "action_zh": "提交",
       "keys": {
         "windows": [
-          "Ctrl",
-          "K"
+          ["Ctrl", "K"]
         ],
         "mac": [
-          "Cmd",
-          "K"
+          ["Cmd", "K"]
         ]
       },
       "category": "general",
@@ -445,12 +383,10 @@
       "action_zh": "更新项目",
       "keys": {
         "windows": [
-          "Ctrl",
-          "T"
+          ["Ctrl", "T"]
         ],
         "mac": [
-          "Cmd",
-          "T"
+          ["Cmd", "T"]
         ]
       },
       "category": "general",
@@ -462,14 +398,10 @@
       "action_zh": "推送",
       "keys": {
         "windows": [
-          "Ctrl",
-          "Shift",
-          "K"
+          ["Ctrl", "Shift", "K"]
         ],
         "mac": [
-          "Cmd",
-          "Shift",
-          "K"
+          ["Cmd", "Shift", "K"]
         ]
       },
       "category": "general",
@@ -481,12 +413,10 @@
       "action_zh": "显示项目窗口",
       "keys": {
         "windows": [
-          "Alt",
-          "1"
+          ["Alt", "1"]
         ],
         "mac": [
-          "Cmd",
-          "1"
+          ["Cmd", "1"]
         ]
       },
       "category": "view",
@@ -498,12 +428,10 @@
       "action_zh": "切换终端",
       "keys": {
         "windows": [
-          "Alt",
-          "F12"
+          ["Alt", "F12"]
         ],
         "mac": [
-          "Option",
-          "F12"
+          ["Option", "F12"]
         ]
       },
       "category": "view",
@@ -515,12 +443,10 @@
       "action_zh": "在…中定位",
       "keys": {
         "windows": [
-          "Alt",
-          "F1"
+          ["Alt", "F1"]
         ],
         "mac": [
-          "Option",
-          "F1"
+          ["Option", "F1"]
         ]
       },
       "category": "navigation",

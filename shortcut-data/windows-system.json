@@ -1,13 +1,15 @@
 {
   "app": "windows-system",
   "platform": "windows",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "shortcuts": [
     {
       "id": "windows-copy",
       "action": "Copy",
       "action_zh": "复制",
-      "keys": ["Ctrl", "C"],
+      "keys": [
+        ["Ctrl", "C"]
+      ],
       "category": "editing",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -19,7 +21,9 @@
       "id": "windows-paste",
       "action": "Paste",
       "action_zh": "粘贴",
-      "keys": ["Ctrl", "V"],
+      "keys": [
+        ["Ctrl", "V"]
+      ],
       "category": "editing",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -31,7 +35,9 @@
       "id": "windows-cut",
       "action": "Cut",
       "action_zh": "剪切",
-      "keys": ["Ctrl", "X"],
+      "keys": [
+        ["Ctrl", "X"]
+      ],
       "category": "editing",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -43,7 +49,9 @@
       "id": "windows-undo",
       "action": "Undo",
       "action_zh": "撤销",
-      "keys": ["Ctrl", "Z"],
+      "keys": [
+        ["Ctrl", "Z"]
+      ],
       "category": "editing",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -55,7 +63,9 @@
       "id": "windows-redo",
       "action": "Redo",
       "action_zh": "重做",
-      "keys": ["Ctrl", "Y"],
+      "keys": [
+        ["Ctrl", "Y"]
+      ],
       "category": "editing",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -67,7 +77,9 @@
       "id": "windows-select-all",
       "action": "Select All",
       "action_zh": "全选",
-      "keys": ["Ctrl", "A"],
+      "keys": [
+        ["Ctrl", "A"]
+      ],
       "category": "editing",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -79,7 +91,9 @@
       "id": "windows-save",
       "action": "Save",
       "action_zh": "保存",
-      "keys": ["Ctrl", "S"],
+      "keys": [
+        ["Ctrl", "S"]
+      ],
       "category": "editing",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -91,7 +105,9 @@
       "id": "windows-find",
       "action": "Find",
       "action_zh": "查找",
-      "keys": ["Ctrl", "F"],
+      "keys": [
+        ["Ctrl", "F"]
+      ],
       "category": "editing",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -103,7 +119,9 @@
       "id": "windows-print",
       "action": "Print",
       "action_zh": "打印",
-      "keys": ["Ctrl", "P"],
+      "keys": [
+        ["Ctrl", "P"]
+      ],
       "category": "editing",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -115,7 +133,9 @@
       "id": "windows-bold",
       "action": "Bold",
       "action_zh": "加粗",
-      "keys": ["Ctrl", "B"],
+      "keys": [
+        ["Ctrl", "B"]
+      ],
       "category": "editing",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -127,7 +147,9 @@
       "id": "windows-emoji-picker",
       "action": "Open Emoji Picker",
       "action_zh": "打开表情符号选择器",
-      "keys": ["Win", "Period"],
+      "keys": [
+        ["Win", "Period"]
+      ],
       "category": "editing",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -139,7 +161,9 @@
       "id": "windows-clipboard-history",
       "action": "Open Clipboard History",
       "action_zh": "打开剪贴板历史",
-      "keys": ["Win", "V"],
+      "keys": [
+        ["Win", "V"]
+      ],
       "category": "editing",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -151,7 +175,9 @@
       "id": "windows-show-desktop",
       "action": "Show Desktop",
       "action_zh": "显示桌面",
-      "keys": ["Win", "D"],
+      "keys": [
+        ["Win", "D"]
+      ],
       "category": "desktop",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -163,7 +189,9 @@
       "id": "windows-taskbar-app-1",
       "action": "Open Taskbar App 1",
       "action_zh": "打开任务栏第1个应用",
-      "keys": ["Win", "1"],
+      "keys": [
+        ["Win", "1"]
+      ],
       "category": "desktop",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -175,7 +203,9 @@
       "id": "windows-taskbar-app-2",
       "action": "Open Taskbar App 2",
       "action_zh": "打开任务栏第2个应用",
-      "keys": ["Win", "2"],
+      "keys": [
+        ["Win", "2"]
+      ],
       "category": "desktop",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -187,7 +217,9 @@
       "id": "windows-taskbar-app-3",
       "action": "Open Taskbar App 3",
       "action_zh": "打开任务栏第3个应用",
-      "keys": ["Win", "3"],
+      "keys": [
+        ["Win", "3"]
+      ],
       "category": "desktop",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -199,7 +231,9 @@
       "id": "windows-virtual-desktop-new",
       "action": "New Virtual Desktop",
       "action_zh": "新建虚拟桌面",
-      "keys": ["Win", "Ctrl", "D"],
+      "keys": [
+        ["Win", "Ctrl", "D"]
+      ],
       "category": "desktop",
       "difficulty": 3,
       "mouse_equivalent": {
@@ -211,7 +245,9 @@
       "id": "windows-virtual-desktop-close",
       "action": "Close Virtual Desktop",
       "action_zh": "关闭虚拟桌面",
-      "keys": ["Win", "Ctrl", "F4"],
+      "keys": [
+        ["Win", "Ctrl", "F4"]
+      ],
       "category": "desktop",
       "difficulty": 3,
       "mouse_equivalent": {
@@ -223,7 +259,9 @@
       "id": "windows-virtual-desktop-right",
       "action": "Switch to Next Virtual Desktop",
       "action_zh": "切换到下一个虚拟桌面",
-      "keys": ["Win", "Ctrl", "Right"],
+      "keys": [
+        ["Win", "Ctrl", "Right"]
+      ],
       "category": "desktop",
       "difficulty": 3,
       "mouse_equivalent": {
@@ -235,7 +273,9 @@
       "id": "windows-virtual-desktop-left",
       "action": "Switch to Previous Virtual Desktop",
       "action_zh": "切换到上一个虚拟桌面",
-      "keys": ["Win", "Ctrl", "Left"],
+      "keys": [
+        ["Win", "Ctrl", "Left"]
+      ],
       "category": "desktop",
       "difficulty": 3,
       "mouse_equivalent": {
@@ -247,7 +287,9 @@
       "id": "windows-close-window",
       "action": "Close Window",
       "action_zh": "关闭窗口",
-      "keys": ["Alt", "F4"],
+      "keys": [
+        ["Alt", "F4"]
+      ],
       "category": "window",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -259,7 +301,9 @@
       "id": "windows-snap-left",
       "action": "Snap Window Left",
       "action_zh": "窗口贴靠左侧",
-      "keys": ["Win", "Left"],
+      "keys": [
+        ["Win", "Left"]
+      ],
       "category": "window",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -271,7 +315,9 @@
       "id": "windows-snap-right",
       "action": "Snap Window Right",
       "action_zh": "窗口贴靠右侧",
-      "keys": ["Win", "Right"],
+      "keys": [
+        ["Win", "Right"]
+      ],
       "category": "window",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -283,7 +329,9 @@
       "id": "windows-maximize-window",
       "action": "Maximize Window",
       "action_zh": "最大化窗口",
-      "keys": ["Win", "Up"],
+      "keys": [
+        ["Win", "Up"]
+      ],
       "category": "window",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -295,7 +343,9 @@
       "id": "windows-minimize-window",
       "action": "Minimize Window",
       "action_zh": "最小化窗口",
-      "keys": ["Win", "Down"],
+      "keys": [
+        ["Win", "Down"]
+      ],
       "category": "window",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -307,7 +357,9 @@
       "id": "windows-task-view",
       "action": "Task View",
       "action_zh": "任务视图",
-      "keys": ["Win", "Tab"],
+      "keys": [
+        ["Win", "Tab"]
+      ],
       "category": "window",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -319,7 +371,9 @@
       "id": "windows-switch-app",
       "action": "Switch Application",
       "action_zh": "切换应用",
-      "keys": ["Alt", "Tab"],
+      "keys": [
+        ["Alt", "Tab"]
+      ],
       "category": "window",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -331,7 +385,9 @@
       "id": "windows-minimize-all",
       "action": "Minimize All Windows",
       "action_zh": "最小化所有窗口",
-      "keys": ["Win", "M"],
+      "keys": [
+        ["Win", "M"]
+      ],
       "category": "window",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -343,7 +399,9 @@
       "id": "windows-restore-all",
       "action": "Restore All Minimized Windows",
       "action_zh": "恢复所有最小化窗口",
-      "keys": ["Win", "Shift", "M"],
+      "keys": [
+        ["Win", "Shift", "M"]
+      ],
       "category": "window",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -355,7 +413,9 @@
       "id": "windows-screenshot-region",
       "action": "Screenshot Region",
       "action_zh": "截取区域截图",
-      "keys": ["Win", "Shift", "S"],
+      "keys": [
+        ["Win", "Shift", "S"]
+      ],
       "category": "screenshot",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -367,7 +427,9 @@
       "id": "windows-screenshot-full",
       "action": "Screenshot Full Screen",
       "action_zh": "截取全屏截图",
-      "keys": ["PrtSc"],
+      "keys": [
+        ["PrtSc"]
+      ],
       "category": "screenshot",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -379,7 +441,9 @@
       "id": "windows-screenshot-save",
       "action": "Screenshot and Save",
       "action_zh": "截图并保存文件",
-      "keys": ["Win", "PrtSc"],
+      "keys": [
+        ["Win", "PrtSc"]
+      ],
       "category": "screenshot",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -391,7 +455,9 @@
       "id": "windows-screenshot-active-window",
       "action": "Screenshot Active Window",
       "action_zh": "截取活动窗口",
-      "keys": ["Alt", "PrtSc"],
+      "keys": [
+        ["Alt", "PrtSc"]
+      ],
       "category": "screenshot",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -403,7 +469,9 @@
       "id": "windows-task-manager",
       "action": "Open Task Manager",
       "action_zh": "打开任务管理器",
-      "keys": ["Ctrl", "Shift", "Esc"],
+      "keys": [
+        ["Ctrl", "Shift", "Esc"]
+      ],
       "category": "system",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -415,7 +483,9 @@
       "id": "windows-settings",
       "action": "Open Settings",
       "action_zh": "打开设置",
-      "keys": ["Win", "I"],
+      "keys": [
+        ["Win", "I"]
+      ],
       "category": "system",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -427,7 +497,9 @@
       "id": "windows-file-explorer",
       "action": "Open File Explorer",
       "action_zh": "打开文件资源管理器",
-      "keys": ["Win", "E"],
+      "keys": [
+        ["Win", "E"]
+      ],
       "category": "system",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -439,7 +511,9 @@
       "id": "windows-run-dialog",
       "action": "Open Run Dialog",
       "action_zh": "打开运行对话框",
-      "keys": ["Win", "R"],
+      "keys": [
+        ["Win", "R"]
+      ],
       "category": "system",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -451,7 +525,9 @@
       "id": "windows-lock-screen",
       "action": "Lock Screen",
       "action_zh": "锁定屏幕",
-      "keys": ["Win", "L"],
+      "keys": [
+        ["Win", "L"]
+      ],
       "category": "system",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -463,7 +539,9 @@
       "id": "windows-start-menu",
       "action": "Open Start Menu",
       "action_zh": "打开开始菜单",
-      "keys": ["Win"],
+      "keys": [
+        ["Win"]
+      ],
       "category": "system",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -475,7 +553,9 @@
       "id": "windows-action-center",
       "action": "Open Action Center",
       "action_zh": "打开操作中心",
-      "keys": ["Win", "A"],
+      "keys": [
+        ["Win", "A"]
+      ],
       "category": "system",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -487,7 +567,9 @@
       "id": "windows-search",
       "action": "Open Search",
       "action_zh": "打开搜索",
-      "keys": ["Win", "S"],
+      "keys": [
+        ["Win", "S"]
+      ],
       "category": "system",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -499,7 +581,9 @@
       "id": "windows-system-properties",
       "action": "Open System Properties",
       "action_zh": "打开系统属性",
-      "keys": ["Win", "Pause"],
+      "keys": [
+        ["Win", "Pause"]
+      ],
       "category": "system",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -511,7 +595,9 @@
       "id": "windows-narrator",
       "action": "Toggle Narrator",
       "action_zh": "切换讲述人",
-      "keys": ["Win", "Ctrl", "Enter"],
+      "keys": [
+        ["Win", "Ctrl", "Enter"]
+      ],
       "category": "accessibility",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -523,7 +609,9 @@
       "id": "windows-magnifier-open",
       "action": "Open Magnifier",
       "action_zh": "打开放大镜",
-      "keys": ["Win", "Plus"],
+      "keys": [
+        ["Win", "Plus"]
+      ],
       "category": "accessibility",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -535,7 +623,9 @@
       "id": "windows-magnifier-close",
       "action": "Close Magnifier",
       "action_zh": "关闭放大镜",
-      "keys": ["Win", "Esc"],
+      "keys": [
+        ["Win", "Esc"]
+      ],
       "category": "accessibility",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -547,7 +637,9 @@
       "id": "windows-high-contrast",
       "action": "Toggle High Contrast",
       "action_zh": "切换高对比度",
-      "keys": ["Alt", "Shift", "PrtSc"],
+      "keys": [
+        ["Alt", "Shift", "PrtSc"]
+      ],
       "category": "accessibility",
       "difficulty": 3,
       "mouse_equivalent": {
@@ -559,7 +651,9 @@
       "id": "windows-italic",
       "action": "Italic",
       "action_zh": "斜体",
-      "keys": ["Ctrl", "I"],
+      "keys": [
+        ["Ctrl", "I"]
+      ],
       "category": "editing",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -571,7 +665,9 @@
       "id": "windows-underline",
       "action": "Underline",
       "action_zh": "下划线",
-      "keys": ["Ctrl", "U"],
+      "keys": [
+        ["Ctrl", "U"]
+      ],
       "category": "editing",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -583,7 +679,9 @@
       "id": "windows-delete-word-left",
       "action": "Delete Word to the Left",
       "action_zh": "删除左侧单词",
-      "keys": ["Ctrl", "Backspace"],
+      "keys": [
+        ["Ctrl", "Backspace"]
+      ],
       "category": "editing",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -595,7 +693,9 @@
       "id": "windows-delete-word-right",
       "action": "Delete Word to the Right",
       "action_zh": "删除右侧单词",
-      "keys": ["Ctrl", "Delete"],
+      "keys": [
+        ["Ctrl", "Delete"]
+      ],
       "category": "editing",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -607,7 +707,9 @@
       "id": "windows-emoji-picker-alt",
       "action": "Open Emoji Picker (Semicolon)",
       "action_zh": "打开表情选择器（分号）",
-      "keys": ["Win", "Semicolon"],
+      "keys": [
+        ["Win", "Semicolon"]
+      ],
       "category": "editing",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -619,7 +721,9 @@
       "id": "windows-quick-link-menu",
       "action": "Open Quick Link Menu",
       "action_zh": "打开快速链接菜单",
-      "keys": ["Win", "X"],
+      "keys": [
+        ["Win", "X"]
+      ],
       "category": "system",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -631,7 +735,9 @@
       "id": "windows-project-display",
       "action": "Open Project Display Mode",
       "action_zh": "打开投影显示模式",
-      "keys": ["Win", "P"],
+      "keys": [
+        ["Win", "P"]
+      ],
       "category": "system",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -643,7 +749,9 @@
       "id": "windows-voice-dictation",
       "action": "Open Voice Dictation",
       "action_zh": "打开语音输入",
-      "keys": ["Win", "H"],
+      "keys": [
+        ["Win", "H"]
+      ],
       "category": "system",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -655,7 +763,9 @@
       "id": "windows-cast",
       "action": "Open Cast (Connect)",
       "action_zh": "打开投放（连接）",
-      "keys": ["Win", "K"],
+      "keys": [
+        ["Win", "K"]
+      ],
       "category": "system",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -667,7 +777,9 @@
       "id": "windows-game-bar",
       "action": "Open Game Bar",
       "action_zh": "打开游戏栏",
-      "keys": ["Win", "G"],
+      "keys": [
+        ["Win", "G"]
+      ],
       "category": "system",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -679,7 +791,9 @@
       "id": "windows-peek-desktop",
       "action": "Peek at Desktop",
       "action_zh": "临时查看桌面",
-      "keys": ["Win", "Comma"],
+      "keys": [
+        ["Win", "Comma"]
+      ],
       "category": "desktop",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -691,7 +805,9 @@
       "id": "windows-cycle-taskbar",
       "action": "Cycle Through Taskbar Apps",
       "action_zh": "循环切换任务栏应用",
-      "keys": ["Win", "T"],
+      "keys": [
+        ["Win", "T"]
+      ],
       "category": "desktop",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -703,7 +819,9 @@
       "id": "windows-screen-record",
       "action": "Screen Record Region",
       "action_zh": "录制区域屏幕",
-      "keys": ["Win", "Shift", "R"],
+      "keys": [
+        ["Win", "Shift", "R"]
+      ],
       "category": "screenshot",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -715,7 +833,9 @@
       "id": "windows-snap-top-half",
       "action": "Snap Window to Top Half",
       "action_zh": "窗口贴靠上半屏",
-      "keys": ["Win", "Alt", "Up"],
+      "keys": [
+        ["Win", "Alt", "Up"]
+      ],
       "category": "window",
       "difficulty": 3,
       "mouse_equivalent": {
@@ -727,7 +847,9 @@
       "id": "windows-snap-bottom-half",
       "action": "Snap Window to Bottom Half",
       "action_zh": "窗口贴靠下半屏",
-      "keys": ["Win", "Alt", "Down"],
+      "keys": [
+        ["Win", "Alt", "Down"]
+      ],
       "category": "window",
       "difficulty": 3,
       "mouse_equivalent": {
@@ -739,7 +861,9 @@
       "id": "windows-stretch-vertical",
       "action": "Stretch Window Vertically",
       "action_zh": "垂直拉伸窗口",
-      "keys": ["Win", "Shift", "Up"],
+      "keys": [
+        ["Win", "Shift", "Up"]
+      ],
       "category": "window",
       "difficulty": 3,
       "mouse_equivalent": {
@@ -751,7 +875,9 @@
       "id": "windows-restore-vertical",
       "action": "Restore Vertical Size",
       "action_zh": "恢复垂直尺寸",
-      "keys": ["Win", "Shift", "Down"],
+      "keys": [
+        ["Win", "Shift", "Down"]
+      ],
       "category": "window",
       "difficulty": 3,
       "mouse_equivalent": {
@@ -763,7 +889,9 @@
       "id": "windows-move-monitor-left",
       "action": "Move Window to Monitor Left",
       "action_zh": "移动窗口到左侧显示器",
-      "keys": ["Win", "Shift", "Left"],
+      "keys": [
+        ["Win", "Shift", "Left"]
+      ],
       "category": "window",
       "difficulty": 3,
       "mouse_equivalent": {
@@ -775,7 +903,9 @@
       "id": "windows-move-monitor-right",
       "action": "Move Window to Monitor Right",
       "action_zh": "移动窗口到右侧显示器",
-      "keys": ["Win", "Shift", "Right"],
+      "keys": [
+        ["Win", "Shift", "Right"]
+      ],
       "category": "window",
       "difficulty": 3,
       "mouse_equivalent": {
@@ -787,7 +917,9 @@
       "id": "windows-snap-layouts",
       "action": "Open Snap Layouts",
       "action_zh": "打开贴靠布局",
-      "keys": ["Win", "Z"],
+      "keys": [
+        ["Win", "Z"]
+      ],
       "category": "window",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -799,7 +931,9 @@
       "id": "windows-switch-app-reverse",
       "action": "Switch Application (Reverse)",
       "action_zh": "反向切换应用",
-      "keys": ["Alt", "Shift", "Tab"],
+      "keys": [
+        ["Alt", "Shift", "Tab"]
+      ],
       "category": "window",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -811,7 +945,9 @@
       "id": "windows-window-context-menu",
       "action": "Open Window Context Menu",
       "action_zh": "打开窗口上下文菜单",
-      "keys": ["Alt", "Space"],
+      "keys": [
+        ["Alt", "Space"]
+      ],
       "category": "window",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -823,7 +959,9 @@
       "id": "windows-properties",
       "action": "Show Properties",
       "action_zh": "显示属性",
-      "keys": ["Alt", "Enter"],
+      "keys": [
+        ["Alt", "Enter"]
+      ],
       "category": "system",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -835,7 +973,9 @@
       "id": "windows-rename",
       "action": "Rename Selected Item",
       "action_zh": "重命名所选项",
-      "keys": ["F2"],
+      "keys": [
+        ["F2"]
+      ],
       "category": "system",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -847,7 +987,9 @@
       "id": "windows-refresh",
       "action": "Refresh Active Window",
       "action_zh": "刷新当前窗口",
-      "keys": ["F5"],
+      "keys": [
+        ["F5"]
+      ],
       "category": "system",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -859,7 +1001,9 @@
       "id": "windows-restart-graphics",
       "action": "Restart Graphics Driver",
       "action_zh": "重启显卡驱动",
-      "keys": ["Win", "Ctrl", "Shift", "B"],
+      "keys": [
+        ["Win", "Ctrl", "Shift", "B"]
+      ],
       "category": "system",
       "difficulty": 3,
       "mouse_equivalent": {
@@ -871,7 +1015,9 @@
       "id": "windows-secure-attention",
       "action": "Open Security Options Screen",
       "action_zh": "打开安全选项屏幕",
-      "keys": ["Ctrl", "Alt", "Delete"],
+      "keys": [
+        ["Ctrl", "Alt", "Delete"]
+      ],
       "category": "system",
       "difficulty": 1,
       "mouse_equivalent": {
@@ -883,7 +1029,9 @@
       "id": "windows-widgets",
       "action": "Open Widgets",
       "action_zh": "打开小组件",
-      "keys": ["Win", "W"],
+      "keys": [
+        ["Win", "W"]
+      ],
       "category": "system",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -895,7 +1043,9 @@
       "id": "windows-quick-settings",
       "action": "Open Quick Settings",
       "action_zh": "打开快速设置",
-      "keys": ["Win", "A"],
+      "keys": [
+        ["Win", "A"]
+      ],
       "category": "system",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -907,7 +1057,9 @@
       "id": "windows-notification-center",
       "action": "Open Notification Center",
       "action_zh": "打开通知中心",
-      "keys": ["Win", "N"],
+      "keys": [
+        ["Win", "N"]
+      ],
       "category": "system",
       "difficulty": 2,
       "mouse_equivalent": {
@@ -919,7 +1071,9 @@
       "id": "windows-focus-assist-tray",
       "action": "Set Focus on Taskbar Tray",
       "action_zh": "焦点切换到系统托盘",
-      "keys": ["Win", "B"],
+      "keys": [
+        ["Win", "B"]
+      ],
       "category": "system",
       "difficulty": 3,
       "mouse_equivalent": {

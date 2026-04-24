@@ -1,6 +1,6 @@
 {
   "app": "emacs",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "shortcuts": [
     {
       "id": "emacs-open-file",
@@ -8,16 +8,10 @@
       "action_zh": "打开文件",
       "keys": {
         "windows": [
-          "Ctrl",
-          "X",
-          "Ctrl",
-          "F"
+          ["Ctrl", "X", "Ctrl", "F"]
         ],
         "mac": [
-          "Ctrl",
-          "X",
-          "Ctrl",
-          "F"
+          ["Ctrl", "X", "Ctrl", "F"]
         ]
       },
       "category": "files",
@@ -33,16 +27,10 @@
       "action_zh": "保存文件",
       "keys": {
         "windows": [
-          "Ctrl",
-          "X",
-          "Ctrl",
-          "S"
+          ["Ctrl", "X", "Ctrl", "S"]
         ],
         "mac": [
-          "Ctrl",
-          "X",
-          "Ctrl",
-          "S"
+          ["Ctrl", "X", "Ctrl", "S"]
         ]
       },
       "category": "files",
@@ -58,16 +46,10 @@
       "action_zh": "另存为",
       "keys": {
         "windows": [
-          "Ctrl",
-          "X",
-          "Ctrl",
-          "W"
+          ["Ctrl", "X", "Ctrl", "W"]
         ],
         "mac": [
-          "Ctrl",
-          "X",
-          "Ctrl",
-          "W"
+          ["Ctrl", "X", "Ctrl", "W"]
         ]
       },
       "category": "files",
@@ -83,16 +65,10 @@
       "action_zh": "退出 Emacs",
       "keys": {
         "windows": [
-          "Ctrl",
-          "X",
-          "Ctrl",
-          "C"
+          ["Ctrl", "X", "Ctrl", "C"]
         ],
         "mac": [
-          "Ctrl",
-          "X",
-          "Ctrl",
-          "C"
+          ["Ctrl", "X", "Ctrl", "C"]
         ]
       },
       "category": "files",
@@ -108,12 +84,10 @@
       "action_zh": "执行扩展命令",
       "keys": {
         "windows": [
-          "Alt",
-          "X"
+          ["Alt", "X"]
         ],
         "mac": [
-          "Alt",
-          "X"
+          ["Alt", "X"]
         ]
       },
       "category": "modes",
@@ -129,12 +103,10 @@
       "action_zh": "向前移动一个字符",
       "keys": {
         "windows": [
-          "Ctrl",
-          "F"
+          ["Ctrl", "F"]
         ],
         "mac": [
-          "Ctrl",
-          "F"
+          ["Ctrl", "F"]
         ]
       },
       "category": "navigation",
@@ -150,12 +122,10 @@
       "action_zh": "向后移动一个字符",
       "keys": {
         "windows": [
-          "Ctrl",
-          "B"
+          ["Ctrl", "B"]
         ],
         "mac": [
-          "Ctrl",
-          "B"
+          ["Ctrl", "B"]
         ]
       },
       "category": "navigation",
@@ -171,12 +141,10 @@
       "action_zh": "移动到下一行",
       "keys": {
         "windows": [
-          "Ctrl",
-          "N"
+          ["Ctrl", "N"]
         ],
         "mac": [
-          "Ctrl",
-          "N"
+          ["Ctrl", "N"]
         ]
       },
       "category": "navigation",
@@ -192,12 +160,10 @@
       "action_zh": "移动到上一行",
       "keys": {
         "windows": [
-          "Ctrl",
-          "P"
+          ["Ctrl", "P"]
         ],
         "mac": [
-          "Ctrl",
-          "P"
+          ["Ctrl", "P"]
         ]
       },
       "category": "navigation",
@@ -213,12 +179,10 @@
       "action_zh": "移动到行首",
       "keys": {
         "windows": [
-          "Ctrl",
-          "A"
+          ["Ctrl", "A"]
         ],
         "mac": [
-          "Ctrl",
-          "A"
+          ["Ctrl", "A"]
         ]
       },
       "category": "navigation",
@@ -234,12 +198,10 @@
       "action_zh": "移动到行尾",
       "keys": {
         "windows": [
-          "Ctrl",
-          "E"
+          ["Ctrl", "E"]
         ],
         "mac": [
-          "Ctrl",
-          "E"
+          ["Ctrl", "E"]
         ]
       },
       "category": "navigation",
@@ -255,12 +217,10 @@
       "action_zh": "向前移动一个单词",
       "keys": {
         "windows": [
-          "Alt",
-          "F"
+          ["Alt", "F"]
         ],
         "mac": [
-          "Alt",
-          "F"
+          ["Alt", "F"]
         ]
       },
       "category": "navigation",
@@ -276,12 +236,10 @@
       "action_zh": "向后移动一个单词",
       "keys": {
         "windows": [
-          "Alt",
-          "B"
+          ["Alt", "B"]
         ],
         "mac": [
-          "Alt",
-          "B"
+          ["Alt", "B"]
         ]
       },
       "category": "navigation",
@@ -297,12 +255,10 @@
       "action_zh": "移动到缓冲区开头",
       "keys": {
         "windows": [
-          "Alt",
-          "<"
+          ["Alt", "<"]
         ],
         "mac": [
-          "Alt",
-          "<"
+          ["Alt", "<"]
         ]
       },
       "category": "navigation",
@@ -318,12 +274,10 @@
       "action_zh": "移动到缓冲区末尾",
       "keys": {
         "windows": [
-          "Alt",
-          ">"
+          ["Alt", ">"]
         ],
         "mac": [
-          "Alt",
-          ">"
+          ["Alt", ">"]
         ]
       },
       "category": "navigation",
@@ -339,12 +293,10 @@
       "action_zh": "向下翻页",
       "keys": {
         "windows": [
-          "Ctrl",
-          "V"
+          ["Ctrl", "V"]
         ],
         "mac": [
-          "Ctrl",
-          "V"
+          ["Ctrl", "V"]
         ]
       },
       "category": "navigation",
@@ -360,12 +312,10 @@
       "action_zh": "向上翻页",
       "keys": {
         "windows": [
-          "Alt",
-          "V"
+          ["Alt", "V"]
         ],
         "mac": [
-          "Alt",
-          "V"
+          ["Alt", "V"]
         ]
       },
       "category": "navigation",
@@ -381,12 +331,10 @@
       "action_zh": "删除到行尾（剪切）",
       "keys": {
         "windows": [
-          "Ctrl",
-          "K"
+          ["Ctrl", "K"]
         ],
         "mac": [
-          "Ctrl",
-          "K"
+          ["Ctrl", "K"]
         ]
       },
       "category": "editing",
@@ -402,12 +350,10 @@
       "action_zh": "向前删除一个单词",
       "keys": {
         "windows": [
-          "Alt",
-          "D"
+          ["Alt", "D"]
         ],
         "mac": [
-          "Alt",
-          "D"
+          ["Alt", "D"]
         ]
       },
       "category": "editing",
@@ -423,12 +369,10 @@
       "action_zh": "向后删除一个单词",
       "keys": {
         "windows": [
-          "Alt",
-          "Backspace"
+          ["Alt", "Backspace"]
         ],
         "mac": [
-          "Alt",
-          "Backspace"
+          ["Alt", "Backspace"]
         ]
       },
       "category": "editing",
@@ -444,12 +388,10 @@
       "action_zh": "粘贴（yank）",
       "keys": {
         "windows": [
-          "Ctrl",
-          "Y"
+          ["Ctrl", "Y"]
         ],
         "mac": [
-          "Ctrl",
-          "Y"
+          ["Ctrl", "Y"]
         ]
       },
       "category": "editing",
@@ -465,12 +407,10 @@
       "action_zh": "粘贴上一个剪切内容",
       "keys": {
         "windows": [
-          "Alt",
-          "Y"
+          ["Alt", "Y"]
         ],
         "mac": [
-          "Alt",
-          "Y"
+          ["Alt", "Y"]
         ]
       },
       "category": "editing",
@@ -486,14 +426,10 @@
       "action_zh": "撤销",
       "keys": {
         "windows": [
-          "Ctrl",
-          "X",
-          "U"
+          ["Ctrl", "X", "U"]
         ],
         "mac": [
-          "Ctrl",
-          "X",
-          "U"
+          ["Ctrl", "X", "U"]
         ]
       },
       "category": "editing",
@@ -509,12 +445,10 @@
       "action_zh": "撤销（备用）",
       "keys": {
         "windows": [
-          "Ctrl",
-          "/"
+          ["Ctrl", "/"]
         ],
         "mac": [
-          "Ctrl",
-          "/"
+          ["Ctrl", "/"]
         ]
       },
       "category": "editing",
@@ -530,12 +464,10 @@
       "action_zh": "设置标记（开始选择）",
       "keys": {
         "windows": [
-          "Ctrl",
-          "Space"
+          ["Ctrl", "Space"]
         ],
         "mac": [
-          "Ctrl",
-          "Space"
+          ["Ctrl", "Space"]
         ]
       },
       "category": "editing",
@@ -551,12 +483,10 @@
       "action_zh": "剪切选区",
       "keys": {
         "windows": [
-          "Ctrl",
-          "W"
+          ["Ctrl", "W"]
         ],
         "mac": [
-          "Ctrl",
-          "W"
+          ["Ctrl", "W"]
         ]
       },
       "category": "editing",
@@ -572,12 +502,10 @@
       "action_zh": "复制选区",
       "keys": {
         "windows": [
-          "Alt",
-          "W"
+          ["Alt", "W"]
         ],
         "mac": [
-          "Alt",
-          "W"
+          ["Alt", "W"]
         ]
       },
       "category": "editing",
@@ -593,12 +521,10 @@
       "action_zh": "换行并缩进",
       "keys": {
         "windows": [
-          "Ctrl",
-          "J"
+          ["Ctrl", "J"]
         ],
         "mac": [
-          "Ctrl",
-          "J"
+          ["Ctrl", "J"]
         ]
       },
       "category": "editing",
@@ -614,12 +540,10 @@
       "action_zh": "向前增量搜索",
       "keys": {
         "windows": [
-          "Ctrl",
-          "S"
+          ["Ctrl", "S"]
         ],
         "mac": [
-          "Ctrl",
-          "S"
+          ["Ctrl", "S"]
         ]
       },
       "category": "search",
@@ -635,12 +559,10 @@
       "action_zh": "向后增量搜索",
       "keys": {
         "windows": [
-          "Ctrl",
-          "R"
+          ["Ctrl", "R"]
         ],
         "mac": [
-          "Ctrl",
-          "R"
+          ["Ctrl", "R"]
         ]
       },
       "category": "search",
@@ -656,12 +578,10 @@
       "action_zh": "交互式替换",
       "keys": {
         "windows": [
-          "Alt",
-          "%"
+          ["Alt", "%"]
         ],
         "mac": [
-          "Alt",
-          "%"
+          ["Alt", "%"]
         ]
       },
       "category": "search",
@@ -677,16 +597,10 @@
       "action_zh": "列出所有缓冲区",
       "keys": {
         "windows": [
-          "Ctrl",
-          "X",
-          "Ctrl",
-          "B"
+          ["Ctrl", "X", "Ctrl", "B"]
         ],
         "mac": [
-          "Ctrl",
-          "X",
-          "Ctrl",
-          "B"
+          ["Ctrl", "X", "Ctrl", "B"]
         ]
       },
       "category": "buffers",
@@ -702,14 +616,10 @@
       "action_zh": "切换缓冲区",
       "keys": {
         "windows": [
-          "Ctrl",
-          "X",
-          "B"
+          ["Ctrl", "X", "B"]
         ],
         "mac": [
-          "Ctrl",
-          "X",
-          "B"
+          ["Ctrl", "X", "B"]
         ]
       },
       "category": "buffers",
@@ -725,14 +635,10 @@
       "action_zh": "关闭当前缓冲区",
       "keys": {
         "windows": [
-          "Ctrl",
-          "X",
-          "K"
+          ["Ctrl", "X", "K"]
         ],
         "mac": [
-          "Ctrl",
-          "X",
-          "K"
+          ["Ctrl", "X", "K"]
         ]
       },
       "category": "buffers",
@@ -748,14 +654,10 @@
       "action_zh": "垂直分割窗口",
       "keys": {
         "windows": [
-          "Ctrl",
-          "X",
-          "2"
+          ["Ctrl", "X", "2"]
         ],
         "mac": [
-          "Ctrl",
-          "X",
-          "2"
+          ["Ctrl", "X", "2"]
         ]
       },
       "category": "windows",
@@ -771,14 +673,10 @@
       "action_zh": "水平分割窗口",
       "keys": {
         "windows": [
-          "Ctrl",
-          "X",
-          "3"
+          ["Ctrl", "X", "3"]
         ],
         "mac": [
-          "Ctrl",
-          "X",
-          "3"
+          ["Ctrl", "X", "3"]
         ]
       },
       "category": "windows",
@@ -794,14 +692,10 @@
       "action_zh": "关闭其他窗口（最大化）",
       "keys": {
         "windows": [
-          "Ctrl",
-          "X",
-          "1"
+          ["Ctrl", "X", "1"]
         ],
         "mac": [
-          "Ctrl",
-          "X",
-          "1"
+          ["Ctrl", "X", "1"]
         ]
       },
       "category": "windows",
@@ -817,14 +711,10 @@
       "action_zh": "切换到其他窗口",
       "keys": {
         "windows": [
-          "Ctrl",
-          "X",
-          "O"
+          ["Ctrl", "X", "O"]
         ],
         "mac": [
-          "Ctrl",
-          "X",
-          "O"
+          ["Ctrl", "X", "O"]
         ]
       },
       "category": "windows",
@@ -840,14 +730,10 @@
       "action_zh": "帮助（描述按键）",
       "keys": {
         "windows": [
-          "Ctrl",
-          "H",
-          "K"
+          ["Ctrl", "H", "K"]
         ],
         "mac": [
-          "Ctrl",
-          "H",
-          "K"
+          ["Ctrl", "H", "K"]
         ]
       },
       "category": "help",
@@ -863,14 +749,10 @@
       "action_zh": "描述函数",
       "keys": {
         "windows": [
-          "Ctrl",
-          "H",
-          "F"
+          ["Ctrl", "H", "F"]
         ],
         "mac": [
-          "Ctrl",
-          "H",
-          "F"
+          ["Ctrl", "H", "F"]
         ]
       },
       "category": "help",
@@ -886,14 +768,10 @@
       "action_zh": "描述变量",
       "keys": {
         "windows": [
-          "Ctrl",
-          "H",
-          "V"
+          ["Ctrl", "H", "V"]
         ],
         "mac": [
-          "Ctrl",
-          "H",
-          "V"
+          ["Ctrl", "H", "V"]
         ]
       },
       "category": "help",
@@ -909,12 +787,10 @@
       "action_zh": "通用参数（数字前缀）",
       "keys": {
         "windows": [
-          "Ctrl",
-          "U"
+          ["Ctrl", "U"]
         ],
         "mac": [
-          "Ctrl",
-          "U"
+          ["Ctrl", "U"]
         ]
       },
       "category": "modes",
@@ -930,12 +806,10 @@
       "action_zh": "取消当前命令",
       "keys": {
         "windows": [
-          "Ctrl",
-          "G"
+          ["Ctrl", "G"]
         ],
         "mac": [
-          "Ctrl",
-          "G"
+          ["Ctrl", "G"]
         ]
       },
       "category": "modes",
@@ -951,12 +825,10 @@
       "action_zh": "重新居中视图",
       "keys": {
         "windows": [
-          "Ctrl",
-          "L"
+          ["Ctrl", "L"]
         ],
         "mac": [
-          "Ctrl",
-          "L"
+          ["Ctrl", "L"]
         ]
       },
       "category": "navigation",
@@ -972,14 +844,10 @@
       "action_zh": "跳转到指定行号",
       "keys": {
         "windows": [
-          "Alt",
-          "G",
-          "G"
+          ["Alt", "G", "G"]
         ],
         "mac": [
-          "Alt",
-          "G",
-          "G"
+          ["Alt", "G", "G"]
         ]
       },
       "category": "navigation",
@@ -995,14 +863,10 @@
       "action_zh": "缩进选区",
       "keys": {
         "windows": [
-          "Ctrl",
-          "M",
-          "\\"
+          ["Ctrl", "M", "\\"]
         ],
         "mac": [
-          "Ctrl",
-          "M",
-          "\\"
+          ["Ctrl", "M", "\\"]
         ]
       },
       "category": "editing",
@@ -1018,12 +882,10 @@
       "action_zh": "注释/取消注释选区",
       "keys": {
         "windows": [
-          "Alt",
-          ";"
+          ["Alt", ";"]
         ],
         "mac": [
-          "Alt",
-          ";"
+          ["Alt", ";"]
         ]
       },
       "category": "editing",
@@ -1039,12 +901,10 @@
       "action_zh": "在下方新建一行",
       "keys": {
         "windows": [
-          "Ctrl",
-          "O"
+          ["Ctrl", "O"]
         ],
         "mac": [
-          "Ctrl",
-          "O"
+          ["Ctrl", "O"]
         ]
       },
       "category": "editing",
@@ -1060,12 +920,10 @@
       "action_zh": "交换相邻字符",
       "keys": {
         "windows": [
-          "Ctrl",
-          "T"
+          ["Ctrl", "T"]
         ],
         "mac": [
-          "Ctrl",
-          "T"
+          ["Ctrl", "T"]
         ]
       },
       "category": "editing",
@@ -1081,12 +939,10 @@
       "action_zh": "单词转大写",
       "keys": {
         "windows": [
-          "Alt",
-          "U"
+          ["Alt", "U"]
         ],
         "mac": [
-          "Alt",
-          "U"
+          ["Alt", "U"]
         ]
       },
       "category": "editing",
@@ -1102,12 +958,10 @@
       "action_zh": "单词转小写",
       "keys": {
         "windows": [
-          "Alt",
-          "L"
+          ["Alt", "L"]
         ],
         "mac": [
-          "Alt",
-          "L"
+          ["Alt", "L"]
         ]
       },
       "category": "editing",

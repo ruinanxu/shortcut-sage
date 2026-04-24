@@ -43,10 +43,11 @@ describe("useTargets", () => {
         id: "vscode-paste",
         action: "Paste",
         action_zh: null,
-        keys: ["Ctrl", "V"],
+        keys: [["Ctrl", "V"]],
         category: "editing",
         difficulty: 1,
         app: "vscode",
+        pattern: "chord",
       });
     });
 

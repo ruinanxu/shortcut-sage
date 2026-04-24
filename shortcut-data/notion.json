@@ -1,6 +1,6 @@
 {
   "app": "notion",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "shortcuts": [
     {
       "id": "notion-search-inside-page",
@@ -8,12 +8,10 @@
       "action_zh": "在页面内搜索",
       "keys": {
         "windows": [
-          "Ctrl",
-          "F"
+          ["Ctrl", "F"]
         ],
         "mac": [
-          "Cmd",
-          "F"
+          ["Cmd", "F"]
         ]
       },
       "category": "navigation",
@@ -29,12 +27,10 @@
       "action_zh": "打开搜索/跳转页面",
       "keys": {
         "windows": [
-          "Ctrl",
-          "P"
+          ["Ctrl", "P"]
         ],
         "mac": [
-          "Cmd",
-          "P"
+          ["Cmd", "P"]
         ]
       },
       "category": "navigation",
@@ -50,12 +46,10 @@
       "action_zh": "复制页面链接",
       "keys": {
         "windows": [
-          "Ctrl",
-          "L"
+          ["Ctrl", "L"]
         ],
         "mac": [
-          "Cmd",
-          "L"
+          ["Cmd", "L"]
         ]
       },
       "category": "navigation",
@@ -71,12 +65,10 @@
       "action_zh": "后退",
       "keys": {
         "windows": [
-          "Ctrl",
-          "["
+          ["Ctrl", "["]
         ],
         "mac": [
-          "Cmd",
-          "["
+          ["Cmd", "["]
         ]
       },
       "category": "navigation",
@@ -92,12 +84,10 @@
       "action_zh": "前进",
       "keys": {
         "windows": [
-          "Ctrl",
-          "]"
+          ["Ctrl", "]"]
         ],
         "mac": [
-          "Cmd",
-          "]"
+          ["Cmd", "]"]
         ]
       },
       "category": "navigation",
@@ -113,12 +103,10 @@
       "action_zh": "上一个数据库页面（预览模式）",
       "keys": {
         "windows": [
-          "Ctrl",
-          "K"
+          ["Ctrl", "K"]
         ],
         "mac": [
-          "Cmd",
-          "K"
+          ["Cmd", "K"]
         ]
       },
       "category": "navigation",
@@ -134,12 +122,10 @@
       "action_zh": "下一个数据库页面（预览模式）",
       "keys": {
         "windows": [
-          "Ctrl",
-          "J"
+          ["Ctrl", "J"]
         ],
         "mac": [
-          "Cmd",
-          "J"
+          ["Cmd", "J"]
         ]
       },
       "category": "navigation",
@@ -155,14 +141,10 @@
       "action_zh": "切换深色/浅色模式",
       "keys": {
         "windows": [
-          "Ctrl",
-          "Shift",
-          "L"
+          ["Ctrl", "Shift", "L"]
         ],
         "mac": [
-          "Cmd",
-          "Shift",
-          "L"
+          ["Cmd", "Shift", "L"]
         ]
       },
       "category": "navigation",
@@ -178,12 +160,10 @@
       "action_zh": "新建页面",
       "keys": {
         "windows": [
-          "Ctrl",
-          "N"
+          ["Ctrl", "N"]
         ],
         "mac": [
-          "Cmd",
-          "N"
+          ["Cmd", "N"]
         ]
       },
       "category": "navigation",
@@ -199,14 +179,10 @@
       "action_zh": "打开新的Notion窗口",
       "keys": {
         "windows": [
-          "Ctrl",
-          "Shift",
-          "N"
+          ["Ctrl", "Shift", "N"]
         ],
         "mac": [
-          "Cmd",
-          "Shift",
-          "N"
+          ["Cmd", "Shift", "N"]
         ]
       },
       "category": "navigation",
@@ -222,12 +198,10 @@
       "action_zh": "新建标签页",
       "keys": {
         "windows": [
-          "Ctrl",
-          "T"
+          ["Ctrl", "T"]
         ],
         "mac": [
-          "Cmd",
-          "T"
+          ["Cmd", "T"]
         ]
       },
       "category": "navigation",
@@ -243,14 +217,10 @@
       "action_zh": "返回上一层级",
       "keys": {
         "windows": [
-          "Ctrl",
-          "Shift",
-          "U"
+          ["Ctrl", "Shift", "U"]
         ],
         "mac": [
-          "Cmd",
-          "Shift",
-          "U"
+          ["Cmd", "Shift", "U"]
         ]
       },
       "category": "navigation",
@@ -266,12 +236,10 @@
       "action_zh": "加粗选中文本",
       "keys": {
         "windows": [
-          "Ctrl",
-          "B"
+          ["Ctrl", "B"]
         ],
         "mac": [
-          "Cmd",
-          "B"
+          ["Cmd", "B"]
         ]
       },
       "category": "formatting",
@@ -287,12 +255,10 @@
       "action_zh": "斜体选中文本",
       "keys": {
         "windows": [
-          "Ctrl",
-          "I"
+          ["Ctrl", "I"]
         ],
         "mac": [
-          "Cmd",
-          "I"
+          ["Cmd", "I"]
         ]
       },
       "category": "formatting",
@@ -308,12 +274,10 @@
       "action_zh": "给选中文本加下划线",
       "keys": {
         "windows": [
-          "Ctrl",
-          "U"
+          ["Ctrl", "U"]
         ],
         "mac": [
-          "Cmd",
-          "U"
+          ["Cmd", "U"]
         ]
       },
       "category": "formatting",
@@ -329,14 +293,10 @@
       "action_zh": "给选中文本加删除线",
       "keys": {
         "windows": [
-          "Ctrl",
-          "Shift",
-          "S"
+          ["Ctrl", "Shift", "S"]
         ],
         "mac": [
-          "Cmd",
-          "Shift",
-          "S"
+          ["Cmd", "Shift", "S"]
         ]
       },
       "category": "formatting",
@@ -352,12 +312,10 @@
       "action_zh": "给选中文本添加链接",
       "keys": {
         "windows": [
-          "Ctrl",
-          "K"
+          ["Ctrl", "K"]
         ],
         "mac": [
-          "Cmd",
-          "K"
+          ["Cmd", "K"]
         ]
       },
       "category": "formatting",
@@ -373,12 +331,10 @@
       "action_zh": "将选中文本设为行内代码",
       "keys": {
         "windows": [
-          "Ctrl",
-          "E"
+          ["Ctrl", "E"]
         ],
         "mac": [
-          "Cmd",
-          "E"
+          ["Cmd", "E"]
         ]
       },
       "category": "formatting",
@@ -394,14 +350,10 @@
       "action_zh": "创建评论",
       "keys": {
         "windows": [
-          "Ctrl",
-          "Shift",
-          "M"
+          ["Ctrl", "Shift", "M"]
         ],
         "mac": [
-          "Cmd",
-          "Shift",
-          "M"
+          ["Cmd", "Shift", "M"]
         ]
       },
       "category": "editing",
@@ -417,12 +369,10 @@
       "action_zh": "创建换行",
       "keys": {
         "windows": [
-          "Shift",
-          "Enter"
+          ["Shift", "Enter"]
         ],
         "mac": [
-          "Shift",
-          "Enter"
+          ["Shift", "Enter"]
         ]
       },
       "category": "editing",
@@ -438,10 +388,10 @@
       "action_zh": "缩进/嵌套内容",
       "keys": {
         "windows": [
-          "Tab"
+          ["Tab"]
         ],
         "mac": [
-          "Tab"
+          ["Tab"]
         ]
       },
       "category": "editing",
@@ -457,12 +407,10 @@
       "action_zh": "取消缩进/嵌套",
       "keys": {
         "windows": [
-          "Shift",
-          "Tab"
+          ["Shift", "Tab"]
         ],
         "mac": [
-          "Shift",
-          "Tab"
+          ["Shift", "Tab"]
         ]
       },
       "category": "editing",
@@ -478,14 +426,10 @@
       "action_zh": "创建文本块",
       "keys": {
         "windows": [
-          "Ctrl",
-          "Shift",
-          "0"
+          ["Ctrl", "Shift", "0"]
         ],
         "mac": [
-          "Cmd",
-          "Option",
-          "0"
+          ["Cmd", "Option", "0"]
         ]
       },
       "category": "blocks",
@@ -501,14 +445,10 @@
       "action_zh": "创建一级标题",
       "keys": {
         "windows": [
-          "Ctrl",
-          "Shift",
-          "1"
+          ["Ctrl", "Shift", "1"]
         ],
         "mac": [
-          "Cmd",
-          "Option",
-          "1"
+          ["Cmd", "Option", "1"]
         ]
       },
       "category": "blocks",
@@ -524,14 +464,10 @@
       "action_zh": "创建二级标题",
       "keys": {
         "windows": [
-          "Ctrl",
-          "Shift",
-          "2"
+          ["Ctrl", "Shift", "2"]
         ],
         "mac": [
-          "Cmd",
-          "Option",
-          "2"
+          ["Cmd", "Option", "2"]
         ]
       },
       "category": "blocks",
@@ -547,14 +483,10 @@
       "action_zh": "创建三级标题",
       "keys": {
         "windows": [
-          "Ctrl",
-          "Shift",
-          "3"
+          ["Ctrl", "Shift", "3"]
         ],
         "mac": [
-          "Cmd",
-          "Option",
-          "3"
+          ["Cmd", "Option", "3"]
         ]
       },
       "category": "blocks",
@@ -570,14 +502,10 @@
       "action_zh": "创建待办事项",
       "keys": {
         "windows": [
-          "Ctrl",
-          "Shift",
-          "4"
+          ["Ctrl", "Shift", "4"]
         ],
         "mac": [
-          "Cmd",
-          "Option",
-          "4"
+          ["Cmd", "Option", "4"]
         ]
       },
       "category": "blocks",
@@ -593,14 +521,10 @@
       "action_zh": "创建无序列表",
       "keys": {
         "windows": [
-          "Ctrl",
-          "Shift",
-          "5"
+          ["Ctrl", "Shift", "5"]
         ],
         "mac": [
-          "Cmd",
-          "Option",
-          "5"
+          ["Cmd", "Option", "5"]
         ]
       },
       "category": "blocks",
@@ -616,14 +540,10 @@
       "action_zh": "创建有序列表",
       "keys": {
         "windows": [
-          "Ctrl",
-          "Shift",
-          "6"
+          ["Ctrl", "Shift", "6"]
         ],
         "mac": [
-          "Cmd",
-          "Option",
-          "6"
+          ["Cmd", "Option", "6"]
         ]
       },
       "category": "blocks",
@@ -639,14 +559,10 @@
       "action_zh": "创建折叠列表",
       "keys": {
         "windows": [
-          "Ctrl",
-          "Shift",
-          "7"
+          ["Ctrl", "Shift", "7"]
         ],
         "mac": [
-          "Cmd",
-          "Option",
-          "7"
+          ["Cmd", "Option", "7"]
         ]
       },
       "category": "blocks",
@@ -662,14 +578,10 @@
       "action_zh": "创建代码块",
       "keys": {
         "windows": [
-          "Ctrl",
-          "Shift",
-          "8"
+          ["Ctrl", "Shift", "8"]
         ],
         "mac": [
-          "Cmd",
-          "Option",
-          "8"
+          ["Cmd", "Option", "8"]
         ]
       },
       "category": "blocks",
@@ -685,14 +597,10 @@
       "action_zh": "创建新页面/将当前行转为页面",
       "keys": {
         "windows": [
-          "Ctrl",
-          "Shift",
-          "9"
+          ["Ctrl", "Shift", "9"]
         ],
         "mac": [
-          "Cmd",
-          "Option",
-          "9"
+          ["Cmd", "Option", "9"]
         ]
       },
       "category": "blocks",
@@ -708,12 +616,10 @@
       "action_zh": "放大",
       "keys": {
         "windows": [
-          "Ctrl",
-          "+"
+          ["Ctrl", "+"]
         ],
         "mac": [
-          "Cmd",
-          "+"
+          ["Cmd", "+"]
         ]
       },
       "category": "navigation",
@@ -729,12 +635,10 @@
       "action_zh": "缩小",
       "keys": {
         "windows": [
-          "Ctrl",
-          "-"
+          ["Ctrl", "-"]
         ],
         "mac": [
-          "Cmd",
-          "-"
+          ["Cmd", "-"]
         ]
       },
       "category": "navigation",
@@ -750,12 +654,10 @@
       "action_zh": "向右填充单元格（表格）",
       "keys": {
         "windows": [
-          "Ctrl",
-          "R"
+          ["Ctrl", "R"]
         ],
         "mac": [
-          "Cmd",
-          "R"
+          ["Cmd", "R"]
         ]
       },
       "category": "editing",
@@ -771,12 +673,10 @@
       "action_zh": "向下填充单元格（表格）",
       "keys": {
         "windows": [
-          "Ctrl",
-          "D"
+          ["Ctrl", "D"]
         ],
         "mac": [
-          "Cmd",
-          "D"
+          ["Cmd", "D"]
         ]
       },
       "category": "editing",
@@ -792,10 +692,10 @@
       "action_zh": "选中当前块",
       "keys": {
         "windows": [
-          "Escape"
+          ["Escape"]
         ],
         "mac": [
-          "Escape"
+          ["Escape"]
         ]
       },
       "category": "blocks",
@@ -811,12 +711,10 @@
       "action_zh": "选中光标所在的块",
       "keys": {
         "windows": [
-          "Ctrl",
-          "A"
+          ["Ctrl", "A"]
         ],
         "mac": [
-          "Cmd",
-          "A"
+          ["Cmd", "A"]
         ]
       },
       "category": "blocks",
@@ -832,12 +730,10 @@
       "action_zh": "向上扩展选区",
       "keys": {
         "windows": [
-          "Shift",
-          "Up"
+          ["Shift", "Up"]
         ],
         "mac": [
-          "Shift",
-          "Up"
+          ["Shift", "Up"]
         ]
       },
       "category": "blocks",
@@ -853,12 +749,10 @@
       "action_zh": "向下扩展选区",
       "keys": {
         "windows": [
-          "Shift",
-          "Down"
+          ["Shift", "Down"]
         ],
         "mac": [
-          "Shift",
-          "Down"
+          ["Shift", "Down"]
         ]
       },
       "category": "blocks",
@@ -874,12 +768,10 @@
       "action_zh": "复制选中的块",
       "keys": {
         "windows": [
-          "Ctrl",
-          "D"
+          ["Ctrl", "D"]
         ],
         "mac": [
-          "Cmd",
-          "D"
+          ["Cmd", "D"]
         ]
       },
       "category": "blocks",
@@ -895,12 +787,10 @@
       "action_zh": "编辑/更改选中的块",
       "keys": {
         "windows": [
-          "Ctrl",
-          "/"
+          ["Ctrl", "/"]
         ],
         "mac": [
-          "Cmd",
-          "/"
+          ["Cmd", "/"]
         ]
       },
       "category": "blocks",
@@ -916,14 +806,10 @@
       "action_zh": "展开/折叠所有折叠块",
       "keys": {
         "windows": [
-          "Ctrl",
-          "Alt",
-          "T"
+          ["Ctrl", "Alt", "T"]
         ],
         "mac": [
-          "Cmd",
-          "Option",
-          "T"
+          ["Cmd", "Option", "T"]
         ]
       },
       "category": "blocks",
@@ -939,14 +825,10 @@
       "action_zh": "应用最近使用的文字/高亮颜色",
       "keys": {
         "windows": [
-          "Ctrl",
-          "Shift",
-          "H"
+          ["Ctrl", "Shift", "H"]
         ],
         "mac": [
-          "Cmd",
-          "Shift",
-          "H"
+          ["Cmd", "Shift", "H"]
         ]
       },
       "category": "formatting",
@@ -962,12 +844,10 @@
       "action_zh": "修改当前块",
       "keys": {
         "windows": [
-          "Ctrl",
-          "Enter"
+          ["Ctrl", "Enter"]
         ],
         "mac": [
-          "Cmd",
-          "Enter"
+          ["Cmd", "Enter"]
         ]
       },
       "category": "blocks",
@@ -983,14 +863,10 @@
       "action_zh": "向上移动选中的块",
       "keys": {
         "windows": [
-          "Ctrl",
-          "Shift",
-          "Up"
+          ["Ctrl", "Shift", "Up"]
         ],
         "mac": [
-          "Cmd",
-          "Shift",
-          "Up"
+          ["Cmd", "Shift", "Up"]
         ]
       },
       "category": "blocks",
@@ -1006,14 +882,10 @@
       "action_zh": "向下移动选中的块",
       "keys": {
         "windows": [
-          "Ctrl",
-          "Shift",
-          "Down"
+          ["Ctrl", "Shift", "Down"]
         ],
         "mac": [
-          "Cmd",
-          "Shift",
-          "Down"
+          ["Cmd", "Shift", "Down"]
         ]
       },
       "category": "blocks",
@@ -1029,18 +901,10 @@
       "action_zh": "加粗文本（Markdown）",
       "keys": {
         "windows": [
-          "*",
-          "*",
-          "text",
-          "*",
-          "*"
+          ["*", "*", "text", "*", "*"]
         ],
         "mac": [
-          "*",
-          "*",
-          "text",
-          "*",
-          "*"
+          ["*", "*", "text", "*", "*"]
         ]
       },
       "category": "markdown",
@@ -1056,14 +920,10 @@
       "action_zh": "斜体文本（Markdown）",
       "keys": {
         "windows": [
-          "*",
-          "text",
-          "*"
+          ["*", "text", "*"]
         ],
         "mac": [
-          "*",
-          "text",
-          "*"
+          ["*", "text", "*"]
         ]
       },
       "category": "markdown",
@@ -1079,12 +939,10 @@
       "action_zh": "一级标题（Markdown）",
       "keys": {
         "windows": [
-          "#",
-          "Space"
+          ["#", "Space"]
         ],
         "mac": [
-          "#",
-          "Space"
+          ["#", "Space"]
         ]
       },
       "category": "markdown",
@@ -1100,14 +958,10 @@
       "action_zh": "二级标题（Markdown）",
       "keys": {
         "windows": [
-          "#",
-          "#",
-          "Space"
+          ["#", "#", "Space"]
         ],
         "mac": [
-          "#",
-          "#",
-          "Space"
+          ["#", "#", "Space"]
         ]
       },
       "category": "markdown",
@@ -1123,16 +977,10 @@
       "action_zh": "三级标题（Markdown）",
       "keys": {
         "windows": [
-          "#",
-          "#",
-          "#",
-          "Space"
+          ["#", "#", "#", "Space"]
         ],
         "mac": [
-          "#",
-          "#",
-          "#",
-          "Space"
+          ["#", "#", "#", "Space"]
         ]
       },
       "category": "markdown",
@@ -1148,12 +996,10 @@
       "action_zh": "无序列表（Markdown）",
       "keys": {
         "windows": [
-          "-",
-          "Space"
+          ["-", "Space"]
         ],
         "mac": [
-          "-",
-          "Space"
+          ["-", "Space"]
         ]
       },
       "category": "markdown",
@@ -1169,14 +1015,10 @@
       "action_zh": "待办事项（Markdown）",
       "keys": {
         "windows": [
-          "[",
-          "]",
-          "Space"
+          ["[", "]", "Space"]
         ],
         "mac": [
-          "[",
-          "]",
-          "Space"
+          ["[", "]", "Space"]
         ]
       },
       "category": "markdown",
@@ -1192,12 +1034,10 @@
       "action_zh": "折叠列表（Markdown）",
       "keys": {
         "windows": [
-          ">",
-          "Space"
+          [">", "Space"]
         ],
         "mac": [
-          ">",
-          "Space"
+          [">", "Space"]
         ]
       },
       "category": "markdown",
@@ -1213,12 +1053,10 @@
       "action_zh": "引用块（Markdown）",
       "keys": {
         "windows": [
-          "\"",
-          "Space"
+          ["\"", "Space"]
         ],
         "mac": [
-          "\"",
-          "Space"
+          ["\"", "Space"]
         ]
       },
       "category": "markdown",

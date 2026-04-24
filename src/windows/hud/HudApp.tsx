@@ -61,10 +61,11 @@ function PinIcon({ active }: { active: boolean }) {
   );
 }
 
-function renderKeyCombo(keys: string[]) {
+function renderKeyCombo(keys: string[][]) {
+  const flat = keys.flat();
   return (
     <>
-      {keys.map((k, i) => (
+      {flat.map((k, i) => (
         <span key={i}>
           {i > 0 && <span className="key-sep">+</span>}
           <span className="key-token">{k}</span>

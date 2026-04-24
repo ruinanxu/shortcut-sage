@@ -2,7 +2,7 @@ pub mod schema;
 
 use std::path::Path;
 use self::schema::{
-    MouseEquivalent, RawShortcutLibrary, Shortcut, ShortcutLibrary,
+    MouseEquivalent, Pattern, RawShortcutLibrary, Shortcut, ShortcutLibrary,
 };
 
 #[derive(Debug)]
@@ -51,14 +51,26 @@ pub fn load_library_for(
         .shortcuts
         .into_iter()
         .filter_map(|rs| {
-            let keys = rs.keys.resolve(target_platform)?;
+            let groups = rs.keys.resolve(target_platform)?;
+            // Lowercase every key inside every chord group to match the
+            // hook matcher's expectations and produce stable comparisons.
+            let keys: Vec<Vec<String>> = groups
+                .into_iter()
+                .map(|g| g.into_iter().map(|k| k.to_lowercase()).collect())
+                .collect();
+            // Infer pattern when not explicitly set: multi-group => Sequence,
+            // single-group => Chord. An explicit `pattern` always wins.
+            let pattern = rs.pattern.unwrap_or_else(|| {
+                if keys.len() > 1 { Pattern::Sequence } else { Pattern::Chord }
+            });
             Some(Shortcut {
                 id: rs.id,
                 action: rs.action,
                 action_zh: rs.action_zh,
-                keys: keys.into_iter().map(|k| k.to_lowercase()).collect(),
+                keys,
                 category: rs.category,
                 difficulty: rs.difficulty,
+                pattern,
                 mouse_equivalent: rs.mouse_equivalent.map(|m| MouseEquivalent {
                     description: m.description,
                     detectable: m.detectable,
@@ -160,12 +172,12 @@ mod tests {
         let lib = load_library_for(&path, "windows").unwrap();
         let _ = std::fs::remove_file(&path);
         assert_eq!(lib.shortcuts.len(), 1);
-        assert_eq!(lib.shortcuts[0].keys, vec!["ctrl", "c"]);
+        assert_eq!(lib.shortcuts[0].keys, vec![vec!["ctrl", "c"]]);
         // Legacy data also resolves on mac (single key list applies to both).
         let path2 = write_temp(json);
         let lib_mac = load_library_for(&path2, "mac").unwrap();
         let _ = std::fs::remove_file(&path2);
-        assert_eq!(lib_mac.shortcuts[0].keys, vec!["ctrl", "c"]);
+        assert_eq!(lib_mac.shortcuts[0].keys, vec![vec!["ctrl", "c"]]);
     }
 
     #[test]
@@ -183,12 +195,12 @@ mod tests {
         }"#;
         let path = write_temp(json);
         let lib_win = load_library_for(&path, "windows").unwrap();
-        assert_eq!(lib_win.shortcuts[0].keys, vec!["ctrl", "c"]);
+        assert_eq!(lib_win.shortcuts[0].keys, vec![vec!["ctrl", "c"]]);
         assert_eq!(lib_win.platform, "windows");
 
         let lib_mac = load_library_for(&path, "mac").unwrap();
         let _ = std::fs::remove_file(&path);
-        assert_eq!(lib_mac.shortcuts[0].keys, vec!["cmd", "c"]);
+        assert_eq!(lib_mac.shortcuts[0].keys, vec![vec!["cmd", "c"]]);
         assert_eq!(lib_mac.platform, "mac");
     }
 
@@ -223,5 +235,107 @@ mod tests {
         let _ = std::fs::remove_file(&path);
         assert_eq!(lib_mac.shortcuts.len(), 1);
         assert_eq!(lib_mac.shortcuts[0].id, "mac-only");
+    }
+
+    #[test]
+    fn test_load_grouped_keys_format() {
+        // New schema: keys.windows is a list of chord groups.
+        let json = r#"{
+            "app": "test",
+            "version": "2.0.0",
+            "shortcuts": [{
+                "id": "t-save-all",
+                "action": "Save All",
+                "keys": { "windows": [["Ctrl", "K"], ["Ctrl", "S"]], "mac": [["Cmd", "K"], ["Cmd", "S"]] },
+                "category": "files",
+                "difficulty": 2
+            }]
+        }"#;
+        let path = write_temp(json);
+        let lib = load_library_for(&path, "windows").unwrap();
+        let _ = std::fs::remove_file(&path);
+        assert_eq!(lib.shortcuts[0].keys, vec![vec!["ctrl", "k"], vec!["ctrl", "s"]]);
+        // Multi-group with no explicit pattern infers Sequence.
+        assert_eq!(lib.shortcuts[0].pattern, schema::Pattern::Sequence);
+    }
+
+    #[test]
+    fn test_explicit_pattern_overrides_inference() {
+        let json = r#"{
+            "app": "test",
+            "version": "2.0.0",
+            "shortcuts": [{
+                "id": "t-double-shift",
+                "action": "Search Everywhere",
+                "keys": { "windows": [["Shift"], ["Shift"]] },
+                "pattern": "double_tap",
+                "category": "navigation",
+                "difficulty": 2
+            }]
+        }"#;
+        let path = write_temp(json);
+        let lib = load_library_for(&path, "windows").unwrap();
+        let _ = std::fs::remove_file(&path);
+        assert_eq!(lib.shortcuts[0].pattern, schema::Pattern::DoubleTap);
+    }
+
+    #[test]
+    fn test_single_group_defaults_to_chord() {
+        let json = r#"{
+            "app": "test",
+            "version": "2.0.0",
+            "shortcuts": [{
+                "id": "t-copy",
+                "action": "Copy",
+                "keys": { "windows": [["Ctrl", "C"]] },
+                "category": "editing",
+                "difficulty": 1
+            }]
+        }"#;
+        let path = write_temp(json);
+        let lib = load_library_for(&path, "windows").unwrap();
+        let _ = std::fs::remove_file(&path);
+        assert_eq!(lib.shortcuts[0].pattern, schema::Pattern::Chord);
+    }
+
+    /// Round-trip: every shipped shortcut-data file must parse, and parsing
+    /// the same file twice must yield structurally equal libraries. This
+    /// catches loader regressions that would silently drop or mangle entries.
+    #[test]
+    fn test_all_shortcut_data_files_round_trip() {
+        let dir = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
+            .parent().unwrap()
+            .join("shortcut-data");
+        let entries = std::fs::read_dir(&dir)
+            .expect("shortcut-data directory must exist");
+        let mut count = 0;
+        for entry in entries {
+            let entry = entry.unwrap();
+            let path = entry.path();
+            if path.extension().and_then(|e| e.to_str()) != Some("json") {
+                continue;
+            }
+            for platform in ["windows", "mac"] {
+                let lib_a = load_library_for(&path, platform)
+                    .unwrap_or_else(|e| panic!("first load failed for {:?} ({platform}): {e}", path));
+                let lib_b = load_library_for(&path, platform)
+                    .unwrap_or_else(|e| panic!("second load failed for {:?} ({platform}): {e}", path));
+                assert_eq!(lib_a.app, lib_b.app, "app mismatch for {:?}", path);
+                assert_eq!(lib_a.shortcuts.len(), lib_b.shortcuts.len(),
+                    "shortcut count mismatch for {:?} ({platform})", path);
+                for (a, b) in lib_a.shortcuts.iter().zip(lib_b.shortcuts.iter()) {
+                    assert_eq!(a.id, b.id);
+                    assert_eq!(a.keys, b.keys, "keys drift in {:?} for {}", path, a.id);
+                    assert_eq!(a.pattern, b.pattern, "pattern drift in {:?} for {}", path, a.id);
+                    // Every key list must be non-empty and every group non-empty.
+                    assert!(!a.keys.is_empty(), "{} has empty keys in {:?}", a.id, path);
+                    for group in &a.keys {
+                        assert!(!group.is_empty(), "{} has empty chord group in {:?}", a.id, path);
+                    }
+                }
+            }
+            count += 1;
+        }
+        assert!(count > 0, "no shortcut-data/*.json files found");
     }
 }

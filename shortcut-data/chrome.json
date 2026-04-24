@@ -1,14 +1,18 @@
 {
   "app": "chrome",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "shortcuts": [
     {
       "id": "chrome-new-tab",
       "action": "Open New Tab",
       "action_zh": "打开新标签页",
       "keys": {
-        "windows": ["Ctrl", "T"],
-        "mac": ["Cmd", "T"]
+        "windows": [
+          ["Ctrl", "T"]
+        ],
+        "mac": [
+          ["Cmd", "T"]
+        ]
       },
       "category": "tabs",
       "difficulty": 1,
@@ -22,8 +26,12 @@
       "action": "Close Current Tab",
       "action_zh": "关闭当前标签页",
       "keys": {
-        "windows": ["Ctrl", "W"],
-        "mac": ["Cmd", "W"]
+        "windows": [
+          ["Ctrl", "W"]
+        ],
+        "mac": [
+          ["Cmd", "W"]
+        ]
       },
       "category": "tabs",
       "difficulty": 1,
@@ -37,8 +45,12 @@
       "action": "Reopen Last Closed Tab",
       "action_zh": "重新打开最近关闭的标签页",
       "keys": {
-        "windows": ["Ctrl", "Shift", "T"],
-        "mac": ["Cmd", "Shift", "T"]
+        "windows": [
+          ["Ctrl", "Shift", "T"]
+        ],
+        "mac": [
+          ["Cmd", "Shift", "T"]
+        ]
       },
       "category": "tabs",
       "difficulty": 2,
@@ -52,8 +64,12 @@
       "action": "Switch to Next Tab",
       "action_zh": "切换到下一个标签页",
       "keys": {
-        "windows": ["Ctrl", "Tab"],
-        "mac": ["Cmd", "Option", "Right"]
+        "windows": [
+          ["Ctrl", "Tab"]
+        ],
+        "mac": [
+          ["Cmd", "Option", "Right"]
+        ]
       },
       "category": "tabs",
       "difficulty": 1,
@@ -67,8 +83,12 @@
       "action": "Switch to Previous Tab",
       "action_zh": "切换到上一个标签页",
       "keys": {
-        "windows": ["Ctrl", "Shift", "Tab"],
-        "mac": ["Cmd", "Option", "Left"]
+        "windows": [
+          ["Ctrl", "Shift", "Tab"]
+        ],
+        "mac": [
+          ["Cmd", "Option", "Left"]
+        ]
       },
       "category": "tabs",
       "difficulty": 2,
@@ -82,8 +102,12 @@
       "action": "Switch to Specific Tab (1-8)",
       "action_zh": "切换到指定标签页（1-8）",
       "keys": {
-        "windows": ["Ctrl", "1"],
-        "mac": ["Cmd", "1"]
+        "windows": [
+          ["Ctrl", "1"]
+        ],
+        "mac": [
+          ["Cmd", "1"]
+        ]
       },
       "category": "tabs",
       "difficulty": 2,
@@ -97,8 +121,12 @@
       "action": "Switch to Last Tab",
       "action_zh": "切换到最后一个标签页",
       "keys": {
-        "windows": ["Ctrl", "9"],
-        "mac": ["Cmd", "9"]
+        "windows": [
+          ["Ctrl", "9"]
+        ],
+        "mac": [
+          ["Cmd", "9"]
+        ]
       },
       "category": "tabs",
       "difficulty": 2,
@@ -112,8 +140,12 @@
       "action": "Open New Window",
       "action_zh": "打开新窗口",
       "keys": {
-        "windows": ["Ctrl", "N"],
-        "mac": ["Cmd", "N"]
+        "windows": [
+          ["Ctrl", "N"]
+        ],
+        "mac": [
+          ["Cmd", "N"]
+        ]
       },
       "category": "navigation",
       "difficulty": 1,
@@ -127,8 +159,12 @@
       "action": "Open New Incognito Window",
       "action_zh": "打开新隐身窗口",
       "keys": {
-        "windows": ["Ctrl", "Shift", "N"],
-        "mac": ["Cmd", "Shift", "N"]
+        "windows": [
+          ["Ctrl", "Shift", "N"]
+        ],
+        "mac": [
+          ["Cmd", "Shift", "N"]
+        ]
       },
       "category": "navigation",
       "difficulty": 2,
@@ -142,8 +178,12 @@
       "action": "Go Back",
       "action_zh": "后退",
       "keys": {
-        "windows": ["Alt", "Left"],
-        "mac": ["Cmd", "Left"]
+        "windows": [
+          ["Alt", "Left"]
+        ],
+        "mac": [
+          ["Cmd", "Left"]
+        ]
       },
       "category": "navigation",
       "difficulty": 1,
@@ -157,8 +197,12 @@
       "action": "Go Forward",
       "action_zh": "前进",
       "keys": {
-        "windows": ["Alt", "Right"],
-        "mac": ["Cmd", "Right"]
+        "windows": [
+          ["Alt", "Right"]
+        ],
+        "mac": [
+          ["Cmd", "Right"]
+        ]
       },
       "category": "navigation",
       "difficulty": 1,
@@ -172,8 +216,12 @@
       "action": "Reload Page",
       "action_zh": "刷新页面",
       "keys": {
-        "windows": ["Ctrl", "R"],
-        "mac": ["Cmd", "R"]
+        "windows": [
+          ["Ctrl", "R"]
+        ],
+        "mac": [
+          ["Cmd", "R"]
+        ]
       },
       "category": "navigation",
       "difficulty": 1,
@@ -187,8 +235,12 @@
       "action": "Hard Reload (Skip Cache)",
       "action_zh": "强制刷新（跳过缓存）",
       "keys": {
-        "windows": ["Ctrl", "Shift", "R"],
-        "mac": ["Cmd", "Shift", "R"]
+        "windows": [
+          ["Ctrl", "Shift", "R"]
+        ],
+        "mac": [
+          ["Cmd", "Shift", "R"]
+        ]
       },
       "category": "navigation",
       "difficulty": 2,
@@ -202,8 +254,12 @@
       "action": "Stop Page Loading",
       "action_zh": "停止加载页面",
       "keys": {
-        "windows": ["Escape"],
-        "mac": ["Escape"]
+        "windows": [
+          ["Escape"]
+        ],
+        "mac": [
+          ["Escape"]
+        ]
       },
       "category": "navigation",
       "difficulty": 1,
@@ -217,8 +273,12 @@
       "action": "Go to Homepage",
       "action_zh": "返回主页",
       "keys": {
-        "windows": ["Alt", "Home"],
-        "mac": ["Cmd", "Shift", "H"]
+        "windows": [
+          ["Alt", "Home"]
+        ],
+        "mac": [
+          ["Cmd", "Shift", "H"]
+        ]
       },
       "category": "navigation",
       "difficulty": 2,
@@ -232,8 +292,12 @@
       "action": "Focus Address Bar",
       "action_zh": "聚焦地址栏",
       "keys": {
-        "windows": ["Ctrl", "L"],
-        "mac": ["Cmd", "L"]
+        "windows": [
+          ["Ctrl", "L"]
+        ],
+        "mac": [
+          ["Cmd", "L"]
+        ]
       },
       "category": "address-bar",
       "difficulty": 1,
@@ -247,7 +311,9 @@
       "action": "Search with Default Search Engine",
       "action_zh": "使用默认搜索引擎搜索",
       "keys": {
-        "windows": ["Ctrl", "K"]
+        "windows": [
+          ["Ctrl", "K"]
+        ]
       },
       "category": "address-bar",
       "difficulty": 2,
@@ -261,8 +327,12 @@
       "action": "Open URL in New Tab from Address Bar",
       "action_zh": "在新标签页中打开地址栏中的URL",
       "keys": {
-        "windows": ["Alt", "Enter"],
-        "mac": ["Cmd", "Enter"]
+        "windows": [
+          ["Alt", "Enter"]
+        ],
+        "mac": [
+          ["Cmd", "Enter"]
+        ]
       },
       "category": "address-bar",
       "difficulty": 2,
@@ -276,8 +346,12 @@
       "action": "Bookmark Current Page",
       "action_zh": "收藏当前页面",
       "keys": {
-        "windows": ["Ctrl", "D"],
-        "mac": ["Cmd", "D"]
+        "windows": [
+          ["Ctrl", "D"]
+        ],
+        "mac": [
+          ["Cmd", "D"]
+        ]
       },
       "category": "bookmarks",
       "difficulty": 1,
@@ -291,8 +365,12 @@
       "action": "Bookmark All Open Tabs",
       "action_zh": "收藏所有已打开标签页",
       "keys": {
-        "windows": ["Ctrl", "Shift", "D"],
-        "mac": ["Cmd", "Shift", "D"]
+        "windows": [
+          ["Ctrl", "Shift", "D"]
+        ],
+        "mac": [
+          ["Cmd", "Shift", "D"]
+        ]
       },
       "category": "bookmarks",
       "difficulty": 2,
@@ -306,8 +384,12 @@
       "action": "Show/Hide Bookmarks Bar",
       "action_zh": "显示/隐藏书签栏",
       "keys": {
-        "windows": ["Ctrl", "Shift", "B"],
-        "mac": ["Cmd", "Shift", "B"]
+        "windows": [
+          ["Ctrl", "Shift", "B"]
+        ],
+        "mac": [
+          ["Cmd", "Shift", "B"]
+        ]
       },
       "category": "bookmarks",
       "difficulty": 2,
@@ -321,8 +403,12 @@
       "action": "Open Bookmarks Manager",
       "action_zh": "打开书签管理器",
       "keys": {
-        "windows": ["Ctrl", "Shift", "O"],
-        "mac": ["Cmd", "Option", "B"]
+        "windows": [
+          ["Ctrl", "Shift", "O"]
+        ],
+        "mac": [
+          ["Cmd", "Option", "B"]
+        ]
       },
       "category": "bookmarks",
       "difficulty": 2,
@@ -336,8 +422,12 @@
       "action": "Find in Page",
       "action_zh": "在页面中查找",
       "keys": {
-        "windows": ["Ctrl", "F"],
-        "mac": ["Cmd", "F"]
+        "windows": [
+          ["Ctrl", "F"]
+        ],
+        "mac": [
+          ["Cmd", "F"]
+        ]
       },
       "category": "page",
       "difficulty": 1,
@@ -351,8 +441,12 @@
       "action": "Find Next Match",
       "action_zh": "查找下一个匹配项",
       "keys": {
-        "windows": ["Ctrl", "G"],
-        "mac": ["Cmd", "G"]
+        "windows": [
+          ["Ctrl", "G"]
+        ],
+        "mac": [
+          ["Cmd", "G"]
+        ]
       },
       "category": "page",
       "difficulty": 2,
@@ -366,8 +460,12 @@
       "action": "Find Previous Match",
       "action_zh": "查找上一个匹配项",
       "keys": {
-        "windows": ["Ctrl", "Shift", "G"],
-        "mac": ["Cmd", "Shift", "G"]
+        "windows": [
+          ["Ctrl", "Shift", "G"]
+        ],
+        "mac": [
+          ["Cmd", "Shift", "G"]
+        ]
       },
       "category": "page",
       "difficulty": 2,
@@ -381,8 +479,12 @@
       "action": "Print Page",
       "action_zh": "打印页面",
       "keys": {
-        "windows": ["Ctrl", "P"],
-        "mac": ["Cmd", "P"]
+        "windows": [
+          ["Ctrl", "P"]
+        ],
+        "mac": [
+          ["Cmd", "P"]
+        ]
       },
       "category": "page",
       "difficulty": 1,
@@ -396,8 +498,12 @@
       "action": "Save Page",
       "action_zh": "保存页面",
       "keys": {
-        "windows": ["Ctrl", "S"],
-        "mac": ["Cmd", "S"]
+        "windows": [
+          ["Ctrl", "S"]
+        ],
+        "mac": [
+          ["Cmd", "S"]
+        ]
       },
       "category": "page",
       "difficulty": 1,
@@ -411,8 +517,12 @@
       "action": "View Page Source",
       "action_zh": "查看页面源代码",
       "keys": {
-        "windows": ["Ctrl", "U"],
-        "mac": ["Cmd", "Option", "U"]
+        "windows": [
+          ["Ctrl", "U"]
+        ],
+        "mac": [
+          ["Cmd", "Option", "U"]
+        ]
       },
       "category": "page",
       "difficulty": 2,
@@ -426,8 +536,12 @@
       "action": "Select All Content",
       "action_zh": "全选内容",
       "keys": {
-        "windows": ["Ctrl", "A"],
-        "mac": ["Cmd", "A"]
+        "windows": [
+          ["Ctrl", "A"]
+        ],
+        "mac": [
+          ["Cmd", "A"]
+        ]
       },
       "category": "page",
       "difficulty": 1,
@@ -441,8 +555,12 @@
       "action": "Scroll to Top of Page",
       "action_zh": "滚动到页面顶部",
       "keys": {
-        "windows": ["Ctrl", "Home"],
-        "mac": ["Cmd", "Up"]
+        "windows": [
+          ["Ctrl", "Home"]
+        ],
+        "mac": [
+          ["Cmd", "Up"]
+        ]
       },
       "category": "page",
       "difficulty": 1,
@@ -456,8 +574,12 @@
       "action": "Scroll to Bottom of Page",
       "action_zh": "滚动到页面底部",
       "keys": {
-        "windows": ["Ctrl", "End"],
-        "mac": ["Cmd", "Down"]
+        "windows": [
+          ["Ctrl", "End"]
+        ],
+        "mac": [
+          ["Cmd", "Down"]
+        ]
       },
       "category": "page",
       "difficulty": 1,
@@ -471,8 +593,12 @@
       "action": "Zoom In",
       "action_zh": "放大",
       "keys": {
-        "windows": ["Ctrl", "+"],
-        "mac": ["Cmd", "+"]
+        "windows": [
+          ["Ctrl", "+"]
+        ],
+        "mac": [
+          ["Cmd", "+"]
+        ]
       },
       "category": "zoom",
       "difficulty": 1,
@@ -486,8 +612,12 @@
       "action": "Zoom Out",
       "action_zh": "缩小",
       "keys": {
-        "windows": ["Ctrl", "-"],
-        "mac": ["Cmd", "-"]
+        "windows": [
+          ["Ctrl", "-"]
+        ],
+        "mac": [
+          ["Cmd", "-"]
+        ]
       },
       "category": "zoom",
       "difficulty": 1,
@@ -501,8 +631,12 @@
       "action": "Reset Zoom to 100%",
       "action_zh": "重置缩放到100%",
       "keys": {
-        "windows": ["Ctrl", "0"],
-        "mac": ["Cmd", "0"]
+        "windows": [
+          ["Ctrl", "0"]
+        ],
+        "mac": [
+          ["Cmd", "0"]
+        ]
       },
       "category": "zoom",
       "difficulty": 1,
@@ -516,8 +650,12 @@
       "action": "Toggle Fullscreen",
       "action_zh": "切换全屏模式",
       "keys": {
-        "windows": ["F11"],
-        "mac": ["Cmd", "Ctrl", "F"]
+        "windows": [
+          ["F11"]
+        ],
+        "mac": [
+          ["Cmd", "Ctrl", "F"]
+        ]
       },
       "category": "zoom",
       "difficulty": 1,
@@ -531,8 +669,12 @@
       "action": "Open Developer Tools",
       "action_zh": "打开开发者工具",
       "keys": {
-        "windows": ["F12"],
-        "mac": ["Cmd", "Option", "I"]
+        "windows": [
+          ["F12"]
+        ],
+        "mac": [
+          ["Cmd", "Option", "I"]
+        ]
       },
       "category": "developer",
       "difficulty": 2,
@@ -546,8 +688,12 @@
       "action": "Open Developer Tools Console",
       "action_zh": "打开开发者工具控制台",
       "keys": {
-        "windows": ["Ctrl", "Shift", "J"],
-        "mac": ["Cmd", "Option", "J"]
+        "windows": [
+          ["Ctrl", "Shift", "J"]
+        ],
+        "mac": [
+          ["Cmd", "Option", "J"]
+        ]
       },
       "category": "developer",
       "difficulty": 3,
@@ -561,8 +707,12 @@
       "action": "Inspect Element",
       "action_zh": "检查元素",
       "keys": {
-        "windows": ["Ctrl", "Shift", "I"],
-        "mac": ["Cmd", "Option", "I"]
+        "windows": [
+          ["Ctrl", "Shift", "I"]
+        ],
+        "mac": [
+          ["Cmd", "Option", "I"]
+        ]
       },
       "category": "developer",
       "difficulty": 2,
@@ -576,8 +726,12 @@
       "action": "Clear Browsing Data",
       "action_zh": "清除浏览数据",
       "keys": {
-        "windows": ["Ctrl", "Shift", "Delete"],
-        "mac": ["Cmd", "Shift", "Delete"]
+        "windows": [
+          ["Ctrl", "Shift", "Delete"]
+        ],
+        "mac": [
+          ["Cmd", "Shift", "Delete"]
+        ]
       },
       "category": "navigation",
       "difficulty": 2,
@@ -591,8 +745,12 @@
       "action": "Open History",
       "action_zh": "打开历史记录",
       "keys": {
-        "windows": ["Ctrl", "H"],
-        "mac": ["Cmd", "Y"]
+        "windows": [
+          ["Ctrl", "H"]
+        ],
+        "mac": [
+          ["Cmd", "Y"]
+        ]
       },
       "category": "navigation",
       "difficulty": 1,
@@ -606,8 +764,12 @@
       "action": "Open Downloads",
       "action_zh": "打开下载内容",
       "keys": {
-        "windows": ["Ctrl", "J"],
-        "mac": ["Cmd", "Shift", "J"]
+        "windows": [
+          ["Ctrl", "J"]
+        ],
+        "mac": [
+          ["Cmd", "Shift", "J"]
+        ]
       },
       "category": "navigation",
       "difficulty": 1,
@@ -621,8 +783,12 @@
       "action": "Open Settings",
       "action_zh": "打开设置",
       "keys": {
-        "windows": ["Alt", "E"],
-        "mac": ["Cmd", "Comma"]
+        "windows": [
+          ["Alt", "E"]
+        ],
+        "mac": [
+          ["Cmd", "Comma"]
+        ]
       },
       "category": "navigation",
       "difficulty": 2,
@@ -636,7 +802,9 @@
       "action": "Open Task Manager",
       "action_zh": "打开任务管理器",
       "keys": {
-        "windows": ["Shift", "Escape"]
+        "windows": [
+          ["Shift", "Escape"]
+        ]
       },
       "category": "developer",
       "difficulty": 3,
