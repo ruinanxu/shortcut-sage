@@ -25,24 +25,24 @@ function ArchiveIcon() {
   );
 }
 
-// MVP shortcut: English unit literals (`3d ago`) interpolated into the
-// localized template. Renders as "3d ago添加" in zh — acknowledged in
-// BACKLOG B2; lift to Intl.RelativeTimeFormat in a follow-up if user
-// feedback warrants.
-function formatRelative(
-  addedAtIso: string,
-  t: (key: string, opts?: Record<string, unknown>) => string,
-): string {
-  const ms = Date.now() - new Date(addedAtIso).getTime();
-  const days = Math.max(0, Math.floor(ms / 86_400_000));
-  if (days < 1) return t("myTargets.row.added", { rel: "today" });
-  if (days < 7) return t("myTargets.row.added", { rel: `${days}d ago` });
-  if (days < 30) return t("myTargets.row.added", { rel: `${Math.floor(days / 7)}w ago` });
-  return t("myTargets.row.added", { rel: `${Math.floor(days / 30)}mo ago` });
+// Absolute date display — locale-aware via Intl.DateTimeFormat. Replaces the
+// earlier relative-time helper (which leaked English unit literals into the
+// zh template). Resolves BACKLOG B2.
+//
+// Date is rendered in the user's local timezone — a target added near a UTC
+// day boundary may display ±1 day from a server-side date. This is intentional:
+// users see "their" added day.
+function formatAddedDate(addedAtIso: string, locale: string): string {
+  const d = new Date(addedAtIso);
+  return new Intl.DateTimeFormat(locale, {
+    year: "numeric",
+    month: "short",
+    day: "numeric",
+  }).format(d);
 }
 
 export function MyTargets({ onNavigate }: MyTargetsProps) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const [targets, setTargets] = useState<ShortcutTarget[] | null>(null);
   const [shortcuts, setShortcuts] = useState<ShortcutInfo[]>([]);
   const [todayIds, setTodayIds] = useState<Set<string>>(new Set());
@@ -194,7 +194,9 @@ export function MyTargets({ onNavigate }: MyTargetsProps) {
 
               {sc ? <KeyBadge keys={sc.keys} /> : <span aria-hidden="true" />}
 
-              <span className="my-targets-added">{formatRelative(target.added_at, t)}</span>
+              <span className="my-targets-added">
+                {t("myTargets.row.added", { date: formatAddedDate(target.added_at, i18n.language) })}
+              </span>
 
               <button
                 type="button"

@@ -11,12 +11,10 @@ Tracked follow-ups that are deliberately deferred. Each entry: when it surfaced,
 - **Trigger to act:** any user / dogfood report of "page won't load but I know I have targets".
 - **Don't do early because:** widens test surface; AC-5 already covers a coherent fallback.
 
-### B2. Locale-aware relative time for `added_at`
-- **Where:** `src/pages/MyTargets.tsx` `formatRelative()` and i18n key `myTargets.row.added`.
-- **Today:** English unit literals (`3d ago`, `2w ago`) interpolated into a partly Chinese template → `"3d ago添加"` reads half-translated.
-- **Better:** `Intl.RelativeTimeFormat(i18n.language)` driving `rtf.format(-3, 'day')`; flatten the i18n key to `"added {{rel}}"` / `"添加于 {{rel}}"`.
-- **Trigger to act:** any zh user friction report; or before any localized marketing push.
-- **Don't do early because:** needs language-change re-render wiring + test cases for plural forms.
+### B2. Locale-aware relative time for `added_at` — RESOLVED 2026-04-24
+- Replaced relative-time helper with absolute `Intl.DateTimeFormat(i18n.language, { year, month: 'short', day })`.
+- Renders `2026年4月21日添加` (zh) / `added Apr 21, 2026` (en) — fully locale-coherent.
+- Decision: absolute date is more directly informative than "3d ago" for a target list users scan infrequently. If "how long ago" semantics are wanted later, add as a tooltip on the date.
 
 ### B3. NavBar 5-tab layout under narrow widths
 - **Where:** `src/components/NavBar.tsx`, `tauri.conf.json` window config.
