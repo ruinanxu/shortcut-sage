@@ -74,7 +74,7 @@
     "addTarget": "Add target",
     "added": "Added",
     "addFailed": "Failed to add, please retry",
-    "maxTargets": "Maximum 3 targets allowed",
+    "maxTargets": "Maximum {{count}} targets allowed",
     "sortLabel": "Sort:",
     "sortDifficulty": "Difficulty",
     "sortName": "Name",

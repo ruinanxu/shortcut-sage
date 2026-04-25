@@ -25,7 +25,7 @@ fn get_active_targets(
     db::targets::get_active_targets(&conn).map_err(|e| e.to_string())
 }
 
-const MAX_TARGETS: usize = 3;
+const MAX_TARGETS: usize = 20;
 
 #[tauri::command]
 fn add_target_cmd(
