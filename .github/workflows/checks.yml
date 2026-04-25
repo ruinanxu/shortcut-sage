@@ -120,3 +120,26 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - name: Tauri build (debug, no bundle)
         run: pnpm exec tauri build --debug --no-bundle
+
+  # Aggregator gate: required-status-check on the branch ruleset points here,
+  # not at build-smoke directly. This way, when paths-filter skips build-smoke
+  # (frontend-only PR or workflow-only PR), this job still resolves to success
+  # and the PR can merge. If build-smoke runs and fails, this job fails too.
+  build-smoke-result:
+    needs: [build-smoke, changes]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check build-smoke outcome
+        run: |
+          changes_result="${{ needs.changes.result }}"
+          smoke_result="${{ needs.build-smoke.result }}"
+          echo "changes: $changes_result, build-smoke: $smoke_result"
+          if [ "$changes_result" != "success" ]; then
+            echo "changes job did not succeed; cannot trust build-smoke gating"
+            exit 1
+          fi
+          case "$smoke_result" in
+            success|skipped) exit 0 ;;
+            *) echo "build-smoke failed or was cancelled"; exit 1 ;;
+          esac
