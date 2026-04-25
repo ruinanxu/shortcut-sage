@@ -2,6 +2,7 @@ import { useTranslation } from "react-i18next";
 import type { ShortcutInfo } from "../types";
 import { KeyBadge } from "./KeyBadge";
 import { pickActionLabel } from "../lib/actionLabel";
+import { MAX_ACTIVE_TARGETS } from "../lib/constants";
 
 interface Props {
   shortcut: ShortcutInfo;
@@ -57,7 +58,7 @@ export function ShortcutRow({ shortcut, index = 0, onAdd, onRemove, added, loadi
             onClick={() => onAdd(shortcut.id)}
             disabled={loading || disabled}
             style={{ opacity: (loading || disabled) ? 0.5 : 1 }}
-            title={disabled ? t("library.maxTargets") : undefined}
+            title={disabled ? t("library.maxTargets", { count: MAX_ACTIVE_TARGETS }) : undefined}
           >
             {loading ? "..." : t("library.addTarget")}
           </button>
