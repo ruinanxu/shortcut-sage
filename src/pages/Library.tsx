@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import { useLibrary } from "../hooks/useLibrary";
 import { useTargets } from "../hooks/useTargets";
 import { ShortcutRow } from "../components/ShortcutRow";
+import { MAX_ACTIVE_TARGETS } from "../lib/constants";
 import "./Library.css";
 
 type SortKey = "difficulty" | "name" | "category";
@@ -22,7 +23,7 @@ export function Library() {
     [targets]
   );
 
-  const maxReached = targets.length >= 3;
+  const maxReached = targets.length >= MAX_ACTIVE_TARGETS;
 
   const categories = useMemo(() => {
     const cats = Array.from(new Set(shortcuts.map((s) => s.category)));
