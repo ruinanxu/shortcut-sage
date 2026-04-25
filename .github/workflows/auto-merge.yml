@@ -59,8 +59,31 @@ jobs:
           fi
           echo "pr=$matches" >> "$GITHUB_OUTPUT"
 
-      - name: Squash-merge
+      # The branch ruleset requires up-to-date branches (strict status checks).
+      # If this PR is behind master, update it instead of trying to merge — the
+      # update pushes a new head SHA, which retriggers checks.yml, which retriggers
+      # this workflow. Next cycle the PR is clean and the merge step runs.
+      # `gh pr update-branch` merges base into head (the squash on final merge
+      # collapses it away, so no rebase flag needed).
+      - name: Update branch if behind master
+        id: rebase
         if: steps.find.outputs.pr != ''
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          PR: ${{ steps.find.outputs.pr }}
+        run: |
+          state=$(gh pr view "$PR" --repo "$REPO" --json mergeStateStatus --jq .mergeStateStatus)
+          echo "mergeStateStatus=$state"
+          if [ "$state" = "BEHIND" ]; then
+            gh pr update-branch "$PR" --repo "$REPO"
+            echo "rebased=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "rebased=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Squash-merge
+        if: steps.find.outputs.pr != '' && steps.rebase.outputs.rebased == 'false'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           REPO: ${{ github.repository }}
