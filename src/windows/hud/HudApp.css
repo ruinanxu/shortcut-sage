@@ -6,14 +6,20 @@
 /* HUD is a separate window/webview with its own document. It does NOT import
    styles.css and does NOT call initTheme(), so [data-theme] is never set on
    <html> here. Tokens below are always-dark on purpose — HUD floats over
-   arbitrary OS content (light desktops, dark IDEs, browsers). The Tauri
-   window itself is opaque (transparent:false) — making it transparent on
-   Windows breaks dragging and exposes unblurred desktop pixels (CSS
-   backdrop-filter only blurs elements inside the webview, not OS content
-   behind a transparent window). So the "glass" effect is achieved by
-   pitching the dark surface + soft shadow to read as a frosted overlay
-   instead of a black slab. Do not couple HUD to the main-window light/dark
-   theme system. */
+   arbitrary OS content (light desktops, dark IDEs, browsers).
+
+   Per-platform window opacity:
+   - Windows/Linux: opaque window (transparent:false). Making it transparent
+     breaks dragging and exposes unblurred desktop pixels (CSS backdrop-filter
+     only blurs elements inside the webview, not OS content behind a transparent
+     window). The "glass" effect is faked via the dark surface + soft shadow.
+   - macOS: transparent window (tauri.macos.conf.json) so the card's
+     border-radius reads correctly — without it, the borderless NSWindow exposes
+     black square corners around the rounded card. main.tsx sets
+     data-platform="macos" on <html> so the html background can be made
+     transparent only there.
+
+   Do not couple HUD to the main-window light/dark theme system. */
 :root {
   --bg: #18181b;
   --surface: #1c1c20;
@@ -52,6 +58,15 @@ html, body, #root {
   user-select: none;
   -webkit-user-select: none;
   height: 100%;
+}
+
+/* On macOS the native window is transparent (tauri.macos.conf.json) so the
+   CSS card's rounded corners aren't masked by an opaque html background.
+   Windows/Linux keep the opaque slab (see top-of-file comment). */
+html[data-platform="macos"],
+html[data-platform="macos"] body,
+html[data-platform="macos"] #root {
+  background: transparent;
 }
 
 /* ─── Card shell ──────────────────────────────────────────── */
