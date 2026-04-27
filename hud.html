@@ -1,11 +1,16 @@
 <!DOCTYPE html>
-<html lang="zh" style="background: transparent;">
+<!-- Inline background prevents a white flash before HudApp.css loads
+     on Windows/Linux (where the Tauri window is opaque). On macOS,
+     src/windows/hud/main.tsx strips this back to transparent so the
+     transparent native window can show the rounded card corners.
+     Keep the color in sync with --surface in src/windows/hud/HudApp.css. -->
+<html lang="zh" style="background: #1c1c20;">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>ShortcutSage HUD</title>
   </head>
-  <body style="background: transparent;">
+  <body style="background: #1c1c20;">
     <div id="root"></div>
     <script type="module" src="./src/windows/hud/main.tsx"></script>
   </body>
