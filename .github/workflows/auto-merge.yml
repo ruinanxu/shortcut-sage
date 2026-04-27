@@ -59,31 +59,15 @@ jobs:
           fi
           echo "pr=$matches" >> "$GITHUB_OUTPUT"
 
-      # The branch ruleset requires up-to-date branches (strict status checks).
-      # If this PR is behind master, update it instead of trying to merge — the
-      # update pushes a new head SHA, which retriggers checks.yml, which retriggers
-      # this workflow. Next cycle the PR is clean and the merge step runs.
-      # `gh pr update-branch` merges base into head (the squash on final merge
-      # collapses it away, so no rebase flag needed).
-      - name: Update branch if behind master
-        id: rebase
-        if: steps.find.outputs.pr != ''
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          REPO: ${{ github.repository }}
-          PR: ${{ steps.find.outputs.pr }}
-        run: |
-          state=$(gh pr view "$PR" --repo "$REPO" --json mergeStateStatus --jq .mergeStateStatus)
-          echo "mergeStateStatus=$state"
-          if [ "$state" = "BEHIND" ]; then
-            gh pr update-branch "$PR" --repo "$REPO"
-            echo "rebased=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "rebased=false" >> "$GITHUB_OUTPUT"
-          fi
-
+      # If the PR is BEHIND master (strict-status-checks ruleset requirement),
+      # the merge step will fail loudly. We deliberately do NOT auto-update
+      # the branch here: pushes authenticated with GITHUB_TOKEN do not trigger
+      # downstream workflows (GitHub's recursion guard), so `gh pr update-branch`
+      # leaves CI stuck on "Expected — Waiting" forever. The fix is one click
+      # on GitHub's "Update branch" button (acts as a real user push), then
+      # auto-merge takes over on the next checks success.
       - name: Squash-merge
-        if: steps.find.outputs.pr != '' && steps.rebase.outputs.rebased == 'false'
+        if: steps.find.outputs.pr != ''
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           REPO: ${{ github.repository }}
