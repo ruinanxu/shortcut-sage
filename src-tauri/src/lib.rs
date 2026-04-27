@@ -931,7 +931,9 @@ pub fn run() {
                 })
                 .build(app)?;
 
-            // Position HUD window
+            // Position HUD window, then show it. We start hidden
+            // (visible:false in tauri.conf.json) to avoid the white flash
+            // at the OS default position before this setup runs.
             if let Some(hud) = app.get_webview_window("hud") {
                 if let Ok(Some(monitor)) = hud.current_monitor() {
                     let size = monitor.size();
@@ -941,6 +943,9 @@ pub fn run() {
                     let x = (size.width as i32 / 2) + (size.width as i32 / 4) - (hud_w / 2);
                     let y = (8.0 * scale) as i32;
                     let _ = hud.set_position(tauri::PhysicalPosition::new(x, y));
+                }
+                if let Err(e) = hud.show() {
+                    eprintln!("hud show failed: {e}");
                 }
             }
 
