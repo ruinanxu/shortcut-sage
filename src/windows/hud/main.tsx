@@ -4,6 +4,13 @@ import HudApp from './HudApp';
 import '../../i18n';
 import './HudApp.css';
 
+// macOS uses a transparent native window (see tauri.macos.conf.json) so the
+// CSS card's border-radius isn't masked by an opaque html background. Other
+// platforms keep the opaque slab — see HudApp.css top comment for rationale.
+if (/Mac/i.test(navigator.platform)) {
+  document.documentElement.dataset.platform = 'macos';
+}
+
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
     <HudApp />
