@@ -1782,6 +1782,47 @@ mod tests {
         );
     }
 
+    /// Fallback recycle: after a full rotation (every active target has
+    /// appeared in today's schedule or swap_history), a further swap
+    /// recycles a previously-swapped-out shortcut, as long as it's not
+    /// currently displayed.
+    #[test]
+    fn swap_recycles_after_full_rotation() {
+        let conn = test_conn();
+        let clock = MockClock::new(d(2026, 4, 24));
+        db::targets::add_target(&conn, &clock, "a", "app", "windows").unwrap();
+        db::targets::add_target(&conn, &clock, "b", "app", "windows").unwrap();
+        db::targets::add_target(&conn, &clock, "c", "app", "windows").unwrap();
+        db::targets::add_target(&conn, &clock, "d", "app", "windows").unwrap();
+        let ids = vec!["a".into(), "b".into(), "c".into(), "d".into()];
+        db::schedule::ensure_today_slots(&conn, &clock, &ids, "sequential").unwrap();
+        // Today = [a, b, c]; "d" is the only fresh target.
+
+        // Swap slot 0: a -> d. Today = [d, b, c], swap_history.from = [a].
+        swap_today_slot(&conn, &clock, 0).unwrap();
+        let after_first = db::schedule::get_today_slots(&conn, &clock).unwrap();
+        assert_eq!(after_first[0].shortcut_id, "d");
+
+        // Swap slot 0 again. Strict-excluded = {a,b,c,d} → no candidate.
+        // Fallback: relaxed-excluded = {d,b,c} → must pick "a".
+        swap_today_slot(&conn, &clock, 0).unwrap();
+        let after_second = db::schedule::get_today_slots(&conn, &clock).unwrap();
+        assert_eq!(
+            after_second[0].shortcut_id, "a",
+            "fallback should recycle 'a'"
+        );
+
+        let today = clock.today().format("%Y-%m-%d").to_string();
+        let history_count: i64 = conn
+            .query_row(
+                "SELECT COUNT(*) FROM swap_history WHERE date = ?1",
+                rusqlite::params![today],
+                |r| r.get(0),
+            )
+            .unwrap();
+        assert_eq!(history_count, 2, "two swaps recorded in history");
+    }
+
     /// AC2 (daily_schedule branch): A shortcut that's in `daily_schedule` with
     /// `removed_at IS NOT NULL` (user-removed via `remove_today_slot_cmd`) but
     /// NOT in `swap_history` must still be excluded by `pick_swap_candidate`.
