@@ -523,9 +523,15 @@ pub(crate) fn swap_today_slot(
     let active = db::targets::get_active_targets(conn).map_err(|e| e.to_string())?;
     let active_ids: Vec<String> = active.iter().map(|t| t.shortcut_id.clone()).collect();
     let strategy = db::schedule::get_strategy(conn).map_err(|e| e.to_string())?;
-    let candidate = db::schedule::pick_swap_candidate(conn, clock, &active_ids, &strategy)
-        .map_err(|e| e.to_string())?
-        .ok_or_else(|| "no_candidates".to_string())?;
+    let candidate = db::schedule::pick_swap_candidate(
+        conn,
+        clock,
+        &active_ids,
+        &strategy,
+        Some(&from_shortcut_id),
+    )
+    .map_err(|e| e.to_string())?
+    .ok_or_else(|| "no_candidates".to_string())?;
 
     // In-place UPDATE + history INSERT inside a single transaction so they are
     // atomic (AC6). If either statement fails, the transaction rolls back and
@@ -1324,7 +1330,7 @@ mod tests {
         let ids = vec!["a".into()];
         db::schedule::ensure_today_slots(&conn, &clock, &ids, "sequential").unwrap();
         let candidate =
-            db::schedule::pick_swap_candidate(&conn, &clock, &ids, "sequential").unwrap();
+            db::schedule::pick_swap_candidate(&conn, &clock, &ids, "sequential", None).unwrap();
         assert!(candidate.is_none());
     }
 
@@ -1477,7 +1483,7 @@ mod tests {
 
         db::schedule::ensure_today_slots(&conn, &clock, &ids, "sequential").unwrap();
         let candidate =
-            db::schedule::pick_swap_candidate(&conn, &clock, &ids, "sequential").unwrap();
+            db::schedule::pick_swap_candidate(&conn, &clock, &ids, "sequential", None).unwrap();
         assert_eq!(candidate, Some("d".into()));
 
         db::schedule::record_checkin(&conn, &clock, "a").unwrap();
@@ -1559,7 +1565,7 @@ mod tests {
 
         // All 3 ids (a, b, c) are in today's history. Pool should be empty.
         let candidate =
-            db::schedule::pick_swap_candidate(&conn, &clock, &ids, "sequential").unwrap();
+            db::schedule::pick_swap_candidate(&conn, &clock, &ids, "sequential", None).unwrap();
         assert_eq!(candidate, None);
     }
 
@@ -1782,6 +1788,47 @@ mod tests {
         );
     }
 
+    /// Fallback recycle: after a full rotation (every active target has
+    /// appeared in today's schedule or swap_history), a further swap
+    /// recycles a previously-swapped-out shortcut, as long as it's not
+    /// currently displayed.
+    #[test]
+    fn swap_recycles_after_full_rotation() {
+        let conn = test_conn();
+        let clock = MockClock::new(d(2026, 4, 24));
+        db::targets::add_target(&conn, &clock, "a", "app", "windows").unwrap();
+        db::targets::add_target(&conn, &clock, "b", "app", "windows").unwrap();
+        db::targets::add_target(&conn, &clock, "c", "app", "windows").unwrap();
+        db::targets::add_target(&conn, &clock, "d", "app", "windows").unwrap();
+        let ids = vec!["a".into(), "b".into(), "c".into(), "d".into()];
+        db::schedule::ensure_today_slots(&conn, &clock, &ids, "sequential").unwrap();
+        // Today = [a, b, c]; "d" is the only fresh target.
+
+        // Swap slot 0: a -> d. Today = [d, b, c], swap_history.from = [a].
+        swap_today_slot(&conn, &clock, 0).unwrap();
+        let after_first = db::schedule::get_today_slots(&conn, &clock).unwrap();
+        assert_eq!(after_first[0].shortcut_id, "d");
+
+        // Swap slot 0 again. Strict-excluded = {a,b,c,d} → no candidate.
+        // Fallback: relaxed-excluded = {d,b,c} → must pick "a".
+        swap_today_slot(&conn, &clock, 0).unwrap();
+        let after_second = db::schedule::get_today_slots(&conn, &clock).unwrap();
+        assert_eq!(
+            after_second[0].shortcut_id, "a",
+            "fallback should recycle 'a'"
+        );
+
+        let today = clock.today().format("%Y-%m-%d").to_string();
+        let history_count: i64 = conn
+            .query_row(
+                "SELECT COUNT(*) FROM swap_history WHERE date = ?1",
+                rusqlite::params![today],
+                |r| r.get(0),
+            )
+            .unwrap();
+        assert_eq!(history_count, 2, "two swaps recorded in history");
+    }
+
     /// AC2 (daily_schedule branch): A shortcut that's in `daily_schedule` with
     /// `removed_at IS NOT NULL` (user-removed via `remove_today_slot_cmd`) but
     /// NOT in `swap_history` must still be excluded by `pick_swap_candidate`.
@@ -1814,7 +1861,7 @@ mod tests {
 
         // pick_swap_candidate must not return 'a' even though it's reachable
         // only via daily_schedule (removed_at IS NOT NULL).
-        let pick = db::schedule::pick_swap_candidate(&conn, &clock, &ids, "sequential")
+        let pick = db::schedule::pick_swap_candidate(&conn, &clock, &ids, "sequential", None)
             .unwrap()
             .expect("candidate available");
         assert_ne!(pick, "a", "user-removed 'a' must be excluded from pool");
@@ -1894,5 +1941,52 @@ mod tests {
             )
             .unwrap();
         assert_eq!(slot0_history, 0, "no history for slot 0 after undo");
+    }
+
+    /// Regression: repeatedly swapping slot 0 must not collapse into a
+    /// 2-cycle between two shortcuts. With 6 active targets and 3 today
+    /// slots seeded as [s0, s1, s2], swapping slot 0 five times should
+    /// rotate through s3, s4, s5, then recycle (via the relaxed fallback)
+    /// — yielding more than 2 distinct shortcuts at slot 0 over time.
+    #[test]
+    fn swap_slot_0_does_not_two_cycle() {
+        let conn = test_conn();
+        let clock = MockClock::new(d(2026, 4, 24));
+        for id in ["s0", "s1", "s2", "s3", "s4", "s5"] {
+            db::targets::add_target(&conn, &clock, id, "app", "windows").unwrap();
+        }
+        let ids: Vec<String> = (0..6).map(|i| format!("s{i}")).collect();
+        db::schedule::ensure_today_slots(&conn, &clock, &ids, "sequential").unwrap();
+
+        let today = clock.today().format("%Y-%m-%d").to_string();
+        let mut observed: Vec<String> = Vec::new();
+        for _ in 0..5 {
+            swap_today_slot(&conn, &clock, 0).unwrap();
+            let id: String = conn
+                .query_row(
+                    "SELECT shortcut_id FROM daily_schedule WHERE date = ?1 AND slot = 0",
+                    rusqlite::params![today],
+                    |r| r.get(0),
+                )
+                .unwrap();
+            observed.push(id);
+        }
+
+        // Forward rotation: first three swaps should walk s3, s4, s5
+        // (strict path; nothing displaced from today appears yet).
+        assert_eq!(&observed[0], "s3", "first swap advances to s3");
+        assert_eq!(&observed[1], "s4", "second swap advances to s4");
+        assert_eq!(&observed[2], "s5", "third swap advances to s5");
+
+        // After fresh pool exhausted, fallback recycles a previously-displaced
+        // shortcut. Final set must contain >2 distinct ids — the bug would
+        // produce exactly 2.
+        let unique: std::collections::HashSet<&String> = observed.iter().collect();
+        assert!(
+            unique.len() > 2,
+            "swap rotation collapsed to {} distinct ids: {:?}",
+            unique.len(),
+            observed
+        );
     }
 }

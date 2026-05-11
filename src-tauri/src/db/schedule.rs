@@ -123,19 +123,64 @@ pub fn restore_slot(conn: &Connection, clock: &dyn Clock, slot: u8) -> Result<()
     Ok(())
 }
 
-/// Pick a swap candidate from `active_ids` that has not appeared in today's
-/// schedule yet. The exclusion set is the union of:
-///   - shortcuts currently in `daily_schedule` for today (active OR
-///     user-removed), via `get_today_slots_including_user_removed`, and
-///   - shortcuts previously displaced by a swap today, via
-///     `get_today_swap_history_from_ids`.
-/// Returns None if the candidate pool is empty.
+/// Pick a swap candidate from `active_ids`.
+///
+/// Strict path: exclude anything that has appeared in today's schedule —
+/// the union of `get_today_slots_including_user_removed` (active OR
+/// user-removed rows) and `get_today_swap_history_from_ids` (shortcuts
+/// previously displaced today).
+///
+/// Fallback path: if the strict pool is exhausted (i.e. every active
+/// target has already had a turn today), retry with a relaxed exclusion
+/// set containing only the shortcuts currently visible in Today's active
+/// slots. This recycles previously-swapped-out shortcuts after a full
+/// rotation while guaranteeing the pick is never a currently-displayed
+/// shortcut.
+///
+/// Returns None only when neither path can produce a candidate (e.g. the
+/// active pool equals the currently-displayed set).
+///
+/// `anchor` is the slot-aware start hint for the sequential strategy and the
+/// tiebreaker for the weakest strategy. Callers performing a swap on a
+/// specific slot pass `Some(current_shortcut_id)` so iteration advances from
+/// THAT slot's current shortcut, preventing the 2-cycle that occurs when the
+/// global "last scheduled" anchor is fixed (e.g. always slot 2). When
+/// `anchor` is `None`, the legacy `last_scheduled_shortcut` global anchor is
+/// used — preserving existing `ensure_today_slots` behavior.
 pub fn pick_swap_candidate(
     conn: &Connection,
     clock: &dyn Clock,
     active_ids: &[String],
     strategy: &str,
+    anchor: Option<&str>,
 ) -> Result<Option<String>> {
+    let strict = build_strict_history(conn, clock)?;
+    let relaxed = build_active_today_ids(conn, clock)?;
+    let effective_anchor: Option<String> = match anchor {
+        Some(a) => Some(a.to_string()),
+        None => last_scheduled_shortcut(conn)?,
+    };
+
+    let pick = |used: &[String]| -> Result<Option<String>> {
+        match strategy {
+            "weakest" => pick_weakest(conn, active_ids, used, effective_anchor.as_deref()),
+            _ => Ok(pick_sequential(
+                active_ids,
+                used,
+                effective_anchor.as_deref(),
+            )),
+        }
+    };
+
+    if let Some(id) = pick(&strict)? {
+        return Ok(Some(id));
+    }
+    pick(&relaxed)
+}
+
+/// Union of today's `daily_schedule` rows (active + user-removed) and
+/// today's `swap_history.from_shortcut_id` — the strict exclusion set.
+fn build_strict_history(conn: &Connection, clock: &dyn Clock) -> Result<Vec<String>> {
     let mut seen: std::collections::HashSet<String> = std::collections::HashSet::new();
     for s in get_today_slots_including_user_removed(conn, clock)? {
         seen.insert(s.shortcut_id);
@@ -143,24 +188,28 @@ pub fn pick_swap_candidate(
     for id in get_today_swap_history_from_ids(conn, clock)? {
         seen.insert(id);
     }
-    let history: Vec<String> = seen.into_iter().collect();
-    match strategy {
-        "weakest" => pick_weakest(conn, active_ids, &history),
-        _ => {
-            let last_scheduled: Option<String> = conn
-                .query_row(
-                    "SELECT shortcut_id FROM daily_schedule ORDER BY date DESC, slot DESC LIMIT 1",
-                    [],
-                    |row| row.get(0),
-                )
-                .ok();
-            Ok(pick_sequential(
-                active_ids,
-                &history,
-                last_scheduled.as_deref(),
-            ))
-        }
-    }
+    Ok(seen.into_iter().collect())
+}
+
+/// Shortcut ids currently displayed in today's active slots — the relaxed
+/// exclusion set used as a fallback.
+fn build_active_today_ids(conn: &Connection, clock: &dyn Clock) -> Result<Vec<String>> {
+    Ok(get_today_slots(conn, clock)?
+        .into_iter()
+        .map(|s| s.shortcut_id)
+        .collect())
+}
+
+/// Most-recent `daily_schedule.shortcut_id` (across all dates), used as
+/// the sequential-strategy anchor.
+fn last_scheduled_shortcut(conn: &Connection) -> Result<Option<String>> {
+    Ok(conn
+        .query_row(
+            "SELECT shortcut_id FROM daily_schedule ORDER BY date DESC, slot DESC LIMIT 1",
+            [],
+            |row| row.get(0),
+        )
+        .ok())
 }
 
 fn pick_sequential(
@@ -192,6 +241,7 @@ fn pick_weakest(
     conn: &Connection,
     active_ids: &[String],
     used: &[String],
+    anchor: Option<&str>,
 ) -> Result<Option<String>> {
     if active_ids.is_empty() {
         return Ok(None);
@@ -209,12 +259,40 @@ fn pick_weakest(
             counts.insert(id, cnt);
         }
     }
-    let mut candidates: Vec<&String> = active_ids.iter().filter(|id| !used.contains(id)).collect();
-    if candidates.is_empty() {
-        return Ok(None);
+    // Determine min count among eligible (non-used) candidates.
+    let min_count = active_ids
+        .iter()
+        .filter(|id| !used.contains(id))
+        .map(|id| counts.get(id).copied().unwrap_or(0))
+        .min();
+    let min_count = match min_count {
+        Some(m) => m,
+        None => return Ok(None),
+    };
+    // Anchor-aware iteration: start at pos(anchor)+1 and walk the active list,
+    // returning the first eligible candidate matching min_count. This prevents
+    // the deterministic 2-cycle that occurs when `used` is bounded and the
+    // weakest tie always resolves to the same id. Falls back to start=0 when
+    // anchor is None or not found.
+    let start = match anchor {
+        None => 0,
+        Some(id) => active_ids
+            .iter()
+            .position(|x| x == id)
+            .map(|p| (p + 1) % active_ids.len())
+            .unwrap_or(0),
+    };
+    for offset in 0..active_ids.len() {
+        let idx = (start + offset) % active_ids.len();
+        let id = &active_ids[idx];
+        if used.contains(id) {
+            continue;
+        }
+        if counts.get(id).copied().unwrap_or(0) == min_count {
+            return Ok(Some(id.clone()));
+        }
     }
-    candidates.sort_by_key(|id| counts.get(*id).copied().unwrap_or(0));
-    Ok(Some(candidates[0].clone()))
+    Ok(None)
 }
 
 /// Ensure today has up to MAX_SLOTS rows. Returns current slots in slot order.
@@ -245,7 +323,11 @@ pub fn ensure_today_slots(
     let tx = conn.unchecked_transaction()?;
     for slot_idx in 0..target_count {
         let pick = match strategy {
-            "weakest" => pick_weakest(&tx, active_ids, &used)?,
+            // Anchor=None preserves pre-existing weakest behavior in
+            // ensure_today_slots (initial fill is not subject to the swap
+            // 2-cycle bug). Sequential continues to use the global
+            // last_scheduled anchor as before.
+            "weakest" => pick_weakest(&tx, active_ids, &used, None)?,
             _ => pick_sequential(active_ids, &used, last_scheduled.as_deref()),
         };
         if let Some(id) = pick {
@@ -1257,7 +1339,7 @@ mod tests {
             rusqlite::params![today],
         ).unwrap();
         let active = vec!["a".into(), "b".into(), "c".into()];
-        let pick = pick_swap_candidate(&c, clk(), &active, "sequential").unwrap();
+        let pick = pick_swap_candidate(&c, clk(), &active, "sequential", None).unwrap();
         assert_eq!(pick, Some("c".into()));
     }
 
@@ -1272,7 +1354,7 @@ mod tests {
             ).unwrap();
         }
         let active = vec!["a".into(), "b".into(), "c".into()];
-        let pick = pick_swap_candidate(&c, clk(), &active, "sequential").unwrap();
+        let pick = pick_swap_candidate(&c, clk(), &active, "sequential", None).unwrap();
         assert_eq!(pick, None);
     }
 
@@ -1284,7 +1366,7 @@ mod tests {
             record_checkin(&c, clk(), "a").unwrap();
         }
         let active = vec!["a".into(), "b".into(), "c".into()];
-        let pick = pick_swap_candidate(&c, clk(), &active, "weakest").unwrap();
+        let pick = pick_swap_candidate(&c, clk(), &active, "weakest", None).unwrap();
         assert!(pick.is_some());
         let id = pick.unwrap();
         assert!(
@@ -1403,7 +1485,216 @@ mod tests {
         ).unwrap();
         // active_ids = [a] — a is already in schedule, pool empty
         let active = vec!["a".into()];
-        let pick = pick_swap_candidate(&c, clk(), &active, "sequential").unwrap();
+        let pick = pick_swap_candidate(&c, clk(), &active, "sequential", None).unwrap();
         assert_eq!(pick, None);
+    }
+
+    #[test]
+    fn pick_swap_candidate_falls_back_after_full_rotation() {
+        // Setup: active pool [a,b,c,d]. Today's active slots = [b,c,d]
+        // (a was swapped out for d). swap_history.from = [a].
+        // Strict-excluded = {a,b,c,d} → strict pick = None.
+        // Relaxed-excluded = {b,c,d} → fallback picks "a".
+        let c = conn();
+        let today = today_str();
+        c.execute(
+            "INSERT INTO daily_schedule (date, slot, shortcut_id, strategy) VALUES (?1, 0, 'd', 'sequential')",
+            rusqlite::params![today],
+        ).unwrap();
+        c.execute(
+            "INSERT INTO daily_schedule (date, slot, shortcut_id, strategy) VALUES (?1, 1, 'b', 'sequential')",
+            rusqlite::params![today],
+        ).unwrap();
+        c.execute(
+            "INSERT INTO daily_schedule (date, slot, shortcut_id, strategy) VALUES (?1, 2, 'c', 'sequential')",
+            rusqlite::params![today],
+        ).unwrap();
+        c.execute(
+            "INSERT INTO swap_history (date, slot, from_shortcut_id, to_shortcut_id, swapped_at) \
+             VALUES (?1, 0, 'a', 'd', 0)",
+            rusqlite::params![today],
+        )
+        .unwrap();
+        let active = vec!["a".into(), "b".into(), "c".into(), "d".into()];
+        let pick = pick_swap_candidate(&c, clk(), &active, "sequential", None).unwrap();
+        assert_eq!(pick, Some("a".into()), "fallback should recycle 'a'");
+    }
+
+    #[test]
+    fn pick_swap_candidate_strict_path_wins_when_possible() {
+        // Setup: active pool [a,b,c,d,e]. Today active = [a,b,c].
+        // swap_history.from = [d]. Strict-excluded = {a,b,c,d} → "e".
+        // Must NOT fall back and pick "d".
+        let c = conn();
+        let today = today_str();
+        for (i, id) in ["a", "b", "c"].iter().enumerate() {
+            c.execute(
+                "INSERT INTO daily_schedule (date, slot, shortcut_id, strategy) VALUES (?1, ?2, ?3, 'sequential')",
+                rusqlite::params![today, i as i64, id],
+            ).unwrap();
+        }
+        c.execute(
+            "INSERT INTO swap_history (date, slot, from_shortcut_id, to_shortcut_id, swapped_at) \
+             VALUES (?1, 0, 'd', 'x', 0)",
+            rusqlite::params![today],
+        )
+        .unwrap();
+        let active = vec!["a".into(), "b".into(), "c".into(), "d".into(), "e".into()];
+        let pick = pick_swap_candidate(&c, clk(), &active, "sequential", None).unwrap();
+        assert_eq!(pick, Some("e".into()), "strict path should win, not 'd'");
+    }
+
+    #[test]
+    fn pick_swap_candidate_fallback_excludes_current_today_active() {
+        // Setup: active pool == today active = [a,b]. No swap history.
+        // Strict-excluded = {a,b} → None. Relaxed-excluded = {a,b} → None.
+        // Fallback must not pick a currently-displayed shortcut.
+        let c = conn();
+        let today = today_str();
+        c.execute(
+            "INSERT INTO daily_schedule (date, slot, shortcut_id, strategy) VALUES (?1, 0, 'a', 'sequential')",
+            rusqlite::params![today],
+        ).unwrap();
+        c.execute(
+            "INSERT INTO daily_schedule (date, slot, shortcut_id, strategy) VALUES (?1, 1, 'b', 'sequential')",
+            rusqlite::params![today],
+        ).unwrap();
+        let active = vec!["a".into(), "b".into()];
+        let pick = pick_swap_candidate(&c, clk(), &active, "sequential", None).unwrap();
+        assert_eq!(pick, None);
+    }
+
+    #[test]
+    fn pick_swap_candidate_weakest_falls_back() {
+        // Same shape as the sequential fallback test, but using weakest.
+        // 'a' has 1 checkin; others have many — weakest must pick 'a'.
+        let c = conn();
+        let today = today_str();
+        c.execute(
+            "INSERT INTO daily_schedule (date, slot, shortcut_id, strategy) VALUES (?1, 0, 'd', 'weakest')",
+            rusqlite::params![today],
+        ).unwrap();
+        c.execute(
+            "INSERT INTO daily_schedule (date, slot, shortcut_id, strategy) VALUES (?1, 1, 'b', 'weakest')",
+            rusqlite::params![today],
+        ).unwrap();
+        c.execute(
+            "INSERT INTO daily_schedule (date, slot, shortcut_id, strategy) VALUES (?1, 2, 'c', 'weakest')",
+            rusqlite::params![today],
+        ).unwrap();
+        c.execute(
+            "INSERT INTO swap_history (date, slot, from_shortcut_id, to_shortcut_id, swapped_at) \
+             VALUES (?1, 0, 'a', 'd', 0)",
+            rusqlite::params![today],
+        )
+        .unwrap();
+        record_checkin(&c, clk(), "a").unwrap();
+        for _ in 0..5 {
+            record_checkin(&c, clk(), "b").unwrap();
+            record_checkin(&c, clk(), "c").unwrap();
+            record_checkin(&c, clk(), "d").unwrap();
+        }
+        let active = vec!["a".into(), "b".into(), "c".into(), "d".into()];
+        let pick = pick_swap_candidate(&c, clk(), &active, "weakest", None).unwrap();
+        assert_eq!(pick, Some("a".into()), "weakest fallback should pick 'a'");
+    }
+
+    // -----------------------------------------------------------------------
+    // Anchor-aware pick_swap_candidate tests (regression coverage for the
+    // slot-0/slot-1 swap 2-cycle bug).
+    // -----------------------------------------------------------------------
+
+    #[test]
+    fn pick_swap_candidate_anchor_advances_iteration() {
+        let c = conn();
+        let today = today_str();
+        // active=[s0..s5], today active=[s0,s1,s2]
+        for (i, id) in ["s0", "s1", "s2"].iter().enumerate() {
+            c.execute(
+                "INSERT INTO daily_schedule (date, slot, shortcut_id, strategy) VALUES (?1, ?2, ?3, 'sequential')",
+                rusqlite::params![today, i as i64, id],
+            ).unwrap();
+        }
+        let active: Vec<String> = (0..6).map(|i| format!("s{i}")).collect();
+        // Anchor s0: strict excluded={s0,s1,s2}; sequential starts at pos(s0)+1=1,
+        // skips s1, s2 (excluded), returns s3.
+        let pick = pick_swap_candidate(&c, clk(), &active, "sequential", Some("s0")).unwrap();
+        assert_eq!(pick, Some("s3".into()));
+    }
+
+    #[test]
+    fn pick_swap_candidate_anchor_changes_result_per_slot() {
+        let c = conn();
+        let today = today_str();
+        for (i, id) in ["s0", "s1", "s2"].iter().enumerate() {
+            c.execute(
+                "INSERT INTO daily_schedule (date, slot, shortcut_id, strategy) VALUES (?1, ?2, ?3, 'sequential')",
+                rusqlite::params![today, i as i64, id],
+            ).unwrap();
+        }
+        let active: Vec<String> = (0..6).map(|i| format!("s{i}")).collect();
+        // Both anchors land on s3 because s1 and s2 are excluded (strict path).
+        let pick_a = pick_swap_candidate(&c, clk(), &active, "sequential", Some("s0")).unwrap();
+        let pick_b = pick_swap_candidate(&c, clk(), &active, "sequential", Some("s1")).unwrap();
+        assert_eq!(pick_a, Some("s3".into()));
+        assert_eq!(pick_b, Some("s3".into()));
+
+        // Now simulate a swap of slot 1: today active = [s0, s3, s2]
+        // (s1 was displaced to s3). swap_history records s1 as displaced.
+        c.execute(
+            "UPDATE daily_schedule SET shortcut_id = 's3' WHERE date = ?1 AND slot = 1",
+            rusqlite::params![today],
+        )
+        .unwrap();
+        c.execute(
+            "INSERT INTO swap_history (date, slot, from_shortcut_id, to_shortcut_id, swapped_at) \
+             VALUES (?1, 1, 's1', 's3', 0)",
+            rusqlite::params![today],
+        )
+        .unwrap();
+        // Strict excluded = {s0, s1, s2, s3}. Anchor s0 starts at pos 1,
+        // skips s1, s2, s3 → returns s4.
+        let pick_c = pick_swap_candidate(&c, clk(), &active, "sequential", Some("s0")).unwrap();
+        assert_eq!(pick_c, Some("s4".into()));
+    }
+
+    #[test]
+    fn pick_swap_candidate_anchor_none_uses_last_scheduled() {
+        // Mirror of pick_swap_candidate_excludes_today_history with explicit
+        // None anchor — confirms None preserves the legacy behavior.
+        let c = conn();
+        let today = today_str();
+        c.execute(
+            "INSERT INTO daily_schedule (date, slot, shortcut_id, strategy, removed_at) VALUES (?1, 0, 'a', 'sequential', NULL)",
+            rusqlite::params![today],
+        ).unwrap();
+        c.execute(
+            "INSERT INTO daily_schedule (date, slot, shortcut_id, strategy, removed_at) VALUES (?1, 1, 'b', 'sequential', unixepoch('now'))",
+            rusqlite::params![today],
+        ).unwrap();
+        let active = vec!["a".into(), "b".into(), "c".into()];
+        let pick = pick_swap_candidate(&c, clk(), &active, "sequential", None).unwrap();
+        assert_eq!(pick, Some("c".into()));
+    }
+
+    #[test]
+    fn pick_swap_candidate_weakest_uses_anchor_for_tiebreak() {
+        let c = conn();
+        let today = today_str();
+        for (i, id) in ["s0", "s1", "s2"].iter().enumerate() {
+            c.execute(
+                "INSERT INTO daily_schedule (date, slot, shortcut_id, strategy) VALUES (?1, ?2, ?3, 'weakest')",
+                rusqlite::params![today, i as i64, id],
+            ).unwrap();
+        }
+        let active: Vec<String> = (0..6).map(|i| format!("s{i}")).collect();
+        // All checkin counts are 0. Strict excluded = {s0,s1,s2}. Eligible
+        // pool with min_count=0 = {s3,s4,s5}.
+        // Anchor s0 → start at pos 1, first eligible matching min is s3.
+        let pick_a = pick_swap_candidate(&c, clk(), &active, "weakest", Some("s0")).unwrap();
+        assert_eq!(pick_a, Some("s3".into()));
+        // Anchor s2 → start at pos 3, first eligible is s3.
+        let pick_b = pick_swap_candidate(&c, clk(), &active, "weakest", Some("s2")).unwrap();
+        assert_eq!(pick_b, Some("s3".into()));
     }
 }
