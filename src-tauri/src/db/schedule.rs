@@ -92,9 +92,7 @@ pub fn get_today_swap_history_from_ids(
     clock: &dyn Clock,
 ) -> Result<Vec<String>> {
     let today = clock.today().format("%Y-%m-%d").to_string();
-    let mut stmt = conn.prepare(
-        "SELECT from_shortcut_id FROM swap_history WHERE date = ?1",
-    )?;
+    let mut stmt = conn.prepare("SELECT from_shortcut_id FROM swap_history WHERE date = ?1")?;
     let rows = stmt.query_map(rusqlite::params![today], |row| row.get::<_, String>(0))?;
     rows.collect()
 }

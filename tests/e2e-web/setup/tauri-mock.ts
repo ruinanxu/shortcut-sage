@@ -242,20 +242,31 @@ export async function injectTauriMock(
         };
       }
 
-      // Track most recent swap per slot so undo can restore.
-      // Keyed by swap-in slot index → original {slot, shortcut_id}.
-      const swapHistory = new Map<
-        number,
-        { originalSlot: number; originalShortcutId: string }
-      >();
+      // Mirrors the real `swap_history` table. Each swap appends one entry;
+      // undo pops the latest entry for that (date, slot). Used by
+      // `pickSwapCandidate` to exclude already-displaced shortcuts (matches
+      // backend `get_today_swap_history_from_ids`).
+      const mockToday = new Date().toISOString().slice(0, 10);
+      type SwapHistoryEntry = {
+        date: string;
+        slot: number;
+        from_shortcut_id: string;
+        to_shortcut_id: string;
+        swapped_at: number;
+      };
+      const swapHistory: SwapHistoryEntry[] = [];
 
-      function pickSwapCandidate(currentId: string): string | null {
-        const activeIds = new Set(
+      function pickSwapCandidate(): string | null {
+        // Exclude: any shortcut currently in active rows, plus any shortcut
+        // previously displaced by a swap today (from_shortcut_id). Matches
+        // the real `pick_swap_candidate` exclusion set.
+        const excluded = new Set<string>(
           slots.filter((s) => !s.is_archived).map((s) => s.shortcut_id)
         );
-        const candidate = shortcuts.find(
-          (s) => s.id !== currentId && !activeIds.has(s.id)
-        );
+        for (const h of swapHistory) {
+          if (h.date === mockToday) excluded.add(h.from_shortcut_id);
+        }
+        const candidate = shortcuts.find((s) => !excluded.has(s.id));
         return candidate ? candidate.id : null;
       }
 
@@ -350,22 +361,19 @@ export async function injectTauriMock(
             const target = slots.find(
               (s) => s.slot === slotIdx && !s.is_archived
             );
-            if (!target) throw `slot ${slotIdx} not found`;
-            const candidate = pickSwapCandidate(target.shortcut_id);
+            if (!target) throw "slot_not_found_or_removed";
+            const candidate = pickSwapCandidate();
             if (!candidate) throw "no_candidates";
-            // Soft-delete original, insert swap-in at MAX(slot)+1
-            const originalShortcutId = target.shortcut_id;
-            const originalSlot = target.slot;
-            target.is_archived = true;
-            const newSlotIdx = nextSlotIndex++;
-            slots.push({
-              slot: newSlotIdx,
-              shortcut_id: candidate,
-              is_archived: false,
-            });
-            swapHistory.set(newSlotIdx, {
-              originalSlot,
-              originalShortcutId,
+            // In-place mutate: row keeps its slot index, only shortcut_id
+            // changes. No archive, no new row. Matches backend UPDATE.
+            const fromShortcutId = target.shortcut_id;
+            target.shortcut_id = candidate;
+            swapHistory.push({
+              date: mockToday,
+              slot: slotIdx,
+              from_shortcut_id: fromShortcutId,
+              to_shortcut_id: candidate,
+              swapped_at: Math.floor(Date.now() / 1000),
             });
             handleEventPlugin("plugin:event|emit", {
               event: "schedule:updated",
@@ -400,19 +408,30 @@ export async function injectTauriMock(
             const originalShortcutId = args?.[
               "originalShortcutId"
             ] as string;
-            const history = swapHistory.get(slotIdx);
-            if (!history || history.originalShortcutId !== originalShortcutId) {
+            // Find most recent swap_history entry for (today, slot).
+            let histIdx = -1;
+            for (let i = swapHistory.length - 1; i >= 0; i--) {
+              if (
+                swapHistory[i].date === mockToday &&
+                swapHistory[i].slot === slotIdx
+              ) {
+                histIdx = i;
+                break;
+              }
+            }
+            if (histIdx === -1) {
               throw `no removed slot found for ${originalShortcutId}`;
             }
-            // Restore original
-            const original = slots.find(
-              (s) => s.slot === history.originalSlot && s.is_archived
+            if (swapHistory[histIdx].from_shortcut_id !== originalShortcutId) {
+              throw "undo_mismatch";
+            }
+            // In-place mutate the slot back to original; pop the history row.
+            const target = slots.find(
+              (s) => s.slot === slotIdx && !s.is_archived
             );
-            if (original) original.is_archived = false;
-            // Soft-delete the swap-in
-            const swapIn = slots.find((s) => s.slot === slotIdx);
-            if (swapIn) swapIn.is_archived = true;
-            swapHistory.delete(slotIdx);
+            if (!target) throw "slot_not_found_or_removed";
+            target.shortcut_id = swapHistory[histIdx].from_shortcut_id;
+            swapHistory.splice(histIdx, 1);
             handleEventPlugin("plugin:event|emit", {
               event: "schedule:updated",
               payload: null,

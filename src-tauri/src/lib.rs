@@ -1611,7 +1611,10 @@ mod tests {
             )
             .unwrap();
         assert_eq!(row.0, "a", "shortcut_id must be unchanged");
-        assert!(row.1.is_some(), "removed_at must still be set (no resurrection)");
+        assert!(
+            row.1.is_some(),
+            "removed_at must still be set (no resurrection)"
+        );
 
         // swap_history must have no row for this (date, slot).
         let history_count: i64 = conn
@@ -1660,7 +1663,10 @@ mod tests {
             .unwrap();
 
         let result = swap_today_slot(&conn, &clock, 0);
-        assert!(result.is_err(), "swap should fail when history table is gone");
+        assert!(
+            result.is_err(),
+            "swap should fail when history table is gone"
+        );
 
         // Restore the table so we can inspect it.
         conn.execute_batch("ALTER TABLE swap_history_hidden RENAME TO swap_history;")
@@ -1798,7 +1804,11 @@ mod tests {
         db::schedule::soft_delete_slot(&conn, &clock, 0).unwrap();
         let today = clock.today().format("%Y-%m-%d").to_string();
         let history_count: i64 = conn
-            .query_row("SELECT COUNT(*) FROM swap_history WHERE date = ?1", rusqlite::params![today], |r| r.get(0))
+            .query_row(
+                "SELECT COUNT(*) FROM swap_history WHERE date = ?1",
+                rusqlite::params![today],
+                |r| r.get(0),
+            )
             .unwrap();
         assert_eq!(history_count, 0, "precondition: swap_history empty");
 

@@ -4,7 +4,7 @@ import { injectTauriMock } from "./setup/tauri-mock";
 // Default mock has 1 active target ("Quick Open File") and 2 other shortcuts
 // in the pool, so swap will succeed.
 
-test("swap replaces shortcut and shows undo; undo restores original", async ({ page }) => {
+test("swap replaces shortcut in place and shows undo; undo restores original", async ({ page }) => {
   await injectTauriMock(page);
   await page.goto("/");
   await expect(page.locator(".slot-row")).toBeVisible();
@@ -14,27 +14,35 @@ test("swap replaces shortcut and shows undo; undo restores original", async ({ p
 
   await page.getByRole("button", { name: "Swap" }).first().click();
 
-  // After swap, the original slot is soft-archived (rendered with archived tag)
-  // and a new active row appears with the swap-in. Mock picks the next pool
-  // shortcut that isn't already active — "Open Command Palette" is first.
-  await expect(page.locator(".slot-action-name").filter({ hasText: "Open Command Palette" })).toBeVisible();
-  // Original now carries the Archived tag.
-  await expect(page.locator(".archived-tag")).toBeVisible();
+  // After swap, the slot is mutated in place: "Quick Open File" is gone from
+  // the list entirely (no row, no archived tag) and "Open Command Palette"
+  // takes its slot. Swap does NOT produce an archived-tag — that only comes
+  // from "Skip for today".
+  await expect(
+    page.locator(".slot-row").filter({ hasText: "Quick Open File" })
+  ).toHaveCount(0);
+  await expect(
+    page.locator(".slot-row").filter({ hasText: "Open Command Palette" })
+  ).toBeVisible();
+  await expect(page.locator(".archived-tag")).toHaveCount(0);
 
-  // Undo toast appears
+  // Undo toast appears, referencing the original.
   const undoToast = page.locator(".undo-toast");
   await expect(undoToast).toBeVisible();
   await expect(undoToast).toContainText("Quick Open File");
 
   await undoToast.getByRole("button", { name: "Undo" }).click();
 
-  // Undo restores original (no archived tag on the Quick Open File row) and
-  // soft-archives the swap-in. The active row visible to the user is the
-  // original; the swap-in row exists but is marked archived.
-  const originalRow = page.locator(".slot-row").filter({ hasText: "Quick Open File" });
-  const swapInRow = page.locator(".slot-row").filter({ hasText: "Open Command Palette" });
-  await expect(originalRow.locator(".archived-tag")).toHaveCount(0);
-  await expect(swapInRow.locator(".archived-tag")).toBeVisible();
+  // Undo mutates the slot back: "Quick Open File" reappears, the swap-in
+  // disappears entirely, no archived tags introduced by this flow, toast
+  // dismissed.
+  await expect(
+    page.locator(".slot-row").filter({ hasText: "Quick Open File" })
+  ).toBeVisible();
+  await expect(
+    page.locator(".slot-row").filter({ hasText: "Open Command Palette" })
+  ).toHaveCount(0);
+  await expect(page.locator(".archived-tag")).toHaveCount(0);
   await expect(page.locator(".undo-toast")).toHaveCount(0);
 });
 
