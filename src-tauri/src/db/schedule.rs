@@ -10,10 +10,15 @@ fn schedule_err(msg: impl Into<String>) -> rusqlite::Error {
 
 pub const MAX_SLOTS: u8 = 3;
 
-// CONTRACT: Slot numbers are never reused. After multiple swaps they grow
-// monotonically (10, 11, 12 …) with no upper bound. Primary key is (date, slot);
-// each INSERT uses MAX(slot)+1. The frontend orders by slot ASC and must not
-// assume slot values are contiguous or within [0, N).
+// CONTRACT: Swap updates a slot's `shortcut_id` IN PLACE — the (date, slot) row
+// identity is preserved, so visible Today order doesn't shuffle on swap. The
+// only INSERT path into `daily_schedule` is `add_today_slot_cmd`, which still
+// uses MAX(slot)+1 (plus the initial fill by `ensure_today_slots`). Slot values
+// for a given date therefore stay within `[0, MAX_SLOTS)` in normal use.
+//
+// `removed_at` is now written ONLY by `remove_today_slot_cmd` (explicit user
+// removal). Pre-swap shortcut history (for anti-repick and undo) lives in the
+// separate `swap_history` table; see `db/mod.rs` schema v4.
 #[derive(Debug, serde::Serialize, serde::Deserialize, Clone)]
 pub struct DailyScheduleSlot {
     pub date: String,
@@ -32,9 +37,11 @@ pub struct CheckinRecord {
 /// Returns today's active schedule slots in slot order.
 ///
 /// INVARIANT: `removed_at IS NULL` means the slot is active for today.
-/// `removed_at IS NOT NULL` means the slot was swapped/removed today but is
-/// retained as part of today's history (used by `pick_swap_candidate` to avoid
-/// re-suggesting a shortcut that has already appeared today).
+/// `removed_at IS NOT NULL` means the slot was explicitly user-removed today
+/// via `remove_today_slot_cmd` (swap no longer writes `removed_at`; see the
+/// contract comment at the top of this file). The row is retained so
+/// `pick_swap_candidate` won't re-suggest a shortcut the user already saw
+/// today.
 pub fn get_today_slots(conn: &Connection, clock: &dyn Clock) -> Result<Vec<DailyScheduleSlot>> {
     let today = clock.today().format("%Y-%m-%d").to_string();
     let mut stmt = conn.prepare(
@@ -52,10 +59,11 @@ pub fn get_today_slots(conn: &Connection, clock: &dyn Clock) -> Result<Vec<Daily
     rows.collect()
 }
 
-/// Returns today's schedule rows including soft-deleted ones (removed_at NOT NULL).
-/// Used to compute "shortcuts that already appeared today" for swap candidate
-/// selection.
-pub fn get_today_slots_including_removed(
+/// Returns today's schedule rows including user-removed ones (`removed_at IS
+/// NOT NULL`). `removed_at` is now written only by `remove_today_slot_cmd`
+/// (explicit user removal); swap history lives in `swap_history`. Used by
+/// `pick_swap_candidate` to compute "shortcuts that already appeared today".
+pub fn get_today_slots_including_user_removed(
     conn: &Connection,
     clock: &dyn Clock,
 ) -> Result<Vec<DailyScheduleSlot>> {
@@ -75,7 +83,24 @@ pub fn get_today_slots_including_removed(
     rows.collect()
 }
 
-/// Mark today's slot as soft-deleted by setting `removed_at` to now.
+/// Returns `from_shortcut_id` values from today's `swap_history` rows — the
+/// set of shortcuts that have been displaced by a swap today. Used together
+/// with `get_today_slots_including_user_removed` to build the anti-repick
+/// exclusion set in `pick_swap_candidate`.
+pub fn get_today_swap_history_from_ids(
+    conn: &Connection,
+    clock: &dyn Clock,
+) -> Result<Vec<String>> {
+    let today = clock.today().format("%Y-%m-%d").to_string();
+    let mut stmt = conn.prepare("SELECT from_shortcut_id FROM swap_history WHERE date = ?1")?;
+    let rows = stmt.query_map(rusqlite::params![today], |row| row.get::<_, String>(0))?;
+    rows.collect()
+}
+
+/// Mark today's slot as user-removed by setting `removed_at` to now.
+///
+/// Only `remove_today_slot_cmd` calls this. Swap no longer writes `removed_at`
+/// — see the contract comment at the top of this file.
 pub fn soft_delete_slot(conn: &Connection, clock: &dyn Clock, slot: u8) -> Result<()> {
     let today = clock.today().format("%Y-%m-%d").to_string();
     let now_ts = clock.now().timestamp();
@@ -99,18 +124,26 @@ pub fn restore_slot(conn: &Connection, clock: &dyn Clock, slot: u8) -> Result<()
 }
 
 /// Pick a swap candidate from `active_ids` that has not appeared in today's
-/// schedule (active or soft-deleted). Returns None if the candidate pool is
-/// empty.
+/// schedule yet. The exclusion set is the union of:
+///   - shortcuts currently in `daily_schedule` for today (active OR
+///     user-removed), via `get_today_slots_including_user_removed`, and
+///   - shortcuts previously displaced by a swap today, via
+///     `get_today_swap_history_from_ids`.
+/// Returns None if the candidate pool is empty.
 pub fn pick_swap_candidate(
     conn: &Connection,
     clock: &dyn Clock,
     active_ids: &[String],
     strategy: &str,
 ) -> Result<Option<String>> {
-    let history: Vec<String> = get_today_slots_including_removed(conn, clock)?
-        .into_iter()
-        .map(|s| s.shortcut_id)
-        .collect();
+    let mut seen: std::collections::HashSet<String> = std::collections::HashSet::new();
+    for s in get_today_slots_including_user_removed(conn, clock)? {
+        seen.insert(s.shortcut_id);
+    }
+    for id in get_today_swap_history_from_ids(conn, clock)? {
+        seen.insert(id);
+    }
+    let history: Vec<String> = seen.into_iter().collect();
     match strategy {
         "weakest" => pick_weakest(conn, active_ids, &history),
         _ => {
@@ -1160,7 +1193,7 @@ mod tests {
     }
 
     #[test]
-    fn get_today_slots_including_removed_returns_all() {
+    fn get_today_slots_including_user_removed_returns_all() {
         let c = conn();
         let today = today_str();
         c.execute(
@@ -1171,7 +1204,7 @@ mod tests {
             "INSERT INTO daily_schedule (date, slot, shortcut_id, strategy, removed_at) VALUES (?1, 1, 'b', 'sequential', unixepoch('now'))",
             rusqlite::params![today],
         ).unwrap();
-        let all = get_today_slots_including_removed(&c, clk()).unwrap();
+        let all = get_today_slots_including_user_removed(&c, clk()).unwrap();
         assert_eq!(all.len(), 2);
     }
 

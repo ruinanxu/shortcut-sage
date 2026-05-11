@@ -333,19 +333,12 @@ export function Today({ onNavigate }: TodayProps) {
     try {
       const s = await invoke<TodayStatus>("swap_today_slot_cmd", { slot });
       setStatus(s);
-      // The swap-in lands at MAX(slot)+1 — pick the largest slot whose
-      // shortcut_id changed relative to the previous render. Heuristic: the
-      // active row whose slot index is the largest.
-      const swapInSlot = s.slots
-        .filter((row) => !row.is_archived)
-        .reduce((max, row) => (row.slot > max ? row.slot : max), -1);
-      if (swapInSlot >= 0) {
-        setUndo({
-          swapInSlot,
-          originalShortcutId: currentShortcutId,
-          originalName: currentName,
-        });
-      }
+      // Swap is in-place: the swapped slot index is exactly what we passed in.
+      setUndo({
+        swapInSlot: slot,
+        originalShortcutId: currentShortcutId,
+        originalName: currentName,
+      });
     } catch (e: unknown) {
       const msg = String(e);
       if (msg.includes("already checked in")) return;

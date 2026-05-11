@@ -498,6 +498,63 @@ fn replace_today_slot_cmd(
 // Tauri commands — swap / remove / undo_swap / mark_celebrated
 // ---------------------------------------------------------------------------
 
+/// Core logic for `swap_today_slot_cmd`, factored out so tests can exercise
+/// the transaction path without an `AppHandle`. The wrapper command below is
+/// the only place that locks state, emits events, and builds `TodayStatus`.
+pub(crate) fn swap_today_slot(
+    conn: &Connection,
+    clock: &dyn Clock,
+    slot: u8,
+) -> Result<(), String> {
+    // Guard: slot must exist (active) and not be done (spec M3)
+    let slots = db::schedule::get_today_slots(conn, clock).map_err(|e| e.to_string())?;
+    let target_slot = slots
+        .iter()
+        .find(|s| s.slot == slot)
+        .ok_or_else(|| format!("slot {} not found", slot))?;
+    let from_shortcut_id = target_slot.shortcut_id.clone();
+    let count = db::schedule::today_checkin_count(conn, clock, &from_shortcut_id)
+        .map_err(|e| e.to_string())?;
+    if count > 0 {
+        return Err(format!("slot {} already checked in today", slot));
+    }
+
+    // Pick swap candidate
+    let active = db::targets::get_active_targets(conn).map_err(|e| e.to_string())?;
+    let active_ids: Vec<String> = active.iter().map(|t| t.shortcut_id.clone()).collect();
+    let strategy = db::schedule::get_strategy(conn).map_err(|e| e.to_string())?;
+    let candidate = db::schedule::pick_swap_candidate(conn, clock, &active_ids, &strategy)
+        .map_err(|e| e.to_string())?
+        .ok_or_else(|| "no_candidates".to_string())?;
+
+    // In-place UPDATE + history INSERT inside a single transaction so they are
+    // atomic (AC6). If either statement fails, the transaction rolls back and
+    // both tables are left untouched.
+    let today = clock.today().format("%Y-%m-%d").to_string();
+    let now_ts = clock.now().timestamp();
+    let tx = conn.unchecked_transaction().map_err(|e| e.to_string())?;
+    let rows_affected = tx
+        .execute(
+            "UPDATE daily_schedule SET shortcut_id = ?1 \
+             WHERE date = ?2 AND slot = ?3 AND removed_at IS NULL",
+            rusqlite::params![candidate, today, slot as i64],
+        )
+        .map_err(|e| e.to_string())?;
+    if rows_affected != 1 {
+        // Slot doesn't exist anymore, or was user-removed between the guard
+        // read and this UPDATE. Tx rolls back via Drop; stable error for AC7.
+        return Err("slot_not_found_or_removed".to_string());
+    }
+    tx.execute(
+        "INSERT INTO swap_history (date, slot, from_shortcut_id, to_shortcut_id, swapped_at) \
+         VALUES (?1, ?2, ?3, ?4, ?5)",
+        rusqlite::params![today, slot as i64, from_shortcut_id, candidate, now_ts],
+    )
+    .map_err(|e| e.to_string())?;
+    tx.commit().map_err(|e| e.to_string())?;
+    Ok(())
+}
+
 #[tauri::command]
 fn swap_today_slot_cmd(
     state: tauri::State<Arc<Mutex<Connection>>>,
@@ -508,42 +565,7 @@ fn swap_today_slot_cmd(
     let conn = state.lock().map_err(|e| e.to_string())?;
     let clock: &dyn Clock = clock_state.as_ref();
 
-    // Guard: slot must exist and not be done (spec M3)
-    let slots = db::schedule::get_today_slots(&conn, clock).map_err(|e| e.to_string())?;
-    let target_slot = slots
-        .iter()
-        .find(|s| s.slot == slot)
-        .ok_or_else(|| format!("slot {} not found", slot))?;
-    let count = db::schedule::today_checkin_count(&conn, clock, &target_slot.shortcut_id)
-        .map_err(|e| e.to_string())?;
-    if count > 0 {
-        return Err(format!("slot {} already checked in today", slot));
-    }
-
-    // Pick swap candidate
-    let active = db::targets::get_active_targets(&conn).map_err(|e| e.to_string())?;
-    let active_ids: Vec<String> = active.iter().map(|t| t.shortcut_id.clone()).collect();
-    let strategy = db::schedule::get_strategy(&conn).map_err(|e| e.to_string())?;
-    let candidate = db::schedule::pick_swap_candidate(&conn, clock, &active_ids, &strategy)
-        .map_err(|e| e.to_string())?
-        .ok_or_else(|| "no_candidates".to_string())?;
-
-    // Soft-delete old slot, insert new one with MAX(slot)+1
-    db::schedule::soft_delete_slot(&conn, clock, slot).map_err(|e| e.to_string())?;
-    let today = clock.today().format("%Y-%m-%d").to_string();
-    let max_slot: i64 = conn
-        .query_row(
-            "SELECT COALESCE(MAX(slot), -1) FROM daily_schedule WHERE date = ?1",
-            rusqlite::params![today],
-            |r| r.get(0),
-        )
-        .map_err(|e| e.to_string())?;
-    let new_slot = max_slot + 1;
-    conn.execute(
-        "INSERT INTO daily_schedule (date, slot, shortcut_id, strategy) VALUES (?1, ?2, ?3, ?4)",
-        rusqlite::params![today, new_slot, candidate, strategy],
-    )
-    .map_err(|e| e.to_string())?;
+    swap_today_slot(&conn, clock, slot)?;
 
     let _ = app_handle.emit("schedule:updated", ());
     build_today_status(&conn, clock)
@@ -649,6 +671,56 @@ fn add_today_slot_cmd(
     build_today_status(&conn, clock)
 }
 
+/// Core logic for `undo_swap_cmd`, factored out so tests can exercise the
+/// transaction path without an `AppHandle`. The wrapper command below is the
+/// only place that locks state, emits events, and builds `TodayStatus`.
+pub(crate) fn undo_swap(
+    conn: &Connection,
+    clock: &dyn Clock,
+    slot: u8,
+    // Used only as a sanity check against the value stored in swap_history;
+    // the actual restore source is `swap_history.from_shortcut_id`. Kept for
+    // frontend contract stability (Today.tsx still passes it).
+    original_shortcut_id: &str,
+) -> Result<(), String> {
+    let today = clock.today().format("%Y-%m-%d").to_string();
+
+    // Most recent swap on THIS (date, slot) — not global most-recent — so
+    // multi-slot interleaved undo works correctly (spec AC3).
+    let history_row: Option<(i64, String)> = conn
+        .query_row(
+            "SELECT id, from_shortcut_id FROM swap_history \
+             WHERE date = ?1 AND slot = ?2 ORDER BY id DESC LIMIT 1",
+            rusqlite::params![today, slot as i64],
+            |r| Ok((r.get::<_, i64>(0)?, r.get::<_, String>(1)?)),
+        )
+        .ok();
+    let (history_id, from_shortcut_id) =
+        history_row.ok_or_else(|| format!("no removed slot found for {}", original_shortcut_id))?;
+
+    let tx = conn.unchecked_transaction().map_err(|e| e.to_string())?;
+    if from_shortcut_id != original_shortcut_id {
+        return Err("undo_mismatch".to_string());
+    }
+    let rows_affected = tx
+        .execute(
+            "UPDATE daily_schedule SET shortcut_id = ?1 \
+             WHERE date = ?2 AND slot = ?3 AND removed_at IS NULL",
+            rusqlite::params![from_shortcut_id, today, slot as i64],
+        )
+        .map_err(|e| e.to_string())?;
+    if rows_affected != 1 {
+        return Err("slot_not_found_or_removed".to_string());
+    }
+    tx.execute(
+        "DELETE FROM swap_history WHERE id = ?1",
+        rusqlite::params![history_id],
+    )
+    .map_err(|e| e.to_string())?;
+    tx.commit().map_err(|e| e.to_string())?;
+    Ok(())
+}
+
 #[tauri::command]
 fn undo_swap_cmd(
     state: tauri::State<Arc<Mutex<Connection>>>,
@@ -659,25 +731,8 @@ fn undo_swap_cmd(
 ) -> Result<TodayStatus, String> {
     let conn = state.lock().map_err(|e| e.to_string())?;
     let clock: &dyn Clock = clock_state.as_ref();
-    let today = clock.today().format("%Y-%m-%d").to_string();
 
-    // Find the removed row for original_shortcut_id (most recent)
-    let original_slot: Option<i64> = conn
-        .query_row(
-            "SELECT slot FROM daily_schedule \
-         WHERE date = ?1 AND shortcut_id = ?2 AND removed_at IS NOT NULL \
-         ORDER BY removed_at DESC LIMIT 1",
-            rusqlite::params![today, original_shortcut_id],
-            |r| r.get(0),
-        )
-        .ok();
-    let orig_slot = original_slot
-        .ok_or_else(|| format!("no removed slot found for {}", original_shortcut_id))?;
-
-    // Restore original
-    db::schedule::restore_slot(&conn, clock, orig_slot as u8).map_err(|e| e.to_string())?;
-    // Soft-delete the swap-in row at the given slot
-    db::schedule::soft_delete_slot(&conn, clock, slot).map_err(|e| e.to_string())?;
+    undo_swap(&conn, clock, slot, &original_shortcut_id)?;
 
     let _ = app_handle.emit("schedule:updated", ());
     build_today_status(&conn, clock)
@@ -1404,7 +1459,7 @@ mod tests {
         assert_eq!(after.len(), 2);
         assert!(after.iter().any(|s| s.shortcut_id == "a"));
         // soft-deleted history row preserved
-        let all = db::schedule::get_today_slots_including_removed(&conn, &clock).unwrap();
+        let all = db::schedule::get_today_slots_including_user_removed(&conn, &clock).unwrap();
         let a_rows = all.iter().filter(|s| s.shortcut_id == "a").count();
         assert_eq!(a_rows, 2, "old soft-deleted a + new active a");
     }
@@ -1472,7 +1527,7 @@ mod tests {
         assert_eq!(active.len(), 3);
 
         // Old removed row for a should still exist
-        let all = db::schedule::get_today_slots_including_removed(&conn, &clock).unwrap();
+        let all = db::schedule::get_today_slots_including_user_removed(&conn, &clock).unwrap();
         let a_rows: Vec<_> = all.iter().filter(|s| s.shortcut_id == "a").collect();
         assert_eq!(a_rows.len(), 2, "should have original removed + new active");
     }
@@ -1506,5 +1561,338 @@ mod tests {
         let candidate =
             db::schedule::pick_swap_candidate(&conn, &clock, &ids, "sequential").unwrap();
         assert_eq!(candidate, None);
+    }
+
+    // -----------------------------------------------------------------------
+    // Phase 2 safety tests (AC6, AC7)
+    // -----------------------------------------------------------------------
+
+    /// AC7: swapping a slot that was previously user-removed must error and
+    /// leave both `daily_schedule` and `swap_history` untouched.
+    #[test]
+    fn swap_on_removed_slot_errors() {
+        let conn = test_conn();
+        let clock = MockClock::new(d(2026, 4, 24));
+        db::targets::add_target(&conn, &clock, "a", "app", "windows").unwrap();
+        db::targets::add_target(&conn, &clock, "b", "app", "windows").unwrap();
+        db::targets::add_target(&conn, &clock, "c", "app", "windows").unwrap();
+        db::targets::add_target(&conn, &clock, "d", "app", "windows").unwrap();
+        let ids = vec!["a".into(), "b".into(), "c".into(), "d".into()];
+        db::schedule::ensure_today_slots(&conn, &clock, &ids, "sequential").unwrap();
+
+        // User-removes slot 0 (writes removed_at on the row).
+        db::schedule::soft_delete_slot(&conn, &clock, 0).unwrap();
+        let today = clock.today().format("%Y-%m-%d").to_string();
+        let removed_at_before: Option<i64> = conn
+            .query_row(
+                "SELECT removed_at FROM daily_schedule WHERE date = ?1 AND slot = 0",
+                rusqlite::params![today],
+                |r| r.get(0),
+            )
+            .unwrap();
+        assert!(removed_at_before.is_some(), "precondition: slot 0 removed");
+
+        // Attempt to swap the now-removed slot — must error.
+        let err = swap_today_slot(&conn, &clock, 0).unwrap_err();
+        // Either the active-slot guard fires ("slot 0 not found") or the
+        // UPDATE finds zero rows ("slot_not_found_or_removed"). Both indicate
+        // refusal; the important invariant is that no state changed.
+        assert!(
+            err == "slot 0 not found" || err == "slot_not_found_or_removed",
+            "unexpected error: {err}"
+        );
+
+        // daily_schedule unchanged: shortcut_id still 'a', removed_at still set.
+        let row: (String, Option<i64>) = conn
+            .query_row(
+                "SELECT shortcut_id, removed_at FROM daily_schedule WHERE date = ?1 AND slot = 0",
+                rusqlite::params![today],
+                |r| Ok((r.get(0)?, r.get(1)?)),
+            )
+            .unwrap();
+        assert_eq!(row.0, "a", "shortcut_id must be unchanged");
+        assert!(
+            row.1.is_some(),
+            "removed_at must still be set (no resurrection)"
+        );
+
+        // swap_history must have no row for this (date, slot).
+        let history_count: i64 = conn
+            .query_row(
+                "SELECT COUNT(*) FROM swap_history WHERE date = ?1 AND slot = 0",
+                rusqlite::params![today],
+                |r| r.get(0),
+            )
+            .unwrap();
+        assert_eq!(history_count, 0, "no history row may be inserted");
+    }
+
+    /// AC6: if the `swap_history` INSERT fails after the `daily_schedule`
+    /// UPDATE, the surrounding transaction must roll back the UPDATE.
+    ///
+    /// Failure injection: rename `swap_history` to a different name on the
+    /// same connection before invoking the swap. The UPDATE on
+    /// `daily_schedule` succeeds; the INSERT into the (now missing)
+    /// `swap_history` table fails with "no such table"; the tx rolls back via
+    /// Drop. We then verify both tables look exactly as they did before.
+    #[test]
+    fn swap_transaction_is_atomic() {
+        let conn = test_conn();
+        let clock = MockClock::new(d(2026, 4, 24));
+        db::targets::add_target(&conn, &clock, "a", "app", "windows").unwrap();
+        db::targets::add_target(&conn, &clock, "b", "app", "windows").unwrap();
+        db::targets::add_target(&conn, &clock, "c", "app", "windows").unwrap();
+        db::targets::add_target(&conn, &clock, "d", "app", "windows").unwrap();
+        let ids = vec!["a".into(), "b".into(), "c".into(), "d".into()];
+        db::schedule::ensure_today_slots(&conn, &clock, &ids, "sequential").unwrap();
+
+        let today = clock.today().format("%Y-%m-%d").to_string();
+        let before_slot0: String = conn
+            .query_row(
+                "SELECT shortcut_id FROM daily_schedule WHERE date = ?1 AND slot = 0",
+                rusqlite::params![today],
+                |r| r.get(0),
+            )
+            .unwrap();
+
+        // Failure injection: rename swap_history away so the INSERT errors
+        // with "no such table: swap_history". The UPDATE on daily_schedule
+        // will still succeed, putting the tx in a state where rollback is
+        // observable.
+        conn.execute_batch("ALTER TABLE swap_history RENAME TO swap_history_hidden;")
+            .unwrap();
+
+        let result = swap_today_slot(&conn, &clock, 0);
+        assert!(
+            result.is_err(),
+            "swap should fail when history table is gone"
+        );
+
+        // Restore the table so we can inspect it.
+        conn.execute_batch("ALTER TABLE swap_history_hidden RENAME TO swap_history;")
+            .unwrap();
+
+        // daily_schedule.shortcut_id at slot 0 must be unchanged.
+        let after_slot0: String = conn
+            .query_row(
+                "SELECT shortcut_id FROM daily_schedule WHERE date = ?1 AND slot = 0",
+                rusqlite::params![today],
+                |r| r.get(0),
+            )
+            .unwrap();
+        assert_eq!(
+            after_slot0, before_slot0,
+            "transaction must roll back the UPDATE on history INSERT failure"
+        );
+
+        // No swap_history row may exist.
+        let history_count: i64 = conn
+            .query_row("SELECT COUNT(*) FROM swap_history", [], |r| r.get(0))
+            .unwrap();
+        assert_eq!(history_count, 0);
+    }
+
+    // -----------------------------------------------------------------------
+    // Phase 3 behavior tests (AC1, AC2, AC3)
+    // -----------------------------------------------------------------------
+
+    /// AC1: After swapping slot 0, the active Today list still has 3 rows at
+    /// slots [0, 1, 2] in the same order; only slot 0's shortcut_id changed.
+    #[test]
+    fn swap_preserves_slot_order() {
+        let conn = test_conn();
+        let clock = MockClock::new(d(2026, 4, 24));
+        db::targets::add_target(&conn, &clock, "a", "app", "windows").unwrap();
+        db::targets::add_target(&conn, &clock, "b", "app", "windows").unwrap();
+        db::targets::add_target(&conn, &clock, "c", "app", "windows").unwrap();
+        db::targets::add_target(&conn, &clock, "d", "app", "windows").unwrap();
+        let ids = vec!["a".into(), "b".into(), "c".into(), "d".into()];
+        db::schedule::ensure_today_slots(&conn, &clock, &ids, "sequential").unwrap();
+
+        // Precondition: today = [a@0, b@1, c@2].
+        let before = db::schedule::get_today_slots(&conn, &clock).unwrap();
+        assert_eq!(before.len(), 3);
+        assert_eq!(before[0].shortcut_id, "a");
+        assert_eq!(before[1].shortcut_id, "b");
+        assert_eq!(before[2].shortcut_id, "c");
+
+        swap_today_slot(&conn, &clock, 0).unwrap();
+
+        let after = db::schedule::get_today_slots(&conn, &clock).unwrap();
+        assert_eq!(after.len(), 3, "row count unchanged");
+        assert_eq!(after[0].slot, 0, "slot indices preserved");
+        assert_eq!(after[1].slot, 1);
+        assert_eq!(after[2].slot, 2);
+        assert_ne!(after[0].shortcut_id, "a", "slot 0 replaced");
+        assert_eq!(after[1].shortcut_id, "b", "slot 1 unchanged");
+        assert_eq!(after[2].shortcut_id, "c", "slot 2 unchanged");
+    }
+
+    /// AC2 (swap_history branch): After a swap displaces A, a second swap on
+    /// the same slot must not re-pick A. A is only reachable via
+    /// `get_today_swap_history_from_ids` at this point (the UPDATE removed A
+    /// from `daily_schedule` entirely), so this test specifically exercises
+    /// the swap_history side of the exclusion union.
+    #[test]
+    fn swap_does_not_repick_swapped_out() {
+        let conn = test_conn();
+        let clock = MockClock::new(d(2026, 4, 24));
+        db::targets::add_target(&conn, &clock, "a", "app", "windows").unwrap();
+        db::targets::add_target(&conn, &clock, "b", "app", "windows").unwrap();
+        db::targets::add_target(&conn, &clock, "c", "app", "windows").unwrap();
+        db::targets::add_target(&conn, &clock, "d", "app", "windows").unwrap();
+        db::targets::add_target(&conn, &clock, "e", "app", "windows").unwrap();
+        let ids = vec!["a".into(), "b".into(), "c".into(), "d".into(), "e".into()];
+        db::schedule::ensure_today_slots(&conn, &clock, &ids, "sequential").unwrap();
+
+        // First swap on slot 0: a -> (sequential picks d).
+        swap_today_slot(&conn, &clock, 0).unwrap();
+        let first = db::schedule::get_today_slots(&conn, &clock).unwrap();
+        let after_first_slot0 = first[0].shortcut_id.clone();
+        assert_ne!(after_first_slot0, "a", "first swap replaces a");
+
+        // Sanity: 'a' is gone from daily_schedule (UPDATE, not soft-delete) —
+        // confirms the next exclusion only works via swap_history.
+        let today = clock.today().format("%Y-%m-%d").to_string();
+        let a_in_schedule: i64 = conn
+            .query_row(
+                "SELECT COUNT(*) FROM daily_schedule WHERE date = ?1 AND shortcut_id = 'a'",
+                rusqlite::params![today],
+                |r| r.get(0),
+            )
+            .unwrap();
+        assert_eq!(a_in_schedule, 0, "a no longer in daily_schedule after swap");
+        let a_in_history: i64 = conn
+            .query_row(
+                "SELECT COUNT(*) FROM swap_history WHERE date = ?1 AND from_shortcut_id = 'a'",
+                rusqlite::params![today],
+                |r| r.get(0),
+            )
+            .unwrap();
+        assert_eq!(a_in_history, 1, "a is in swap_history");
+
+        // Second swap on slot 0: must not pick 'a' back.
+        swap_today_slot(&conn, &clock, 0).unwrap();
+        let second = db::schedule::get_today_slots(&conn, &clock).unwrap();
+        let after_second_slot0 = second[0].shortcut_id.clone();
+        assert_ne!(after_second_slot0, "a", "second swap must not re-pick a");
+        assert_ne!(
+            after_second_slot0, after_first_slot0,
+            "second swap also displaces the first replacement"
+        );
+    }
+
+    /// AC2 (daily_schedule branch): A shortcut that's in `daily_schedule` with
+    /// `removed_at IS NOT NULL` (user-removed via `remove_today_slot_cmd`) but
+    /// NOT in `swap_history` must still be excluded by `pick_swap_candidate`.
+    /// This exercises the `get_today_slots_including_user_removed` side of the
+    /// exclusion union.
+    #[test]
+    fn swap_does_not_repick_user_removed() {
+        let conn = test_conn();
+        let clock = MockClock::new(d(2026, 4, 24));
+        db::targets::add_target(&conn, &clock, "a", "app", "windows").unwrap();
+        db::targets::add_target(&conn, &clock, "b", "app", "windows").unwrap();
+        db::targets::add_target(&conn, &clock, "c", "app", "windows").unwrap();
+        db::targets::add_target(&conn, &clock, "d", "app", "windows").unwrap();
+        db::targets::add_target(&conn, &clock, "e", "app", "windows").unwrap();
+        let ids = vec!["a".into(), "b".into(), "c".into(), "d".into(), "e".into()];
+        db::schedule::ensure_today_slots(&conn, &clock, &ids, "sequential").unwrap();
+
+        // User-remove slot 0 ('a'): row stays with removed_at set; nothing in
+        // swap_history.
+        db::schedule::soft_delete_slot(&conn, &clock, 0).unwrap();
+        let today = clock.today().format("%Y-%m-%d").to_string();
+        let history_count: i64 = conn
+            .query_row(
+                "SELECT COUNT(*) FROM swap_history WHERE date = ?1",
+                rusqlite::params![today],
+                |r| r.get(0),
+            )
+            .unwrap();
+        assert_eq!(history_count, 0, "precondition: swap_history empty");
+
+        // pick_swap_candidate must not return 'a' even though it's reachable
+        // only via daily_schedule (removed_at IS NOT NULL).
+        let pick = db::schedule::pick_swap_candidate(&conn, &clock, &ids, "sequential")
+            .unwrap()
+            .expect("candidate available");
+        assert_ne!(pick, "a", "user-removed 'a' must be excluded from pool");
+        // Also confirm 'b' and 'c' (still in daily_schedule) excluded.
+        assert_ne!(pick, "b");
+        assert_ne!(pick, "c");
+    }
+
+    /// AC3: Two sequential swaps on different slots; undoing the first must
+    /// restore that slot's original shortcut at its original index without
+    /// disturbing the second swap.
+    #[test]
+    fn undo_restores_original_at_same_slot_multi_swap() {
+        let conn = test_conn();
+        let clock = MockClock::new(d(2026, 4, 24));
+        db::targets::add_target(&conn, &clock, "a", "app", "windows").unwrap();
+        db::targets::add_target(&conn, &clock, "b", "app", "windows").unwrap();
+        db::targets::add_target(&conn, &clock, "c", "app", "windows").unwrap();
+        db::targets::add_target(&conn, &clock, "d", "app", "windows").unwrap();
+        db::targets::add_target(&conn, &clock, "e", "app", "windows").unwrap();
+        let ids = vec!["a".into(), "b".into(), "c".into(), "d".into(), "e".into()];
+        db::schedule::ensure_today_slots(&conn, &clock, &ids, "sequential").unwrap();
+
+        // Swap slot 0 (a -> X) and slot 1 (b -> Y). Strategy is sequential, so
+        // we capture the actual replacements rather than hardcoding.
+        swap_today_slot(&conn, &clock, 0).unwrap();
+        let after_swap_0 = db::schedule::get_today_slots(&conn, &clock).unwrap();
+        let x = after_swap_0[0].shortcut_id.clone();
+        assert_ne!(x, "a");
+
+        swap_today_slot(&conn, &clock, 1).unwrap();
+        let after_swap_1 = db::schedule::get_today_slots(&conn, &clock).unwrap();
+        let y = after_swap_1[1].shortcut_id.clone();
+        assert_ne!(y, "b");
+
+        // Undo slot 0: restore 'a' at slot 0, leave slot 1's swap intact.
+        undo_swap(&conn, &clock, 0, "a").unwrap();
+
+        let after_undo = db::schedule::get_today_slots(&conn, &clock).unwrap();
+        assert_eq!(after_undo.len(), 3);
+        assert_eq!(after_undo[0].slot, 0);
+        assert_eq!(after_undo[0].shortcut_id, "a", "slot 0 restored to a");
+        assert_eq!(after_undo[1].slot, 1);
+        assert_eq!(after_undo[1].shortcut_id, y, "slot 1 keeps its swap");
+        assert_eq!(after_undo[2].slot, 2);
+        assert_eq!(after_undo[2].shortcut_id, "c", "slot 2 untouched");
+
+        // No duplicate rows for any of (a, b, c, x, y) across daily_schedule
+        // for today (active + removed).
+        let today = clock.today().format("%Y-%m-%d").to_string();
+        for id in ["a", "b", "c", x.as_str(), y.as_str()] {
+            let cnt: i64 = conn
+                .query_row(
+                    "SELECT COUNT(*) FROM daily_schedule WHERE date = ?1 AND shortcut_id = ?2",
+                    rusqlite::params![today, id],
+                    |r| r.get(0),
+                )
+                .unwrap();
+            assert!(cnt <= 1, "duplicate row for {id}: {cnt}");
+        }
+
+        // swap_history: exactly one row remaining (the b -> y at slot 1), and
+        // zero rows for slot 0.
+        let history_total: i64 = conn
+            .query_row(
+                "SELECT COUNT(*) FROM swap_history WHERE date = ?1",
+                rusqlite::params![today],
+                |r| r.get(0),
+            )
+            .unwrap();
+        assert_eq!(history_total, 1, "one remaining swap_history row");
+        let slot0_history: i64 = conn
+            .query_row(
+                "SELECT COUNT(*) FROM swap_history WHERE date = ?1 AND slot = 0",
+                rusqlite::params![today],
+                |r| r.get(0),
+            )
+            .unwrap();
+        assert_eq!(slot0_history, 0, "no history for slot 0 after undo");
     }
 }
