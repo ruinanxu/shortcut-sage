@@ -15,6 +15,7 @@ interface TodayProps {
 }
 
 const UNDO_TIMEOUT_MS = 10_000;
+const MAX_SLOTS = 3;
 
 /* ── SVG icons ── */
 
@@ -378,7 +379,6 @@ export function Today({ onNavigate }: TodayProps) {
       console.warn("[today] undo failed:", e);
     }
   };
-
   // "Skip for today" = remove the slot only, keep target. Done slots hide this button.
   const handleSkipForToday = async (slot: number) => {
     if (busy.has(slot)) return;
@@ -441,6 +441,8 @@ export function Today({ onNavigate }: TodayProps) {
   const totalCount = status.slots.length;
   const progressPct = totalCount > 0 ? (doneCount / totalCount) * 100 : 0;
   const isComplete = status.is_complete;
+  const activeSlotCount = status.slots.filter((s) => !s.is_archived).length;
+  const showAddSlotRow = activeSlotCount > 0 && activeSlotCount < MAX_SLOTS;
 
   const showCelebration =
     !celebrationDismissed && status.should_celebrate !== "None";
@@ -567,6 +569,15 @@ export function Today({ onNavigate }: TodayProps) {
             </div>
           );
         })}
+        {showAddSlotRow && (
+          <button
+            type="button"
+            className="add-slot-row"
+            onClick={() => onNavigate("myTargets")}
+          >
+            <span className="add-slot-row-label">{t("today.addSlot")}</span>
+          </button>
+        )}
       </div>
 
       {/* ── Footer ── */}

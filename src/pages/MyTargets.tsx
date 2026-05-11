@@ -27,6 +27,16 @@ function ArchiveIcon() {
   );
 }
 
+function AddToTodayIcon() {
+  return (
+    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+      <path d="M7 2v10M2 7h10" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+const MAX_TODAY_SLOTS = 3;
+
 // Absolute date display — locale-aware via Intl.DateTimeFormat. Replaces the
 // earlier relative-time helper (which leaked English unit literals into the
 // zh template). Resolves BACKLOG B2.
@@ -118,6 +128,15 @@ export function MyTargets({ onNavigate }: MyTargetsProps) {
     }
   }, []);
 
+  const handleAddToToday = useCallback(async (shortcutId: string) => {
+    try {
+      await invoke("add_today_slot_cmd", { shortcutId });
+      // Backend emits schedule:updated → reloadTodayIds fires.
+    } catch (e) {
+      console.error("[my-targets] add_today_slot_cmd failed:", e);
+    }
+  }, []);
+
   if (loading && targets === null) {
     return <div className="page my-targets-page dim">{t("common.loading")}</div>;
   }
@@ -136,6 +155,7 @@ export function MyTargets({ onNavigate }: MyTargetsProps) {
 
   const list = targets ?? [];
   const shortcutMap = new Map<string, ShortcutInfo>(shortcuts.map((s) => [s.id, s]));
+  const todayHasRoom = todayIds.size < MAX_TODAY_SLOTS;
 
   if (list.length === 0) {
     return (
@@ -200,15 +220,31 @@ export function MyTargets({ onNavigate }: MyTargetsProps) {
                 {t("myTargets.row.added", { date: formatAddedDate(target.added_at, i18n.language) })}
               </span>
 
-              <button
-                type="button"
-                className="my-targets-archive-btn"
-                onClick={() => handleArchive(target.id)}
-                aria-label={t("myTargets.row.archive")}
-                title={t("myTargets.row.archive")}
-              >
-                <ArchiveIcon />
-              </button>
+              <div className="my-targets-actions">
+                {!inToday && todayHasRoom ? (
+                  <button
+                    type="button"
+                    className="my-targets-add-today-btn"
+                    onClick={() => handleAddToToday(target.shortcut_id)}
+                    aria-label={t("myTargets.row.addToToday")}
+                    title={t("myTargets.row.addToToday")}
+                  >
+                    <AddToTodayIcon />
+                  </button>
+                ) : (
+                  <span className="my-targets-add-today-spacer" aria-hidden="true" />
+                )}
+
+                <button
+                  type="button"
+                  className="my-targets-archive-btn"
+                  onClick={() => handleArchive(target.id)}
+                  aria-label={t("myTargets.row.archive")}
+                  title={t("myTargets.row.archive")}
+                >
+                  <ArchiveIcon />
+                </button>
+              </div>
             </div>
           );
         })}
