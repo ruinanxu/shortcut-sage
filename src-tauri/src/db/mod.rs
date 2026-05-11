@@ -118,6 +118,8 @@ pub fn migrate(conn: &Connection) -> Result<()> {
             BEGIN;
 
             ALTER TABLE daily_schedule ADD COLUMN removed_at INTEGER NULL;
+            -- removed_at is written ONLY by remove_today_slot_cmd (explicit
+            -- user removal). Swap history lives in swap_history (added in v4).
 
             ALTER TABLE shortcut_targets ADD COLUMN updated_at TEXT NOT NULL DEFAULT '';
             UPDATE shortcut_targets SET updated_at = datetime('now') WHERE updated_at = '';
