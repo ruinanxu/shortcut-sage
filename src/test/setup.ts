@@ -19,6 +19,7 @@ const defaultResponses: Record<string, unknown> = {
   record_checkin_cmd: { slots: [], streak: 1, is_complete: false, should_celebrate: 'None' },
   replace_today_slot_cmd: { slots: [], streak: 0, is_complete: false, should_celebrate: 'None' },
   swap_today_slot_cmd: { slots: [], streak: 0, is_complete: false, should_celebrate: 'None' },
+  add_today_slot_cmd: { slots: [], streak: 0, is_complete: false, should_celebrate: 'None' },
   remove_today_slot_cmd: { slots: [], streak: 0, is_complete: false, should_celebrate: 'None' },
   mark_celebrated_cmd: null,
   undo_swap_cmd: { slots: [], streak: 0, is_complete: false, should_celebrate: 'None' },

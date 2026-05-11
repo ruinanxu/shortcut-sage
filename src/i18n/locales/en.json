@@ -44,7 +44,8 @@
     "todayProgress": "Today's progress",
     "emptyTodayTitle": "Nothing left for today",
     "emptyTodayDesc": "All targets removed today. Add more from Library or come back tomorrow.",
-    "emptyTodayAction": "Open Library →"
+    "emptyTodayAction": "Open Library →",
+    "addSlot": "+ Add a target"
   },
   "myTargets": {
     "title": "My Targets",
@@ -53,7 +54,8 @@
     "row": {
       "inToday": "In today's schedule",
       "added": "added {{date}}",
-      "archive": "Archive"
+      "archive": "Archive",
+      "addToToday": "Add to today"
     },
     "empty": {
       "headline": "No active targets yet.",

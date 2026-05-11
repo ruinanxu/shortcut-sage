@@ -374,6 +374,27 @@ export async function injectTauriMock(
             return buildTodayStatus();
           }
 
+          case "add_today_slot_cmd": {
+            const shortcutId = args?.["shortcutId"] as string;
+            if (!mutableTargets.some((t) => t.shortcut_id === shortcutId))
+              throw "not_active_target";
+            const activeSlots = slots.filter((s) => !s.is_archived);
+            if (activeSlots.length >= 3) throw "slots_full";
+            if (activeSlots.some((s) => s.shortcut_id === shortcutId))
+              throw "already_in_today";
+            const newSlotIdx = nextSlotIndex++;
+            slots.push({
+              slot: newSlotIdx,
+              shortcut_id: shortcutId,
+              is_archived: false,
+            });
+            handleEventPlugin("plugin:event|emit", {
+              event: "schedule:updated",
+              payload: null,
+            });
+            return buildTodayStatus();
+          }
+
           case "undo_swap_cmd": {
             const slotIdx = args?.["slot"] as number;
             const originalShortcutId = args?.[

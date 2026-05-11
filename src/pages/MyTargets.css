@@ -75,7 +75,9 @@
 }
 
 .my-targets-row:hover .my-targets-archive-btn,
-.my-targets-row:focus-within .my-targets-archive-btn {
+.my-targets-row:focus-within .my-targets-archive-btn,
+.my-targets-row:hover .my-targets-add-today-btn,
+.my-targets-row:focus-within .my-targets-add-today-btn {
   opacity: 1;
 }
 
@@ -143,9 +145,50 @@
   transform: scale(0.94);
 }
 
+.my-targets-add-today-btn {
+  background: none;
+  border: 1px solid transparent;
+  color: var(--text-dim);
+  cursor: pointer;
+  padding: 6px;
+  border-radius: 6px;
+  opacity: 0;
+  transition: opacity 120ms ease, color 120ms ease, background 120ms ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.my-targets-add-today-btn:hover {
+  color: var(--accent);
+  background: var(--accent-soft-bg, var(--hover-overlay));
+}
+
+.my-targets-add-today-btn:focus-visible {
+  opacity: 1;
+  outline: 1px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.my-targets-add-today-btn:active {
+  transform: scale(0.94);
+}
+
+.my-targets-add-today-spacer {
+  width: 26px;
+  height: 26px;
+}
+
+.my-targets-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .my-targets-row,
   .my-targets-archive-btn,
+  .my-targets-add-today-btn,
   .my-targets-add-link {
     transition: none;
   }

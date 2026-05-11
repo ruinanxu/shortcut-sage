@@ -589,6 +589,66 @@ fn mark_celebrated_cmd(
     Ok(())
 }
 
+/// Core logic for `add_today_slot_cmd`, factored out so tests can exercise
+/// the same code path without an `AppHandle`. The wrapper command below is
+/// the only place that locks state, emits events, and builds `TodayStatus`.
+pub(crate) fn add_today_slot(
+    conn: &Connection,
+    clock: &dyn Clock,
+    shortcut_id: &str,
+) -> Result<(), String> {
+    let active = db::targets::get_active_targets(conn).map_err(|e| e.to_string())?;
+    if !active.iter().any(|t| t.shortcut_id == shortcut_id) {
+        return Err("not_active_target".to_string());
+    }
+
+    // Invariant: (date, shortcut_id) uniqueness for active slots is enforced at the
+    // application layer (this check) plus the global Mutex<Connection> serializing
+    // commands. There is no DB-level UNIQUE constraint on (date, shortcut_id WHERE
+    // removed_at IS NULL); see specs/add-today-slot.md.
+    let slots = db::schedule::get_today_slots(conn, clock).map_err(|e| e.to_string())?;
+    if slots.len() >= db::schedule::MAX_SLOTS as usize {
+        return Err("slots_full".to_string());
+    }
+    if slots.iter().any(|s| s.shortcut_id == shortcut_id) {
+        return Err("already_in_today".to_string());
+    }
+
+    let today = clock.today().format("%Y-%m-%d").to_string();
+    let strategy = db::schedule::get_strategy(conn).map_err(|e| e.to_string())?;
+    let max_slot: i64 = conn
+        .query_row(
+            "SELECT COALESCE(MAX(slot), -1) FROM daily_schedule WHERE date = ?1",
+            rusqlite::params![today],
+            |r| r.get(0),
+        )
+        .map_err(|e| e.to_string())?;
+    let new_slot = max_slot + 1;
+    conn.execute(
+        "INSERT INTO daily_schedule (date, slot, shortcut_id, strategy) VALUES (?1, ?2, ?3, ?4)",
+        rusqlite::params![today, new_slot, shortcut_id, strategy],
+    )
+    .map_err(|e| e.to_string())?;
+
+    Ok(())
+}
+
+#[tauri::command]
+fn add_today_slot_cmd(
+    state: tauri::State<Arc<Mutex<Connection>>>,
+    clock_state: tauri::State<Arc<dyn Clock>>,
+    app_handle: tauri::AppHandle,
+    shortcut_id: String,
+) -> Result<TodayStatus, String> {
+    let conn = state.lock().map_err(|e| e.to_string())?;
+    let clock: &dyn Clock = clock_state.as_ref();
+
+    add_today_slot(&conn, clock, &shortcut_id)?;
+
+    let _ = app_handle.emit("schedule:updated", ());
+    build_today_status(&conn, clock)
+}
+
 #[tauri::command]
 fn undo_swap_cmd(
     state: tauri::State<Arc<Mutex<Connection>>>,
@@ -1016,6 +1076,7 @@ pub fn run() {
             record_checkin_cmd,
             replace_today_slot_cmd,
             swap_today_slot_cmd,
+            add_today_slot_cmd,
             remove_today_slot_cmd,
             mark_celebrated_cmd,
             undo_swap_cmd,
@@ -1263,6 +1324,89 @@ mod tests {
         let after_ids: Vec<&str> = after_undo.iter().map(|s| s.shortcut_id.as_str()).collect();
         assert!(after_ids.contains(&"a"), "a should be restored");
         assert!(!after_ids.contains(&"d"), "d should be removed");
+    }
+
+    // -----------------------------------------------------------------------
+    // add_today_slot semantics (calls the extracted core fn that
+    // add_today_slot_cmd wraps — so a regression in either is caught here).
+    // -----------------------------------------------------------------------
+
+    #[test]
+    fn add_today_slot_inserts_with_max_slot_plus_1() {
+        let conn = test_conn();
+        let clock = MockClock::new(d(2026, 4, 24));
+        db::targets::add_target(&conn, &clock, "a", "app", "windows").unwrap();
+        db::targets::add_target(&conn, &clock, "b", "app", "windows").unwrap();
+        db::targets::add_target(&conn, &clock, "c", "app", "windows").unwrap();
+        let ids = vec!["a".into(), "b".into()];
+        db::schedule::ensure_today_slots(&conn, &clock, &ids, "sequential").unwrap();
+        // current slots: 0=a, 1=b
+        add_today_slot(&conn, &clock, "c").unwrap();
+        let slots = db::schedule::get_today_slots(&conn, &clock).unwrap();
+        assert_eq!(slots.len(), 3);
+        let last = slots.last().unwrap();
+        assert_eq!(last.shortcut_id, "c");
+        assert_eq!(last.slot, 2);
+    }
+
+    #[test]
+    fn add_today_slot_rejects_when_full() {
+        let conn = test_conn();
+        let clock = MockClock::new(d(2026, 4, 24));
+        db::targets::add_target(&conn, &clock, "a", "app", "windows").unwrap();
+        db::targets::add_target(&conn, &clock, "b", "app", "windows").unwrap();
+        db::targets::add_target(&conn, &clock, "c", "app", "windows").unwrap();
+        db::targets::add_target(&conn, &clock, "d", "app", "windows").unwrap();
+        let ids = vec!["a".into(), "b".into(), "c".into()];
+        db::schedule::ensure_today_slots(&conn, &clock, &ids, "sequential").unwrap();
+        let err = add_today_slot(&conn, &clock, "d").unwrap_err();
+        assert_eq!(err, "slots_full");
+    }
+
+    #[test]
+    fn add_today_slot_rejects_when_already_active() {
+        let conn = test_conn();
+        let clock = MockClock::new(d(2026, 4, 24));
+        db::targets::add_target(&conn, &clock, "a", "app", "windows").unwrap();
+        db::targets::add_target(&conn, &clock, "b", "app", "windows").unwrap();
+        let ids = vec!["a".into(), "b".into()];
+        db::schedule::ensure_today_slots(&conn, &clock, &ids, "sequential").unwrap();
+        let err = add_today_slot(&conn, &clock, "a").unwrap_err();
+        assert_eq!(err, "already_in_today");
+    }
+
+    #[test]
+    fn add_today_slot_rejects_when_not_active_target() {
+        let conn = test_conn();
+        let clock = MockClock::new(d(2026, 4, 24));
+        db::targets::add_target(&conn, &clock, "a", "app", "windows").unwrap();
+        let ids = vec!["a".into()];
+        db::schedule::ensure_today_slots(&conn, &clock, &ids, "sequential").unwrap();
+        let err = add_today_slot(&conn, &clock, "ghost").unwrap_err();
+        assert_eq!(err, "not_active_target");
+    }
+
+    #[test]
+    fn add_today_slot_allows_re_adding_skipped_today() {
+        let conn = test_conn();
+        let clock = MockClock::new(d(2026, 4, 24));
+        db::targets::add_target(&conn, &clock, "a", "app", "windows").unwrap();
+        db::targets::add_target(&conn, &clock, "b", "app", "windows").unwrap();
+        let ids = vec!["a".into(), "b".into()];
+        db::schedule::ensure_today_slots(&conn, &clock, &ids, "sequential").unwrap();
+        // skip a → soft-deleted
+        db::schedule::soft_delete_slot(&conn, &clock, 0).unwrap();
+        let slots = db::schedule::get_today_slots(&conn, &clock).unwrap();
+        assert_eq!(slots.len(), 1, "after skip there should be 1 active slot");
+        // add a back
+        add_today_slot(&conn, &clock, "a").unwrap();
+        let after = db::schedule::get_today_slots(&conn, &clock).unwrap();
+        assert_eq!(after.len(), 2);
+        assert!(after.iter().any(|s| s.shortcut_id == "a"));
+        // soft-deleted history row preserved
+        let all = db::schedule::get_today_slots_including_removed(&conn, &clock).unwrap();
+        let a_rows = all.iter().filter(|s| s.shortcut_id == "a").count();
+        assert_eq!(a_rows, 2, "old soft-deleted a + new active a");
     }
 
     #[test]
