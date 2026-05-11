@@ -28,7 +28,7 @@ pub fn open() -> Result<Connection> {
     Ok(conn)
 }
 
-const SCHEMA_VERSION: i64 = 3;
+const SCHEMA_VERSION: i64 = 4;
 
 pub fn migrate(conn: &Connection) -> Result<()> {
     let version: i64 = conn
@@ -127,6 +127,29 @@ pub fn migrate(conn: &Connection) -> Result<()> {
         )?;
     }
 
+    if version < 4 {
+        conn.execute_batch(
+            "
+            BEGIN;
+
+            CREATE TABLE IF NOT EXISTS swap_history (
+                id               INTEGER PRIMARY KEY AUTOINCREMENT,
+                date             TEXT    NOT NULL,
+                slot             INTEGER NOT NULL,
+                from_shortcut_id TEXT    NOT NULL,
+                to_shortcut_id   TEXT    NOT NULL,
+                swapped_at       INTEGER NOT NULL
+            );
+
+            CREATE INDEX IF NOT EXISTS idx_swap_history_date ON swap_history(date);
+            CREATE INDEX IF NOT EXISTS idx_swap_history_date_from
+                ON swap_history(date, from_shortcut_id);
+
+            COMMIT;
+        ",
+        )?;
+    }
+
     conn.pragma_update(None, "user_version", SCHEMA_VERSION)?;
     Ok(())
 }
@@ -179,12 +202,12 @@ mod tests {
     }
 
     #[test]
-    fn test_user_version_is_3_after_migrate() {
+    fn test_user_version_is_4_after_migrate() {
         let conn = test_conn();
         let v: i64 = conn
             .query_row("PRAGMA user_version", [], |r| r.get(0))
             .unwrap();
-        assert_eq!(v, 3);
+        assert_eq!(v, 4);
     }
 
     #[test]
@@ -325,7 +348,7 @@ mod tests {
         let v: i64 = conn
             .query_row("PRAGMA user_version", [], |r| r.get(0))
             .unwrap();
-        assert_eq!(v, 3);
+        assert_eq!(v, 4);
     }
 
     #[test]
@@ -388,5 +411,85 @@ mod tests {
                 "weakest".into()
             )
         );
+    }
+
+    #[test]
+    fn migration_is_additive() {
+        // Seed a v3 DB by hand (mirrors the v2->v3 schema after migration).
+        let conn = Connection::open_in_memory().unwrap();
+        conn.execute_batch(
+            "
+            CREATE TABLE shortcut_targets (
+                id TEXT PRIMARY KEY,
+                shortcut_id TEXT NOT NULL,
+                app TEXT NOT NULL,
+                platform TEXT NOT NULL,
+                added_at TEXT NOT NULL,
+                status TEXT NOT NULL DEFAULT 'active',
+                updated_at TEXT NOT NULL DEFAULT '',
+                UNIQUE(shortcut_id, app, platform)
+            );
+            CREATE TABLE daily_schedule (
+                date        TEXT NOT NULL,
+                slot        INTEGER NOT NULL,
+                shortcut_id TEXT NOT NULL,
+                strategy    TEXT NOT NULL DEFAULT 'sequential',
+                removed_at  INTEGER NULL,
+                PRIMARY KEY (date, slot)
+            );
+            INSERT INTO daily_schedule (date, slot, shortcut_id, strategy)
+                VALUES ('2026-05-10', 0, 'chrome-new-tab', 'sequential');
+            INSERT INTO daily_schedule (date, slot, shortcut_id, strategy)
+                VALUES ('2026-05-10', 1, 'chrome-close-tab', 'sequential');
+            INSERT INTO daily_schedule (date, slot, shortcut_id, strategy)
+                VALUES ('2026-05-11', 0, 'vscode-cmd-p', 'weakest');
+        ",
+        )
+        .unwrap();
+        conn.pragma_update(None, "user_version", 3).unwrap();
+
+        let cols_before = column_names(&conn, "daily_schedule");
+        let count_before: i64 = conn
+            .query_row("SELECT COUNT(*) FROM daily_schedule", [], |r| r.get(0))
+            .unwrap();
+
+        migrate(&conn).unwrap();
+
+        // daily_schedule untouched: same columns, same row count.
+        let cols_after = column_names(&conn, "daily_schedule");
+        assert_eq!(cols_before, cols_after);
+        let count_after: i64 = conn
+            .query_row("SELECT COUNT(*) FROM daily_schedule", [], |r| r.get(0))
+            .unwrap();
+        assert_eq!(count_before, count_after);
+
+        // swap_history exists and is empty.
+        let swap_count: i64 = conn
+            .query_row("SELECT COUNT(*) FROM swap_history", [], |r| r.get(0))
+            .unwrap();
+        assert_eq!(swap_count, 0);
+
+        let swap_cols = column_names(&conn, "swap_history");
+        for c in [
+            "id",
+            "date",
+            "slot",
+            "from_shortcut_id",
+            "to_shortcut_id",
+            "swapped_at",
+        ] {
+            assert!(
+                swap_cols.contains(&c.to_string()),
+                "missing column {} in swap_history; got {:?}",
+                c,
+                swap_cols
+            );
+        }
+
+        // user_version bumped to 4.
+        let v: i64 = conn
+            .query_row("PRAGMA user_version", [], |r| r.get(0))
+            .unwrap();
+        assert_eq!(v, 4);
     }
 }
